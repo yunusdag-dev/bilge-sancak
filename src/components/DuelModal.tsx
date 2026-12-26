@@ -88,6 +88,8 @@ export function DuelModal() {
   const bot = game.players.find((p) => p.id === duel.botId);
   const pct = Math.max(0, 1 - elapsed / (seconds * 1000));
   const secs = Math.ceil(pct * seconds);
+  const myPerk = getBanner(me.bannerId).perk;
+  const defPerk = defender ? getBanner(defender.bannerId) : null;
   const barColor = pct > 0.5 ? '#4ade80' : pct > 0.25 ? '#fbbf24' : '#ef4444';
 
   const pick = (i: number) => {
@@ -135,6 +137,8 @@ export function DuelModal() {
             <span className="rounded-full bg-stone-800 px-2.5 py-1 text-amber-100">{CATEGORY_NAMES[q.category][lang]}</span>
             <span className={`rounded-full px-2.5 py-1 ${DIFF_STYLE[q.difficulty]}`}>{DIFFICULTY_NAMES[q.difficulty][lang]}</span>
             <span className="flex items-center gap-1 rounded-full bg-yellow-500 px-2.5 py-1 text-black"><Coins size={12} />{REWARDS[q.difficulty]}</span>
+            {q.category === myPerk.category && <span className="rounded-full bg-emerald-800 px-2.5 py-1 text-white">{t(lang, 'perkExpert', { n: Math.round(myPerk.categoryBonus * 100) })}</span>}
+            {defPerk?.perk.defenceSeconds && <span className="rounded-full bg-sky-900 px-2.5 py-1 text-white">{t(lang, 'perkRivalDefence', { a: defPerk.name[lang], n: defPerk.perk.defenceSeconds })}</span>}
             <span className="ml-auto flex items-center gap-1 text-xs font-extrabold tabular-nums"><Zap size={13} className="text-amber-700" />{secs}s</span>
           </div>
 

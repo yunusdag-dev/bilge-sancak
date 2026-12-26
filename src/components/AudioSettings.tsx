@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Music, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle } from 'lucide-react';
 import { useGame } from '../store/useGame';
 import { TRACKS } from '../utils/music';
+import { BANNERS } from '../data/banners';
+import { BannerBadge } from './Banner';
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
 import { t } from '../utils/i18n';
@@ -96,9 +98,9 @@ export function AudioSettingsButton() {
                       <button
                         key={tr.id}
                         onClick={() => { sfx.click(); setMusicTrack(tr.id); }}
-                        className={`rounded-lg px-2 py-2 text-xs font-bold transition active:scale-95 ${musicTrack === tr.id ? 'bg-amber-900 text-amber-50 shadow' : 'bg-amber-900/15'}`}
+                        className={`flex items-center gap-1.5 rounded-lg px-2 py-2 text-left text-xs font-bold transition active:scale-95 ${musicTrack === tr.id ? 'bg-amber-900 text-amber-50 shadow' : 'bg-amber-900/15'}`}
                       >
-                        {tr.name[lang]}
+                        <BannerBadge bannerId={BANNERS.find((b) => b.track === tr.id)!.id} size={20} /> {tr.name[lang]}
                       </button>
                     ))}
                   </div>

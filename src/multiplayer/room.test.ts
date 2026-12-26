@@ -19,7 +19,7 @@ function client() {
   const c = { room: null as RoomState | null, error: null as RoomError | null };
   return Object.assign(c, { on: { onState: (r: RoomState) => { c.room = r; }, onError: (e: RoomError) => { c.error = e; } } });
 }
-const me = (name: string) => ({ name, bannerId: 'sun' });
+const me = (name: string) => ({ name, bannerId: 'ottoman' });
 
 it('katılma, sancak çakışması, hazır olma ve ayrılma iki tarafta da aynı görünür', () => {
   const net = network(), h = client(), a = client();

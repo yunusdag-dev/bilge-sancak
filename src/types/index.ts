@@ -1,7 +1,7 @@
 export type Lang = 'tr' | 'en';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type Category = 'history' | 'geography' | 'general' | 'science' | 'sports' | 'art';
-export type GameMode = '1v1' | '1v2' | '1v3';
+export type GameMode = '1v1' | '1v2' | '1v3' | '1v4' | '1v5';
 export type GameLength = 'short' | 'normal' | 'long';
 /** fifty, time, swap, double düelloda; catapult kaleye saldırırken kullanılır. */
 export type JokerKind = 'fifty' | 'time' | 'swap' | 'double' | 'catapult';
@@ -18,15 +18,35 @@ export interface Question {
   explanation?: string;
 }
 
-export type EmblemKind = 'sun' | 'bird' | 'leaf' | 'wheat';
+export type EmblemKind = 'zulfikar' | 'cup' | 'lionSun' | 'saltire' | 'lilies' | 'eagle';
+
+/** Devlete özel bonus: her devletin bir uzmanlık kategorisi ve bir üstünlüğü vardır. */
+export interface StatePerk {
+  name: Record<Lang, string>;
+  category: Category; // uzmanlık kategorisi
+  categoryBonus: number; // o kategoride ek altın (0.6 = %60)
+  joker?: JokerKind; // oyuna bununla başlar, jokerEvery turda bir yenisi gelir
+  jokerEvery?: number;
+  gold?: number; // her tur ek altın
+  seconds?: number; // sorularda ek süre
+  fortDiscount?: number; // kale indirimi
+  defenceSeconds?: number; // savunurken bu kadar saniye önde sayılır
+}
 
 export interface Banner {
   id: string;
   name: Record<Lang, string>;
+  short: Record<Lang, string>; // dar oyuncu kartları için
   color: string; // ana renk
   dark: string; // kenar / gölge
   accent: string; // vurgu
+  ink?: string; // sembol rengi (yoksa vurgu rengi)
   emblem: EmblemKind;
+  years: string;
+  home: string; // tarihî başkent (bölge id)
+  lands: string[]; // tarihî başkenti seçerse elinde olan ata toprakları
+  track: number; // music.ts içindeki parça
+  perk: StatePerk;
 }
 
 export interface Region {

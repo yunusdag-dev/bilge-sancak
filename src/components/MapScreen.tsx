@@ -45,7 +45,7 @@ export function MapScreen() {
   const cur = game?.players[game.currentPlayer];
   useEffect(() => {
     if (!game || game.phase !== 'play' || duel || !cur?.isBot) return;
-    const id = setTimeout(botAct, thinkDelay(cur.botLevel ?? 'medium'));
+    const id = setTimeout(botAct, thinkDelay(cur.botLevel ?? 'medium', game.players.filter((p) => p.alive && p.isBot).length));
     return () => clearTimeout(id);
   }, [game?.currentPlayer, game?.round, game?.phase, !!duel]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -90,7 +90,12 @@ export function MapScreen() {
 
   // Başkent seçilince ve düello başlayınca harita oraya gider; düello bitince yerinde kalır
   const myCapital = game?.players[0].capitalId ?? null;
-  useEffect(() => setFocus(myCapital), [myCapital]);
+  const picking = game?.phase === 'pickCapital';
+  const home = getBanner(game?.players[0].bannerId ?? '').home;
+  useEffect(() => {
+    setFocus(myCapital ?? (picking ? home : null));
+    if (picking) setSelected(home); // tarihî başkent önerilir; oyuncu başka yer seçebilir
+  }, [myCapital, picking, home]);
   useEffect(() => {
     if (duel) setFocus(duel.regionId);
   }, [duel?.regionId]); // eslint-disable-line react-hooks/exhaustive-deps

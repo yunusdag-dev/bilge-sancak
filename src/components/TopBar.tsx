@@ -49,7 +49,7 @@ export function TopBar() {
       </div>
 
       {/* Oyuncu kartları */}
-      <div className="flex gap-1.5">
+      <div className={game.players.length > 4 ? 'grid grid-cols-3 gap-1' : 'flex gap-1.5'}>
         {game.players.map((p) => {
           const b = getBanner(p.bannerId);
           const active = game.phase === 'play' && turnP.id === p.id;
@@ -62,7 +62,7 @@ export function TopBar() {
               <BannerBadge bannerId={p.bannerId} size={22} />
               <div className="min-w-0 flex-1 leading-tight">
                 <div className="flex justify-between gap-1 text-[11px] font-bold text-amber-50">
-                  <span className={game.players.length > 3 && p.isBot ? 'hidden truncate sm:inline' : 'truncate'}>{p.isBot ? b.name[lang] : t(lang, 'you')}</span>
+                  <span className={game.players.length === 4 && p.isBot ? 'hidden truncate sm:inline' : 'truncate'}>{p.isBot ? b.short[lang] : t(lang, 'you')}</span>
                   <span className="shrink-0">⛨{regionCount(game, p.id)}</span>
                 </div>
                 <div className="text-[11px]">

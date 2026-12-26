@@ -11,7 +11,7 @@ import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { outcomeKey, t } from './i18n';
 import {
   CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, INCOME_PER_REGION,
-  JOKER_EVERY, REWARDS, ROUNDS, START_GOLD, START_JOKERS, speedBonus, streakMultiplier,
+  JOKER_EVERY, REALM_SCORE, REWARDS, ROUNDS, START_GOLD, START_JOKERS, speedBonus, streakMultiplier,
 } from './rules';
 
 let fxCounter = 1;
@@ -24,6 +24,7 @@ export const rName = (lang: Lang, id: string) => REGION_MAP[id]?.name[lang] ?? i
 export const pushLog = (g: GameState, line: string) => {
   g.log = [line, ...g.log].slice(0, 30);
 };
+export const perkOf = (p: Player) => getBanner(p.bannerId).perk;
 const player = (g: GameState, id: string | null) => g.players.find((p) => p.id === id) ?? null;
 
 // ---------- sorgular ----------
@@ -42,19 +43,21 @@ export const heldRealms = (g: GameState, pid: string): Realm[] =>
 export function incomeOf(g: GameState, pid: string): number {
   const cities = [...GREAT_CITIES].filter((id) => g.regions[id]?.owner === pid).length;
   return regionCount(g, pid) * INCOME_PER_REGION + cities * CITY_INCOME
-    + heldRealms(g, pid).reduce((sum, r) => sum + r.gold, 0);
+    + heldRealms(g, pid).reduce((sum, r) => sum + r.gold, 0) + (perkOf(player(g, pid)!).gold ?? 0);
 }
 
 export const fortressCost = (g: GameState, pid: string) =>
-  FORTRESS_COST - heldRealms(g, pid).filter((r) => r.cheapFort).length * FORTRESS_DISCOUNT;
+  FORTRESS_COST - heldRealms(g, pid).filter((r) => r.cheapFort).length * FORTRESS_DISCOUNT
+  - (perkOf(player(g, pid)!).fortDiscount ?? 0);
 
 export const duelSeconds = (g: GameState, pid: string) =>
-  DUEL_SECONDS + heldRealms(g, pid).filter((r) => r.extraTime).length * EXTRA_TIME_PERK;
+  DUEL_SECONDS + heldRealms(g, pid).filter((r) => r.extraTime).length * EXTRA_TIME_PERK
+  + (perkOf(player(g, pid)!).seconds ?? 0);
 
 export const scoreOf = (g: GameState, p: Player) => {
   const rs = Object.values(g.regions).filter((r) => r.owner === p.id);
   return rs.length * 10 + rs.filter((r) => r.hasFortress).length * 3
-    + heldRealms(g, p.id).length * 30 + Math.floor(p.gold / 500);
+    + heldRealms(g, p.id).reduce((sum, r) => sum + REALM_REGIONS[r.id].length * REALM_SCORE, 0) + Math.floor(p.gold / 500);
 };
 
 export function attackableRegions(g: GameState, pid: string): string[] {
@@ -85,10 +88,16 @@ export function pickDifficulty(g: GameState, regionId: string, stage: number): D
 
 export function newGameState(mode: GameMode, bannerId: string, botLevel: Difficulty, length: GameLength): GameState {
   const others = BANNERS.filter((b) => b.id !== bannerId).sort(() => Math.random() - 0.5);
-  const mk = (id: string, banner: string, isBot: boolean): Player => ({
-    id, bannerId: banner, isBot, botLevel: isBot ? botLevel : undefined, gold: START_GOLD,
-    alive: true, capitalId: null, jokers: { ...START_JOKERS }, streak: 0, conquests: 0,
-  });
+  const mk = (id: string, banner: string, isBot: boolean): Player => {
+    // Botlar yalnızca devletlerinin ve diyarlarının verdiği jokerleri kullanır
+    const jokers = isBot ? { fifty: 0, time: 0, swap: 0, double: 0, catapult: 0 } : { ...START_JOKERS };
+    const { joker } = getBanner(banner).perk;
+    if (joker) jokers[joker] += 1;
+    return {
+      id, bannerId: banner, isBot, botLevel: isBot ? botLevel : undefined, gold: START_GOLD,
+      alive: true, capitalId: null, jokers, streak: 0, conquests: 0,
+    };
+  };
   const players = [
     mk('p0', bannerId, false),
     ...others.slice(0, Number(mode[2])).map((b, i) => mk(`p${i + 1}`, b.id, true)),
@@ -106,6 +115,8 @@ export function setCapital(g: GameState, pid: string, regionId: string, lang: La
   const p = player(g, pid)!;
   Object.assign(g.regions[regionId], { owner: pid, shields: CAPITAL_SHIELDS, isCapital: true, hasFortress: false });
   p.capitalId = regionId;
+  const { home, lands } = getBanner(p.bannerId);
+  if (regionId === home) for (const id of lands) if (!g.regions[id].owner) g.regions[id].owner = pid;
   pushLog(g, t(lang, 'log_capital', { a: pName(lang, p), r: rName(lang, regionId) }));
 }
 
@@ -133,6 +144,8 @@ export function advance(g: GameState) {
   if (g.round % JOKER_EVERY === 0) {
     for (const r of heldRealms(g, p.id)) if (r.joker) p.jokers[r.joker] += 1;
   }
+  const { joker, jokerEvery } = perkOf(p);
+  if (joker && jokerEvery && g.round % jokerEvery === 0) p.jokers[joker] += 1;
 }
 
 export function canBuild(g: GameState, regionId: string): boolean {
@@ -168,7 +181,9 @@ export function fireCatapult(g: GameState, pid: string, regionId: string): boole
 
 export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, def: AnswerResult | null): DuelResult {
   const q = duel.question;
-  const attackerWins = att.correct && (!def?.correct || att.timeMs < def.timeMs);
+  const defender = player(g, duel.defenderId);
+  const head = defender ? (perkOf(defender).defenceSeconds ?? 0) * 1000 : 0;
+  const attackerWins = att.correct && (!def?.correct || att.timeMs < def.timeMs - head);
   const gold: Record<string, number> = {};
   let streakBonus = 0;
 
@@ -176,7 +191,9 @@ export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, 
     const p = player(g, pid);
     if (!p || !r?.correct) return;
     const mult = streakMultiplier(p.streak + 1);
-    const base = REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, duel.seconds);
+    const perk = perkOf(p);
+    const expert = q.category === perk.category ? 1 + perk.categoryBonus : 1;
+    const base = Math.round(((REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, duel.seconds)) * expert) / 5) * 5;
     const total = Math.round((base * mult) / 5) * 5;
     if (!p.isBot && mult > 1) streakBonus = total - base;
     gold[p.id] = total * (!p.isBot && duel.used.includes('double') ? 2 : 1);

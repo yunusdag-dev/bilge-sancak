@@ -53,7 +53,8 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
                   {REGION_MAP[attackFrom].name[lang]} <ArrowRight size={12} /> {region.name[lang]}
                 </span>
               ) : (
-                <span>{owner ? banner!.name[lang] : t(lang, 'neutral')}</span>
+                <span>{owner ? banner!.name[lang] : picking && getBanner(me.bannerId).home === region.id
+                  ? t(lang, 'historicCapital', { r: region.name[lang] }) : t(lang, 'neutral')}</span>
               )}
             </div>
           </div>

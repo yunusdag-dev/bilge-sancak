@@ -4,12 +4,14 @@ import { Coins, X } from 'lucide-react';
 import { useGame } from '../store/useGame';
 import { REALMS, type Realm } from '../data/realms';
 import { REALM_REGIONS, REGION_MAP } from '../data/regions';
+import { getBanner } from '../data/banners';
 import { incomeOf, realmProgress } from '../utils/engine';
 import { EXTRA_TIME_PERK, FORTRESS_DISCOUNT, JOKERS, JOKER_EVERY, JOKER_PRICES } from '../utils/rules';
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
-import { t } from '../utils/i18n';
-import type { Lang } from '../types';
+import { CATEGORY_NAMES, t } from '../utils/i18n';
+import type { Banner, Lang } from '../types';
+import { BannerBadge } from './Banner';
 import { JOKER_ICONS } from './jokerIcons';
 
 export function perkText(lang: Lang, r: Realm): string {
@@ -20,6 +22,17 @@ export function perkText(lang: Lang, r: Realm): string {
   return parts.join(' · ');
 }
 
+/** Devletin uzmanlığı ve üstünlüğü, satır satır. */
+export function statePerks(lang: Lang, { perk }: Banner): string[] {
+  const out = [t(lang, 'perkCategory', { c: CATEGORY_NAMES[perk.category][lang], n: Math.round(perk.categoryBonus * 100) })];
+  if (perk.joker) out.push(t(lang, 'perkStart', { j: t(lang, `joker_${perk.joker}`), n: perk.jokerEvery! }));
+  if (perk.gold) out.push(t(lang, 'perkGold', { n: perk.gold }));
+  if (perk.seconds) out.push(t(lang, 'perkTime', { n: perk.seconds }));
+  if (perk.fortDiscount) out.push(t(lang, 'perkFort', { n: perk.fortDiscount }));
+  if (perk.defenceSeconds) out.push(t(lang, 'perkDefence', { n: perk.defenceSeconds }));
+  return out;
+}
+
 /** Divan: diyar bonuslarının ilerlemesi ve joker pazarı. */
 export function Council({ onClose }: { onClose: () => void }) {
   const { game, lang, duel, buyJoker } = useGame();
@@ -27,6 +40,7 @@ export function Council({ onClose }: { onClose: () => void }) {
   useBack(true, onClose);
   if (!game) return null;
   const me = game.players[0];
+  const state = getBanner(me.bannerId);
   const canBuy = game.phase === 'play' && game.currentPlayer === 0 && !duel;
   const rows = REALMS.map((r) => ({ r, ...realmProgress(game, me.id, r.id) }))
     .sort((a, b) => b.owned / b.total - a.owned / a.total);
@@ -46,6 +60,11 @@ export function Council({ onClose }: { onClose: () => void }) {
         <div className="flex gap-4 px-4 pb-2 text-xs font-bold">
           <span className="flex items-center gap-1"><Coins size={13} /> {me.gold}</span>
           <span>{t(lang, 'incomePerTurn', { n: incomeOf(game, me.id) })}</span>
+        </div>
+
+        <div className="flex items-center gap-2 px-4 pb-2">
+          <BannerBadge bannerId={state.id} size={30} />
+          <p className="text-xs font-semibold"><b>{state.perk.name[lang]}:</b> {statePerks(lang, state).join(' · ')}</p>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto border-t border-amber-900/25 p-3">

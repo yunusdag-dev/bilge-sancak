@@ -18,7 +18,7 @@ function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) 
 
 function events(song) {
   const rand = rng(7), spe = 60 / song.bpm / 2, ev = [];
-  const pitch = (deg, base) => base + 12 * Math.floor(deg / 7) + song.scale[((deg % 7) + 7) % 7];
+  const pitch = (deg, base) => base + 12 * Math.floor(deg / 7) + song.scale[((Math.floor(deg) % 7) + 7) % 7] + (deg % 1 ? 1 : 0);
   const channels = new Map();
   song.parts.forEach((p) => {
     // Aynı çalgı+konum aynı kanalı paylaşır; davul kitleri ayrı kanallardadır
@@ -33,7 +33,7 @@ function events(song) {
     let t = p.at ?? 0;
     if (p.mel) {
       for (const tok of p.mel.split(/\s+/)) {
-        const m = /^(r|-?\d+)\/([\d.]+)(~?)(!?)$/.exec(tok.replace('!~', '~!'));
+        const m = /^(r|-?[\d.]+)\/([\d.]+)(~?)(!?)$/.exec(tok.replace('!~', '~!'));
         if (!m) { if (tok === '|') continue; throw new Error(`Okunamadı: ${tok}`); }
         const len = +m[2];
         if (m[1] !== 'r') {

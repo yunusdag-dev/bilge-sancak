@@ -1,6 +1,6 @@
 import type { GameLength } from '../types';
 
-export const MAX_PLAYERS = 4;
+export const MAX_PLAYERS = 6;
 
 export interface RoomPlayer {
   id: string;

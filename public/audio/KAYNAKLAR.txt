@@ -1,4 +1,5 @@
 music/*.mp3   Bu oyun icin bestelenmis ozgun parcalar (scripts/music/songs.mjs).
+              folya.mp3, 17. yuzyilin anonim La Folia temasinin duzenlemesidir.
               Calgi sesleri: GeneralUser GS 2.0.3, S. Christian Collins (muzik uretiminde
               ozel ve ticari kullanim serbest), https://github.com/mrbumpy409/GeneralUser-GS
 sfx/*.wav     CC0, https://opengameart.org/content/rpg-sound-pack, indirme: 2026-12-26

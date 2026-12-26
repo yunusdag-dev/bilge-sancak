@@ -5,12 +5,14 @@
 import { Howl } from 'howler';
 import { getMusicLevel, onMusicLevel } from './sound';
 
+/** Sıra banners.ts içindeki `track` ile eşleşir. */
 export const TRACKS = [
   { id: 0, name: { tr: 'Mehter Yürüyüşü', en: 'Janissary March' }, file: 'mehter.mp3', gain: 1 },
-  { id: 1, name: { tr: 'Konstantinopolis', en: 'Constantinople' }, file: 'bizans.mp3', gain: 1 },
-  { id: 2, name: { tr: 'Roma Lejyonu', en: 'Roman Legion' }, file: 'roma.mp3', gain: 1 },
-  { id: 3, name: { tr: 'Çöl Süvarileri', en: 'Desert Riders' }, file: 'kervan.mp3', gain: 1 },
-  { id: 4, name: { tr: 'Rus Bozkırı', en: 'Russian Steppe' }, file: 'bozkir.mp3', gain: 1 },
+  { id: 1, name: { tr: 'Çöl Süvarileri', en: 'Desert Riders' }, file: 'kervan.mp3', gain: 1 },
+  { id: 2, name: { tr: 'İsfahan Bahçeleri', en: 'Gardens of Isfahan' }, file: 'isfahan.mp3', gain: 1 },
+  { id: 3, name: { tr: 'Habsburg Folyası', en: 'Habsburg Folia' }, file: 'folya.mp3', gain: 1 },
+  { id: 4, name: { tr: 'Kral Alayı', en: 'The King\'s Parade' }, file: 'kral.mp3', gain: 1 },
+  { id: 5, name: { tr: 'Rus Bozkırı', en: 'Russian Steppe' }, file: 'bozkir.mp3', gain: 1 },
 ] as const;
 
 const FADE_MS = 900;

@@ -1,11 +1,11 @@
 /**
- * Oyunun özgün müzikleri: nota olarak yazılmış beş parça.
+ * Oyunun özgün müzikleri: nota olarak yazılmış altı parça, her devlete bir tane.
  * Ezgi biçimi: "derece/süre" (süre: sekizlik). Derece 0 = karar sesi, 7 = bir oktav üstü,
- * r = sus, sondaki ~ = üstten çarpma (süsleme), ! = vurgu. | yalnızca okunurluk içindir.
+ * .5 = yarım ses tizi (6.5 = yeden ses), r = sus, sondaki ~ = üstten çarpma (süsleme), ! = vurgu. | yalnızca okunurluk içindir.
  */
 export const HICAZ = [0, 1, 4, 5, 7, 8, 10];
-export const DOUBLE_HARMONIC = [0, 1, 4, 5, 7, 8, 11];
-export const DORIAN = [0, 2, 3, 5, 7, 9, 10];
+export const HARMONIC_MINOR = [0, 2, 3, 5, 7, 8, 11];
+export const MAJOR = [0, 2, 4, 5, 7, 9, 11];
 export const MINOR = [0, 2, 3, 5, 7, 8, 10];
 
 // GeneralUser GS çalgıları [banka, program]
@@ -14,6 +14,7 @@ const I = {
   choir: [0, 52], oohs: [0, 53], strings: [0, 49], fastStr: [0, 48], tremolo: [0, 44], cello: [0, 42], bass: [0, 43],
   harp: [0, 46], bells: [8, 14], oud: [0, 24], kanun: [0, 15], ney: [0, 77], fiddle: [0, 110], mandolin: [16, 25],
   taiko: [0, 116], davul: [8, 116], tom: [0, 117], timpani: [0, 47], tamb: [12, 119], crash: [11, 119], oboe: [0, 68],
+  organ: [0, 19], harpsi: [0, 6], sitar: [0, 104],
   flute: [0, 73], pizz: [0, 45], bassoon: [0, 70],
 };
 
@@ -43,60 +44,7 @@ function mehter() {
   return { id: 'mehter', bpm: 92, scale: HICAZ, len: bars * 8, parts };
 }
 
-/** Bizans: dem sesi (ison) üstünde koro, çift harmonik makam */
-function byzantium() {
-  const A = '0/3 1/1 2/4 | 3/2 2/1 1/1 2/4~ | 4/3 5/1 4/2 3/2 | 2/2 1/2~ 0/4';
-  const B = '4/2 5/2 6/2 7/2 | 7/3 6/1 5/2 4/2~ | 5/2 4/1 3/1 2/2 3/2 | 1/3~ 2/1 0/4';
-  const C = '7/4 8/2 7/2 | 6/2 5/1 6/1 7/4~ | 5/2 6/1 5/1 4/2 3/1 2/1 | 3/2 1/2~ 0/4';
-  const parts = [];
-  const form = [[A, 'cello'], [A, 'choir'], [B, 'choir'], [C, 'oboe'], [B, 'choir'], [A, 'all']];
-  form.forEach(([m, who], i) => {
-    const at = 8 + i * 32;
-    if (who === 'cello') parts.push({ inst: I.cello, at, mel: m, base: 50, vel: 82, vol: 100, legato: 1.04 });
-    if (who === 'oboe') { parts.push({ inst: I.oboe, at, mel: m, base: 62, vel: 76, vol: 82, legato: 1.02 }); parts.push({ inst: I.oohs, at, chords: [[[0, 4], 16], [[0, 5], 8], [[0, 4], 8]], base: 50, vel: 58, vol: 74 }); }
-    if (who === 'choir' || who === 'all') { parts.push({ inst: I.choir, at, mel: m, base: 50, vel: 90, vol: 104, legato: 1.06, pan: 56 }); parts.push({ inst: I.choir, at, mel: m, base: 62, vel: 62, vol: 70, legato: 1.06, pan: 76 }); }
-    if (who === 'all') parts.push({ inst: I.strings, at, mel: m, base: 62, vel: 74, vol: 84, legato: 1.05 });
-    parts.push({ inst: I.harp, at, mel: rep(4, (b) => (b === 3 ? '0/1 4/1 7/1 9/1 7/1 4/1 2/1 1/1' : '0/1 4/1 7/1 8/1 9/1 8/1 7/1 4/1')).join(' '), base: 50, vel: i ? 56 : 44, vol: 78, pan: 88 });
-  });
-  const len = 8 + 6 * 32;
-  parts.push({ inst: I.choir, chords: rep(len / 16, () => [[[0, 4], 16]]), at: 0, base: 38, vel: 74, vol: 84, legato: 1.08 });
-  parts.push({ inst: I.strings, chords: rep(len / 16, () => [[[0, 7], 16]]), at: 0, base: 26, vel: 66, vol: 72, legato: 1.08 });
-  parts.push({ inst: I.bells, drum: rep(7, (i) => [[i * 32 + (i ? 8 - 32 + 0 : 0), 50, 82], [i * 32 + (i ? -20 : 4), 57, 52]]).filter(([t]) => t >= 0), vol: 72, pan: 40, hold: 8 });
-  parts.push({ inst: I.timpani, drum: rep(5, (i) => [[40 + i * 32, 38, 78], [40 + i * 32 + 24, 38, 60], [40 + i * 32 + 28, 45, 64]]), vol: 88 });
-  return { id: 'bizans', bpm: 66, scale: DOUBLE_HARMONIC, len, parts };
-}
-
-/** Roma: lejyon yürüyüşü, beşli aralıklı borular */
-function rome() {
-  const F = '0/3! 0/1 4/4 | 4/1 5/1 4/1 3/1 4/4 | 7/3! 6/1 4/2 5/2 | 4/2 3/1 1/1 0/4';
-  const G = '2/3! 3/1 4/2 2/2 | 3/2 4/1 5/1 4/4 | 6/3! 5/1 4/2 3/2 | 2/1 3/1 1/2 0/4';
-  const H = '4/2 6/2 7/4 | 8/2 7/1 6/1 4/4 | 5/2 7/2 8/2 9/2 | 8/2 6/2 7/4';
-  const L = '0/2 2/2 4/2 7/2 | 6/2 4/2 3/4 | 2/2 4/2 5/2 4/2 | 3/2 1/2 0/4';
-  const ch = [[[0, 4, 7, 9], 8], [[-1, 1, 3, 6], 8], [[2, 4, 6, 9], 8], [[0, 4, 7, 9], 8]];
-  const parts = [];
-  const form = [F, F, G, L, H, F, G, H];
-  form.forEach((m, i) => {
-    const at = 16 + i * 32, soft = m === L;
-    if (soft) {
-      parts.push({ inst: I.flute, at, mel: m, base: 74, vel: 76, vol: 88 });
-      parts.push({ inst: I.harp, at, mel: rep(4, () => '0/1 4/1 7/1 9/1 7/1 4/1 7/1 4/1').join(' '), base: 50, vel: 68, vol: 92 });
-    } else {
-      parts.push({ inst: i > 3 ? I.trumpet : I.horns, at, mel: m, base: 62, vel: 98, vol: 100, pan: 54 });
-      parts.push({ inst: I.trombone, at, mel: m, base: 50, vel: 90, vol: 88, pan: 76 });
-      if (i > 0) parts.push({ inst: I.horns, at, mel: m, base: 62, vel: 78, vol: 78, shift: -3, pan: 44 });
-      if (i > 3) parts.push({ inst: I.fastStr, at, mel: m, base: 74, vel: 84, vol: 78 });
-      parts.push({ inst: I.tuba, at, mel: rep(4, (b) => (b % 2 ? '0/2 0/2 4/2 0/2' : '0/3 0/1 0/2 4/2')).join(' '), base: 38, vel: 90, vol: 88 });
-    }
-    parts.push({ inst: I.strings, at, chords: ch, base: 50, vel: soft ? 58 : 72, vol: 78, legato: 1.03 });
-  });
-  const bars = 34;
-  parts.push({ kit: 48, drum: rep(bars, (b) => { const q = b >= 14 && b < 18; return [[0, 38, 84], [2, 38, 56], [3, 38, 62], [4, 38, 80], [6, 38, 60], [6.5, 38, 50], [7, 38, 66], [7.5, 38, 56]].map(([t, n, v]) => [b * 8 + t, n, q ? v * 0.45 : v]); }), vol: 74 });
-  parts.push({ inst: I.timpani, drum: rep(bars, (b) => (b >= 14 && b < 18 ? [] : [[b * 8, 38, 108], [b * 8 + 4, b % 2 ? 45 : 38, 92], ...(b % 4 === 3 ? [[b * 8 + 6, 45, 88], [b * 8 + 7, 45, 96]] : [])])), vol: 104 });
-  parts.push({ inst: I.crash, drum: form.flatMap((m, i) => (m === L ? [] : [[16 + i * 32, 60, 74]])), vol: 58 });
-  return { id: 'roma', bpm: 104, scale: DORIAN, len: bars * 8, parts };
-}
-
-/** Orta Doğu: ud, ney ve kanun; maksum usulü */
+/** Memlük: ud, ney ve kanun; maksum usulü */
 function caravan() {
   const A = '0/1! 1/1 2/2 3/1 2/1 1/1 2/1 | 3/2 4/1 3/1 2/2~ 1/1 0/1 | 4/1! 5/1 4/1 3/1 4/2 3/1 2/1 | 1/1 2/1 1/1 -1/1 0/4~';
   const B = '4/2! 6/1 5/1 4/3~ 3/1 | 5/1 4/1 3/1 2/1 3/2~ 4/2 | 6/2! 7/1 6/1 5/1 4/1 5/2~ | 4/1 3/1 2/1 1/1 0/4';
@@ -120,6 +68,93 @@ function caravan() {
   parts.push({ inst: I.taiko, drum: rep(bars, (b) => [[b * 8, 45, 82], [b * 8 + 4, 45, 70]]), vol: 76 });
   parts.push({ inst: I.tamb, drum: rep(bars - 2, (b) => [1, 3, 5, 6, 7].map((t) => [(b + 2) * 8 + t, 60, t === 3 ? 62 : 40])), vol: 62, pan: 96 });
   return { id: 'kervan', bpm: 100, scale: HICAZ, len: bars * 8, parts };
+}
+
+/** Safevî: İsfahan makamı havasında 6/8 saray dansı; santur, kemançe, ney ve def */
+function isfahan() {
+  const A = '4/2 5/1 4/1 3/1 2/1 | 3/2~ 2/1 1/2 0/1 | 2/1 3/1 4/1 5/2 4/1 | 4/6~ | 7/2! 6/1 5/1 4/1 3/1 | 4/2~ 3/1 2/2 1/1 | 2/1 1/1 0/1 1/2 -1/1 | 0/6~';
+  const B = '7/3! 8/2 7/1 | 9/2~ 8/1 7/3 | 8/1 7/1 6/1 7/2 5/1 | 4/6~ | 5/2 6/1 7/2 8/1 | 7/1 6/1 5/1 4/3~ | 5/1 4/1 3/1 2/2 1/1 | 0/6~';
+  const C = '0/3 2/2 3/1 | 4/6~ | 5/2 4/1 3/2 4/1 | 2/6~ | 3/3 4/2 5/1 | 4/2~ 3/1 2/2 3/1 | 1/2 2/1 -1/3 | 0/6';
+  const cA = [[[0, 2, 4], 24], [[0, 2, 4], 12], [[-3, -1, 1], 6], [[0, 2, 4], 6]];
+  const cB = [[[0, 2, 4], 12], [[-3, -1, 1], 6], [[2, 4, 6], 6], [[3, 5, 7], 6], [[0, 2, 4], 6], [[-3, -1, 1], 6], [[0, 2, 4], 6]];
+  const cC = [[[0, 2, 4], 12], [[3, 5, 7], 6], [[0, 2, 4], 6], [[3, 5, 7], 6], [[0, 2, 4], 6], [[-3, -1, 1], 6], [[0, 2, 4], 6]];
+  const form = [[A, cA, 'santur'], [A, cA, 'santur+kemance'], [B, cB, 'kemance'], [C, cC, 'ney'], [B, cB, 'kemance+str'], [A, cA, 'all']];
+  const parts = [];
+  form.forEach(([m, c, who], i) => {
+    const at = 12 + i * 48, has = (x) => who.includes(x) || who === 'all';
+    if (has('santur')) parts.push({ inst: I.kanun, at, mel: m, base: 62, vel: 88, vol: 100, pan: 48, roll: true });
+    else parts.push({ inst: I.kanun, at, arp: c, base: 62, vel: 58, vol: 100, pan: 48 });
+    if (has('kemance')) parts.push({ inst: I.fiddle, at, mel: m, base: 62, vel: 82, vol: 84, legato: 1.03, pan: 78 });
+    if (has('ney')) parts.push({ inst: I.ney, at, mel: m, base: 62, vel: 86, vol: 104, legato: 1.05 });
+    if (has('str')) parts.push({ inst: I.fastStr, at, mel: m, base: 62, vel: 72, vol: 80, legato: 1.03 });
+    parts.push({ inst: I.sitar, at, mel: rep(8, () => '0/2 0/1 4/1 0/1 7/1').join(' '), base: 38, vel: 66, vol: 66, pan: 92 });
+    parts.push({ inst: I.strings, at, chords: c, base: 50, vel: i ? 58 : 44, vol: 66, legato: 1.04 });
+    parts.push({ inst: I.bass, at, mel: c.map(([d, len]) => rep(len / 6, () => `${d[0]}/3 ${d[0]}/2 ${d[2]}/1`).join(' ')).join(' '), base: 38, vel: 78, vol: 84 });
+  });
+  const bars = 50;
+  const quiet = (b) => b >= 26 && b < 34; // ney bölümünde def geri çekilir
+  parts.push({ inst: I.taiko, drum: rep(bars, (b) => [[0, 45, 100], [3, 47, 74], ...(b % 4 === 3 ? [[4, 47, 70], [5, 47, 78]] : [])].map(([t, n, v]) => [b * 6 + t, n, quiet(b) ? v * 0.6 : v])), vol: 92 });
+  parts.push({ inst: I.tamb, drum: rep(bars, (b) => [0, 2, 3, 5].map((t) => [b * 6 + t, 60, (t === 2 || t === 5 ? 62 : 44) * (quiet(b) ? 0.6 : 1)])), vol: 70, pan: 90 });
+  return { id: 'isfahan', bpm: 108, scale: HARMONIC_MINOR, len: bars * 6, parts };
+}
+
+/** Habsburg: 17. yüzyılın anonim La Folia akor dizisi üstüne tema, çeşitleme ve tören bitişi */
+function folia() {
+  const T = '0/2 0/3! 1/1 | 1/2 -0.5/4 | 0/2 0/3! 1/1 | 1/6 | 2/2 2/3! 3/1 | 3/2 1/4';
+  const T1 = T + ' | 0/2 2/1 1/1 0/2 | -0.5/6', T2 = T + ' | 2/1 1/1 0/2 -0.5/2 | 0/6';
+  const V = '0/1! 1/1 2/1 1/1 2/1 0/1 | 1/1 -0.5/1 1/1 2/1 3/1 1/1 | 2/1! 3/1 4/1 3/1 4/1 2/1 | 3/1 1/1 3/1 4/1 5/1 3/1 | 4/1! 5/1 6/1 5/1 6/1 4/1 | 5/1 3/1 5/1 4/1 3/1 1/1';
+  const V1 = V + ' | 2/1 4/1 3/1 2/1 1/1 0/1 | -0.5/2 1/2 4/2', V2 = V + ' | 2/1 4/1 3/1 1/1 -0.5/1 1/1 | 0/6';
+  const i = [0, 2, 4], D = [-3, -0.5, 1], VII = [-1, 1, 3], III = [2, 4, 6];
+  const c0 = [[i, 6], [D, 6], [i, 6], [VII, 6], [III, 6], [VII, 6]];
+  const c1 = [...c0, [i, 6], [D, 6]], c2 = [...c0, [i, 2], [D, 4], [i, 6]];
+  const form = [[T1, c1, 0], [T2, c2, 1], [V1, c1, 2], [V2, c2, 3], [T2, c2, 4]];
+  const parts = [];
+  form.forEach(([m, c, lvl], k) => {
+    const at = k * 48;
+    if (lvl < 2) parts.push({ inst: I.oud, at, mel: m, base: 62, vel: 92, vol: 108, pan: 52 });
+    if (lvl === 1) parts.push({ inst: I.cello, at, mel: m, base: 50, vel: 74, vol: 88, legato: 1.03, pan: 76 });
+    if (lvl === 2 || lvl === 3) parts.push({ inst: I.harpsi, at, mel: m, base: 74, vel: 82, vol: 84, pan: 50 });
+    if (lvl === 3) parts.push({ inst: I.fastStr, at, mel: m, base: 62, vel: 78, vol: 80, pan: 76 });
+    if (lvl === 4) {
+      parts.push({ inst: I.trumpet, at, mel: m, base: 62, vel: 96, vol: 92, pan: 54 });
+      parts.push({ inst: I.choir, at, mel: m, base: 62, vel: 84, vol: 88, legato: 1.05, pan: 72 });
+      parts.push({ inst: I.horns, at, chords: c, base: 50, vel: 76, vol: 74, pan: 84 });
+    }
+    parts.push({ inst: I.harp, at, arp: lvl < 4 ? c.filter(([, len]) => len > 0) : c, base: 62, vel: 54, vol: 74, pan: 88 });
+    parts.push({ inst: I.organ, at, chords: c, base: 50, vel: 40 + lvl * 8, vol: 40 + lvl * 6, legato: 1.02 });
+    parts.push({ inst: I.strings, at, chords: c, base: 50, vel: 50 + lvl * 7, vol: 74, legato: 1.03 });
+    parts.push({ inst: I.bass, at, mel: c.map(([d, len]) => (len === 6 ? `${d[0]}/2 ${d[0]}/4` : `${d[0]}/${len}`)).join(' '), base: 38, vel: 74 + lvl * 4, vol: 88 });
+    if (lvl) parts.push({ inst: I.timpani, drum: rep(8, (b) => [[at + b * 6, 38, 60 + lvl * 10], [at + b * 6 + 2, b % 2 ? 45 : 38, 50 + lvl * 10], ...(b === 7 ? [[at + 46, 45, 60 + lvl * 8], [at + 47, 45, 66 + lvl * 8]] : [])]), vol: 92 });
+    if (lvl > 1) parts.push({ inst: I.tamb, drum: rep(8, (b) => [2, 4, 5].map((t) => [at + b * 6 + t, 60, t === 2 ? 60 : 42])), vol: 58, pan: 96 });
+  });
+  return { id: 'folya', bpm: 84, scale: MINOR, len: 5 * 48, parts };
+}
+
+/** Fransa: noktalı ritimli saray yürüyüşü; obua, klavsen ve trampet */
+function parade() {
+  const A1 = '0/3! 1/1 2/3 3/1 | 4/2 4/1 5/1 4/4 | 3/3! 2/1 1/3 2/1 | 3/1 2/1 1/1 0/1 1/4~';
+  const A2 = '0/3! 1/1 2/3 3/1 | 4/2 5/1 6/1 7/4 | 6/1 5/1 4/2 3/1 2/1 1/2 | 2/1 1/2~ 1/1 0/4';
+  const B1 = '4/3! 4/1 7/3 6/1 | 5/1 6/1 7/1 5/1 4/4 | 3/3! 3/1 5/3 4/1 | 3/1 2/1 1/1 2/1 1/4~';
+  const B2 = '7/3! 8/1 9/2 8/1 7/1 | 6/1 7/1 8/1 6/1 4/4 | 5/2! 4/1 3/1 2/2 3/1 1/1 | 2/1 1/2~ 1/1 0/4';
+  const t = [0, 2, 4], s = [3, 5, 7], d = [-3, -1, 1], ii = [1, 3, 5];
+  const a1 = [[t, 8], [t, 8], [d, 8], [d, 8]], a2 = [[t, 8], [t, 8], [s, 4], [d, 4], [d, 4], [t, 4]];
+  const b1 = [[t, 8], [s, 4], [t, 4], [s, 8], [d, 8]], b2 = [[t, 8], [d, 8], [s, 4], [ii, 4], [d, 4], [t, 4]];
+  const form = [[A1, a1, 1], [A2, a2, 2], [B1, b1, 1], [B2, b2, 2], [A1, a1, 0], [A2, a2, 0], [B1, b1, 3], [B2, b2, 3]];
+  const parts = [];
+  form.forEach(([m, c, lvl], i) => {
+    const at = 16 + i * 32;
+    parts.push({ inst: lvl ? I.oboe : I.flute, at, mel: m, base: lvl ? 67 : 79, vel: 84, vol: lvl ? 90 : 100, pan: 52 });
+    if (lvl) parts.push({ inst: I.bassoon, at, mel: m, base: 55, vel: 72, vol: 74, pan: 76 });
+    if (lvl > 1) parts.push({ inst: I.fastStr, at, mel: m, base: 67, vel: 78, vol: 80, pan: 80 });
+    if (lvl > 2) parts.push({ inst: I.trumpet, at, mel: m, base: 67, vel: 92, vol: 86 });
+    parts.push({ inst: I.harpsi, at, arp: c, base: 67, vel: 62, vol: lvl ? 66 : 88, pan: 40 });
+    parts.push({ inst: I.strings, at, chords: c, base: 55, vel: 54 + lvl * 8, vol: 72, legato: 1.02 });
+    parts.push({ inst: lvl ? I.cello : I.pizz, at, mel: c.map(([x, len]) => rep(len / 4, () => `${x[0]}/3 ${x[0]}/1`).join(' ')).join(' '), base: 43, vel: 82, vol: 92 });
+  });
+  const bars = 34, quiet = (b) => b >= 18 && b < 26; // flüt ve klavsen bölümü
+  parts.push({ kit: 48, drum: rep(bars, (b) => [[0, 38, 80], [3, 38, 54], [4, 38, 74], [6, 38, 52], [6.5, 38, 44], [7, 38, 62], ...(b % 4 === 3 ? [[5, 38, 56], [5.5, 38, 50], [7.5, 38, 66]] : [])].map(([x, n, v]) => [b * 8 + x, n, quiet(b) ? v * 0.4 : v])), vol: 70 });
+  parts.push({ inst: I.timpani, drum: rep(bars, (b) => (quiet(b) ? [] : [[b * 8, 43, 96], [b * 8 + 4, b % 2 ? 38 : 43, 80], ...(b % 4 === 3 ? [[b * 8 + 7, 38, 84]] : [])])), vol: 92 });
+  return { id: 'kral', bpm: 100, scale: MAJOR, len: bars * 8, parts };
 }
 
 /** Rus bozkırı: erkek korosu, balalayka tremolosu, gusli ve çanlar */
@@ -148,4 +183,4 @@ function steppe() {
   return { id: 'bozkir', bpm: 80, scale: MINOR, len, parts };
 }
 
-export const SONGS = [mehter(), byzantium(), rome(), caravan(), steppe()];
+export const SONGS = [mehter(), caravan(), isfahan(), folia(), parade(), steppe()];

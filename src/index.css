@@ -31,3 +31,7 @@ html, body, #root {
     radial-gradient(ellipse at 30% 20%, #1f4a5e 0%, transparent 60%),
     linear-gradient(180deg, #14323f, #0d2029);
 }
+
+/* Sancak sembolleri: koyu ayrıntılar sancağın zemin rengini alır */
+.emblem .d { fill: var(--detail); }
+.emblem .o { stroke: var(--detail); stroke-width: 9; paint-order: stroke; }

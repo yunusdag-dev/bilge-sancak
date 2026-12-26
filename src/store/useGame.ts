@@ -9,7 +9,8 @@ import {
   nearestOwnedNeighbor, newGameState, pName, pickDifficulty, pushLog, setCapital, spendJoker,
 } from '../utils/engine';
 import { JOKER_PRICES, TIME_JOKER_SECONDS } from '../utils/rules';
-import { botAnswer, chooseBotAction, chooseBotCapital } from '../utils/botAI';
+import { botReply, chooseBotAction, chooseBotCapital } from '../utils/botAI';
+import { getBanner } from '../data/banners';
 import { t } from '../utils/i18n';
 import { applyAudioSettings } from '../utils/sound';
 import { music } from '../utils/music';
@@ -68,7 +69,7 @@ function openStage(g: GameState, base: { attackerId: string; regionId: string; f
     ...base, question, defenderId: def?.id ?? null,
     seconds: duelSeconds(g, (human ?? att).id), removed: [], used: [],
     botId: human ? bot?.id ?? null : null,
-    botResult: human && bot ? botAnswer(bot.botLevel ?? 'medium', question) : null,
+    botResult: human && bot ? botReply(g, bot, question) : null,
     result: null,
   };
 }
@@ -130,8 +131,10 @@ export const useGame = create<Store>()(
         },
         goMenu: () => set({ screen: 'menu', fx: null }),
         openLobby: () => set({ screen: 'lobby' }),
-        startGame: ({ mode, bannerId, botLevel, length }) =>
-          set({ game: newGameState(mode, bannerId, botLevel, length), screen: 'game', duel: null, fx: null, realmNotice: null }),
+        startGame: ({ mode, bannerId, botLevel, length }) => {
+          get().setMusicTrack(getBanner(bannerId).track); // sefer, seçilen devletin ezgisiyle başlar
+          set({ game: newGameState(mode, bannerId, botLevel, length), screen: 'game', duel: null, fx: null, realmNotice: null });
+        },
         resumeGame: () => {
           if (get().game && get().game!.phase !== 'ended') set({ screen: 'game', fx: null });
         },
@@ -141,7 +144,7 @@ export const useGame = create<Store>()(
           mutate((g) => {
             if (g.phase !== 'pickCapital' || g.regions[regionId]?.owner !== null) return;
             setCapital(g, 'p0', regionId, lang);
-            for (const bot of g.players.filter((p) => p.isBot)) setCapital(g, bot.id, chooseBotCapital(g), lang);
+            for (const bot of g.players.filter((p) => p.isBot)) setCapital(g, bot.id, chooseBotCapital(g, bot), lang);
             g.phase = 'play';
             g.currentPlayer = 0;
             return mkFx('capture', regionId, g.players[0].bannerId);
@@ -186,8 +189,8 @@ export const useGame = create<Store>()(
           const lang = get().lang;
           for (let stage = 1; ; stage++) {
             const duel = openStage(g, { ...base, stage });
-            const a = botAnswer(att.botLevel ?? 'medium', duel.question);
-            const d = owner ? botAnswer(owner.botLevel ?? 'medium', duel.question) : null;
+            const a = botReply(g, att, duel.question);
+            const d = owner ? botReply(g, owner, duel.question) : null;
             const { fx, continues, gained } = applyResult(g, duel, computeResult(g, duel, a, d), lang);
             if (continues) continue;
             advance(g);
@@ -257,7 +260,7 @@ export const useGame = create<Store>()(
           if (!bot.isBot) return;
           const act = chooseBotAction(g, bot);
           if (act.type === 'build') get().buildFortress(act.regionId);
-          else if (act.type === 'attack') get().beginAttack(act.regionId);
+          else if (act.type === 'attack') get().beginAttack(act.regionId, act.catapult);
           else get().passTurn();
         },
 
@@ -267,9 +270,9 @@ export const useGame = create<Store>()(
     },
     {
       name: 'bilge-sancak-save',
-      version: 3,
-      // Harita ve kurallar değişti: eski maç açılamaz, dil ve ses ayarları korunur.
-      migrate: (old) => ({ ...(old as Partial<Store>), game: null, duel: null }) as Store,
+      version: 4,
+      // Devletler ve müzik listesi değişti: eski maç açılamaz, dil ve ses ayarları korunur.
+      migrate: (old) => ({ ...(old as Partial<Store>), game: null, duel: null, musicTrack: 0 }) as Store,
       partialize: (s) => ({
         lang: s.lang,
         soundOn: s.soundOn,

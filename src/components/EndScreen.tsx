@@ -28,7 +28,7 @@ export function EndScreen() {
   const ranked = [...game.players].sort((a, b) => scoreOf(game, b) - scoreOf(game, a));
 
   return (
-    <div className="sea flex h-full flex-col items-center justify-center gap-4 overflow-y-auto px-5 py-8 text-center">
+    <div className="sea flex h-full flex-col items-center justify-center-safe gap-4 overflow-y-auto px-5 py-8 text-center">
       <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 12 }}>
         {humanWon ? <Trophy size={64} className="text-yellow-300 drop-shadow-[0_0_20px_rgba(255,210,74,.8)]" /> : <Skull size={64} className="text-stone-300" />}
       </motion.div>
@@ -49,7 +49,7 @@ export function EndScreen() {
           const b = getBanner(p.bannerId);
           return (
             <motion.div key={p.id} initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.6 + i * 0.12 }}
-              className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm" style={{ borderColor: b.accent, background: `${b.color}cc` }}>
+              className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm" style={{ borderColor: b.accent, background: b.dark }}>
               <span className="flex items-center gap-1.5 font-bold">{i === 0 && <Crown size={14} className="text-yellow-300" />}{p.isBot ? b.name[lang] : `${t(lang, 'you')} · ${b.name[lang]}`}</span>
               <span className="flex items-center gap-3 text-xs">
                 <span className="flex items-center gap-1"><MapIcon size={12} />{regionCount(game, p.id)}</span>

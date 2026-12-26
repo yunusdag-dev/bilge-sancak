@@ -103,7 +103,7 @@ export function Lobby() {
               ))}
             </ul>
 
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-6 gap-1">
               {BANNERS.map((b) => {
                 const taken = room.players.some((p) => p.bannerId === b.id && p.id !== selfId);
                 return (

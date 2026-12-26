@@ -1,12 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { DuelState, GameState } from '../types';
+import { BANNERS } from '../data/banners';
 import { REALMS, GREAT_CITIES } from '../data/realms';
 import { REALM_REGIONS, REGIONS, REGION_MAP } from '../data/regions';
 import { chooseBotAction, chooseBotCapital, botAnswer } from './botAI';
 import {
   advance, applyResult, attackableRegions, build, canBuild, computeResult, duelSeconds, fireCatapult, fortressCost,
-  heldRealms, incomeOf, newGameState, setCapital,
+  heldRealms, incomeOf, newGameState, regionCount, setCapital,
 } from './engine';
+import { TRACKS } from './music';
 import { DUEL_SECONDS, FORTRESS_COST, INCOME_PER_REGION } from './rules';
 
 const right = { correct: true, timeMs: 1000, choice: 0 };
@@ -27,7 +29,7 @@ const over = (s: GameState) => s.phase === 'ended';
 
 let g: GameState;
 beforeEach(() => {
-  g = newGameState('1v1', 'sun', 'medium', 'normal');
+  g = newGameState('1v1', 'france', 'medium', 'normal');
   setCapital(g, 'p0', 'istanbul', 'tr');
   setCapital(g, 'p1', 'paris', 'tr');
   g.phase = 'play';
@@ -96,7 +98,7 @@ describe('diyar bonusu', () => {
 
   it('diyar yalnızca tamamı alınınca altın verir', () => {
     for (const realm of REALMS) {
-      const fresh = newGameState('1v1', 'sun', 'medium', 'normal');
+      const fresh = newGameState('1v1', 'france', 'medium', 'normal');
       const ids = REALM_REGIONS[realm.id];
       ids.slice(1).forEach((id) => { fresh.regions[id].owner = 'p0'; });
       expect(heldRealms(fresh, 'p0')).toEqual([]);
@@ -142,8 +144,8 @@ it('kale altın harcar ve aynı yere ikinci kez dikilemez', () => {
 
 it('tüm oyuncular bot gibi oynarsa 40 maç da kurallara uygun biter', () => {
   for (let i = 0; i < 40; i++) {
-    const s = newGameState('1v3', 'sun', 'hard', 'normal');
-    for (const p of s.players) setCapital(s, p.id, p.id === 'p0' ? 'istanbul' : chooseBotCapital(s), 'tr');
+    const s = newGameState('1v5', 'france', 'hard', 'normal');
+    for (const p of s.players) setCapital(s, p.id, p.id === 'p0' ? 'istanbul' : chooseBotCapital(s, p), 'tr');
     s.phase = 'play';
     for (let turn = 0; !over(s); turn++) {
       expect(turn).toBeLessThan(500);
@@ -166,4 +168,58 @@ it('tüm oyuncular bot gibi oynarsa 40 maç da kurallara uygun biter', () => {
     expect(s.winnerId).not.toBeNull();
   }
 
+});
+
+describe('devletler', () => {
+  const as = (bannerId: string, rival = 'france') => {
+    const s = newGameState('1v1', bannerId, 'medium', 'normal');
+    s.players[1].bannerId = rival;
+    return s;
+  };
+  it('altı devletin verisi tutarlıdır', () => {
+    expect(BANNERS).toHaveLength(6);
+    expect(new Set(BANNERS.map((b) => b.perk.category)).size).toBe(6);
+    expect(new Set(BANNERS.map((b) => b.home)).size).toBe(6);
+    expect(BANNERS.map((b) => TRACKS[b.track].id)).toEqual([0, 1, 2, 3, 4, 5]);
+    for (const b of BANNERS) for (const id of [b.home, ...b.lands]) expect(REGION_MAP[id], id).toBeDefined();
+    const lands = BANNERS.flatMap((b) => [b.home, ...b.lands]);
+    expect(new Set(lands).size).toBe(lands.length);
+  });
+  it('altı kişilik maçta herkes ayrı devletle, kendi başkentinde başlar', () => {
+    const s = newGameState('1v5', 'ottoman', 'medium', 'normal');
+    for (const p of s.players) setCapital(s, p.id, p.isBot ? chooseBotCapital(s, p) : 'istanbul', 'tr');
+    expect(s.players.map((p) => p.capitalId).sort()).toEqual(BANNERS.map((b) => b.home).sort());
+  });
+  it('tarihî başkent başkasındaysa bot başka yere geçer, ata toprağı almaz', () => {
+    const s = as('france', 'ottoman');
+    setCapital(s, 'p0', 'istanbul', 'tr');
+    const cap = chooseBotCapital(s, s.players[1]);
+    expect(cap).not.toBe('istanbul');
+    setCapital(s, 'p1', cap, 'tr');
+    expect(regionCount(s, 'p1')).toBe(1);
+  });
+  it('uzmanlık kategorisi altını artırır', () => {
+    const s = as('france');
+    setCapital(s, 'p0', 'paris', 'tr');
+    const gold = (category: string) => computeResult(s, duelOn(s, 'aquitaine', { question: { ...question, category } as DuelState['question'] }), right, null).gold.p0;
+    expect(gold('sports')).toBe(gold('art') * 2);
+  });
+  it('gelir, süre, kale ve joker üstünlükleri işler', () => {
+    const plain = as('russia');
+    expect(incomeOf(as('mamluk'), 'p0')).toBeGreaterThan(incomeOf(plain, 'p0'));
+    expect(duelSeconds(as('safavid'), 'p0')).toBeGreaterThan(duelSeconds(plain, 'p0'));
+    expect(fortressCost(as('habsburg'), 'p0')).toBeLessThan(FORTRESS_COST);
+    const s = as('ottoman');
+    expect(s.players[0].jokers.catapult).toBe(1);
+    Object.assign(s, { phase: 'play', currentPlayer: 1, round: 3 });
+    advance(s);
+    expect(s.players[0].jokers.catapult).toBe(2);
+  });
+  it('Rus savunması az farkla geç kalsa da kazanır', () => {
+    const s = as('france', 'russia');
+    s.regions.moscow.owner = 'p1';
+    const late = (timeMs: number) => computeResult(s, duelOn(s, 'moscow'), right, { ...right, timeMs }).attackerWins;
+    expect(late(1500)).toBe(false);
+    expect(late(2500)).toBe(true);
+  });
 });

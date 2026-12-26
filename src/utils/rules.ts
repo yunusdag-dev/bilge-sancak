@@ -9,6 +9,7 @@ export const CAPITAL_SHIELDS = 2;
 export const START_GOLD = 200;
 export const INCOME_PER_REGION = 10;
 export const CITY_INCOME = 20;
+export const REALM_SCORE = 7; // tamamlanan diyarın bölgesi başına ek puan
 export const JOKER_EVERY = 3; // diyar jokerleri kaç turda bir gelir
 export const SPEED_BONUS_MAX = 0.5; // ödülün en fazla %50'si
 

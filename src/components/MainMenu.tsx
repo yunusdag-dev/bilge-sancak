@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Play, Swords, Languages, Users } from 'lucide-react';
 import { useGame, hasSavedGame } from '../store/useGame';
-import { BANNERS } from '../data/banners';
+import { BANNERS, getBanner } from '../data/banners';
+import { REGION_MAP } from '../data/regions';
+import { statePerks } from './Council';
 import { BannerFlag } from './Banner';
 import { AudioSettingsButton } from './AudioSettings';
 import { AccountButton } from './Account';
@@ -22,6 +24,7 @@ export function MainMenu() {
   const [bannerId, setBannerId] = useState(BANNERS[0].id);
   const [level, setLevel] = useState<Difficulty>('medium');
   const [length, setLength] = useState<GameLength>('normal');
+  const state = getBanner(bannerId);
   const canContinue = hasSavedGame(game);
 
   // fare/dokunma ile hafif paralaks derinlik
@@ -55,20 +58,20 @@ export function MainMenu() {
       </div>
 
       <div className="relative z-[1] flex h-full flex-col items-center justify-center-safe gap-5 overflow-y-auto px-5 py-10">
-        {/* sancak sırası */}
-        <div className="flex items-end gap-3">
+        {/* sancak sırası (hazırlık ekranında sancaklar zaten listelenir) */}
+        {!setup && <div className="flex items-end gap-2">
           {BANNERS.map((b, i) => (
             <motion.div key={b.id} initial={{ y: -120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', delay: i * 0.1, damping: 9 }}>
               <motion.div animate={{ rotate: [-2, 2, -2] }} transition={{ repeat: Infinity, duration: 3 + i * 0.4, ease: 'easeInOut' }} style={{ transformOrigin: 'top center' }}>
-                <BannerFlag bannerId={b.id} width={46} />
+                <BannerFlag bannerId={b.id} width={42} />
               </motion.div>
             </motion.div>
           ))}
-        </div>
+        </div>}
 
         <div className="text-center">
           <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
-            className="font-display bg-gradient-to-b from-yellow-200 to-amber-500 bg-clip-text text-5xl font-extrabold tracking-wider text-transparent drop-shadow-[0_3px_0_rgba(0,0,0,.6)]">
+            className={`${setup ? 'text-3xl' : 'text-5xl'} font-display bg-gradient-to-b from-yellow-200 to-amber-500 bg-clip-text font-extrabold tracking-wider text-transparent drop-shadow-[0_3px_0_rgba(0,0,0,.6)]`}>
             {t(lang, 'title')}
           </motion.h1>
           <p className="mt-1 text-sm text-amber-100/80">{t(lang, 'tagline')}</p>
@@ -95,21 +98,26 @@ export function MainMenu() {
           <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
             <h2 className="font-display text-center text-xl font-extrabold">{t(lang, 'setupTitle')}</h2>
             <Seg label={t(lang, 'mode')} value={mode} onChange={(v) => setMode(v as GameMode)}
-              items={[['1v1', t(lang, 'mode1v1')], ['1v2', t(lang, 'mode1v2')], ['1v3', t(lang, 'mode1v3')]]} />
+              items={(['1v1', '1v2', '1v3', '1v4', '1v5'] as GameMode[]).map((m) => [m, t(lang, `mode${m}`)])} />
             <Seg label={t(lang, 'length')} value={length} onChange={(v) => setLength(v as GameLength)}
               items={[['short', t(lang, 'len_short')], ['normal', t(lang, 'len_normal')], ['long', t(lang, 'len_long')]]} />
             <Seg label={t(lang, 'botLevel')} value={level} onChange={(v) => setLevel(v as Difficulty)}
               items={(['easy', 'medium', 'hard'] as Difficulty[]).map((d) => [d, DIFFICULTY_NAMES[d][lang]])} />
             <div>
               <div className="mb-1 text-xs font-bold uppercase tracking-wide opacity-70">{t(lang, 'banner')}</div>
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-3 gap-1.5">
                 {BANNERS.map((b) => (
-                  <button key={b.id} onClick={() => { sfx.click(); setBannerId(b.id); }}
+                  <button key={b.id} onClick={() => { sfx.click(); setBannerId(b.id); }} aria-pressed={bannerId === b.id}
                     className={`flex flex-col items-center rounded-xl border-2 p-1.5 transition active:scale-95 ${bannerId === b.id ? 'scale-105 border-amber-900 bg-amber-200 shadow-lg' : 'border-transparent opacity-70'}`}>
                     <BannerFlag bannerId={b.id} width={38} />
-                    <span className="mt-1 text-center text-[9px] font-bold leading-tight">{b.name[lang]}</span>
+                    <span className="mt-1 text-center text-[11px] font-bold leading-tight">{b.name[lang]}</span>
                   </button>
                 ))}
+              </div>
+              <div className="mt-2 min-h-[5.25rem] rounded-lg bg-amber-900/10 px-3 py-2 text-xs leading-snug">
+                <div className="flex justify-between gap-2 text-sm font-extrabold"><span>{state.perk.name[lang]}</span><span className="tabular-nums opacity-70">{state.years}</span></div>
+                {statePerks(lang, state).map((line) => <div key={line} className="font-semibold">{line}</div>)}
+                <div className="opacity-80">{t(lang, state.lands.length ? 'historicLands' : 'historicCapital', { r: REGION_MAP[state.home].name[lang], n: state.lands.length + 1 })}</div>
               </div>
             </div>
             <div className="flex gap-2 pt-1">

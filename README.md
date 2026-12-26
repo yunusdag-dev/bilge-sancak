@@ -7,12 +7,12 @@ Bilgi temelli, Orta Çağ temalı ve gerçek Avrupa, Türkiye ve Orta Doğu coğ
 
 - **Gerçek Harita:** Natural Earth 10m il sınırlarından üretilmiş, 18 diyara ayrılan 81 bölge. İngiltere'den Ural'a, Norveç'ten Yemen ve Sudan'a uzanır.
 - **Diyar Bonusları:** Bir diyarın tamamını alan oyuncu her tur altın, hediye joker, ucuz kale ya da ek süre kazanır. Dokuz büyük şehir tek başına ek gelir verir.
-- **4 Özgün Orta Çağ Sancağı:** Güneş Akıncıları (Bordo), Gök Muhafızları (Lacivert), Zümrüt Beyliği (Orman Yeşili), Altın Bozkır (Kehribar).
-- **1v1, 1v2 ve 1v3 Bot Modu:** 15, 30 veya 50 turluk seferler. Botlar zorluk seviyesine göre hedef seçer, kale diker ve diyar tamamlamaya çalışır.
+- **6 Tarihî Devlet:** Osmanlılar, Memlükler, Safevîler, Habsburglar, Fransa Krallığı ve Rus Çarlığı. Her birinin sancağı, müziği, uzmanlık kategorisi, özel üstünlüğü ve tarihî başkenti vardır. Sayılar `src/data/banners.ts` içindedir.
+- **2-6 Kişilik Bot Modu (1v1'den 1v5'e):** 15, 30 veya 50 turluk seferler. Botlar zorluk seviyesine göre hedef seçer, kale diker ve diyar tamamlamaya çalışır.
 - **Düello ve Kuşatma:** Kaleli bölgede ilk doğru cevap kaleyi yıkar, hemen ardından gelen ikinci soru bölgeyi kazandırır. Hız bonusu ve seri çarpanı vardır.
 - **5 Joker ve Pazar:** %50 Eleme, Kum Saati, Soru Değiştir, Çift Altın ve Mancınık. Divan ekranından altınla alınır.
 - **Çok Oyunculu Altyapı (deneme):** Oda kurma, kodla katılma, sancak seçme ve hazır olma. Şimdilik aynı tarayıcının sekmeleri arasında çalışır, maç başlatma henüz kapalıdır.
-- **Özgün Müzikler:** Oyun için bestelenmiş beş parça: Mehter Yürüyüşü, Konstantinopolis, Roma Lejyonu, Çöl Süvarileri ve Rus Bozkırı.
+- **Özgün Müzikler:** Oyun için bestelenmiş altı parça, her devlete bir tane: Mehter Yürüyüşü, Çöl Süvarileri, İsfahan Bahçeleri, Habsburg Folyası, Kral Alayı ve Rus Bozkırı.
 - **Üye Girişi (kurulum bekliyor):** Google ve Apple ile giriş kodu hazır, sunucu anahtarları girilince açılır. Adımlar: [docs/GIRIS-KURULUMU.md](docs/GIRIS-KURULUMU.md).
 - **Otomatik Kayıt & Çift Dil:** Zustand `persist` ile `localStorage` üzerinden **Sefere Devam Et** desteği ve dinamik TR (`Bilge Sancak`) / EN (`Mindcrest`) dil değişimi.
 
@@ -25,6 +25,8 @@ Bilgi temelli, Orta Çağ temalı ve gerçek Avrupa, Türkiye ve Orta Doğu coğ
 - **Ses & Müzik:** Howler
 - **Test:** Vitest
 
+**Sembol kaynakları:** Zambak: Lorc, [game-icons.net](https://game-icons.net) (CC BY 3.0). Kartal ve aslan: [flag-icons](https://github.com/lipis/flag-icons) (MIT), uyarlandı. Zülfikar, Memlük kadehi ve Burgonya haçı bu oyun için çizildi.
+
 ## Klasör Yapısı
 
 ```text
@@ -35,7 +37,8 @@ Bilgi temelli, Orta Çağ temalı ve gerçek Avrupa, Türkiye ve Orta Doğu coğ
 └── src/
     ├── components/          # MainMenu, Lobby, MapScreen, MapCanvas, DuelModal, Council, TopBar, EndScreen...
     ├── data/
-    │   ├── banners.ts       # 4 Orta Çağ sancağı
+    │   ├── banners.ts       # 6 devlet: sancak, bonus, başkent, müzik
+    │   ├── emblems.json     # Sancak sembolleri (SVG)
     │   ├── realms.ts        # 18 diyar, bonusları ve büyük şehirler
     │   ├── regions.ts       # Bölgeler ve komşuluk grafı (haritadan okunur)
     │   ├── mapPaths.json    # Üretilmiş SVG yolları ve komşuluklar
