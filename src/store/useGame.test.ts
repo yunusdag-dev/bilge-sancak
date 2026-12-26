@@ -33,7 +33,7 @@ describe('maç baştan sona', () => {
         if (!d.result) {
           if (Math.random() < 0.4) S().playJoker(any(['fifty', 'time', 'swap', 'double'] as const));
           S().answerDuel(Math.random() < 0.7 ? S().duel!.question.correctIndex : any([null, 0, 1, 2, 3]), Math.random() * 12000);
-        } else S().closeDuel();
+        } else S().closeDuel(any(['assault', 'elite', 'raid'] as const));
       } else if (g.players[g.currentPlayer].isBot) S().botAct();
       else {
         if (Math.random() < 0.3) S().buyJoker(any(JOKERS));
@@ -76,10 +76,18 @@ it('bozuk veya eski kayıt oyunu çökertmez, maç düşer ama ayarlar kalır', 
   ];
   for (const game of broken) {
     expect(isPlayableGame(game)).toBe(false);
-    memory.set('bilge-sancak-save', JSON.stringify({ state: { lang: 'en', musicVolume: 0.2, game, duel: { x: 1 } }, version: 4 }));
+    memory.set('bilge-sancak-save', JSON.stringify({ state: { lang: 'en', musicVolume: 0.2, game, duel: { x: 1 } }, version: 5 }));
     await useGame.persist.rehydrate();
     expect(S()).toMatchObject({ lang: 'en', musicVolume: 0.2, game: null, duel: null });
   }
+});
+
+it('önceki sürümün maçı silinmez; yalnızca yarım kalan soru düşer', async () => {
+  const game = newGameState('1v1', 'ottoman', 'easy', 'short');
+  memory.set('bilge-sancak-save', JSON.stringify({ state: { lang: 'tr', game, duel: { attackerId: 'p0' } }, version: 4 }));
+  await useGame.persist.rehydrate();
+  expect(S().game?.players).toHaveLength(2);
+  expect(S().duel).toBeNull();
 });
 
 it('verilen cevap düelloda saklanır, süre dolması null olur', () => {

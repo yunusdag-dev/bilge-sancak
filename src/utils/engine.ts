@@ -3,7 +3,7 @@
  * Verilen GameState kopyasını değiştirir; kopyayı almak çağıranın işidir.
  */
 import type {
-  AnswerResult, Difficulty, DuelResult, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player,
+  AnswerResult, Difficulty, DuelResult, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player, SiegePhase, Tactic,
 } from '../types';
 import { BANNERS, getBanner } from '../data/banners';
 import { GREAT_CITIES, REALMS, REALM_MAP, type Realm } from '../data/realms';
@@ -11,8 +11,8 @@ import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { outcomeKey, t } from './i18n';
 import { random, shuffle } from './rng';
 import {
-  CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, INCOME_PER_REGION,
-  JOKER_EVERY, REALM_SCORE, REWARDS, ROUNDS, START_GOLD, START_JOKERS, speedBonus, streakMultiplier,
+  CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, GARRISON_SHIELDS, INCOME_PER_REGION,
+  JOKER_EVERY, RAID_GOLD, REALM_SCORE, REWARDS, ROUNDS, START_GOLD, PHASE_PAY, START_JOKERS, speedBonus, streakMultiplier,
 } from './rules';
 
 let fxCounter = 1;
@@ -81,10 +81,21 @@ export function nearestOwnedNeighbor(g: GameState, pid: string, regionId: string
   return target.neighbors.filter((n) => g.regions[n]?.owner === pid).sort((a, b) => dist(a) - dist(b))[0] ?? null;
 }
 
-export function pickDifficulty(g: GameState, regionId: string, stage: number): Difficulty {
+/** Saldıranın bu bölgede sıradaki işi. Haritadan okunur; ayrıca saklanmaz. */
+export function siegePhase(g: GameState, pid: string, regionId: string): SiegePhase {
   const r = g.regions[regionId];
-  const tough = stage > 1 || r.isCapital || r.hasFortress;
-  const w = tough ? { easy: 0.15, medium: 0.5 } : { easy: 0.5, medium: 0.38 };
+  return r.hasFortress ? 'fort' : r.breach === pid ? 'storm' : 'breach';
+}
+
+/** Bölgeyi (başkentte bir kalkanı) almak için gereken doğru cevap sayısı. */
+export const answersNeeded = (g: GameState, pid: string, regionId: string) =>
+  (g.regions[regionId].hasFortress ? 1 : 0) + (g.regions[regionId].breach === pid ? 1 : 2);
+
+export function pickDifficulty(g: GameState, regionId: string, phase: SiegePhase, tactic?: Tactic): Difficulty {
+  if (tactic === 'elite') return 'hard';
+  const r = g.regions[regionId];
+  const w = r.isCapital || r.hasFortress ? { easy: 0.15, medium: 0.5 }
+    : phase === 'storm' ? { easy: 0.35, medium: 0.45 } : { easy: 0.5, medium: 0.38 };
   const x = random();
   return x < w.easy ? 'easy' : x < w.easy + w.medium ? 'medium' : 'hard';
 }
@@ -167,7 +178,7 @@ export function canBuild(g: GameState, regionId: string): boolean {
 export function build(g: GameState, regionId: string, lang: Lang): FxEvent {
   const p = g.players[g.currentPlayer];
   p.gold -= fortressCost(g, p.id);
-  g.regions[regionId].hasFortress = true;
+  Object.assign(g.regions[regionId], { hasFortress: true, breach: null }); // kale dikmek gediği de kapatır
   pushLog(g, t(lang, 'log_build', { a: pName(lang, p), r: rName(lang, regionId) }));
   advance(g);
   return mkFx('build', regionId, p.bannerId);
@@ -180,7 +191,7 @@ export function spendJoker(g: GameState, pid: string, kind: JokerKind): boolean 
   return true;
 }
 
-/** Mancınık: kaleyi soru sormadan yıkar; ardından tek soruluk normal saldırı gelir. */
+/** Mancınık: kaleyi soru sormadan yıkar; ardından normal saldırı gelir. */
 export function fireCatapult(g: GameState, pid: string, regionId: string): boolean {
   if (!g.regions[regionId].hasFortress || !spendJoker(g, pid, 'catapult')) return false;
   g.regions[regionId].hasFortress = false;
@@ -204,7 +215,7 @@ export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, 
     const mult = streakMultiplier(p.streak + 1);
     const perk = perkOf(p);
     const expert = q.category === perk.category ? 1 + perk.categoryBonus : 1;
-    const base = Math.round(((REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, own.seconds)) * expert) / 5) * 5;
+    const base = Math.round(((REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, own.seconds)) * PHASE_PAY[duel.phase] * expert) / 5) * 5;
     const total = Math.round((base * mult) / 5) * 5;
     if (!p.isBot && mult > 1) bonus[p.id] = total - base;
     gold[p.id] = total * (!p.isBot && own.used.includes('double') ? 2 : 1);
@@ -214,15 +225,16 @@ export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, 
 
   const reg = g.regions[duel.regionId];
   const outcome = !attackerWins ? (duel.defenderId ? 'repelled' : 'failed')
-    : reg.hasFortress ? 'fortressBroken'
+    : duel.phase === 'fort' ? 'fortressBroken'
+      : duel.phase === 'breach' ? 'breached'
       : reg.shields > 1 ? 'shieldDown'
         : reg.isCapital && duel.defenderId ? 'capitalFell' : 'captured';
   return { outcome, attackerWins, gold, bonus };
 }
 
 /**
- * Sonucu haritaya işler. `continues` true ise kale yıkılmıştır ve saldıran, aynı hamlede
- * bölgeyi almak için bir soru daha çözer; false ise sırayı ilerletmek (advance) çağırana kalır.
+ * Sonucu haritaya işler. `continues` true ise kale yıkılmış ya da gedik açılmıştır ve saldıran aynı
+ * hamlede bir soru daha çözer; false ise sırayı ilerletmek (advance) çağırana kalır.
  */
 export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang: Lang) {
   const reg = g.regions[duel.regionId];
@@ -243,24 +255,31 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
       reg.hasFortress = false;
       fx = mkFx('breach', duel.regionId, att.bannerId, duel.fromId);
       break;
+    case 'breached':
+      reg.breach = att.id;
+      fx = mkFx('breach', duel.regionId, att.bannerId, duel.fromId);
+      break;
     case 'shieldDown':
       reg.shields -= 1;
+      reg.breach = null;
       fx = mkFx('breach', duel.regionId, att.bannerId, duel.fromId);
       break;
     case 'captured':
     case 'capitalFell':
-      Object.assign(reg, { owner: att.id, shields: 1, hasFortress: false, isCapital: false });
+      Object.assign(reg, { owner: att.id, shields: duel.tactic === 'elite' ? GARRISON_SHIELDS : 1, hasFortress: false, isCapital: false, breach: null });
       att.conquests += 1;
       fx = mkFx(res.outcome === 'capitalFell' ? 'capital' : 'capture', duel.regionId, att.bannerId, duel.fromId);
       if (res.outcome === 'capitalFell' && def) {
         def.alive = false;
         for (const r of Object.values(g.regions)) {
-          if (r.owner === def.id) Object.assign(r, { owner: null, shields: 1, hasFortress: false, isCapital: false });
+          if (r.owner === def.id) Object.assign(r, { owner: null, shields: 1, hasFortress: false, isCapital: false, breach: null });
         }
         pushLog(g, t(lang, 'log_elim', { d: pName(lang, def) }));
       }
       break;
     default:
+      // Yeni açılan gedik bir sonraki saldırıya kalır; eski gedikten yapılan saldırı da püskürtülürse kapanır
+      if (duel.phase === 'storm' && duel.stage === 1) reg.breach = null;
       fx = mkFx('repel', duel.regionId, def?.bannerId ?? att.bannerId, duel.fromId);
   }
 
@@ -272,5 +291,16 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
   const gained = heldRealms(g, att.id).find((r) => !before.has(r.id)) ?? null;
   if (gained) pushLog(g, t(lang, 'log_realm', { a: pName(lang, att), m: REALM_MAP[gained.id].name[lang] }));
 
-  return { fx, continues: res.outcome === 'fortressBroken', gained: gained?.id ?? null };
+  return { fx, continues: res.outcome === 'fortressBroken' || res.outcome === 'breached', gained: gained?.id ?? null };
+}
+
+/** Gedikten girip ganimeti alarak çekilme: bölge el değiştirmez, gedik kapanır. Sırayı çağıran ilerletir. */
+export function raid(g: GameState, duel: Pick<DuelState, 'attackerId' | 'regionId' | 'fromId'>, lang: Lang): FxEvent {
+  const att = player(g, duel.attackerId)!;
+  const owner = player(g, g.regions[duel.regionId].owner);
+  att.gold += RAID_GOLD;
+  if (owner) owner.gold = Math.max(0, owner.gold - RAID_GOLD);
+  g.regions[duel.regionId].breach = null;
+  pushLog(g, t(lang, 'log_raid', { a: pName(lang, att), r: rName(lang, duel.regionId), n: RAID_GOLD }));
+  return mkFx('breach', duel.regionId, att.bannerId, duel.fromId);
 }

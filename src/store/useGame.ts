@@ -1,12 +1,12 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type {
-  AnswerResult, Difficulty, DuelJoker, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang,
+  AnswerResult, Difficulty, DuelJoker, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Tactic,
 } from '../types';
 import { openStage, resolveBotAttack } from '../utils/turn';
 import {
   advance, applyResult, attackableRegions, build, canBuild, computeResult, duelSeconds, fireCatapult, mkFx,
-  nearestOwnedNeighbor, newGameState, pName, pushLog, setCapital, spendJoker,
+  nearestOwnedNeighbor, newGameState, pName, pushLog, setCapital, raid, spendJoker,
 } from '../utils/engine';
 import { JOKER_PRICES, TIME_JOKER_SECONDS } from '../utils/rules';
 import { botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
@@ -50,7 +50,7 @@ interface Store {
   buyJoker: (kind: JokerKind) => boolean;
   rewardJoker: (kind: DuelJoker) => void; // ödüllü reklam izlenince
   answerDuel: (choice: number | null, timeMs: number) => void;
-  closeDuel: () => void;
+  closeDuel: (tactic?: Tactic) => void; // tactic yalnızca gedik açan oyuncu için
   botAct: () => void;
   clearFx: () => void;
   clearRealmNotice: () => void;
@@ -225,12 +225,18 @@ export const useGame = create<Store>()(
           set({ duel: { ...duel, choice, result: computeResult(game, duel, att, def) } });
         },
 
-        closeDuel: () => {
+        closeDuel: (tactic = 'assault') => {
           const { duel, game, lang } = get();
           if (!duel?.result || !game) return;
           const g = structuredClone(game);
           const { fx, continues, gained } = applyResult(g, duel, duel.result, lang);
-          const next = continues ? openStage(g, { ...duel, stage: duel.stage + 1 }) : null;
+          const mine = !g.players.find((p) => p.id === duel.attackerId)!.isBot && duel.result.outcome === 'breached';
+          if (mine && tactic === 'raid') {
+            const looted = raid(g, duel, lang);
+            advance(g);
+            return set({ game: g, duel: null, fx: looted });
+          }
+          const next = continues ? openStage(g, { ...duel, stage: duel.stage + 1, tactic: mine ? tactic : undefined }) : null;
           if (!continues) advance(g);
           set({ game: g, duel: next, fx, ...(gained ? { realmNotice: { playerId: duel.attackerId, realmId: gained } } : {}) });
         },
@@ -254,9 +260,11 @@ export const useGame = create<Store>()(
     },
     {
       name: 'bilge-sancak-save',
-      version: 4,
+      version: 5,
       // Devletler ve müzik listesi değişti: eski maç açılamaz, dil ve ses ayarları korunur.
-      migrate: (old) => ({ ...(old as Partial<Store>), game: null, duel: null, musicTrack: 0 }) as Store,
+      // 5: fetih iki aşamalı oldu; maç sürer, yarım kalan soru yeni kurallarla baştan sorulur.
+      migrate: (old, v) => (v >= 4 ? { ...(old as Partial<Store>), duel: null }
+        : { ...(old as Partial<Store>), game: null, duel: null, musicTrack: 0 }) as Store,
       merge: (saved, fresh) => {
         const s = { ...fresh, ...(saved as Partial<Store>) };
         const game = isPlayableGame(s.game) ? s.game : null;

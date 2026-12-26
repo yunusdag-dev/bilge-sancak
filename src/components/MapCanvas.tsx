@@ -46,6 +46,7 @@ interface ShapeProps {
   shields: number;
   hasFortress: boolean;
   isCapital: boolean;
+  breached: boolean;
   selected: boolean;
   highlighted: boolean;
   fxKind: FxEvent['kind'] | null;
@@ -114,6 +115,13 @@ const RegionMarks = memo(function RegionMarks(p: ShapeProps) {
             {p.hasFortress
               ? <Castle x={-5.5} y={-5.5} size={11} color="#fff" strokeWidth={2.2} />
               : <text y="3.5" textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff" fontFamily="Inter, sans-serif">{p.shields}</text>}
+          </g>
+        )}
+        {/* Açık gedik: surda çatlak */}
+        {p.breached && (
+          <g transform={`translate(${showShield ? 17 : 13} -4)`}>
+            <circle r="7" fill="#7f1d1d" stroke="#ffd24a" strokeWidth="1.2" />
+            <path d="M1,-5 L-2,-1 L2,1 L-1,5" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
           </g>
         )}
         {!showShield && GREAT_CITIES.has(p.id) && <circle r="3.2" fill="#ffd24a" stroke="#3d2a0c" strokeWidth="1.2" />}
@@ -241,6 +249,7 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
               shields={s.shields}
               hasFortress={s.hasFortress}
               isCapital={s.isCapital}
+              breached={!!s.breach}
               selected={selectedId === r.id}
               highlighted={hl.has(r.id)}
               fxKind={isFx ? fx!.kind : null}

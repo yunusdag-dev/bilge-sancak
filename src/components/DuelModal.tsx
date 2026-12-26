@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Castle, Coins, Flame, Swords, Shield, Zap } from 'lucide-react';
+import { Castle, Check, Coins, Crown, Flag, Flame, Hammer, Swords, Shield, Zap } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { CATEGORY_NAMES, DIFFICULTY_NAMES, outcomeKey, t } from '../utils/i18n';
-import { REWARDS } from '../utils/rules';
-import type { DuelJoker } from '../types';
+import { PHASE_PAY, RAID_GOLD, REWARDS } from '../utils/rules';
+import type { DuelJoker, Lang, SiegePhase, Tactic } from '../types';
 import { JOKER_ICONS } from './jokerIcons';
 import { sfx } from '../utils/sound';
 import { haptic } from '../utils/native';
@@ -17,6 +17,33 @@ const DIFF_STYLE = {
   medium: 'bg-amber-500 text-black',
   hard: 'bg-red-700 text-white',
 } as const;
+
+const PHASE_ICON = { fort: Castle, breach: Hammer, storm: Flag } as const;
+const TACTICS: { id: Tactic; icon: typeof Swords; style: string }[] = [
+  { id: 'assault', icon: Swords, style: 'bg-red-800 text-white' },
+  { id: 'elite', icon: Crown, style: 'bg-indigo-800 text-white' },
+  { id: 'raid', icon: Coins, style: 'bg-amber-500 text-black' },
+];
+
+/** Kuşatma adımları: (kale) → gedik → fetih. */
+function SiegeSteps({ siege, phase, won, lang }: { siege: boolean; phase: SiegePhase; won: boolean; lang: Lang }) {
+  const steps: SiegePhase[] = siege ? ['fort', 'breach', 'storm'] : ['breach', 'storm'];
+  const now = steps.indexOf(phase);
+  return (
+    <ol className="mb-2 flex gap-1.5 text-xs font-bold">
+      {steps.map((s, i) => {
+        const done = i < now || (i === now && won);
+        const Icon = done ? Check : PHASE_ICON[s];
+        return (
+          <li key={s} aria-current={i === now ? 'step' : undefined}
+            className={`flex flex-1 items-center justify-center gap-1 rounded-lg py-1.5 ${done ? 'bg-emerald-700 text-white' : i === now ? 'bg-stone-800 text-amber-100' : 'bg-black/10 text-stone-700'}`}>
+            <Icon size={14} className="shrink-0" /> {i + 1}. {t(lang, `step_${s}`)}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 /**
  * Geri sayım. Çubuğu her karede React yerine doğrudan boyar: yalnızca GPU'nun taşıdığı bir
@@ -75,6 +102,16 @@ export function DuelModal() {
   }, [qid]);
 
   const res = duel?.result;
+  const shownAt = useRef(0);
+  useEffect(() => { if (res) shownAt.current = performance.now(); }, [!!res]); // eslint-disable-line react-hooks/exhaustive-deps
+  /** Şıkka iki kez dokunan, yerine gelen düğmeye farkında olmadan basmasın. */
+  const close = (tactic?: Tactic) => {
+    if (performance.now() - shownAt.current < 450) return;
+    if (tactic === 'raid') sfx.gold();
+    else if (tactic) sfx.attackCharge();
+    else sfx.click();
+    closeDuel(tactic);
+  };
   const me = game?.players.find((p) => p.id === myId);
   const youAttack = duel?.attackerId === me?.id;
   const myWins = res ? (youAttack ? res.attackerWins : !res.attackerWins) : false;
@@ -103,7 +140,6 @@ export function DuelModal() {
 
   const q = duel.question;
   const removed = duel.removed;
-  const besieged = duel.stage > 1 ? 2 : 1;
   const defender = game.players.find((p) => p.id === duel.defenderId);
   const bot = game.players.find((p) => p.id === duel.botId);
   const myPerk = getBanner(me.bannerId).perk;
@@ -123,7 +159,7 @@ export function DuelModal() {
         <motion.div
           initial={{ y: 80, scale: 0.9, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-          className={`parchment max-h-[100dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border-4 p-3.5 pb-[max(env(safe-area-inset-bottom),0.9rem)] shadow-2xl sm:rounded-3xl ${youAttack ? 'border-red-900' : 'border-sky-900'}`}
+          className={`parchment max-h-[calc(100dvh_-_max(env(safe-area-inset-top),0.5rem))] w-full max-w-lg overflow-y-auto rounded-t-3xl border-4 p-3.5 pb-[max(env(safe-area-inset-bottom),0.9rem)] shadow-2xl sm:rounded-3xl ${youAttack ? 'border-red-900' : 'border-sky-900'}`}
         >
           {/* başlık */}
           <div className="mb-2 flex items-center justify-between gap-2">
@@ -142,24 +178,20 @@ export function DuelModal() {
             </div>
           </div>
 
-          {duel.siege && (
-            <div className="mb-2 flex items-center gap-2 rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-bold text-amber-100">
-              <Castle size={16} className="shrink-0" /> {t(lang, `${youAttack ? 'siegeStage' : 'siegeDefend'}${besieged}`)}
-            </div>
-          )}
+          <SiegeSteps siege={duel.siege} phase={duel.phase} won={!!res?.attackerWins} lang={lang} />
 
           {/* rozetler */}
           <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             <span className="rounded-full bg-stone-800 px-2.5 py-1 text-amber-100">{CATEGORY_NAMES[q.category][lang]}</span>
             <span className={`rounded-full px-2.5 py-1 ${DIFF_STYLE[q.difficulty]}`}>{DIFFICULTY_NAMES[q.difficulty][lang]}</span>
-            <span className="flex items-center gap-1 rounded-full bg-yellow-500 px-2.5 py-1 text-black"><Coins size={12} />{REWARDS[q.difficulty]}</span>
+            <span className="flex items-center gap-1 rounded-full bg-yellow-500 px-2.5 py-1 text-black"><Coins size={12} />{REWARDS[q.difficulty] * PHASE_PAY[duel.phase]}</span>
             {q.category === myPerk.category && <span className="rounded-full bg-emerald-800 px-2.5 py-1 text-white">{t(lang, 'perkExpert', { n: Math.round(myPerk.categoryBonus * 100) })}</span>}
             {defPerk?.perk.defenceSeconds && <span className="rounded-full bg-sky-900 px-2.5 py-1 text-white">{t(lang, 'perkRivalDefence', { a: defPerk.name[lang], n: defPerk.perk.defenceSeconds.toLocaleString(lang) })}</span>}
           </div>
 
           <Countdown key={qid} start={startRef} seconds={seconds} stopped={answered} onTimeUp={() => answerDuel(null, seconds * 1000)} />
 
-          <p className="mb-3 min-h-[3.5rem] text-[17px] font-bold leading-snug">{q.question}</p>
+          <p className={`mb-3 text-[17px] ${res ? '' : 'min-h-[3.5rem]'} font-bold leading-snug`}>{q.question}</p>
 
           <div className="grid gap-2">
             {q.options.map((o, i) => {
@@ -167,6 +199,7 @@ export function DuelModal() {
               const isWrong = !!res && choice === i && i !== q.correctIndex;
               const mineWaiting = !res && answered && choice === i;
               const gone = removed.includes(i);
+              if (res && !isCorrect && !isWrong) return null; // sonuçta yer karar düğmelerine kalsın
               return (
                 <motion.button
                   key={i}
@@ -210,7 +243,7 @@ export function DuelModal() {
               <div className={`font-display text-xl font-extrabold ${myWins ? 'text-emerald-800' : 'text-red-800'}`}>
                 {choice === null ? t(lang, 'timeUp') : choice === q.correctIndex ? t(lang, 'correct') : t(lang, 'wrong')}
               </div>
-              <div className="text-sm font-semibold">{t(lang, outcomeKey(res.outcome))}</div>
+              <div className="text-sm font-semibold">{t(lang, duel.phase === 'storm' && !res.attackerWins ? (duel.stage > 1 ? 'breachKept' : 'breachLost') : outcomeKey(res.outcome))}</div>
               {bot && duel.botResult && (
                 <div className="mt-1 text-xs opacity-75">
                   {duel.botResult.correct ? t(lang, 'oppCorrect', { name: getBanner(bot.bannerId).name[lang] }) : t(lang, 'oppWrong', { name: getBanner(bot.bannerId).name[lang] })}
@@ -227,9 +260,24 @@ export function DuelModal() {
                 </motion.div>
               )}
               {q.explanation && <div className="mt-1 text-xs italic opacity-80">{q.explanation}</div>}
-              <button onClick={() => { sfx.click(); closeDuel(); }} className="mt-2.5 w-full rounded-xl bg-amber-900 py-3 font-bold text-amber-50 shadow active:scale-95">
-                {t(lang, res.outcome === 'fortressBroken' ? 'nextStage' : 'proceed')}
-              </button>
+              {youAttack && res.outcome === 'breached' ? (
+                <div className="mt-2.5 grid gap-1.5">
+                  {TACTICS.map(({ id, icon: Icon, style }) => (
+                    <button key={id} onClick={() => close(id)}
+                      className={`flex items-center gap-3 rounded-xl px-3 py-2 text-left shadow active:scale-95 ${style}`}>
+                      <Icon size={20} className="shrink-0" />
+                      <span>
+                        <span className="block text-sm font-extrabold">{t(lang, `tac_${id}` as 'tac_raid')}</span>
+                        <span className="block text-xs font-semibold opacity-90">{t(lang, `tac_${id}_info` as 'tac_raid_info', { n: RAID_GOLD })}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <button onClick={() => close()} className="mt-2.5 w-full rounded-xl bg-amber-900 py-3 font-bold text-amber-50 shadow active:scale-95">
+                  {t(lang, res.outcome === 'fortressBroken' || res.outcome === 'breached' ? 'nextStage' : 'proceed')}
+                </button>
+              )}
             </motion.div>
           )}
         </motion.div>

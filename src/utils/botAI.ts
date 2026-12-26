@@ -13,6 +13,8 @@ const ACCURACY: Record<Difficulty, Record<Difficulty, number>> = {
   hard: { easy: 0.97, medium: 0.87, hard: 0.72 },
 };
 const EXTRA_SECOND_ACCURACY = 0.015;
+/** Bot bölgeyi alacağı son soruda bu kadar saniye kısalmış gibi oynar (iki aşamalı fetihte oyuncunun şansı eskisi gibi kalsın). */
+const STORM_SECONDS = 4;
 const SPEED: Record<Difficulty, [number, number]> = {
   easy: [5, 10],
   medium: [3.3, 7.8],
@@ -36,9 +38,9 @@ export function botAnswer(level: Difficulty, q: Question, extraSeconds = 0): Ans
 }
 
 /** Maçtaki botun cevabı: ek süre doğruluğunu artırır, yanlışta elindeki yardım jokerini harcar. */
-export function botReply(g: GameState, bot: Player, q: Question): AnswerResult {
+export function botReply(g: GameState, bot: Player, q: Question, storming = false): AnswerResult {
   const level = bot.botLevel ?? 'medium';
-  const extra = duelSeconds(g, bot.id) - DUEL_SECONDS;
+  const extra = duelSeconds(g, bot.id) - DUEL_SECONDS - (storming ? STORM_SECONDS : 0);
   const first = botAnswer(level, q, extra);
   if (first.correct || !(spendJoker(g, bot.id, 'swap') || spendJoker(g, bot.id, 'fifty'))) return first;
   return botAnswer(level, q, extra);
@@ -105,6 +107,7 @@ export function chooseBotAction(game: GameState, bot: Player): BotAction {
     if (s.owner === leader?.id) v += level === 'hard' ? 1.2 : 0.6; // öne geçeni durdur
     if (s.isCapital && s.owner && s.shields === 1) v += level === 'hard' ? 2 : 1.5; // düşmek üzere olan başkent
     if (s.hasFortress && !bot.jokers.catapult) v -= 1.5;
+    if (s.breach === bot.id) v += 2.5; // gedik açık: tek soru kaldı
     // Tamamlanmaya yakın diyarlar daha değerli
     const { owned, total } = realmProgress(game, bot.id, REGION_MAP[id].realm);
     v += (owned / total) * (level === 'hard' ? 3 : 1.5) + (owned === total - 1 ? 1.5 : 0);

@@ -2,11 +2,11 @@
  * Arkadaş maçı: ağdan ve ekrandan bağımsız. İki telefon aynı ayarla (seed) kurar, aynı hamleleri
  * uygular ve birebir aynı haritaya ulaşır. Sunucu haritayı hiç görmez.
  */
-import type { DuelJoker, DuelSide, DuelState, FxEvent, GameLength, GameState, JokerKind, Lang, Player } from '../types';
+import type { DuelJoker, DuelSide, DuelState, FxEvent, GameLength, GameState, JokerKind, Lang, Player, Tactic } from '../types';
 import { botReply, botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
 import {
   advance, applyResult, attackableRegions, build, canBuild, computeResult, duelSeconds, fireCatapult, mkFx,
-  nearestOwnedNeighbor, newMatchState, pName, pushLog, setCapital, spendJoker,
+  nearestOwnedNeighbor, newMatchState, pName, pushLog, raid, setCapital, spendJoker,
 } from '../utils/engine';
 import { BANNERS } from '../data/banners';
 import { JOKER_PRICES, TIME_JOKER_SECONDS } from '../utils/rules';
@@ -15,7 +15,7 @@ import { openStage, resolveBotAttack, type AttackBase } from '../utils/turn';
 import { t } from '../utils/i18n';
 
 /** Kurallar değişince artırılır; farklı sürümler aynı odaya giremez. */
-export const PROTO = 1;
+export const PROTO = 2;
 
 export interface MatchConfig {
   seed: number;
@@ -31,6 +31,7 @@ export type Move =
   | ['b', string] // kale
   | ['p'] // pas
   | ['s', JokerKind] // joker satın al
+  | ['x', Tactic] // gedik açıldıktan sonraki karar
   | ['j', DuelJoker] // düelloda joker
   | ['q', number, number] // şık (-1: süre doldu), süre ms
   | ['t'] // koltuk bota geçti
@@ -41,6 +42,7 @@ export interface Match {
   cfg: MatchConfig;
   game: GameState;
   duel: DuelState | null;
+  pending: DuelState | null; // gedik açıldı, saldıran insanın taktik seçmesi bekleniyor
   rng: Rng;
   log: Entry[];
 }
@@ -67,10 +69,10 @@ export function createMatch(cfg: MatchConfig): Match {
   const banners = uniqueBanners(cfg.banners);
   const bots = Math.max(0, Math.min(cfg.bots, BANNERS.length - banners.length));
   const game = withRng(rng, () => newMatchState(banners, bots, 'medium', cfg.length));
-  return { cfg: { ...cfg, banners, bots }, game, duel: null, rng, log: [] };
+  return { cfg: { ...cfg, banners, bots }, game, duel: null, pending: null, rng, log: [] };
 }
 
-export const botPending = (m: Match) => !m.duel && m.game.phase === 'play' && m.game.players[m.game.currentPlayer].isBot;
+export const botPending = (m: Match) => !m.duel && !m.pending && m.game.phase === 'play' && m.game.players[m.game.currentPlayer].isBot;
 
 function open(m: Match, base: AttackBase): DuelState {
   const duel = openStage(m.game, base, m.cfg.qv);
@@ -96,6 +98,18 @@ export function stepBot(m: Match, lang: Lang): Step | null {
     advance(g);
     return nothing();
   });
+}
+
+/** Kuşatmanın sıradaki sorusu. İki taraf da botsa (yerine bot geçen oyuncu dahil) kalanı hemen çözülür. */
+function carryOn(m: Match, base: AttackBase, lang: Lang): Step {
+  const owner = m.game.regions[base.regionId].owner;
+  if (m.game.players.some((p) => !p.isBot && (p.id === base.attackerId || p.id === owner))) {
+    m.duel = open(m, base);
+    return nothing();
+  }
+  m.duel = null;
+  const { fx, gained } = resolveBotAttack(m.game, base, lang, m.cfg.qv);
+  return { fx, finished: null, realm: gained ? { playerId: base.attackerId, realmId: gained } : null };
 }
 
 function attack(m: Match, att: Player, regionId: string, catapult: boolean, lang: Lang): Step | null {
@@ -124,9 +138,18 @@ function settle(m: Match, lang: Lang): Step {
   const def = duel.defenderId ? sides[duel.defenderId]?.answer ?? duel.botResult! : null;
   const result = computeResult(g, duel, att, def);
   const { fx, continues, gained } = applyResult(g, duel, result, lang);
-  m.duel = continues ? open(m, { ...duel, stage: duel.stage + 1 }) : null;
-  if (!continues) advance(g);
-  return { fx, finished: { ...duel, result }, realm: gained ? { playerId: duel.attackerId, realmId: gained } : null };
+  const finished = { ...duel, result };
+  m.duel = null;
+  if (continues) {
+    if (result.outcome === 'breached' && !g.players.find((p) => p.id === duel.attackerId)!.isBot) {
+      m.pending = finished;
+      return { ...nothing(), fx, finished };
+    }
+    const rest = carryOn(m, { ...duel, stage: duel.stage + 1, tactic: undefined }, lang);
+    return { fx: rest.fx ?? fx, finished, realm: rest.realm };
+  }
+  advance(g);
+  return { fx, finished, realm: gained ? { playerId: duel.attackerId, realmId: gained } : null };
 }
 
 function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
@@ -143,6 +166,11 @@ function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
     if (mv[0] === 't' && side && !side.answer) {
       m.duel = { ...m.duel!, sides: { ...m.duel!.sides!, [id]: { ...side, answer: botReply(g, p, m.duel!.question) } } };
       return settle(m, lang);
+    }
+    if (mv[0] === 't' && m.pending?.attackerId === id) {
+      const { pending } = m;
+      m.pending = null;
+      return carryOn(m, { ...pending, stage: pending.stage + 1, tactic: undefined }, lang);
     }
     if (mv[0] === 't' && g.phase === 'pickCapital' && g.currentPlayer === seat) return nextCapital(m, lang);
     return nothing();
@@ -183,7 +211,19 @@ function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
     return nothing();
   }
 
-  if (g.currentPlayer !== seat || m.duel) return null;
+  if (mv[0] === 'x') {
+    const { pending } = m;
+    if (pending?.attackerId !== id || !['assault', 'elite', 'raid'].includes(mv[1])) return null;
+    m.pending = null;
+    if (mv[1] === 'raid') {
+      const fx = raid(g, pending, lang);
+      advance(g);
+      return { ...nothing(), fx };
+    }
+    return carryOn(m, { ...pending, stage: pending.stage + 1, tactic: mv[1] }, lang);
+  }
+
+  if (g.currentPlayer !== seat || m.duel || m.pending) return null;
   if (mv[0] === 'c') {
     if (g.phase !== 'pickCapital' || g.regions[mv[1]]?.owner !== null) return null;
     setCapital(g, id, mv[1], lang);
@@ -226,12 +266,12 @@ function nextCapital(m: Match, lang: Lang): Step {
  * olsun hamle aynı duruma uygulanır. Geçersiz hamlede null döner ve maç değişmez.
  */
 export function applyMove(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
-  const before = { game: m.game, duel: m.duel, rng: m.rng.s };
+  const before = { game: m.game, duel: m.duel, pending: m.pending, rng: m.rng.s };
   let bots: Step | null = null;
   while (botPending(m)) bots = stepBot(m, lang);
   const step = withRng(m.rng, () => move(m, seat, mv, lang));
   if (!step) {
-    Object.assign(m, { game: before.game, duel: before.duel });
+    Object.assign(m, { game: before.game, duel: before.duel, pending: before.pending });
     m.rng.s = before.rng;
     return null;
   }
@@ -249,6 +289,6 @@ export function replay(cfg: MatchConfig, log: Entry[], lang: Lang): Match | null
 /** İki telefonun aynı yerde olup olmadığını anlamak için kısa özet (dile bağlı günlük hariç). */
 export function digest(m: Match): number {
   const g = m.game;
-  return hash32(JSON.stringify([g.round, g.currentPlayer, g.phase, g.regions, g.usedQuestionIds,
+  return hash32(JSON.stringify([!!m.pending, g.round, g.currentPlayer, g.phase, g.regions, g.usedQuestionIds,
     g.players.map((p) => [p.gold, p.alive, p.isBot, p.streak, p.jokers])]));
 }

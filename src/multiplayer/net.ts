@@ -3,7 +3,7 @@
  * tamamen ayrıdır; bota karşı maç bu dosyaya hiç uğramaz.
  */
 import { create } from 'zustand';
-import type { DuelState, FxEvent, GameLength, Lang } from '../types';
+import type { DuelState, FxEvent, GameLength, Lang, Tactic } from '../types';
 import { backend } from '../services';
 import { RoomError, type Packet, type RoomFailure, type RoomLink, type RoomView, type Profile } from '../services/types';
 import { bankVersion } from '../data/questions';
@@ -17,9 +17,12 @@ const AWAY_MS = 60_000;
 const IDLE_MS = 5 * 60_000;
 const TOUCH_MS = 2 * 60_000;
 
-export interface Saved { code: string; roomId: string; seat: number; cfg: MatchConfig; log: Entry[] }
+export interface Saved { code: string; roomId: string; seat: number; cfg: MatchConfig; log: Entry[]; proto?: number }
 export const savedMatch = (): Saved | null => {
-  try { return JSON.parse(localStorage.getItem(SAVED) ?? 'null') as Saved | null; } catch { return null; }
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVED) ?? 'null') as Saved | null;
+    return s?.proto === PROTO ? s : null; // eski kurallarla oynanan maç yeniden kurulamaz
+  } catch { return null; }
 };
 const forget = () => localStorage.removeItem(SAVED);
 
@@ -44,7 +47,7 @@ interface NetStore {
   suspend(): void; // ana menüye dön; maç kayıtlı kalır
   act(mv: Move): boolean;
   stepBot(): void;
-  closeDuel(): void;
+  closeDuel(tactic?: Tactic): void;
   clearFx(): void;
   clearRealmNotice(): void;
 }
@@ -67,7 +70,7 @@ export const useNet = create<NetStore>()((set, get) => {
     const { room, seat, match } = get();
     if (!room || !match) return;
     if (match.game.phase === 'ended') return forget();
-    localStorage.setItem(SAVED, JSON.stringify({ code: room.code, roomId: room.id, seat, cfg: match.cfg, log: match.log } satisfies Saved));
+    localStorage.setItem(SAVED, JSON.stringify({ code: room.code, roomId: room.id, seat, cfg: match.cfg, log: match.log, proto: PROTO } satisfies Saved));
   };
 
   /** Maç durumunu ekrana yansıtır; sonuçlanan düello benimse gösterilir. */
@@ -311,7 +314,12 @@ export const useNet = create<NetStore>()((set, get) => {
       const step = stepBot(match, lang());
       if (step) publish(match, step);
     },
-    closeDuel: () => set({ shown: null }),
+    closeDuel(tactic = 'assault') {
+      const { match, seat } = get();
+      // Gediği ben açtıysam karar hamle olarak gider; bağlantı yoksa ekran açık kalır, tekrar denenir
+      if (match?.pending?.attackerId === `p${seat}` && !get().act(['x', tactic])) return;
+      set({ shown: null });
+    },
     clearFx: () => set({ fx: null }),
     clearRealmNotice: () => set({ realmNotice: null }),
   };

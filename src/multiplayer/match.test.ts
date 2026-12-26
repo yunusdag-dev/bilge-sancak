@@ -9,6 +9,7 @@ const cfg = (seed: number, humans = 2, bots = 2): MatchConfig => ({ seed, banner
 
 /** Sıradaki insan(lar)ın yapabileceği rastgele bir hamle. */
 function choose(m: Match): [number, Move] {
+  if (m.pending) return [Number(m.pending.attackerId.slice(1)), ['x', any(['assault', 'elite', 'raid'] as const)]];
   if (m.duel) {
     const open = Object.entries(m.duel.sides!).filter(([, s]) => !s.answer);
     const [id] = any(open);
@@ -91,6 +92,26 @@ it('kopan oyuncunun yerine bot oynar, dönünce geri alır', () => {
   expect(applyMove(m, 1, ['u'], 'tr')).not.toBeNull();
   expect(m.game.players[1].isBot).toBe(false);
   expect(digest(replay(m.cfg, m.log, 'tr')!)).toBe(digest(m));
+});
+
+it('herhangi bir anda kopan ve dönen oyuncular maçı kilitlemez', () => {
+  for (let seed = 500; seed < 530; seed++) {
+    const a = createMatch(cfg(seed, 2, seed % 3));
+    let steps = 0;
+    while (a.game.phase !== 'ended') {
+      expect(++steps).toBeLessThan(6000);
+      const seat = Math.random() < 0.5 ? 0 : 1;
+      const other = a.game.players[1 - seat];
+      if (a.game.players[seat].isBot) applyMove(a, seat, ['u'], 'tr');
+      else if (Math.random() < 0.08 && !other.isBot) applyMove(a, seat, ['t'], 'tr');
+      if ((a.game.phase as string) === 'ended') break;
+      if (botPending(a)) stepBot(a, 'tr');
+      else applyMove(a, ...choose(a), 'tr');
+    }
+    const again = replay(a.cfg, a.log, 'tr')!;
+    while (botPending(again)) stepBot(again, 'tr');
+    expect(digest(again)).toBe(digest(a));
+  }
 });
 
 it('aynı sancağı seçenlere farklı sancak verilir', () => {

@@ -12,6 +12,7 @@ Bilgin ordun, haritan savaş meydanın! Bilge Sancak, bilgi yarışmasını sır
 
 BİLGİYLE FETHET
 • Tarih, coğrafya, genel kültür, bilim ve teknoloji, futbol ve spor, kültür ve sanat sorularından oluşan 400'den fazla soru
+• Surda gedik aç, sonra hücuma mı kalkacaksın, seçkin birlik mi süreceksin, yağmalayıp çekilecek misin karar ver
 • Zor soru daha çok altın kazandırır, hızlı cevap üstünlük sağlar
 • Yarı yarıya, kum saati, soru değiştirme ve çift altın jokerleri
 
@@ -69,6 +70,6 @@ Aktarımda şifreleniyor: **Evet**. Kullanıcı silme isteyebilir: **Evet**. Sil
 5. 14 gün sonunda "Üretime erişim" için başvur.
 6. Yayınlanınca AdMob'da uygulamayı mağaza kaydına bağla.
 
-## Sürüm notu (0.6.2)
+## Sürüm notu (0.7.0)
 
 İlk sürüm: 6 devlet, bota karşı ve arkadaşla oyun, 400'den fazla soru.

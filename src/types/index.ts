@@ -6,6 +6,10 @@ export type GameLength = 'short' | 'normal' | 'long';
 /** fifty, time, swap, double düelloda; catapult kaleye saldırırken kullanılır. */
 export type JokerKind = 'fifty' | 'time' | 'swap' | 'double' | 'catapult';
 export type DuelJoker = Exclude<JokerKind, 'catapult'>;
+/** Kuşatmanın aşaması: önce varsa kale, sonra surda gedik, en son bölge. */
+export type SiegePhase = 'fort' | 'breach' | 'storm';
+/** Gedik açıldıktan sonra: hücum, seçkin birlik (zor soru, alınan yer korunaklı olur) veya yağmalayıp çekilme. */
+export type Tactic = 'assault' | 'elite' | 'raid';
 
 export interface Question {
   id: string;
@@ -63,6 +67,7 @@ export interface RegionState {
   shields: number;
   hasFortress: boolean;
   isCapital: boolean;
+  breach?: string | null; // surda gediği olan oyuncu; bölgeyi tek doğru cevapla alabilir
 }
 
 export interface Player {
@@ -98,6 +103,7 @@ export type DuelOutcome =
   | 'captured'
   | 'capitalFell'
   | 'fortressBroken'
+  | 'breached'
   | 'shieldDown'
   | 'repelled'
   | 'failed';
@@ -128,7 +134,9 @@ export interface DuelState {
   defenderId: string | null;
   regionId: string;
   fromId: string;
-  stage: number; // kuşatmada 1 = kale, 2 = bölge
+  stage: number; // bu hamledeki kaçıncı soru
+  phase: SiegePhase;
+  tactic?: Tactic;
   siege: boolean; // kaleli bölgeye saldırı
   seconds: number;
   removed: number[]; // %50 jokeriyle elenen şıklar

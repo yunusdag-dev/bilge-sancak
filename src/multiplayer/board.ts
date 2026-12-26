@@ -2,7 +2,7 @@
  * Harita ekranının gördüğü tek yüz: bota karşı maçta yerel mağazayı, arkadaş maçında
  * ağ mağazasını aynı biçimde sunar. Ekranlar hangisinde olduklarını bilmek zorunda değildir.
  */
-import type { DuelJoker, DuelState, FxEvent, GameState, JokerKind, Lang } from '../types';
+import type { DuelJoker, DuelState, FxEvent, GameState, JokerKind, Lang, Tactic } from '../types';
 import { useGame } from '../store/useGame';
 import { useNet } from './net';
 import type { Match } from './match';
@@ -27,12 +27,12 @@ export interface Board {
   playJoker: (kind: DuelJoker) => boolean;
   buyJoker: (kind: JokerKind) => boolean;
   answerDuel: (choice: number | null, timeMs: number) => void;
-  closeDuel: () => void;
+  closeDuel: (tactic?: Tactic) => void;
 }
 
 /** Ağdaki düelloyu "benim gözümden" düz bir düelloya çevirir. */
 export function duelFor(match: Match, shown: DuelState | null, myId: string): DuelState | null {
-  const duel = shown ?? match.duel;
+  const duel = shown ?? match.duel ?? (match.pending?.attackerId === myId ? match.pending : null);
   const mine = duel?.sides?.[myId];
   if (!duel || !mine) return null;
   const rival = duel.attackerId === myId ? duel.defenderId : duel.attackerId;

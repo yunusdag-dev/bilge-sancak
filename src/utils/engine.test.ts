@@ -6,21 +6,21 @@ import { REALM_REGIONS, REGIONS, REGION_MAP } from '../data/regions';
 import { chooseBotAction, chooseBotCapital, botAnswer } from './botAI';
 import {
   advance, applyResult, attackableRegions, build, canBuild, computeResult, duelSeconds, fireCatapult, fortressCost,
-  heldRealms, incomeOf, newGameState, regionCount, setCapital,
+  answersNeeded, heldRealms, incomeOf, newGameState, pickDifficulty, raid, regionCount, setCapital, siegePhase,
 } from './engine';
 import { TRACKS } from './music';
-import { DUEL_SECONDS, FORTRESS_COST, INCOME_PER_REGION } from './rules';
+import { DUEL_SECONDS, FORTRESS_COST, GARRISON_SHIELDS, INCOME_PER_REGION, RAID_GOLD } from './rules';
 
 const right = { correct: true, timeMs: 1000, choice: 0 };
 const wrong = { correct: false, timeMs: 1000, choice: 1 };
 const question = { id: 'x', difficulty: 'medium', correctIndex: 0 } as unknown as DuelState['question'];
 const duelOn = (g: GameState, regionId: string, extra: Partial<DuelState> = {}): DuelState => ({
-  attackerId: 'p0', defenderId: g.regions[regionId].owner, regionId, fromId: 'istanbul', stage: 1,
+  attackerId: 'p0', defenderId: g.regions[regionId].owner, regionId, fromId: 'istanbul', stage: 1, phase: siegePhase(g, extra.attackerId ?? 'p0', regionId),
   siege: g.regions[regionId].hasFortress, seconds: 12, removed: [], used: [], question,
   botResult: null, botId: null, result: null, ...extra,
 });
-const fight = (g: GameState, regionId: string, a: typeof right, d: typeof right | null = wrong) => {
-  const duel = duelOn(g, regionId);
+const fight = (g: GameState, regionId: string, a: typeof right, d: typeof right | null = wrong, extra: Partial<DuelState> = {}) => {
+  const duel = duelOn(g, regionId, extra);
   const res = computeResult(g, duel, a, d);
   return { res, ...applyResult(g, duel, res, 'tr') };
 };
@@ -51,13 +51,17 @@ describe('harita', () => {
 describe('kuşatma', () => {
   beforeEach(() => { g.regions.aegean = { owner: 'p1', shields: 1, hasFortress: true, isCapital: false }; });
 
-  it('ilk doğru cevap yalnızca kaleyi yıkar, ikincisi bölgeyi alır', () => {
+  it('kaleli bölge üç doğru ister: kale, gedik, fetih', () => {
+    expect(answersNeeded(g, 'p0', 'aegean')).toBe(3);
     const first = fight(g, 'aegean', right);
     expect(first.res.outcome).toBe('fortressBroken');
     expect(first.continues).toBe(true);
     expect(g.regions.aegean).toMatchObject({ owner: 'p1', hasFortress: false });
-    const second = fight(g, 'aegean', right);
-    expect(second.continues).toBe(false);
+    const second = fight(g, 'aegean', right, wrong, { stage: 2 });
+    expect(second.res.outcome).toBe('breached');
+    expect(second.continues).toBe(true);
+    expect(g.regions.aegean.owner).toBe('p1');
+    expect(fight(g, 'aegean', right, wrong, { stage: 3 }).continues).toBe(false);
     expect(g.regions.aegean.owner).toBe('p0');
   });
   it('ikinci soru kaçarsa kale yıkık kalır, bölge el değiştirmez', () => {
@@ -74,7 +78,52 @@ describe('kuşatma', () => {
     expect(fireCatapult(g, 'p0', 'central')).toBe(false);
     expect(fireCatapult(g, 'p0', 'aegean')).toBe(true);
     expect(g.players[0].jokers.catapult).toBe(0);
+    expect(fight(g, 'aegean', right).res.outcome).toBe('breached');
     expect(fight(g, 'aegean', right).res.outcome).toBe('captured');
+  });
+});
+
+describe('gedik', () => {
+  it('tarafsız bölge de tek doğruyla alınmaz', () => {
+    expect(fight(g, 'aegean', right, null).res.outcome).toBe('breached');
+    expect(g.regions.aegean.owner).toBeNull();
+    expect(fight(g, 'aegean', right, null, { stage: 2 }).res.outcome).toBe('captured');
+    expect(g.regions.aegean).toMatchObject({ owner: 'p0', shields: 1, breach: null });
+  });
+  it('ikinci soru kaçarsa gedik kalır ve sonraki saldırıda tek doğru yeter; o da kaçarsa kapanır', () => {
+    fight(g, 'aegean', right, null);
+    fight(g, 'aegean', wrong, null, { stage: 2 });
+    expect(answersNeeded(g, 'p0', 'aegean')).toBe(1);
+    expect(answersNeeded(g, 'p1', 'aegean')).toBe(2); // gedik yalnızca açana yarar
+    fight(g, 'aegean', wrong, null);
+    expect(answersNeeded(g, 'p0', 'aegean')).toBe(2);
+  });
+  it('seçkin birlik zor soru getirir, alınan bölge korunaklı olur', () => {
+    fight(g, 'aegean', right, null);
+    expect(pickDifficulty(g, 'aegean', 'storm', 'elite')).toBe('hard');
+    fight(g, 'aegean', right, null, { stage: 2, tactic: 'elite' });
+    expect(g.regions.aegean).toMatchObject({ owner: 'p0', shields: GARRISON_SHIELDS });
+  });
+  it('gedik sorusu yarım, fetih sorusu tam altın verir', () => {
+    const pay = (phase: DuelState['phase']) => computeResult(g, duelOn(g, 'aegean', { phase }), right, null).gold.p0;
+    expect(Math.abs(pay('storm') - pay('breach') * 2)).toBeLessThanOrEqual(5);
+  });
+  it('yağma altını sahibinden alır, bölge kalır, gedik kapanır; altın eksiye düşmez', () => {
+    g.regions.aegean.owner = 'p1';
+    fight(g, 'aegean', right);
+    g.players[1].gold = 40;
+    const before = g.players[0].gold;
+    raid(g, duelOn(g, 'aegean'), 'tr');
+    expect(g.players[0].gold).toBe(before + RAID_GOLD);
+    expect(g.players[1].gold).toBe(0);
+    expect(g.regions.aegean).toMatchObject({ owner: 'p1', breach: null });
+  });
+  it('kale dikmek gediği kapatır', () => {
+    Object.assign(g.regions.istanbul, { breach: 'p1' });
+    g.players[0].gold = 1000;
+    build(g, 'istanbul', 'tr');
+    expect(siegePhase(g, 'p1', 'istanbul')).toBe('fort');
+    expect(g.regions.istanbul.breach).toBeNull();
   });
 });
 
@@ -82,8 +131,10 @@ describe('başkent', () => {
   it('kalkandan sonra düşer; sahibi elenir, toprakları tarafsız kalır', () => {
 
     g.regions.rome.owner = 'p1';
+    expect(fight(g, 'paris', right).res.outcome).toBe('breached');
     expect(fight(g, 'paris', right).res.outcome).toBe('shieldDown');
     expect(g.regions.paris.owner).toBe('p1');
+    expect(fight(g, 'paris', right).res.outcome).toBe('breached');
     expect(fight(g, 'paris', right).res.outcome).toBe('capitalFell');
     expect(g.regions.paris.owner).toBe('p0');
     expect(g.players[1].alive).toBe(false);
@@ -112,7 +163,8 @@ describe('diyar bonusu', () => {
     take('anatolia');
     const last = REALM_REGIONS.anatolia.find((id) => id !== 'istanbul')!;
     g.regions[last].owner = null;
-    expect(fight(g, last, right, null).gained).toBe('anatolia');
+    fight(g, last, right, null);
+    expect(fight(g, last, right, null, { stage: 2 }).gained).toBe('anatolia');
   });
   it('kale indirimi ve ek süre işler', () => {
     take('anatolia');

@@ -1,4 +1,4 @@
-import type { Difficulty, GameLength, JokerKind, Lang } from '../types';
+import type { Difficulty, GameLength, JokerKind, Lang, SiegePhase } from '../types';
 
 export const DUEL_SECONDS = 12;
 export const EXTRA_TIME_PERK = 3; // Arabistan / Acem diyarı
@@ -7,6 +7,8 @@ export const FORTRESS_COST = 200;
 export const FORTRESS_DISCOUNT = 50; // indirimli diyar başına
 export const FORTRESS_MIN = 50; // indirimler üst üste binse de kale bedavaya gelmez
 export const CAPITAL_SHIELDS = 2;
+export const GARRISON_SHIELDS = 2; // seçkin birlikle alınan bölge
+export const RAID_GOLD = 150;
 export const START_GOLD = 200;
 export const INCOME_PER_REGION = 10;
 export const CITY_INCOME = 20;
@@ -20,6 +22,9 @@ export const REWARDS: Record<Difficulty, number> = { easy: 100, medium: 150, har
 export const JOKERS: JokerKind[] = ['fifty', 'time', 'swap', 'double', 'catapult'];
 export const START_JOKERS: Record<JokerKind, number> = { fifty: 2, time: 1, swap: 1, double: 1, catapult: 0 };
 export const JOKER_PRICES: Record<JokerKind, number> = { fifty: 150, time: 120, swap: 150, double: 180, catapult: 350 };
+
+/** Gedik sorusu yarım öder: fetih iki soruya çıkınca altın iki katına çıkmasın. */
+export const PHASE_PAY: Record<SiegePhase, number> = { fort: 1, breach: 0.5, storm: 1 };
 
 export function speedBonus(difficulty: Difficulty, timeMs: number, seconds = DUEL_SECONDS): number {
   const remaining = Math.max(0, seconds * 1000 - timeMs) / (seconds * 1000);

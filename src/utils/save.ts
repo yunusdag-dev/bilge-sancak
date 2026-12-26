@@ -26,6 +26,6 @@ export function isPlayableGame(g: unknown): g is GameState {
 export function isPlayableDuel(d: unknown, g: GameState): d is DuelState {
   const has = (id: unknown) => g.players.some((p) => p.id === id);
   return isObj(d) && has(d.attackerId) && (d.defenderId === null || has(d.defenderId)) && !!REGION_MAP[d.regionId as string]
-    && num(d.seconds) && Array.isArray(d.used) && Array.isArray(d.removed)
+    && ['fort', 'breach', 'storm'].includes(d.phase as string) && num(d.seconds) && Array.isArray(d.used) && Array.isArray(d.removed)
     && isObj(d.question) && Array.isArray(d.question.options) && d.question.options.length === 4;
 }

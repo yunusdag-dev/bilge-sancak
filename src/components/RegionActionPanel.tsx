@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Bomb, Castle, Coins, Crown, Hammer, Swords, SkipForward, Shield, ArrowRight } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
-import { fortressCost, nearestOwnedNeighbor, realmProgress } from '../utils/engine';
+import { answersNeeded, fortressCost, nearestOwnedNeighbor, realmProgress } from '../utils/engine';
 import { GREAT_CITIES, REALM_MAP } from '../data/realms';
 import { perkText } from './Council';
 import { REGION_MAP } from '../data/regions';
@@ -107,8 +107,10 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
       {selectedId && myTurn && !isMine && !canAttack && (
         <div className="mt-1.5 text-center text-[11px] text-amber-300/80">{t(lang, 'cantReach')}</div>
       )}
-      {canAttack && (st!.hasFortress || st!.isCapital) && (
-        <div className="mt-1.5 text-center text-xs text-amber-200">{t(lang, st!.hasFortress ? 'siegeInfo' : 'capitalInfo')}</div>
+      {canAttack && (
+        <div className="mt-1.5 text-center text-xs text-amber-200">
+          {t(lang, st!.shields > 1 ? (st!.isCapital ? 'capitalInfo' : 'shieldInfo') : st!.breach === me.id ? 'breachOpen' : 'needAnswers', { n: answersNeeded(game, me.id, selectedId!) })}
+        </div>
       )}
       </div>
     </div>
