@@ -5,6 +5,7 @@ import { useGame, hasSavedGame } from '../store/useGame';
 import { BANNERS } from '../data/banners';
 import { BannerFlag } from './Banner';
 import { AudioSettingsButton } from './AudioSettings';
+import { AccountButton } from './Account';
 import { Seg } from './Seg';
 import type { Difficulty, GameLength, GameMode } from '../types';
 import { DIFFICULTY_NAMES, t } from '../utils/i18n';
@@ -43,6 +44,9 @@ export function MainMenu() {
       <motion.div className="pointer-events-none absolute -inset-10 opacity-40" style={{ x: farX, y: farY, backgroundImage: 'radial-gradient(circle, #8fd0e0 1.4px, transparent 1.8px)', backgroundSize: '50px 50px' }} />
       <motion.div className="pointer-events-none absolute -inset-10 opacity-30" style={{ x: nearX, y: nearY, backgroundImage: 'radial-gradient(circle, #fff 2px, transparent 2.4px)', backgroundSize: '140px 140px' }} />
 
+      <div className="absolute left-3 top-[max(env(safe-area-inset-top),0.75rem)] z-10">
+        <AccountButton />
+      </div>
       <div className="absolute right-3 top-[max(env(safe-area-inset-top),0.75rem)] z-10 flex gap-2">
         <button onClick={() => { sfx.click(); setLang(lang === 'tr' ? 'en' : 'tr'); }} className="flex items-center gap-1 rounded-full bg-black/50 px-3 py-2 text-xs font-bold text-amber-100 active:scale-90" aria-label={t(lang, 'language')}>
           <Languages size={14} /> {lang.toUpperCase()}

@@ -28,48 +28,6 @@
     "correctIndex": 0
   },
   {
-    "id": "geography-e-003",
-    "category": "geography",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "Eyfel Kulesi hangi şehirdedir?",
-    "options": [
-      "Londra",
-      "Roma",
-      "Madrid",
-      "Paris"
-    ],
-    "correctIndex": 3
-  },
-  {
-    "id": "geography-e-004",
-    "category": "geography",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "Dünyanın en büyük okyanusu hangisidir?",
-    "options": [
-      "Atlas Okyanusu",
-      "Hint Okyanusu",
-      "Pasifik Okyanusu",
-      "Arktik Okyanusu"
-    ],
-    "correctIndex": 2
-  },
-  {
-    "id": "geography-m-001",
-    "category": "geography",
-    "difficulty": "medium",
-    "lang": "tr",
-    "question": "Türkiye'nin en yüksek dağı hangisidir?",
-    "options": [
-      "Erciyes",
-      "Uludağ",
-      "Ağrı Dağı",
-      "Kaçkar Dağı"
-    ],
-    "correctIndex": 2
-  },
-  {
     "id": "geography-m-002",
     "category": "geography",
     "difficulty": "medium",
@@ -98,20 +56,6 @@
     "correctIndex": 1
   },
   {
-    "id": "geography-m-004",
-    "category": "geography",
-    "difficulty": "medium",
-    "lang": "tr",
-    "question": "Tuna Nehri hangi denize dökülür?",
-    "options": [
-      "Ege Denizi",
-      "Adriyatik Denizi",
-      "Baltık Denizi",
-      "Karadeniz"
-    ],
-    "correctIndex": 3
-  },
-  {
     "id": "geography-h-001",
     "category": "geography",
     "difficulty": "hard",
@@ -138,5 +82,1010 @@
       "Olimpos"
     ],
     "correctIndex": 1
+  },
+  {
+    "id": "geography-e-003",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünyanın en geniş sıcak çölü hangisidir?",
+    "options": [
+      "Atacama",
+      "Gobi",
+      "Sahra",
+      "Kalahari"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sahra Kuzey Afrika'nın büyük bölümünü kaplar."
+  },
+  {
+    "id": "geography-m-004",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yeni Zelanda'nın başkenti neresidir?",
+    "options": [
+      "Wellington",
+      "Auckland",
+      "Hamilton",
+      "Christchurch"
+    ],
+    "correctIndex": 0,
+    "explanation": "Wellington, Kuzey Adası'nın güney ucundadır."
+  },
+  {
+    "id": "geography-e-004",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Avustralya'nın başkenti neresidir?",
+    "options": [
+      "Perth",
+      "Sidney",
+      "Canberra",
+      "Melbourne"
+    ],
+    "correctIndex": 2,
+    "explanation": "Canberra, Sidney ile Melbourne arasındaki rekabete çözüm olarak kurulmuştur."
+  },
+  {
+    "id": "geography-m-005",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Afrika Boynuzu'nda yer alan ve başkenti Mogadişu olan ülke hangisidir?",
+    "options": [
+      "Sudan",
+      "Cibuti",
+      "Eritre",
+      "Somali"
+    ],
+    "correctIndex": 3,
+    "explanation": "Somali, Hint Okyanusu'na uzun bir kıyıya sahiptir."
+  },
+  {
+    "id": "geography-e-005",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yüzölçümü bakımından dünyanın en büyük ülkesi hangisidir?",
+    "options": [
+      "Çin",
+      "Kanada",
+      "Rusya",
+      "Brezilya"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rusya, Avrupa ve Asya boyunca on bir saat dilimine yayılır."
+  },
+  {
+    "id": "geography-m-006",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Basra Körfezi'nin çıkışındaki stratejik geçit hangisidir?",
+    "options": [
+      "Bering Boğazı",
+      "Hürmüz Boğazı",
+      "Dover Boğazı",
+      "Kore Boğazı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Körfez petrolünün önemli bölümü Hürmüz'den taşınır."
+  },
+  {
+    "id": "geography-h-003",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Mekong Nehri'nin kaynağı hangi yaylada bulunur?",
+    "options": [
+      "Moğol Platosu",
+      "İran Platosu",
+      "Tibet Platosu",
+      "Dekkan Platosu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mekong Tibet'ten doğup Güney Çin Denizi'ne dökülür."
+  },
+  {
+    "id": "geography-e-006",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Arjantin'in başkenti neresidir?",
+    "options": [
+      "Buenos Aires",
+      "Montevideo",
+      "Asunción",
+      "Santiago"
+    ],
+    "correctIndex": 0,
+    "explanation": "Buenos Aires, Río de la Plata kıyısındadır."
+  },
+  {
+    "id": "geography-m-007",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Aral Gölü'nün küçülmesinin başlıca nedeni nedir?",
+    "options": [
+      "Sulama için nehir sularının alınması",
+      "Büyük depremlerle tabanın yükselmesi",
+      "Volkanik küllerin gölü doldurması",
+      "Buzulların göl yatağını kapatması"
+    ],
+    "correctIndex": 0,
+    "explanation": "Amuderya ve Siriderya suları pamuk tarımına yönlendirilmiştir."
+  },
+  {
+    "id": "geography-h-004",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Pamir Dağları'nın büyük bölümünü barındıran ve başkenti Duşanbe olan ülke hangisidir?",
+    "options": [
+      "Moğolistan",
+      "Tacikistan",
+      "Türkmenistan",
+      "Afganistan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tacikistan topraklarının büyük kısmı dağlıktır."
+  },
+  {
+    "id": "geography-m-008",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atacama Çölü'nün büyük bölümü hangi ülkededir?",
+    "options": [
+      "Şili",
+      "Paraguay",
+      "Kolombiya",
+      "Arjantin"
+    ],
+    "correctIndex": 0,
+    "explanation": "Atacama dünyanın en kurak bölgelerinden biridir."
+  },
+  {
+    "id": "geography-e-007",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Brezilya'nın resmî dili hangisidir?",
+    "options": [
+      "Fransızca",
+      "Portekizce",
+      "İngilizce",
+      "İspanyolca"
+    ],
+    "correctIndex": 1,
+    "explanation": "Brezilya eski bir Portekiz sömürgesidir."
+  },
+  {
+    "id": "geography-e-008",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Japonya'nın başkenti neresidir?",
+    "options": [
+      "Nagoya",
+      "Tokyo",
+      "Osaka",
+      "Kyoto"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tokyo'nun eski adı Edo'dur."
+  },
+  {
+    "id": "geography-h-005",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kırgızistan'da bulunan ve adı \"sıcak göl\" anlamına gelen göl hangisidir?",
+    "options": [
+      "Alakol",
+      "Zaysan",
+      "Song Köl",
+      "Issık Göl"
+    ],
+    "correctIndex": 3,
+    "explanation": "Issık Göl tuzlu yapısı ve derinliği sayesinde kışın donmaz."
+  },
+  {
+    "id": "geography-e-009",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'nin yüzölçümü en büyük gölü hangisidir?",
+    "options": [
+      "Beyşehir Gölü",
+      "Van Gölü",
+      "Tuz Gölü",
+      "Eğirdir Gölü"
+    ],
+    "correctIndex": 1,
+    "explanation": "Van Gölü sodalı suya sahip kapalı bir havza gölüdür."
+  },
+  {
+    "id": "geography-m-009",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Panama Kanalı hangi iki su kütlesini birbirine bağlar?",
+    "options": [
+      "Hint ve Atlas Okyanusu",
+      "Kuzey ve Baltık Denizi",
+      "Atlas ve Büyük Okyanus",
+      "Akdeniz ve Kızıldeniz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kanal 1914'te açılarak gemileri Güney Amerika'yı dolaşmaktan kurtarmıştır."
+  },
+  {
+    "id": "geography-m-010",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fas'ın başkenti neresidir?",
+    "options": [
+      "Rabat",
+      "Fes",
+      "Kazablanka",
+      "Marakeş"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rabat, Atlas Okyanusu kıyısındadır."
+  },
+  {
+    "id": "geography-m-011",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yeryüzünün bilinen en derin okyanus çukuru hangisidir?",
+    "options": [
+      "Mariana Çukuru",
+      "Porto Riko Çukuru",
+      "Java Çukuru",
+      "Tonga Çukuru"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mariana Çukuru'nun derinliği yaklaşık 11 kilometredir."
+  },
+  {
+    "id": "geography-h-006",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Madagaskar'ın başkenti neresidir?",
+    "options": [
+      "Toamasina",
+      "Port Louis",
+      "Antananarivo",
+      "Moroni"
+    ],
+    "correctIndex": 2,
+    "explanation": "Antananarivo adanın iç kesimindeki yüksek platodadır."
+  },
+  {
+    "id": "geography-m-012",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Norveç kıyılarında yaygın olan, buzulların oyduğu dar ve derin körfezlere ne denir?",
+    "options": [
+      "Lagün",
+      "Ria",
+      "Fiyort",
+      "Haliç"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fiyortlar buzul vadilerinin deniz suyuyla dolmasıyla oluşur."
+  },
+  {
+    "id": "geography-e-010",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Asya ile Avrupa'yı ayıran ve İstanbul'un ortasından geçen su yolu hangisidir?",
+    "options": [
+      "Kerç Boğazı",
+      "Süveyş Kanalı",
+      "Çanakkale Boğazı",
+      "İstanbul Boğazı"
+    ],
+    "correctIndex": 3,
+    "explanation": "İstanbul Boğazı Karadeniz'i Marmara'ya bağlar."
+  },
+  {
+    "id": "geography-e-011",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Deniz seviyesinden yüksekliği en fazla olan dağ hangisidir?",
+    "options": [
+      "Kangchenjunga",
+      "K2",
+      "Lhotse",
+      "Everest"
+    ],
+    "correctIndex": 3,
+    "explanation": "Everest Himalayalar'da, Nepal-Çin sınırında yer alır."
+  },
+  {
+    "id": "geography-e-012",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'nin en yüksek dağı hangisidir?",
+    "options": [
+      "Kaçkar Dağı",
+      "Süphan Dağı",
+      "Erciyes Dağı",
+      "Ağrı Dağı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ağrı Dağı 5.000 metreyi aşan yüksekliğiyle Doğu Anadolu'dadır."
+  },
+  {
+    "id": "geography-m-013",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Peru ile Bolivya arasında bulunan ve yüksek rakımıyla bilinen göl hangisidir?",
+    "options": [
+      "Maracaibo",
+      "Nikaragua",
+      "Poopó",
+      "Titicaca"
+    ],
+    "correctIndex": 3,
+    "explanation": "Titicaca yaklaşık 3.800 metre yükseklikte yer alır."
+  },
+  {
+    "id": "geography-h-007",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Hem Liechtenstein'ın hem Özbekistan'ın paylaştığı coğrafi özellik hangisidir?",
+    "options": [
+      "Tek bir komşuya sahip olmak",
+      "Çifte denize kapalı olmak",
+      "Okyanusa kıyısı bulunmak",
+      "Ekvator üzerinde bulunmak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bu iki ülkenin tüm komşuları da okyanuslara kıyısı olmayan ülkelerdir."
+  },
+  {
+    "id": "geography-m-014",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İsviçre'nin fiilî başkenti olan şehir hangisidir?",
+    "options": [
+      "Basel",
+      "Zürih",
+      "Bern",
+      "Cenevre"
+    ],
+    "correctIndex": 2,
+    "explanation": "İsviçre'de federal hükümet ve parlamento Bern'dedir."
+  },
+  {
+    "id": "geography-h-008",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kongo Nehri'nin karşılıklı kıyılarında birbirine bakan iki başkent hangileridir?",
+    "options": [
+      "Kigali ve Bujumbura",
+      "Kinşasa ve Brazzaville",
+      "Bangui ve Yaoundé",
+      "Luanda ve Libreville"
+    ],
+    "correctIndex": 1,
+    "explanation": "İki başkent dünyada birbirine en yakın başkent çiftlerindendir."
+  },
+  {
+    "id": "geography-e-013",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Büyük Set Resifi hangi ülkenin kıyılarındadır?",
+    "options": [
+      "Endonezya",
+      "Avustralya",
+      "Meksika",
+      "Filipinler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Resif, Queensland kıyısı boyunca uzanan dev bir mercan sistemidir."
+  },
+  {
+    "id": "geography-h-009",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Lesotho'yu her yönden çevreleyen ülke hangisidir?",
+    "options": [
+      "Güney Afrika",
+      "Botsvana",
+      "Namibya",
+      "Mozambik"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lesotho tamamen başka bir ülkenin içinde kalan devletlerdendir."
+  },
+  {
+    "id": "geography-m-015",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Başlangıç meridyeni hangi semtten geçer?",
+    "options": [
+      "Westminster",
+      "Kensington",
+      "Greenwich",
+      "Chelsea"
+    ],
+    "correctIndex": 2,
+    "explanation": "Greenwich Gözlemevi 1884'te uluslararası referans kabul edilmiştir."
+  },
+  {
+    "id": "geography-e-014",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünyanın en büyük adası hangisidir?",
+    "options": [
+      "Borneo",
+      "Grönland",
+      "Madagaskar",
+      "Yeni Gine"
+    ],
+    "correctIndex": 1,
+    "explanation": "Grönland Danimarka Krallığı'na bağlı özerk bir adadır."
+  },
+  {
+    "id": "geography-m-016",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Vietnam'ın başkenti neresidir?",
+    "options": [
+      "Ho Chi Minh",
+      "Da Nang",
+      "Hanoi",
+      "Hue"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hanoi ülkenin kuzeyinde, Kızıl Nehir kıyısındadır."
+  },
+  {
+    "id": "geography-e-015",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kapadokya'nın peribacalarıyla ünlü merkezi hangi ilimizdedir?",
+    "options": [
+      "Niğde",
+      "Kayseri",
+      "Nevşehir",
+      "Aksaray"
+    ],
+    "correctIndex": 2,
+    "explanation": "Göreme ve çevresindeki oluşumlar volkanik tüfün aşınmasıyla ortaya çıkmıştır."
+  },
+  {
+    "id": "geography-m-017",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hangi Güney Amerika ülkesinin denize kıyısı yoktur?",
+    "options": [
+      "Bolivya",
+      "Uruguay",
+      "Ekvador",
+      "Peru"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bolivya kıyı topraklarını 19. yüzyıldaki Pasifik Savaşı'nda kaybetmiştir."
+  },
+  {
+    "id": "geography-e-016",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Mısır'ın başkenti neresidir?",
+    "options": [
+      "İskenderiye",
+      "Kahire",
+      "Luksor",
+      "Asvan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kahire, Nil deltasının güney ucunda yer alır."
+  },
+  {
+    "id": "geography-h-010",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Butan'ın başkenti neresidir?",
+    "options": [
+      "Katmandu",
+      "Paro",
+      "Dakka",
+      "Thimphu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Thimphu, Himalayalar'da bir vadide kuruludur."
+  },
+  {
+    "id": "geography-m-018",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'nin Gürcistan'a açılan Sarp Sınır Kapısı hangi ilimizdedir?",
+    "options": [
+      "Artvin",
+      "Kars",
+      "Ardahan",
+      "Rize"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sarp, Hopa ilçesi yakınında Karadeniz kıyısındadır."
+  },
+  {
+    "id": "geography-e-017",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çizmeye benzeyen biçimiyle tanınan Avrupa ülkesi hangisidir?",
+    "options": [
+      "Hırvatistan",
+      "İtalya",
+      "Portekiz",
+      "Yunanistan"
+    ],
+    "correctIndex": 1,
+    "explanation": "İtalyan Yarımadası Akdeniz'e çizme biçiminde uzanır."
+  },
+  {
+    "id": "geography-e-018",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye topraklarında doğup yine Türkiye'den denize dökülen en uzun akarsu hangisidir?",
+    "options": [
+      "Çoruh",
+      "Yeşilırmak",
+      "Kızılırmak",
+      "Sakarya"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kızılırmak Sivas'tan doğar ve Bafra'da denize dökülür."
+  },
+  {
+    "id": "geography-m-019",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sumatra ile Malay Yarımadası arasındaki yoğun deniz geçidi hangisidir?",
+    "options": [
+      "Palk Boğazı",
+      "Torres Boğazı",
+      "Sunda Boğazı",
+      "Malakka Boğazı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Malakka, Doğu Asya ticaretinin en kritik geçitlerindendir."
+  },
+  {
+    "id": "geography-m-020",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tuna Nehri hangi denize dökülür?",
+    "options": [
+      "Karadeniz",
+      "Baltık Denizi",
+      "Ege Denizi",
+      "Adriyatik Denizi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tuna, Romanya-Ukrayna sınırında geniş bir delta oluşturur."
+  },
+  {
+    "id": "geography-e-019",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Güney Kutbu hangi kıtada bulunur?",
+    "options": [
+      "Antarktika",
+      "Güney Amerika",
+      "Okyanusya",
+      "Afrika"
+    ],
+    "correctIndex": 0,
+    "explanation": "Antarktika'nın büyük bölümü kalın bir buz tabakasıyla kaplıdır."
+  },
+  {
+    "id": "geography-h-011",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Angel Şelalesi hangi ülkededir?",
+    "options": [
+      "Guyana",
+      "Venezuela",
+      "Kolombiya",
+      "Surinam"
+    ],
+    "correctIndex": 1,
+    "explanation": "Angel, dünyanın kesintisiz düşüşü en yüksek şelalelerinden biridir."
+  },
+  {
+    "id": "geography-e-020",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'nin hangi ili hem Ege hem Akdeniz'e kıyılıdır?",
+    "options": [
+      "Antalya",
+      "İzmir",
+      "Muğla",
+      "Aydın"
+    ],
+    "correctIndex": 2,
+    "explanation": "Muğla kıyıları iki denizin buluştuğu bölgededir."
+  },
+  {
+    "id": "geography-e-021",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Londra hangi nehrin kıyısındadır?",
+    "options": [
+      "Mersey",
+      "Trent",
+      "Thames",
+      "Severn"
+    ],
+    "correctIndex": 2,
+    "explanation": "Thames Nehri Kuzey Denizi'ne dökülür."
+  },
+  {
+    "id": "geography-m-021",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kilimanjaro Dağı hangi ülkededir?",
+    "options": [
+      "Etiyopya",
+      "Tanzanya",
+      "Kenya",
+      "Uganda"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kilimanjaro Afrika'nın en yüksek dağıdır."
+  },
+  {
+    "id": "geography-m-022",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kuzey Amerika'daki Büyük Göller'den yüzölçümü en geniş olanı hangisidir?",
+    "options": [
+      "Superior",
+      "Ontario",
+      "Huron",
+      "Michigan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Superior Gölü dünyanın yüzölçümü en büyük tatlı su göllerinden biridir."
+  },
+  {
+    "id": "geography-e-022",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kanada'nın başkenti neresidir?",
+    "options": [
+      "Toronto",
+      "Montreal",
+      "Vancouver",
+      "Ottawa"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ottawa, Ontario eyaletindedir."
+  },
+  {
+    "id": "geography-m-023",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kızıldeniz'i Aden Körfezi'ne bağlayan boğaz hangisidir?",
+    "options": [
+      "Tiran",
+      "Bonifacio",
+      "Bab-ül Mendep",
+      "Hürmüz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Boğaz, Yemen ile Cibuti arasındadır."
+  },
+  {
+    "id": "geography-h-012",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kıyıları deniz seviyesinin en altında bulunan göl hangisidir?",
+    "options": [
+      "Eyre Gölü",
+      "Turfan Gölü",
+      "Assal Gölü",
+      "Lut Gölü"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lut Gölü kıyıları deniz seviyesinin 400 metreden fazla altındadır."
+  },
+  {
+    "id": "geography-e-023",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Akdeniz'i Atlas Okyanusu'na bağlayan boğaz hangisidir?",
+    "options": [
+      "Bab-ül Mendep",
+      "Otranto",
+      "Messina",
+      "Cebelitarık"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cebelitarık Boğazı İspanya ile Fas'ı ayırır."
+  },
+  {
+    "id": "geography-m-024",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Victoria Şelalesi hangi nehir üzerindedir?",
+    "options": [
+      "Limpopo",
+      "Nijer",
+      "Zambezi",
+      "Kongo"
+    ],
+    "correctIndex": 2,
+    "explanation": "Şelale Zambiya ile Zimbabve sınırında yer alır."
+  },
+  {
+    "id": "geography-m-025",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ural Dağları geleneksel olarak hangi iki kıta arasındaki sınırın parçasıdır?",
+    "options": [
+      "Asya ve Okyanusya",
+      "Avrupa ve Asya",
+      "Avrupa ve Afrika",
+      "Asya ve Afrika"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ural hattı kuzeyden güneye uzanan doğal bir sınır kabul edilir."
+  },
+  {
+    "id": "geography-e-024",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İspanya ile Fransa arasında doğal sınır oluşturan dağlar hangileridir?",
+    "options": [
+      "Apeninler",
+      "Pireneler",
+      "Karpatlar",
+      "Alpler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pireneler Biskay Körfezi'nden Akdeniz'e uzanır."
+  },
+  {
+    "id": "geography-m-026",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dicle ile Fırat'ın birleşerek oluşturduğu su yolu hangisidir?",
+    "options": [
+      "Zap Suyu",
+      "Habur",
+      "Karun",
+      "Şattülarap"
+    ],
+    "correctIndex": 3,
+    "explanation": "Şattülarap Basra Körfezi'ne dökülür."
+  },
+  {
+    "id": "geography-e-025",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yüzölçümü en geniş okyanus hangisidir?",
+    "options": [
+      "Arktik Okyanusu",
+      "Pasifik Okyanusu",
+      "Atlas Okyanusu",
+      "Hint Okyanusu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Büyük Okyanus da denilen Pasifik, tüm karaların toplamından geniştir."
+  },
+  {
+    "id": "geography-e-026",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Ekvator çizgisinin Dünya'yı ayırdığı iki parçaya ne ad verilir?",
+    "options": [
+      "Saat dilimleri",
+      "Meridyenler",
+      "İklim kuşakları",
+      "Yarım küreler"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ekvator Dünya'yı Kuzey ve Güney Yarım Küre olarak ikiye böler."
+  },
+  {
+    "id": "geography-h-013",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Endonezya'da Bali ile Lombok arasından geçen biyocoğrafik sınır hangi adla bilinir?",
+    "options": [
+      "Curzon Hattı",
+      "Durand Hattı",
+      "McMahon Hattı",
+      "Wallace Hattı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hat, Asya ve Avustralya faunalarını ayırır."
+  },
+  {
+    "id": "geography-m-027",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İskandinav Yarımadası'nda yer almasa da Kuzey ülkelerinden sayılan ada devleti hangisidir?",
+    "options": [
+      "Kıbrıs",
+      "Malta",
+      "İrlanda",
+      "İzlanda"
+    ],
+    "correctIndex": 3,
+    "explanation": "İzlanda Orta Atlantik Sırtı üzerinde volkanik bir adadır."
+  },
+  {
+    "id": "geography-h-014",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Alaska ile Rusya'yı ayıran boğaz adını hangi kâşiften alır?",
+    "options": [
+      "Willem Barentsz",
+      "Henry Hudson",
+      "Vitus Bering",
+      "James Cook"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bering, Rus donanması hizmetindeki Danimarkalı bir denizciydi."
+  },
+  {
+    "id": "geography-e-027",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Hindistan'ın başkenti neresidir?",
+    "options": [
+      "Mumbai",
+      "Kalküta",
+      "Yeni Delhi",
+      "Bangalore"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yeni Delhi, İngiliz yönetimi döneminde planlanan bir başkenttir."
+  },
+  {
+    "id": "geography-h-015",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Ermenistan ve İran toprakları arasında kalan Azerbaycan'a bağlı özerk bölge hangisidir?",
+    "options": [
+      "Nahçıvan",
+      "Acara",
+      "Abhazya",
+      "Gagavuzya"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nahçıvan'ın Türkiye ile de kısa bir sınırı vardır."
+  },
+  {
+    "id": "geography-e-028",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Paris'in içinden geçen nehir hangisidir?",
+    "options": [
+      "Garonne",
+      "Loire",
+      "Rhône",
+      "Seine"
+    ],
+    "correctIndex": 3,
+    "explanation": "Seine Nehri Manş Denizi'ne dökülür."
+  },
+  {
+    "id": "geography-e-029",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kıtalar arasında yüzölçümü en büyük olan hangisidir?",
+    "options": [
+      "Afrika",
+      "Asya",
+      "Kuzey Amerika",
+      "Antarktika"
+    ],
+    "correctIndex": 1,
+    "explanation": "Asya, Dünya kara alanının yaklaşık yüzde otuzunu oluşturur."
+  },
+  {
+    "id": "geography-m-028",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyanın en derin gölü hangisidir?",
+    "options": [
+      "Baykal Gölü",
+      "Malavi Gölü",
+      "Hazar Gölü",
+      "Tanganika Gölü"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sibirya'daki Baykal'ın derinliği 1.600 metreyi aşar."
+  },
+  {
+    "id": "geography-m-029",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kazakistan, Rusya, İran, Azerbaycan ve Türkmenistan'ın kıyısı olan su kütlesi hangisidir?",
+    "options": [
+      "Balkaş Gölü",
+      "Urmiye Gölü",
+      "Hazar Denizi",
+      "Aral Gölü"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hazar dünyanın en büyük kapalı su kütlesidir."
+  },
+  {
+    "id": "geography-m-030",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Nüfusu ve yüzölçümüyle dünyanın en küçük bağımsız devleti hangisidir?",
+    "options": [
+      "Monako",
+      "Vatikan",
+      "Nauru",
+      "San Marino"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vatikan'ın yüzölçümü yarım kilometrekare kadardır."
   }
 ]

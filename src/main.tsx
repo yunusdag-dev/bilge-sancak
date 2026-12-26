@@ -16,8 +16,10 @@ import '@fontsource/inter/latin-ext-800.css';
 import './index.css';
 import App from './App';
 import { initNative } from './utils/native';
+import { initAuth } from './utils/auth';
 
 initNative();
+void initAuth();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

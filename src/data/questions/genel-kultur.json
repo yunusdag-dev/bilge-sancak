@@ -28,20 +28,6 @@
     "correctIndex": 2
   },
   {
-    "id": "general-e-003",
-    "category": "general",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "Suyun kimyasal formülü nedir?",
-    "options": [
-      "CO2",
-      "H2O",
-      "O2",
-      "NaCl"
-    ],
-    "correctIndex": 1
-  },
-  {
     "id": "general-e-004",
     "category": "general",
     "difficulty": "easy",
@@ -68,20 +54,6 @@
       "1 Mayıs"
     ],
     "correctIndex": 0
-  },
-  {
-    "id": "general-m-002",
-    "category": "general",
-    "difficulty": "medium",
-    "lang": "tr",
-    "question": "Olimpiyat bayrağında kaç halka vardır?",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "7"
-    ],
-    "correctIndex": 1
   },
   {
     "id": "general-m-003",
@@ -126,17 +98,588 @@
     "correctIndex": 1
   },
   {
+    "id": "general-e-005",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Ayran hangi temel besinden yapılır?",
+    "options": [
+      "Yoğurt",
+      "Krema",
+      "Peynir",
+      "Kaymak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ayran yoğurda su ve tuz eklenerek hazırlanır."
+  },
+  {
+    "id": "general-m-005",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Kanunsuz suç ve ceza olmaz\" kuralı hangi ilkeyi ifade eder?",
+    "options": [
+      "Orantılılık",
+      "Kanunilik",
+      "Aleniyet",
+      "Tarafsızlık"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kanunilik ilkesi keyfî cezalandırmayı önler."
+  },
+  {
     "id": "general-h-002",
     "category": "general",
     "difficulty": "hard",
     "lang": "tr",
-    "question": "Dünyanın en küçük bağımsız devleti hangisidir?",
+    "question": "Japon mutfağında dashi et suyunun temel malzemelerinden biri hangisidir?",
     "options": [
-      "Monako",
-      "San Marino",
-      "Vatikan",
-      "Nauru"
+      "Pirinç sirkesi",
+      "Soya filizi",
+      "Wasabi kökü",
+      "Kombu yosunu"
     ],
-    "correctIndex": 2
+    "correctIndex": 3,
+    "explanation": "Dashi genellikle kombu ve kurutulmuş palamut pullarıyla hazırlanır."
+  },
+  {
+    "id": "general-m-006",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mozzarella geleneksel olarak hangi hayvanın sütüyle ünlüdür?",
+    "options": [
+      "Manda",
+      "Koyun",
+      "Keçi",
+      "Deve"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mozzarella di bufala Campania bölgesinin ürünüdür."
+  },
+  {
+    "id": "general-e-006",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Humusun temel malzemesi hangisidir?",
+    "options": [
+      "Bakla",
+      "Mercimek",
+      "Fasulye",
+      "Nohut"
+    ],
+    "correctIndex": 3,
+    "explanation": "Humus tahin ve limonla hazırlanır."
+  },
+  {
+    "id": "general-e-007",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İngiltere'nin para birimi nedir?",
+    "options": [
+      "Frank",
+      "Sterlin",
+      "Euro",
+      "Kron"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sterlin hâlen kullanılan en eski para birimlerindendir."
+  },
+  {
+    "id": "general-m-007",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uluslararası Adalet Divanı hangi şehirdedir?",
+    "options": [
+      "Brüksel",
+      "Lahey",
+      "Cenevre",
+      "Strazburg"
+    ],
+    "correctIndex": 1,
+    "explanation": "Divan Birleşmiş Milletler'in başlıca yargı organıdır."
+  },
+  {
+    "id": "general-m-008",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tahin hangi tohumun öğütülmesiyle yapılır?",
+    "options": [
+      "Susam",
+      "Haşhaş",
+      "Keten",
+      "Ayçiçeği"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tahin pekmezle birlikte sık tüketilir."
+  },
+  {
+    "id": "general-h-003",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kötü paranın iyi parayı piyasadan kovacağını söyleyen ilke hangi adla bilinir?",
+    "options": [
+      "Walras yasası",
+      "Gresham yasası",
+      "Okun yasası",
+      "Say yasası"
+    ],
+    "correctIndex": 1,
+    "explanation": "İnsanlar değerli parayı saklayıp değersizini harcama eğilimindedir."
+  },
+  {
+    "id": "general-e-008",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Japonya'nın para birimi nedir?",
+    "options": [
+      "Rupi",
+      "Yuan",
+      "Yen",
+      "Won"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yen 19. yüzyılda Meiji döneminde kabul edilmiştir."
+  },
+  {
+    "id": "general-m-009",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Paella hangi ülke mutfağına aittir?",
+    "options": [
+      "Portekiz",
+      "Yunanistan",
+      "İspanya",
+      "İtalya"
+    ],
+    "correctIndex": 2,
+    "explanation": "Paella Valensiya bölgesiyle özdeşleşmiştir."
+  },
+  {
+    "id": "general-m-010",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Piyasada tek bir satıcının bulunması durumuna ne ad verilir?",
+    "options": [
+      "Oligopol",
+      "Duopol",
+      "Monopson",
+      "Monopol"
+    ],
+    "correctIndex": 3,
+    "explanation": "Monopolde satıcı fiyat üzerinde büyük güce sahiptir."
+  },
+  {
+    "id": "general-h-004",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Gelir eşitsizliğini 0 ile 1 arasında ölçen gösterge hangisidir?",
+    "options": [
+      "Gini katsayısı",
+      "Laspeyres endeksi",
+      "Herfindahl endeksi",
+      "Engel katsayısı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Katsayı 1'e yaklaştıkça eşitsizlik artar."
+  },
+  {
+    "id": "general-m-011",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Merkez bankalarının temel görevlerinden biri hangisidir?",
+    "options": [
+      "Vergi kanunlarını yapmak",
+      "Bütçeyi onaylamak",
+      "Para politikasını yürütmek",
+      "Gümrük denetimi yapmak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Merkez bankaları genellikle fiyat istikrarını hedefler."
+  },
+  {
+    "id": "general-e-009",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir ülkenin temel hukuk kurallarını belirleyen en üst metin hangisidir?",
+    "options": [
+      "Yönetmelik",
+      "Tüzük",
+      "Genelge",
+      "Anayasa"
+    ],
+    "correctIndex": 3,
+    "explanation": "Diğer hukuk kuralları anayasaya aykırı olamaz."
+  },
+  {
+    "id": "general-e-010",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kimchi hangi ülkenin geleneksel fermente yemeğidir?",
+    "options": [
+      "Filipinler",
+      "Güney Kore",
+      "Vietnam",
+      "Tayland"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kimchi çoğunlukla Çin lahanasından yapılır."
+  },
+  {
+    "id": "general-e-011",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Fiyatların genel düzeyindeki sürekli artışa ne ad verilir?",
+    "options": [
+      "Deflasyon",
+      "Resesyon",
+      "Devalüasyon",
+      "Enflasyon"
+    ],
+    "correctIndex": 3,
+    "explanation": "Enflasyon paranın satın alma gücünü düşürür."
+  },
+  {
+    "id": "general-h-005",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Fransız mutfağında un ve yağın kavrulmasıyla hazırlanan kıvam vericiye ne denir?",
+    "options": [
+      "Jus",
+      "Roux",
+      "Fond",
+      "Coulis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roux beşamel gibi sosların temelidir."
+  },
+  {
+    "id": "general-m-012",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yasama, yürütme ve yargının ayrılması ilkesini sistemleştiren düşünür kimdir?",
+    "options": [
+      "Montesquieu",
+      "Jean-Jacques Rousseau",
+      "Jeremy Bentham",
+      "Thomas Hobbes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Düşünür bunu \"Kanunların Ruhu\" adlı eserinde işlemiştir."
+  },
+  {
+    "id": "general-m-013",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Aleyhinde kesin hüküm bulunmayan kişinin suçsuz sayılması ilkesi hangisidir?",
+    "options": [
+      "Kazanılmış hak",
+      "Zamanaşımı",
+      "Masumiyet karinesi",
+      "Ahde vefa"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bu ilke adil yargılanma hakkının temel unsurudur."
+  },
+  {
+    "id": "general-e-012",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Pizza Margherita hangi İtalyan şehriyle özdeşleşmiştir?",
+    "options": [
+      "Torino",
+      "Napoli",
+      "Cenova",
+      "Milano"
+    ],
+    "correctIndex": 1,
+    "explanation": "Napoli pizza ustalığı UNESCO kültürel miras listesindedir."
+  },
+  {
+    "id": "general-m-014",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir ekonomide belirli dönemde üretilen nihai mal ve hizmetlerin parasal değerine ne denir?",
+    "options": [
+      "Cari işlemler dengesi",
+      "Tüketici fiyat endeksi",
+      "Gayrisafi yurt içi hasıla",
+      "Kamu net borç stoku"
+    ],
+    "correctIndex": 2,
+    "explanation": "GSYH bir ekonominin büyüklüğünü ölçmede kullanılır."
+  },
+  {
+    "id": "general-h-006",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Vergi oranı ile vergi geliri ilişkisini gösteren eğri hangisidir?",
+    "options": [
+      "Kuznets eğrisi",
+      "Lorenz eğrisi",
+      "Phillips eğrisi",
+      "Laffer eğrisi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Eğriye göre çok yüksek oranlar geliri azaltabilir."
+  },
+  {
+    "id": "general-m-015",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Devlet gelirlerinin giderlerini karşılayamaması durumuna ne denir?",
+    "options": [
+      "Sermaye artışı",
+      "Cari fazla",
+      "Bütçe açığı",
+      "Dış ticaret fazlası"
+    ],
+    "correctIndex": 2,
+    "explanation": "Açık çoğunlukla borçlanmayla finanse edilir."
+  },
+  {
+    "id": "general-e-013",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Baklavanın temel malzemelerinden olan ince hamur tabakasına ne ad verilir?",
+    "options": [
+      "Gözleme",
+      "Kadayıf",
+      "Bazlama",
+      "Yufka"
+    ],
+    "correctIndex": 3,
+    "explanation": "Gaziantep baklavası coğrafi işaretlidir."
+  },
+  {
+    "id": "general-m-016",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir yasanın geçmişteki olaylara uygulanmaması hangi ilkeyle açıklanır?",
+    "options": [
+      "Yargı bağımsızlığı",
+      "Mahallî uygulanma",
+      "Kanun önünde eşitlik",
+      "Geriye yürümezlik"
+    ],
+    "correctIndex": 3,
+    "explanation": "İlke hukuk güvenliğini korur."
+  },
+  {
+    "id": "general-e-014",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Japonya kökenli, sirkeli pirinçle hazırlanan yemek hangisidir?",
+    "options": [
+      "Suşi",
+      "Ramen",
+      "Tempura",
+      "Udon"
+    ],
+    "correctIndex": 0,
+    "explanation": "Suşide temel unsur sirkeyle tatlandırılmış pirinçtir."
+  },
+  {
+    "id": "general-m-017",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Ulusların Zenginliği\" adlı eserin yazarı kimdir?",
+    "options": [
+      "Adam Smith",
+      "David Ricardo",
+      "Thomas Malthus",
+      "John Maynard Keynes"
+    ],
+    "correctIndex": 0,
+    "explanation": "1776 tarihli eser klasik iktisadın temelidir."
+  },
+  {
+    "id": "general-m-018",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Nobel Ödülleri hangi bilim insanının vasiyetiyle kurulmuştur?",
+    "options": [
+      "Carl Bosch",
+      "Andrew Carnegie",
+      "Alfred Nobel",
+      "Ernst Solvay"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nobel dinamitin mucidi olan İsveçli bir kimyagerdi."
+  },
+  {
+    "id": "general-m-019",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünya Sağlık Örgütü'nün merkezi hangi şehirdedir?",
+    "options": [
+      "Roma",
+      "Cenevre",
+      "Viyana",
+      "New York"
+    ],
+    "correctIndex": 1,
+    "explanation": "Örgüt 1948'de kurulmuştur."
+  },
+  {
+    "id": "general-e-015",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Mahkemede iddia makamını temsil eden görevli kimdir?",
+    "options": [
+      "Mahkeme kâtibi",
+      "Sulh ceza hâkimi",
+      "İcra müdürü",
+      "Cumhuriyet savcısı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Savcı kamu adına soruşturma yürütür ve iddiada bulunur."
+  },
+  {
+    "id": "general-h-007",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Romalı hukukçulardan kalan \"pacta sunt servanda\" ilkesi ne anlama gelir?",
+    "options": [
+      "Sözleşmeye bağlılık",
+      "Kimse kendi davasında hâkim olamaz",
+      "Şüpheden sanık yararlanır",
+      "Sonraki yasa öncekini kaldırır"
+    ],
+    "correctIndex": 0,
+    "explanation": "İlke uluslararası antlaşmalar hukukunun da temelidir."
+  },
+  {
+    "id": "general-m-020",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir seçeneği tercih ederken vazgeçilen en iyi alternatifin değerine ne denir?",
+    "options": [
+      "Fırsat maliyeti",
+      "Sabit maliyet",
+      "Batık maliyet",
+      "Marjinal fayda"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kavram kıt kaynaklar arasında seçim yapmayı açıklar."
+  },
+  {
+    "id": "general-e-016",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Malların para kullanılmadan doğrudan değiş tokuş edilmesine ne denir?",
+    "options": [
+      "Takas",
+      "Temettü",
+      "İpotek",
+      "Kredi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Takas para ekonomisinden önceki temel alışveriş biçimidir."
+  },
+  {
+    "id": "general-e-017",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Guacamole sosunun ana malzemesi nedir?",
+    "options": [
+      "Bezelye",
+      "Patlıcan",
+      "Avokado",
+      "Nohut"
+    ],
+    "correctIndex": 2,
+    "explanation": "Guacamole Meksika mutfağına aittir."
+  },
+  {
+    "id": "general-h-008",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Fiyatı arttıkça talebi de artabilen düşük kaliteli temel mal hangi adla anılır?",
+    "options": [
+      "Tamamlayıcı mal",
+      "İkame mal",
+      "Giffen malı",
+      "Veblen malı"
+    ],
+    "correctIndex": 2,
+    "explanation": "Giffen mallarında gelir etkisi ikame etkisinden güçlüdür."
+  },
+  {
+    "id": "general-m-021",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Arz sabitken talebin artması fiyatı genellikle nasıl etkiler?",
+    "options": [
+      "Sıfırlar",
+      "Yükseltir",
+      "Düşürür",
+      "Sabitler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Talep artışı denge fiyatını yukarı çeker."
+  },
+  {
+    "id": "general-h-009",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İngilizcede \"ombudsman\" olarak anılan kamu denetçiliği kurumu ilk olarak hangi ülkede doğmuştur?",
+    "options": [
+      "Danimarka",
+      "Norveç",
+      "Finlandiya",
+      "İsveç"
+    ],
+    "correctIndex": 3,
+    "explanation": "İsveç parlamento ombudsmanlığını 1809'da kurmuştur."
+  },
+  {
+    "id": "general-m-022",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Safran baharatı bitkinin hangi kısmından elde edilir?",
+    "options": [
+      "Tohum kabuğu",
+      "Çiçeğin tepeciği",
+      "Kök yumrusu",
+      "Gövde özü"
+    ],
+    "correctIndex": 1,
+    "explanation": "Elle toplandığı için safran çok pahalı bir baharattır."
   }
 ]

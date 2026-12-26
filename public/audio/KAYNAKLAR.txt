@@ -1,4 +1,4 @@
-Tumu CC0 (sayfalarinda belirtildigi gibi), opengameart.org, indirme: 2026-12-26
-music/fair-loop.ogg    https://opengameart.org/content/medieval-fair-loop
-music/kings-feast.mp3  https://opengameart.org/content/medieval-kings-feast
-sfx/*.wav              https://opengameart.org/content/rpg-sound-pack
+music/*.mp3   Bu oyun icin bestelenmis ozgun parcalar (scripts/music/songs.mjs).
+              Calgi sesleri: GeneralUser GS 2.0.3, S. Christian Collins (muzik uretiminde
+              ozel ve ticari kullanim serbest), https://github.com/mrbumpy409/GeneralUser-GS
+sfx/*.wav     CC0, https://opengameart.org/content/rpg-sound-pack, indirme: 2026-12-26

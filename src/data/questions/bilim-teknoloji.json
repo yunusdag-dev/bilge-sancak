@@ -1,47 +1,5 @@
 [
   {
-    "id": "science-e-001",
-    "category": "science",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "Dünya'nın doğal uydusu hangisidir?",
-    "options": [
-      "Mars",
-      "Ay",
-      "Venüs",
-      "Titan"
-    ],
-    "correctIndex": 1
-  },
-  {
-    "id": "science-e-002",
-    "category": "science",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "Güneş Sistemi'nin en büyük gezegeni hangisidir?",
-    "options": [
-      "Satürn",
-      "Neptün",
-      "Dünya",
-      "Jüpiter"
-    ],
-    "correctIndex": 3
-  },
-  {
-    "id": "science-e-003",
-    "category": "science",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "İnsan vücudunda kanı pompalayan organ hangisidir?",
-    "options": [
-      "Karaciğer",
-      "Akciğer",
-      "Kalp",
-      "Böbrek"
-    ],
-    "correctIndex": 2
-  },
-  {
     "id": "science-e-004",
     "category": "science",
     "difficulty": "easy",
@@ -56,34 +14,6 @@
     "correctIndex": 0
   },
   {
-    "id": "science-m-001",
-    "category": "science",
-    "difficulty": "medium",
-    "lang": "tr",
-    "question": "Elementlerin periyodik tablosunu hazırlayan bilim insanı kimdir?",
-    "options": [
-      "Pasteur",
-      "Newton",
-      "Mendeleyev",
-      "Darwin"
-    ],
-    "correctIndex": 2
-  },
-  {
-    "id": "science-m-002",
-    "category": "science",
-    "difficulty": "medium",
-    "lang": "tr",
-    "question": "Telefonun mucidi olarak bilinen kişi kimdir?",
-    "options": [
-      "Edison",
-      "Graham Bell",
-      "Tesla",
-      "Marconi"
-    ],
-    "correctIndex": 1
-  },
-  {
     "id": "science-m-003",
     "category": "science",
     "difficulty": "medium",
@@ -96,20 +26,6 @@
       "Alyuvarlar"
     ],
     "correctIndex": 3
-  },
-  {
-    "id": "science-m-004",
-    "category": "science",
-    "difficulty": "medium",
-    "lang": "tr",
-    "question": "Hangi gezegen “Kızıl Gezegen” olarak bilinir?",
-    "options": [
-      "Mars",
-      "Venüs",
-      "Merkür",
-      "Uranüs"
-    ],
-    "correctIndex": 0
   },
   {
     "id": "science-h-001",
@@ -138,5 +54,1010 @@
       "Uranyum"
     ],
     "correctIndex": 1
+  },
+  {
+    "id": "science-e-005",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Altın elementinin kimyasal sembolü nedir?",
+    "options": [
+      "At",
+      "Au",
+      "Al",
+      "Ag"
+    ],
+    "correctIndex": 1,
+    "explanation": "Au sembolü Latince \"aurum\" sözcüğünden gelir."
+  },
+  {
+    "id": "science-e-006",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Kızıl Gezegen\" olarak bilinen gök cismi hangisidir?",
+    "options": [
+      "Mars",
+      "Jüpiter",
+      "Venüs",
+      "Merkür"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mars yüzeyindeki demir oksit ona kızıl rengini verir."
+  },
+  {
+    "id": "science-m-004",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Elementleri periyodik tabloda düzenleyen ve henüz bulunmamış elementleri öngören kimyacı kimdir?",
+    "options": [
+      "Antoine Lavoisier",
+      "Robert Boyle",
+      "John Dalton",
+      "Dmitri Mendeleyev"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mendeleyev tablosunu 1869'da yayımlamıştır."
+  },
+  {
+    "id": "science-h-003",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bir elektronun antiparçacığı hangisidir?",
+    "options": [
+      "Pozitron",
+      "Nötrino",
+      "Foton",
+      "Müon"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pozitronun varlığı önce Dirac tarafından öngörülmüştür."
+  },
+  {
+    "id": "science-h-004",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dünya'nın çevresini gölge açılarını kullanarak hesaplayan antik bilgin kimdir?",
+    "options": [
+      "Eratosthenes",
+      "Hipparkos",
+      "Ptolemaios",
+      "Aristarkos"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eratosthenes İskenderiye ile Syene arasındaki açı farkından yararlanmıştır."
+  },
+  {
+    "id": "science-m-005",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kırmızı kan hücreleri yetişkinlerde esas olarak nerede üretilir?",
+    "options": [
+      "Timüs bezi",
+      "Kemik iliği",
+      "Lenf düğümü",
+      "Karaciğer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kırmızı kemik iliği kan hücrelerinin ana kaynağıdır."
+  },
+  {
+    "id": "science-m-006",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Güneş'in enerjisini üreten temel süreç hangisidir?",
+    "options": [
+      "Nükleer füzyon",
+      "Nükleer fisyon",
+      "Radyoaktif bozunma",
+      "Kimyasal yanma"
+    ],
+    "correctIndex": 0,
+    "explanation": "Güneş çekirdeğinde hidrojen helyuma dönüşür."
+  },
+  {
+    "id": "science-e-007",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Saf suyun deniz seviyesinde kaynama noktası kaç santigrat derecedir?",
+    "options": [
+      "120",
+      "110",
+      "90",
+      "100"
+    ],
+    "correctIndex": 3,
+    "explanation": "Basınç düştükçe suyun kaynama noktası da düşer."
+  },
+  {
+    "id": "science-m-007",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ses şiddeti düzeyi hangi birimle ifade edilir?",
+    "options": [
+      "Paskal",
+      "Hertz",
+      "Lümen",
+      "Desibel"
+    ],
+    "correctIndex": 3,
+    "explanation": "Desibel logaritmik bir ölçektir."
+  },
+  {
+    "id": "science-m-008",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "DNA'nın çift sarmal modelini 1953'te yayımlayan ikili kimdir?",
+    "options": [
+      "Hahn ve Strassmann",
+      "Banting ve Best",
+      "Michelson ve Morley",
+      "Watson ve Crick"
+    ],
+    "correctIndex": 3,
+    "explanation": "Modelde Rosalind Franklin'in X ışını verileri kritik rol oynamıştır."
+  },
+  {
+    "id": "science-h-005",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Cebir sözcüğüne kaynaklık eden eseri yazan 9. yüzyıl matematikçisi kimdir?",
+    "options": [
+      "Uluğ Bey",
+      "Ömer Hayyam",
+      "Harezmi",
+      "Biruni"
+    ],
+    "correctIndex": 2,
+    "explanation": "\"Algoritma\" sözcüğü de Harezmi'nin adından türemiştir."
+  },
+  {
+    "id": "science-e-008",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İnsan vücudunda kanı pompalayan organ hangisidir?",
+    "options": [
+      "Böbrek",
+      "Karaciğer",
+      "Akciğer",
+      "Kalp"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kalp dört odacıklı kaslı bir organdır."
+  },
+  {
+    "id": "science-e-009",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yetişkin bir insan vücudundaki en büyük organ hangisidir?",
+    "options": [
+      "Deri",
+      "Beyin",
+      "Akciğer",
+      "Karaciğer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deri vücudu dış etkenlerden koruyan geniş bir organdır."
+  },
+  {
+    "id": "science-e-010",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Ay'a ayak basan ilk insan kimdir?",
+    "options": [
+      "Yuri Gagarin",
+      "Michael Collins",
+      "Buzz Aldrin",
+      "Neil Armstrong"
+    ],
+    "correctIndex": 3,
+    "explanation": "Armstrong 1969'da Apollo 11 göreviyle Ay'a inmiştir."
+  },
+  {
+    "id": "science-m-009",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Çiçek aşısını geliştirerek aşılamanın öncüsü olan hekim kimdir?",
+    "options": [
+      "Jonas Salk",
+      "Paul Ehrlich",
+      "Edward Jenner",
+      "Joseph Lister"
+    ],
+    "correctIndex": 2,
+    "explanation": "Jenner 1796'da inek çiçeğinden yararlanmıştır."
+  },
+  {
+    "id": "science-e-011",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Belirgin halka sistemiyle tanınan gezegen hangisidir?",
+    "options": [
+      "Venüs",
+      "Mars",
+      "Satürn",
+      "Merkür"
+    ],
+    "correctIndex": 2,
+    "explanation": "Satürn'ün halkaları buz ve kaya parçalarından oluşur."
+  },
+  {
+    "id": "science-h-006",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "El-Kanun fi't-Tıb adlı ünlü tıp eserinin yazarı kimdir?",
+    "options": [
+      "Razi",
+      "Farabi",
+      "İbn Rüşd",
+      "İbn Sina"
+    ],
+    "correctIndex": 3,
+    "explanation": "Eser yüzyıllarca Avrupa tıp okullarında okutulmuştur."
+  },
+  {
+    "id": "science-e-012",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Işık yılı neyin ölçü birimidir?",
+    "options": [
+      "Parlaklık",
+      "Uzaklık",
+      "Hız",
+      "Zaman"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bir ışık yılı ışığın boşlukta bir yılda aldığı yoldur."
+  },
+  {
+    "id": "science-h-007",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Semerkant'taki rasathanesiyle tanınan Timurlu hükümdar-bilgin kimdir?",
+    "options": [
+      "Şahruh",
+      "Uluğ Bey",
+      "Hüseyin Baykara",
+      "Ali Kuşçu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Uluğ Bey'in yıldız kataloğu dönemin en önemli eserlerindendir."
+  },
+  {
+    "id": "science-m-010",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İnsan vücudunda dengenin sağlanmasında rol alan yapılar hangi organdadır?",
+    "options": [
+      "Burun boşluğu",
+      "Orta kulak zarı",
+      "Göz merceği",
+      "İç kulak"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yarım daire kanalları baş hareketlerini algılar."
+  },
+  {
+    "id": "science-m-011",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Doğal seçilim yoluyla evrim kuramını \"Türlerin Kökeni\"nde açıklayan bilim insanı kimdir?",
+    "options": [
+      "Charles Darwin",
+      "Gregor Mendel",
+      "Jean-Baptiste Lamarck",
+      "Carl Linnaeus"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kitap 1859'da yayımlanmıştır."
+  },
+  {
+    "id": "science-e-013",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bitkilerin güneş ışığıyla besin üretmesine ne ad verilir?",
+    "options": [
+      "Solunum",
+      "Fotosentez",
+      "Mayalanma",
+      "Terleme"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fotosentez sırasında karbondioksit alınır ve oksijen açığa çıkar."
+  },
+  {
+    "id": "science-m-012",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bilgisayarın temel mantığına ilişkin soyut \"evrensel makine\" modelini kim ortaya koymuştur?",
+    "options": [
+      "Blaise Pascal",
+      "Alan Turing",
+      "Claude Shannon",
+      "Charles Babbage"
+    ],
+    "correctIndex": 1,
+    "explanation": "Turing makinesi 1936'da tanımlanmıştır."
+  },
+  {
+    "id": "science-m-013",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Jüpiter'in dört büyük uydusunu 1610'da gözlemleyen kimdir?",
+    "options": [
+      "Tycho Brahe",
+      "Christiaan Huygens",
+      "Galileo Galilei",
+      "Nikolas Kopernik"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bu gözlem her gök cisminin Dünya çevresinde dönmediğini göstermiştir."
+  },
+  {
+    "id": "science-e-014",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Suyun kimyasal formülü nedir?",
+    "options": [
+      "CO2",
+      "H2O2",
+      "H2O",
+      "O3"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bir su molekülü iki hidrojen ve bir oksijen atomundan oluşur."
+  },
+  {
+    "id": "science-e-015",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Güneş Sistemi'nin en büyük gezegeni hangisidir?",
+    "options": [
+      "Satürn",
+      "Jüpiter",
+      "Neptün",
+      "Uranüs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Jüpiter'in kütlesi diğer tüm gezegenlerin toplamından fazladır."
+  },
+  {
+    "id": "science-m-014",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kan şekerini düşüren insülin hormonu hangi organda üretilir?",
+    "options": [
+      "Dalak",
+      "Pankreas",
+      "Böbrek üstü bezi",
+      "Karaciğer"
+    ],
+    "correctIndex": 1,
+    "explanation": "İnsülin pankreasın beta hücrelerinden salgılanır."
+  },
+  {
+    "id": "science-m-015",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Radyoaktivite çalışmalarıyla iki farklı bilim dalında Nobel alan bilim insanı kimdir?",
+    "options": [
+      "Rosalind Franklin",
+      "Dorothy Hodgkin",
+      "Lise Meitner",
+      "Marie Curie"
+    ],
+    "correctIndex": 3,
+    "explanation": "Curie 1903'te fizik, 1911'de kimya Nobel'i kazanmıştır."
+  },
+  {
+    "id": "science-m-016",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kuvvetin SI birimi hangisidir?",
+    "options": [
+      "Joule",
+      "Pascal",
+      "Newton",
+      "Tesla"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bir newton, 1 kg kütleye 1 m/s² ivme kazandıran kuvvettir."
+  },
+  {
+    "id": "science-e-016",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Telefonun patentini 1876'da alan mucit kimdir?",
+    "options": [
+      "Michael Faraday",
+      "Guglielmo Marconi",
+      "George Westinghouse",
+      "Alexander Graham Bell"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bell'in patenti telefonun yaygınlaşmasının yolunu açmıştır."
+  },
+  {
+    "id": "science-e-017",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Gözün renkli kısmına ne ad verilir?",
+    "options": [
+      "Retina",
+      "Kornea",
+      "Lens",
+      "İris"
+    ],
+    "correctIndex": 3,
+    "explanation": "İris, göz bebeğinin büyüklüğünü ayarlayarak içeri giren ışığı denetler."
+  },
+  {
+    "id": "science-h-008",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kuantum kuramında enerjinin paketler hâlinde yayıldığını ilk öne süren kimdir?",
+    "options": [
+      "Louis de Broglie",
+      "Erwin Schrödinger",
+      "Wolfgang Pauli",
+      "Max Planck"
+    ],
+    "correctIndex": 3,
+    "explanation": "Planck'ın 1900'deki varsayımı kuantum fiziğinin başlangıcı sayılır."
+  },
+  {
+    "id": "science-h-009",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Satürn'ün kalın atmosfere sahip en büyük uydusu hangisidir?",
+    "options": [
+      "Mimas",
+      "Titan",
+      "Rhea",
+      "Enceladus"
+    ],
+    "correctIndex": 1,
+    "explanation": "Titan yüzeyinde sıvı metan ve etan gölleri bulunur."
+  },
+  {
+    "id": "science-e-018",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Ampulün ticari olarak kullanışlı hâlini geliştirmesiyle tanınan mucit kimdir?",
+    "options": [
+      "Samuel Morse",
+      "Nikola Tesla",
+      "Thomas Edison",
+      "James Watt"
+    ],
+    "correctIndex": 2,
+    "explanation": "Edison 1879'da uzun ömürlü karbon filamanlı ampul geliştirmiştir."
+  },
+  {
+    "id": "science-e-019",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Güneş'e en yakın gezegen hangisidir?",
+    "options": [
+      "Mars",
+      "Merkür",
+      "Venüs",
+      "Dünya"
+    ],
+    "correctIndex": 1,
+    "explanation": "Merkür Güneş çevresindeki turunu yaklaşık 88 günde tamamlar."
+  },
+  {
+    "id": "science-m-017",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Gezegenlerin eliptik yörüngelerde döndüğünü ortaya koyan gök bilimci kimdir?",
+    "options": [
+      "Edmond Halley",
+      "Giovanni Cassini",
+      "Johannes Kepler",
+      "William Herschel"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kepler yasaları Tycho Brahe'nin gözlem verilerine dayanır."
+  },
+  {
+    "id": "science-m-018",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "pH değeri 7'den küçük olan çözeltiler nasıl adlandırılır?",
+    "options": [
+      "Asidik",
+      "Bazik",
+      "Tuzlu",
+      "Nötr"
+    ],
+    "correctIndex": 0,
+    "explanation": "25 derecede saf suyun pH değeri 7'dir."
+  },
+  {
+    "id": "science-h-010",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Elektronu 1897'de keşfeden fizikçi kimdir?",
+    "options": [
+      "James Chadwick",
+      "Ernest Lawrence",
+      "J. J. Thomson",
+      "Robert Millikan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Thomson katot ışınlarıyla yaptığı deneylerle elektronu tanımlamıştır."
+  },
+  {
+    "id": "science-e-020",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "World Wide Web'i icat eden bilim insanı kimdir?",
+    "options": [
+      "Bill Gates",
+      "Tim Berners-Lee",
+      "Steve Jobs",
+      "Alan Turing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Berners-Lee Web'i 1989'da CERN'de önermiştir."
+  },
+  {
+    "id": "science-e-021",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yer çekimi yasasını matematiksel olarak ortaya koyan bilim insanı kimdir?",
+    "options": [
+      "Albert Einstein",
+      "Galileo Galilei",
+      "Isaac Newton",
+      "Johannes Kepler"
+    ],
+    "correctIndex": 2,
+    "explanation": "Newton evrensel çekim yasasını 1687'de yayımlamıştır."
+  },
+  {
+    "id": "science-m-019",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir baytta kaç bit vardır?",
+    "options": [
+      "4",
+      "8",
+      "32",
+      "16"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bir bayt 256 farklı değeri temsil edebilir."
+  },
+  {
+    "id": "science-h-011",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Yıldız tayflarında galaksilerin uzaklaştığını gösteren etki hangisidir?",
+    "options": [
+      "Işık sapıncı",
+      "Kütle çekim merceği",
+      "Kırmızıya kayma",
+      "Maviye dönüş"
+    ],
+    "correctIndex": 2,
+    "explanation": "Uzak galaksilerin kırmızıya kayması evrenin genişlediğine işaret eder."
+  },
+  {
+    "id": "science-h-012",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İlk bilgisayar programcılarından sayılan ve Babbage'ın makinesi için notlar yazan kimdir?",
+    "options": [
+      "Grace Hopper",
+      "Mary Somerville",
+      "Ada Lovelace",
+      "Hedy Lamarr"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lovelace 1843'te Bernoulli sayıları için bir algoritma yayımlamıştır."
+  },
+  {
+    "id": "science-m-020",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sesin yayılamadığı ortam hangisidir?",
+    "options": [
+      "Hava",
+      "Su",
+      "Çelik",
+      "Boşluk"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ses mekanik bir dalga olduğu için maddesel ortama gerek duyar."
+  },
+  {
+    "id": "science-e-022",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Deprem dalgalarını kaydeden alet hangisidir?",
+    "options": [
+      "Sismograf",
+      "Barometre",
+      "Higrometre",
+      "Altimetre"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sismograf kayıtlarından depremin yeri ve büyüklüğü hesaplanır."
+  },
+  {
+    "id": "science-m-021",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mutlak sıfır yaklaşık kaç santigrat derecedir?",
+    "options": [
+      "−100",
+      "−273",
+      "−459",
+      "−373"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mutlak sıfır 0 Kelvin'e karşılık gelir."
+  },
+  {
+    "id": "science-m-022",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atom numarası 1 olan element hangisidir?",
+    "options": [
+      "Helyum",
+      "Hidrojen",
+      "Oksijen",
+      "Lityum"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hidrojen evrende en bol bulunan elementtir."
+  },
+  {
+    "id": "science-e-023",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Uzaya çıkan ilk insan kimdir?",
+    "options": [
+      "German Titov",
+      "John Glenn",
+      "Yuri Gagarin",
+      "Alan Shepard"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gagarin 12 Nisan 1961'de Dünya yörüngesinde tur atmıştır."
+  },
+  {
+    "id": "science-m-023",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bezelyelerle yaptığı deneylerle kalıtım yasalarını ortaya koyan kimdir?",
+    "options": [
+      "James Watson",
+      "Hugo de Vries",
+      "Thomas Morgan",
+      "Gregor Mendel"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mendel'in çalışmaları ölümünden sonra yeniden keşfedilmiştir."
+  },
+  {
+    "id": "science-e-024",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kanda oksijen taşıyan protein hangisidir?",
+    "options": [
+      "İnsülin",
+      "Kolajen",
+      "Keratin",
+      "Hemoglobin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hemoglobin demir içerir ve alyuvarlarda bulunur."
+  },
+  {
+    "id": "science-e-025",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Elektrik direncinin SI birimi nedir?",
+    "options": [
+      "Volt",
+      "Amper",
+      "Ohm",
+      "Watt"
+    ],
+    "correctIndex": 2,
+    "explanation": "Birim adını Alman fizikçi Georg Ohm'dan alır."
+  },
+  {
+    "id": "science-h-013",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Nötronu 1932'de keşfeden bilim insanı kimdir?",
+    "options": [
+      "Carl Anderson",
+      "Enrico Fermi",
+      "Paul Dirac",
+      "James Chadwick"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chadwick bu keşfiyle 1935 Nobel Fizik Ödülü'nü almıştır."
+  },
+  {
+    "id": "science-h-014",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Protein sentezinin gerçekleştiği yapı hangisidir?",
+    "options": [
+      "Peroksizom",
+      "Vakuol",
+      "Ribozom",
+      "Sentrozom"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ribozomlar mRNA'daki bilgiyi amino asit dizisine çevirir."
+  },
+  {
+    "id": "science-m-024",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir katının sıvı hâle geçmeden doğrudan gaza dönüşmesine ne denir?",
+    "options": [
+      "Süblimleşme",
+      "Kırağılaşma",
+      "Buharlaşma",
+      "Yoğuşma"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kuru buz süblimleşmenin tipik örneğidir."
+  },
+  {
+    "id": "science-e-026",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Arıların bal yapmak için çiçeklerden topladığı şekerli sıvıya ne denir?",
+    "options": [
+      "Reçine",
+      "Nektar",
+      "Propolis",
+      "Polen"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arılar nektarı enzimlerle dönüştürüp suyunu azaltarak bal yapar."
+  },
+  {
+    "id": "science-e-027",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Penisilini keşfeden bilim insanı kimdir?",
+    "options": [
+      "Robert Koch",
+      "Alexander Fleming",
+      "Edward Jenner",
+      "Louis Pasteur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fleming 1928'de bir küf mantarının bakteri üremesini engellediğini gözlemlemiştir."
+  },
+  {
+    "id": "science-m-025",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Periyodik tabloda \"Fe\" sembolüyle gösterilen element hangisidir?",
+    "options": [
+      "Flor",
+      "Fermiyum",
+      "Demir",
+      "Fosfor"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fe, Latince \"ferrum\" sözcüğünden gelir."
+  },
+  {
+    "id": "science-m-026",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Buhar makinesini büyük ölçüde verimli hâle getirerek Sanayi Devrimi'ni hızlandıran mühendis kimdir?",
+    "options": [
+      "Thomas Newcomen",
+      "James Watt",
+      "Richard Arkwright",
+      "George Stephenson"
+    ],
+    "correctIndex": 1,
+    "explanation": "Watt'ın ayrı yoğuşturucusu yakıt tüketimini belirgin biçimde azaltmıştır."
+  },
+  {
+    "id": "science-h-015",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İnsan vücudundaki en küçük kemiklerden üzengi kemiği nerede bulunur?",
+    "options": [
+      "Burun çatısı",
+      "Ayak parmağı",
+      "Orta kulak",
+      "El bileği"
+    ],
+    "correctIndex": 2,
+    "explanation": "Üzengi, ses titreşimlerini iç kulağa iletir."
+  },
+  {
+    "id": "science-m-027",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "X ışınlarını 1895'te keşfeden fizikçi kimdir?",
+    "options": [
+      "Henri Becquerel",
+      "Ernest Rutherford",
+      "Wilhelm Röntgen",
+      "Heinrich Hertz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Röntgen 1901'de ilk Nobel Fizik Ödülü'nü almıştır."
+  },
+  {
+    "id": "science-h-016",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Uzaya gönderilen ilk yapay uydu hangisidir?",
+    "options": [
+      "Luna 1",
+      "Vanguard 1",
+      "Explorer 1",
+      "Sputnik 1"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sovyetler Birliği Sputnik 1'i 4 Ekim 1957'de fırlatmıştır."
+  },
+  {
+    "id": "science-m-028",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hücrede enerji üretiminin ana merkezi olan organel hangisidir?",
+    "options": [
+      "Lizozom",
+      "Mitokondri",
+      "Golgi aygıtı",
+      "Ribozom"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mitokondride oksijenli solunumla ATP üretilir."
+  },
+  {
+    "id": "science-m-029",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uranüs'ü 1781'de keşfeden gök bilimci kimdir?",
+    "options": [
+      "Johann Galle",
+      "Clyde Tombaugh",
+      "Urbain Le Verrier",
+      "William Herschel"
+    ],
+    "correctIndex": 3,
+    "explanation": "Uranüs teleskopla keşfedilen ilk gezegendir."
+  },
+  {
+    "id": "science-e-028",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Elmas hangi elementin kristal hâlidir?",
+    "options": [
+      "Kükürt",
+      "Karbon",
+      "Kalsiyum",
+      "Silisyum"
+    ],
+    "correctIndex": 1,
+    "explanation": "Grafit de aynı elementin farklı dizilişli bir biçimidir."
+  },
+  {
+    "id": "science-e-029",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Havada en yüksek oranda bulunan gaz hangisidir?",
+    "options": [
+      "Azot",
+      "Argon",
+      "Oksijen",
+      "Karbondioksit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kuru havanın yaklaşık yüzde 78'i azottur."
+  },
+  {
+    "id": "science-e-030",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünya'nın doğal uydusu hangisidir?",
+    "options": [
+      "Phobos",
+      "Titan",
+      "Ay",
+      "Europa"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ay'ın Dünya'ya hep aynı yüzü dönüktür."
+  },
+  {
+    "id": "science-e-031",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Görelilik teorisini geliştiren fizikçi kimdir?",
+    "options": [
+      "Werner Heisenberg",
+      "Max Planck",
+      "Albert Einstein",
+      "Niels Bohr"
+    ],
+    "correctIndex": 2,
+    "explanation": "Einstein özel göreliliği 1905'te, genel göreliliği 1915'te ortaya koymuştur."
   }
 ]

@@ -1,34 +1,5 @@
 [
   {
-    "id": "history-e-001",
-    "category": "history",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "İstanbul'u 1453'te fetheden Osmanlı padişahı kimdir?",
-    "options": [
-      "Yavuz Sultan Selim",
-      "Fatih Sultan Mehmet",
-      "Kanuni Sultan Süleyman",
-      "Osman Gazi"
-    ],
-    "correctIndex": 1,
-    "explanation": "Fatih Sultan Mehmet 29 Mayıs 1453'te İstanbul'u fethetti."
-  },
-  {
-    "id": "history-e-002",
-    "category": "history",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "Osmanlı Devleti'nin kurucusu kimdir?",
-    "options": [
-      "Orhan Gazi",
-      "Osman Gazi",
-      "I. Murad",
-      "Yıldırım Bayezid"
-    ],
-    "correctIndex": 1
-  },
-  {
     "id": "history-e-003",
     "category": "history",
     "difficulty": "easy",
@@ -42,20 +13,6 @@
     ],
     "correctIndex": 0,
     "explanation": "Alparslan 1071'de Bizans ordusunu yendi; Anadolu'nun kapıları Türklere açıldı."
-  },
-  {
-    "id": "history-e-004",
-    "category": "history",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "Türkiye Cumhuriyeti hangi yılda ilan edilmiştir?",
-    "options": [
-      "1919",
-      "1920",
-      "1938",
-      "1923"
-    ],
-    "correctIndex": 3
   },
   {
     "id": "history-m-001",
@@ -84,20 +41,6 @@
       "1415"
     ],
     "correctIndex": 1
-  },
-  {
-    "id": "history-m-003",
-    "category": "history",
-    "difficulty": "medium",
-    "lang": "tr",
-    "question": "Yüzyıl Savaşları hangi iki krallık arasında yapılmıştır?",
-    "options": [
-      "İngiltere ve Fransa",
-      "İspanya ve Portekiz",
-      "Almanya ve Polonya",
-      "Bizans ve Venedik"
-    ],
-    "correctIndex": 0
   },
   {
     "id": "history-m-004",
@@ -140,5 +83,1010 @@
       "1713"
     ],
     "correctIndex": 2
+  },
+  {
+    "id": "history-m-005",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Rusya'yı Batı tarzında modernleştirme reformlarıyla tanınan ve St. Petersburg'u kuran çar kimdir?",
+    "options": [
+      "I. Nikolay",
+      "IV. İvan",
+      "I. Petro",
+      "II. Aleksandr"
+    ],
+    "correctIndex": 2,
+    "explanation": "Petro 1703'te St. Petersburg'u kurmuştur."
+  },
+  {
+    "id": "history-h-003",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Fatih Sultan Mehmed'in Akkoyunlu hükümdarı Uzun Hasan'ı yendiği savaş hangisidir?",
+    "options": [
+      "Ridaniye",
+      "Palekanon",
+      "Otlukbeli",
+      "Koyunhisar"
+    ],
+    "correctIndex": 2,
+    "explanation": "1473 Otlukbeli Zaferi Doğu Anadolu'daki Akkoyunlu tehdidini kırmıştır."
+  },
+  {
+    "id": "history-e-004",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Malazgirt Meydan Muharebesi'nde Selçuklu ordusuna hangi hükümdar komuta etmiştir?",
+    "options": [
+      "Tuğrul Bey",
+      "Alp Arslan",
+      "Sultan Sencer",
+      "Melikşah"
+    ],
+    "correctIndex": 1,
+    "explanation": "Alp Arslan 1071'de Bizans ordusunu yenerek Anadolu'nun kapılarını Türklere açmıştır."
+  },
+  {
+    "id": "history-e-005",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Fransız İhtilali hangi yıl başlamıştır?",
+    "options": [
+      "1776",
+      "1815",
+      "1789",
+      "1804"
+    ],
+    "correctIndex": 2,
+    "explanation": "1789'da Bastille'in basılması ihtilalin simgesi olmuştur."
+  },
+  {
+    "id": "history-h-004",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1815 sonrasında Avrupa düzenini belirleyen kongre hangi şehirde toplanmıştır?",
+    "options": [
+      "Paris",
+      "Viyana",
+      "Londra",
+      "Berlin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Viyana Kongresi 1814-1815'te güç dengesi sistemini kurmuştur."
+  },
+  {
+    "id": "history-e-006",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye Büyük Millet Meclisi hangi şehirde açılmıştır?",
+    "options": [
+      "Erzurum",
+      "Sivas",
+      "İstanbul",
+      "Ankara"
+    ],
+    "correctIndex": 3,
+    "explanation": "Meclis 23 Nisan 1920'de Ankara'da açılmıştır."
+  },
+  {
+    "id": "history-e-007",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yazıyı icat eden uygarlık olarak genellikle hangisi kabul edilir?",
+    "options": [
+      "Hititler",
+      "Fenikeliler",
+      "Urartular",
+      "Sümerler"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sümerler MÖ 4. binyılın sonlarında çivi yazısını geliştirmiştir."
+  },
+  {
+    "id": "history-m-006",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yavuz Sultan Selim'in Safevi hükümdarı Şah İsmail'i yendiği savaş hangisidir?",
+    "options": [
+      "Çaldıran",
+      "Otlukbeli",
+      "Mercidabık",
+      "Turnadağ"
+    ],
+    "correctIndex": 0,
+    "explanation": "1514 Çaldıran Zaferi Doğu Anadolu'da Osmanlı üstünlüğünü sağlamıştır."
+  },
+  {
+    "id": "history-m-007",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mustafa Kemal'in \"Ordular! İlk hedefiniz Akdeniz'dir\" emri hangi harekât sırasında verilmiştir?",
+    "options": [
+      "Kütahya-Eskişehir",
+      "Sakarya Muharebesi",
+      "Büyük Taarruz",
+      "I. İnönü Muharebesi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Emir 1 Eylül 1922'de Büyük Taarruz'un ardından gelen takip sırasında verilmiştir."
+  },
+  {
+    "id": "history-m-008",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Japonya'da 1868'de başlayan modernleşme dönemi hangi adla anılır?",
+    "options": [
+      "Taişo Demokrasisi",
+      "Meiji Restorasyonu",
+      "Edo Dönemi",
+      "Heian Dönemi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Meiji döneminde Japonya hızla sanayileşmiştir."
+  },
+  {
+    "id": "history-e-008",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Anadolu'da parayı ilk bastığı kabul edilen uygarlık hangisidir?",
+    "options": [
+      "İyonlar",
+      "Urartular",
+      "Frigler",
+      "Lidyalılar"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lidyalılar MÖ 7. yüzyılda elektrumdan sikke basmıştır."
+  },
+  {
+    "id": "history-e-009",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Birinci Dünya Savaşı hangi yıl başlamıştır?",
+    "options": [
+      "1914",
+      "1916",
+      "1918",
+      "1912"
+    ],
+    "correctIndex": 0,
+    "explanation": "Savaş 1914'te Avusturya-Macaristan'ın Sırbistan'a savaş ilanıyla başlamıştır."
+  },
+  {
+    "id": "history-h-005",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Memlük Devleti'nin Moğolları 1260'ta durdurduğu savaş hangisidir?",
+    "options": [
+      "Mansure",
+      "Hıttin",
+      "Mercidabık",
+      "Ayn Calut"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ayn Calut zaferi Moğolların Mısır yönünde ilerlemesini engellemiştir."
+  },
+  {
+    "id": "history-m-009",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1453'te sona eren Yüz Yıl Savaşları hangi iki krallık arasında yapılmıştır?",
+    "options": [
+      "İspanya ve Portekiz",
+      "İngiltere ve İskoçya",
+      "Fransa ve İspanya",
+      "İngiltere ve Fransa"
+    ],
+    "correctIndex": 3,
+    "explanation": "Savaş 1337'de taht ve toprak anlaşmazlığıyla başlamıştır."
+  },
+  {
+    "id": "history-e-010",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı tarihinde en uzun süre tahtta kalan padişah kimdir?",
+    "options": [
+      "Yavuz Sultan Selim",
+      "Fatih Sultan Mehmed",
+      "Kanuni Sultan Süleyman",
+      "Sultan IV. Murad"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kanuni 1520'den 1566'ya kadar yaklaşık 46 yıl hüküm sürmüştür."
+  },
+  {
+    "id": "history-m-010",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İngiltere'de 1688'de gerçekleşen ve meclisin üstünlüğünü güçlendiren olay nasıl adlandırılır?",
+    "options": [
+      "Şanlı Devrim",
+      "Çartist Hareket",
+      "Güller Savaşı",
+      "Restorasyon"
+    ],
+    "correctIndex": 0,
+    "explanation": "Şanlı Devrim ile II. James tahtını kaybetmiştir."
+  },
+  {
+    "id": "history-m-011",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Amerikan Bağımsızlık Bildirisi'nin başlıca yazarı kimdir?",
+    "options": [
+      "Alexander Hamilton",
+      "Benjamin Franklin",
+      "George Washington",
+      "Thomas Jefferson"
+    ],
+    "correctIndex": 3,
+    "explanation": "Jefferson'ın kaleme aldığı metin 4 Temmuz 1776'da kabul edilmiştir."
+  },
+  {
+    "id": "history-h-006",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "751'de Abbasi ordusunun Çinlilerle karşılaştığı savaş hangisidir?",
+    "options": [
+      "Talas",
+      "Katvan",
+      "Nihavend",
+      "Kadisiye"
+    ],
+    "correctIndex": 0,
+    "explanation": "Karlukların Abbasileri desteklediği Talas Savaşı Türk-İslam ilişkilerinde dönüm noktasıdır."
+  },
+  {
+    "id": "history-e-011",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İkinci Dünya Savaşı'nda atom bombası atılan ilk şehir hangisidir?",
+    "options": [
+      "Nagazaki",
+      "Hiroşima",
+      "Tokyo",
+      "Kyoto"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bomba 6 Ağustos 1945'te Hiroşima'ya atılmıştır."
+  },
+  {
+    "id": "history-m-012",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osmanlı'da Tanzimat Fermanı'nı okuyan devlet adamı kimdir?",
+    "options": [
+      "Mustafa Reşid Paşa",
+      "Keçecizade Fuad Paşa",
+      "Ahmed Midhat Paşa",
+      "Mehmed Emin Âli Paşa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ferman 1839'da Gülhane Parkı'nda okunmuştur."
+  },
+  {
+    "id": "history-m-013",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1402 Ankara Savaşı'nda Yıldırım Bayezid'i yenen hükümdar kimdir?",
+    "options": [
+      "Karakoyunlu Yusuf",
+      "Uzun Hasan",
+      "Toktamış Han",
+      "Timur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bu yenilgi Osmanlı'da yaklaşık 11 yıl süren Fetret Devri'ni başlatmıştır."
+  },
+  {
+    "id": "history-e-012",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Gize'deki büyük piramitler hangi uygarlığa aittir?",
+    "options": [
+      "Mısır uygarlığı",
+      "Sümer uygarlığı",
+      "Babil uygarlığı",
+      "Asur uygarlığı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gize piramitleri Eski Krallık döneminde firavunlar için yapılmıştır."
+  },
+  {
+    "id": "history-m-014",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1648'de Otuz Yıl Savaşları'nı sona erdiren barış hangi adla anılır?",
+    "options": [
+      "Utrecht",
+      "Vestfalya",
+      "Versay",
+      "Augsburg"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vestfalya Barışı modern devletler sisteminin temeli sayılır."
+  },
+  {
+    "id": "history-e-013",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Magna Carta hangi ülkede kabul edilmiştir?",
+    "options": [
+      "İngiltere",
+      "Fransa",
+      "İspanya",
+      "Almanya"
+    ],
+    "correctIndex": 0,
+    "explanation": "1215 tarihli Magna Carta kralın yetkilerine sınır getirmiştir."
+  },
+  {
+    "id": "history-h-007",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Hitit İmparatorluğu'nun başkenti hangisidir?",
+    "options": [
+      "Tuşpa",
+      "Gordion",
+      "Sardes",
+      "Hattuşa"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hattuşa, Çorum'un Boğazkale ilçesindedir ve UNESCO Dünya Mirası Listesi'ndedir."
+  },
+  {
+    "id": "history-h-008",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bizans İmparatorluğu'nda Ayasofya'nın bugünkü yapısını yaptıran imparator döneminde patlak veren ayaklanma hangisidir?",
+    "options": [
+      "Spartaküs İsyanı",
+      "Zelot Ayaklanması",
+      "Celali İsyanı",
+      "Nika Ayaklanması"
+    ],
+    "correctIndex": 3,
+    "explanation": "532 Nika Ayaklanması'nda yanan kilisenin yerine Iustinianus yeni yapıyı inşa ettirmiştir."
+  },
+  {
+    "id": "history-e-014",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İstanbul hangi Osmanlı padişahı döneminde fethedilmiştir?",
+    "options": [
+      "II. Murad",
+      "II. Mehmed",
+      "I. Selim",
+      "I. Bayezid"
+    ],
+    "correctIndex": 1,
+    "explanation": "II. Mehmed 1453'te İstanbul'u alarak Fatih unvanını kazanmıştır."
+  },
+  {
+    "id": "history-m-015",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "ABD İç Savaşı sırasında Özgürlük Bildirgesi'ni yayımlayan başkan kimdir?",
+    "options": [
+      "Abraham Lincoln",
+      "Ulysses Grant",
+      "Andrew Johnson",
+      "James Buchanan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lincoln bildirgeyi 1863'te yürürlüğe koymuştur."
+  },
+  {
+    "id": "history-e-015",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "MÖ 44 yılında suikast sonucu öldürülen ünlü Romalı devlet adamı kimdir?",
+    "options": [
+      "Marcus Crassus",
+      "Marcus Antonius",
+      "Pompeius Magnus",
+      "Julius Caesar"
+    ],
+    "correctIndex": 3,
+    "explanation": "Caesar MÖ 44 yılında senatörlerin düzenlediği suikastta öldürülmüştür."
+  },
+  {
+    "id": "history-m-016",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türk adının anlamlı ve uzun metinlerle geçtiği Orhun Yazıtları hangi devletten kalmadır?",
+    "options": [
+      "Uygur Kağanlığı",
+      "Kırgız Kağanlığı",
+      "II. Göktürk Devleti",
+      "Avrupa Hun Devleti"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yazıtlar 8. yüzyılda Bilge Kağan döneminin mirasıdır."
+  },
+  {
+    "id": "history-m-017",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1071 öncesinde Selçukluların Bizans ile yaptığı ilk büyük savaş hangisidir?",
+    "options": [
+      "Pasinler",
+      "Sırpsındığı",
+      "Varna",
+      "Niğbolu"
+    ],
+    "correctIndex": 0,
+    "explanation": "1048 Pasinler Savaşı Selçuklu zaferiyle sonuçlanmıştır."
+  },
+  {
+    "id": "history-h-009",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Delhi Sultanlığı'na son veren 1526 tarihli Panipat Savaşı'nı kim kazanmıştır?",
+    "options": [
+      "Ekber Şah",
+      "Babür Şah",
+      "Şir Şah Suri",
+      "Nadir Şah"
+    ],
+    "correctIndex": 1,
+    "explanation": "Babür bu zaferle Hindistan'da Babür İmparatorluğu'nu kurmuştur."
+  },
+  {
+    "id": "history-e-016",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye Cumhuriyeti hangi yıl ilan edilmiştir?",
+    "options": [
+      "1920",
+      "1923",
+      "1924",
+      "1922"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cumhuriyet 29 Ekim 1923'te ilan edilmiştir."
+  },
+  {
+    "id": "history-e-017",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tarihte bilinen ilk yazılı barış antlaşmalarından olan Kadeş, Mısır ile hangi devlet arasında yapılmıştır?",
+    "options": [
+      "Hititler",
+      "Sümerler",
+      "Fenikeliler",
+      "Persler"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kadeş Antlaşması II. Ramses ile Hitit kralı III. Hattuşili arasında imzalanmıştır."
+  },
+  {
+    "id": "history-m-018",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osmanlı donanmasının 1538'de Haçlı donanmasını yendiği deniz savaşı hangisidir?",
+    "options": [
+      "Cerbe",
+      "Navarin",
+      "İnebahtı",
+      "Preveze"
+    ],
+    "correctIndex": 3,
+    "explanation": "Barbaros Hayreddin Paşa komutasındaki bu zafer Akdeniz'de üstünlük sağlamıştır."
+  },
+  {
+    "id": "history-e-018",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Roma İmparatorluğu 395'te ikiye ayrıldıktan sonra Doğu Roma hangi adla da anılmıştır?",
+    "options": [
+      "Bizans İmparatorluğu",
+      "Latin İmparatorluğu",
+      "Frank İmparatorluğu",
+      "Sasani İmparatorluğu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Doğu Roma, başkenti Konstantinopolis olarak 1453'e kadar varlığını sürdürmüştür."
+  },
+  {
+    "id": "history-m-019",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Anadolu Selçuklu Devleti'nin Moğollara yenildiği 1243 tarihli savaş hangisidir?",
+    "options": [
+      "Miryokefalon",
+      "Dandanakan",
+      "Kösedağ",
+      "Yassıçemen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kösedağ yenilgisi Anadolu'da Moğol hâkimiyetinin yolunu açmıştır."
+  },
+  {
+    "id": "history-e-019",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Berlin Duvarı hangi yıl yıkılmaya başlamıştır?",
+    "options": [
+      "1993",
+      "1991",
+      "1985",
+      "1989"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kasım 1989'da sınır kapılarının açılmasıyla duvar yıkılmaya başlamıştır."
+  },
+  {
+    "id": "history-m-020",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osmanlı'da Türkçe kitap basan ilk matbaayı kuran kişi kimdir?",
+    "options": [
+      "Yirmisekiz Mehmed Çelebi",
+      "Ebüzziya Tevfik",
+      "Ahmed Cevdet Paşa",
+      "İbrahim Müteferrika"
+    ],
+    "correctIndex": 3,
+    "explanation": "Müteferrika matbaasının ilk kitabı 1729'da basılan Vankulu Lügati'dir."
+  },
+  {
+    "id": "history-m-021",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osmanlı'nın Rumeli'de ilk toprağı olan kale hangisidir?",
+    "options": [
+      "Gelibolu Kalesi",
+      "Edirne Kalesi",
+      "Dimetoka Kalesi",
+      "Çimpe Kalesi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Çimpe, Orhan Bey döneminde Bizans'a yapılan yardım karşılığında alınmıştır."
+  },
+  {
+    "id": "history-h-010",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Urartu Devleti'nin başkenti Tuşpa bugün hangi ilimizdedir?",
+    "options": [
+      "Van",
+      "Muş",
+      "Erzurum",
+      "Kars"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tuşpa, Van Kalesi ve çevresinde kurulmuştur."
+  },
+  {
+    "id": "history-e-020",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Adında \"Türk\" sözcüğünü resmî devlet adı olarak kullanan ilk Türk devleti hangisidir?",
+    "options": [
+      "Uygurlar",
+      "Hazarlar",
+      "Göktürkler",
+      "Karahanlılar"
+    ],
+    "correctIndex": 2,
+    "explanation": "Göktürk Kağanlığı 552 yılında Bumin Kağan tarafından kurulmuştur."
+  },
+  {
+    "id": "history-e-021",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çanakkale Cephesi'nde Anafartalar Grubu komutanlığını kim yapmıştır?",
+    "options": [
+      "Mustafa Kemal",
+      "Fevzi Çakmak",
+      "Kazım Karabekir",
+      "İsmet İnönü"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mustafa Kemal Anafartalar'daki başarısıyla geniş çapta tanınmıştır."
+  },
+  {
+    "id": "history-m-022",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kudüs'ü 1187'de Haçlılardan geri alan hükümdar kimdir?",
+    "options": [
+      "Selahaddin Eyyubi",
+      "İmadeddin Zengi",
+      "Nureddin Zengi",
+      "Sultan Baybars"
+    ],
+    "correctIndex": 0,
+    "explanation": "Selahaddin, Hıttin zaferinin ardından Kudüs'ü almıştır."
+  },
+  {
+    "id": "history-h-011",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Asur kralı Asurbanipal'in ünlü kütüphanesi hangi antik kentte bulunmuştur?",
+    "options": [
+      "Nippur",
+      "Ninova",
+      "Babil",
+      "Uruk"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ninova kazılarında on binlerce tablet ve tablet parçası ortaya çıkarılmıştır."
+  },
+  {
+    "id": "history-e-022",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Antik Olimpiyat Oyunları hangi uygarlıkta düzenlenmiştir?",
+    "options": [
+      "Antik Roma",
+      "Antik Mısır",
+      "Antik Pers",
+      "Antik Yunan"
+    ],
+    "correctIndex": 3,
+    "explanation": "Oyunlar Olympia'da Zeus onuruna düzenlenirdi."
+  },
+  {
+    "id": "history-e-023",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kurtuluş Savaşı'nı sona erdiren ve Türkiye'nin bağımsızlığını tanıyan antlaşma hangisidir?",
+    "options": [
+      "Ankara Antlaşması",
+      "Lozan Antlaşması",
+      "Sevr Antlaşması",
+      "Moskova Antlaşması"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lozan 24 Temmuz 1923'te imzalanmıştır."
+  },
+  {
+    "id": "history-m-023",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Roma İmparatorluğu'nda Hristiyanlığa serbestlik tanıyan Milano Fermanı'nı hangi imparator desteklemiştir?",
+    "options": [
+      "Iustinianus",
+      "Diocletianus",
+      "Constantinus",
+      "Theodosius"
+    ],
+    "correctIndex": 2,
+    "explanation": "313 tarihli ferman Constantinus ile Licinius'un uzlaşısının ürünüdür."
+  },
+  {
+    "id": "history-h-012",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Osmanlı ile Safeviler arasında 1639'da imzalanan antlaşma hangisidir?",
+    "options": [
+      "Ferhat Paşa",
+      "Kasr-ı Şirin",
+      "Amasya",
+      "Nasuh Paşa"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kasr-ı Şirin ile çizilen sınır bugünkü Türkiye-İran sınırının temelini oluşturur."
+  },
+  {
+    "id": "history-m-024",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osmanlı Devleti'nin ilk kez büyük çaplı toprak kaybettiği antlaşma hangisidir?",
+    "options": [
+      "Zitvatorok",
+      "Karlofça",
+      "Pasarofça",
+      "Belgrad"
+    ],
+    "correctIndex": 1,
+    "explanation": "1699 Karlofça Antlaşması ile Macaristan'ın büyük bölümü elden çıkmıştır."
+  },
+  {
+    "id": "history-e-024",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Büyük İskender hangi krallığın hükümdarı olarak seferlerine başlamıştır?",
+    "options": [
+      "Trakya",
+      "Epir",
+      "Makedonya",
+      "Sparta"
+    ],
+    "correctIndex": 2,
+    "explanation": "İskender MÖ 336'da Makedonya tahtına çıkmıştır."
+  },
+  {
+    "id": "history-m-025",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Aztek İmparatorluğu'nu yıkan İspanyol fatih kimdir?",
+    "options": [
+      "Vasco de Balboa",
+      "Hernando de Soto",
+      "Francisco Pizarro",
+      "Hernán Cortés"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cortés 1521'de başkent Tenochtitlan'ı ele geçirmiştir."
+  },
+  {
+    "id": "history-m-026",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Büyük Selçuklu Devleti'nin kuruluşunu kesinleştiren 1040 tarihli savaş hangisidir?",
+    "options": [
+      "Katvan",
+      "Talas",
+      "Pasinler",
+      "Dandanakan"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dandanakan'da Gazneliler yenilgiye uğratılmıştır."
+  },
+  {
+    "id": "history-m-027",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1919'da toplanan hangi kongrede manda ve himaye fikri kesin olarak reddedilmiştir?",
+    "options": [
+      "Alaşehir Kongresi",
+      "Balıkesir Kongresi",
+      "Sivas Kongresi",
+      "Nazilli Kongresi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sivas Kongresi ulusal cemiyetleri tek çatı altında birleştirmiştir."
+  },
+  {
+    "id": "history-e-025",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tarihte \"Kavimler Göçü\"nü başlatan topluluk hangisidir?",
+    "options": [
+      "Franklar",
+      "Vandallar",
+      "Gotlar",
+      "Hunlar"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hunların 375 dolaylarında batıya ilerlemesi büyük göç dalgasını tetiklemiştir."
+  },
+  {
+    "id": "history-m-028",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İnka İmparatorluğu'nun merkezi olan başkent hangisidir?",
+    "options": [
+      "Cuzco",
+      "La Paz",
+      "Lima",
+      "Quito"
+    ],
+    "correctIndex": 0,
+    "explanation": "And Dağları'ndaki Cuzco, İnka yönetiminin kalbiydi."
+  },
+  {
+    "id": "history-h-013",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Osmanlı'nın 1571'de İnebahtı'da yitirdiği donanmayı yeniden kurduran sadrazam kimdir?",
+    "options": [
+      "Sokollu Mehmed Paşa",
+      "Semiz Ali Paşa",
+      "Lütfi Paşa",
+      "Pargalı İbrahim Paşa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sokollu'nun yönetiminde donanma yaklaşık bir kış içinde yeniden inşa edilmiştir."
+  },
+  {
+    "id": "history-h-014",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Tarihte ilk Müslüman Türk devletlerinden Karahanlılarda İslamiyet'i kabul eden hükümdar kimdir?",
+    "options": [
+      "Tamgaç Buğra Han",
+      "Satuk Buğra Han",
+      "Yusuf Kadir Han",
+      "Bilge Kül Kadir Han"
+    ],
+    "correctIndex": 1,
+    "explanation": "Satuk Buğra Han İslam'ı kabul ederek Abdülkerim adını almıştır."
+  },
+  {
+    "id": "history-e-026",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı'da ilk anayasa olan Kanun-i Esasi hangi padişah döneminde ilan edilmiştir?",
+    "options": [
+      "II. Abdülhamid",
+      "Sultan Abdülmecid",
+      "Sultan Abdülaziz",
+      "V. Mehmed Reşad"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kanun-i Esasi 1876'da ilan edilmiş ve Birinci Meşrutiyet başlamıştır."
+  },
+  {
+    "id": "history-e-027",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "1492'de Atlantik'i aşarak Amerika kıtalarına ulaşan seferin komutanı kimdir?",
+    "options": [
+      "Kristof Kolomb",
+      "Ferdinand Macellan",
+      "Vasco da Gama",
+      "Amerigo Vespucci"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kolomb, İspanya tacı adına çıktığı seferde Karayipler'e ulaşmıştır."
+  },
+  {
+    "id": "history-m-029",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yeniçeri Ocağı'nı kaldıran Osmanlı padişahı kimdir?",
+    "options": [
+      "II. Mahmud",
+      "IV. Mustafa",
+      "III. Selim",
+      "I. Abdülhamid"
+    ],
+    "correctIndex": 0,
+    "explanation": "1826'daki bu olay tarihe Vaka-i Hayriye olarak geçmiştir."
+  },
+  {
+    "id": "history-m-030",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Güney Afrika'da ırk ayrımcılığına dayanan rejim hangi adla bilinir?",
+    "options": [
+      "Pogrom",
+      "Kast düzeni",
+      "Apartheid",
+      "Segregasyon"
+    ],
+    "correctIndex": 2,
+    "explanation": "Apartheid rejimi 1990'ların başında sona erdirilmiştir."
+  },
+  {
+    "id": "history-e-028",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Fransa'da kendini imparator ilan eden Korsika doğumlu komutan kimdir?",
+    "options": [
+      "Napolyon Bonapart",
+      "Marquis de Lafayette",
+      "XIV. Louis",
+      "Maximilien Robespierre"
+    ],
+    "correctIndex": 0,
+    "explanation": "Napolyon 1804'te Fransızların imparatoru olmuştur."
+  },
+  {
+    "id": "history-m-031",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Roma ile Kartaca arasında yapılan savaşlar hangi adla bilinir?",
+    "options": [
+      "Pön Savaşları",
+      "Truva Savaşları",
+      "Pers Savaşları",
+      "Galya Savaşları"
+    ],
+    "correctIndex": 0,
+    "explanation": "Üç Pön Savaşı sonunda Kartaca MÖ 146'da yıkılmıştır."
+  },
+  {
+    "id": "history-h-015",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Portekizli denizci Vasco da Gama 1498'de deniz yoluyla Hindistan'ın hangi limanına ulaşmıştır?",
+    "options": [
+      "Goa",
+      "Kalikut",
+      "Bombay",
+      "Madras"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kalikut'a varış Avrupa ile Asya arasında doğrudan deniz yolunu açmıştır."
+  },
+  {
+    "id": "history-e-029",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Moğol İmparatorluğu'nun kurucusu kimdir?",
+    "options": [
+      "Ögeday Han",
+      "Cengiz Han",
+      "Batu Han",
+      "Kubilay Han"
+    ],
+    "correctIndex": 1,
+    "explanation": "Temuçin 1206'da Cengiz Han unvanını alarak imparatorluğu kurmuştur."
+  },
+  {
+    "id": "history-e-030",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı Devleti'nin kurucusu kabul edilen kişi kimdir?",
+    "options": [
+      "Ertuğrul Gazi",
+      "Orhan Bey",
+      "Osman Bey",
+      "Savcı Bey"
+    ],
+    "correctIndex": 2,
+    "explanation": "Devlet adını kurucusu Osman Bey'den almıştır."
   }
 ]

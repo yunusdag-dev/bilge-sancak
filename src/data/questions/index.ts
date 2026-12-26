@@ -7,12 +7,9 @@ import sports from './futbol-spor.json';
 import art from './kultur-sanat.json';
 
 /**
- * 300 soruluk paket mimarisi:
- * Her kategori dosyası (tarih.json, ...) aynı şemada bir dizidir. Tam paketi yüklemek için
- * ilgili JSON dosyasının içeriğini 50 soruya tamamlamanız yeterlidir (20 easy / 20 medium / 10 hard).
- * Yeni bir kategori dosyası eklemek için yukarıya import edip SOURCES listesine koyun.
+ * Her kategori dosyası aynı şemada bir dizidir. Yeni soru eklemek için:
+ * node scripts/import-questions.mjs sorular.json --yaz
  */
-export const QUOTA: Record<Difficulty, number> = { easy: 20, medium: 20, hard: 10 };
 export const CATEGORIES: Category[] = ['history', 'geography', 'general', 'science', 'sports', 'art'];
 
 const SOURCES = [history, geography, general, science, sports, art] as unknown as Question[][];

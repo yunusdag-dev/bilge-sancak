@@ -91,12 +91,12 @@ export function AudioSettingsButton() {
                 {/* Melodi seçimi */}
                 <div className="pt-1">
                   <div className="mb-1 text-[11px] font-bold uppercase opacity-70">{t(lang, 'trackLabel')}</div>
-                  <div className="flex gap-1.5">
+                  <div className="grid grid-cols-2 gap-1.5">
                     {TRACKS.map((tr) => (
                       <button
                         key={tr.id}
                         onClick={() => { sfx.click(); setMusicTrack(tr.id); }}
-                        className={`flex-1 rounded-lg px-2 py-1.5 text-xs font-bold transition active:scale-95 ${musicTrack === tr.id ? 'bg-amber-900 text-amber-50 shadow' : 'bg-amber-900/15'}`}
+                        className={`rounded-lg px-2 py-2 text-xs font-bold transition active:scale-95 ${musicTrack === tr.id ? 'bg-amber-900 text-amber-50 shadow' : 'bg-amber-900/15'}`}
                       >
                         {tr.name[lang]}
                       </button>

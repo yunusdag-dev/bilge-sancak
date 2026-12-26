@@ -1,13 +1,16 @@
 /**
- * Arka plan müziği: kayıtlı parçalar (public/audio/music), Howler ile.
+ * Arka plan müziği: oyuna özgü parçalar (public/audio/music, notaları scripts/music), Howler ile.
  * Ses seviyesi, sessize alma ve düello sırasındaki kısma sound.ts'ten gelir.
  */
 import { Howl } from 'howler';
 import { getMusicLevel, onMusicLevel } from './sound';
 
 export const TRACKS = [
-  { id: 0, name: { tr: 'Panayır Yeri', en: 'Village Fair' }, file: 'fair-loop.ogg', gain: 1 },
-  { id: 1, name: { tr: 'Kral Sofrası', en: "King's Feast" }, file: 'kings-feast.mp3', gain: 0.35 },
+  { id: 0, name: { tr: 'Mehter Yürüyüşü', en: 'Janissary March' }, file: 'mehter.mp3', gain: 1 },
+  { id: 1, name: { tr: 'Konstantinopolis', en: 'Constantinople' }, file: 'bizans.mp3', gain: 1 },
+  { id: 2, name: { tr: 'Roma Lejyonu', en: 'Roman Legion' }, file: 'roma.mp3', gain: 1 },
+  { id: 3, name: { tr: 'Çöl Süvarileri', en: 'Desert Riders' }, file: 'kervan.mp3', gain: 1 },
+  { id: 4, name: { tr: 'Rus Bozkırı', en: 'Russian Steppe' }, file: 'bozkir.mp3', gain: 1 },
 ] as const;
 
 const FADE_MS = 900;

@@ -7,6 +7,7 @@ import { Room, type RoomError } from '../multiplayer/room';
 import type { GameLength } from '../types';
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
+import { useAuth } from '../utils/auth';
 import { t } from '../utils/i18n';
 import { BannerFlag } from './Banner';
 import { Seg } from './Seg';
@@ -14,7 +15,7 @@ import { Seg } from './Seg';
 /** Çok oyunculu oda: kur, kodla katıl, sancak seç, hazır ol. Maç başlatma veritabanı bağlanınca açılacak. */
 export function Lobby() {
   const { lang, goMenu } = useGame();
-  const [name, setName] = useState('');
+  const [name, setName] = useState(() => useAuth.getState().name?.slice(0, 16) ?? '');
   const [code, setCode] = useState('');
   const [room, setRoom] = useState<RoomState | null>(null);
   const [joining, setJoining] = useState(false);

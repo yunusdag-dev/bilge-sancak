@@ -12,7 +12,8 @@ Bilgi temelli, Orta Çağ temalı ve gerçek Avrupa, Türkiye ve Orta Doğu coğ
 - **Düello ve Kuşatma:** Kaleli bölgede ilk doğru cevap kaleyi yıkar, hemen ardından gelen ikinci soru bölgeyi kazandırır. Hız bonusu ve seri çarpanı vardır.
 - **5 Joker ve Pazar:** %50 Eleme, Kum Saati, Soru Değiştir, Çift Altın ve Mancınık. Divan ekranından altınla alınır.
 - **Çok Oyunculu Altyapı (deneme):** Oda kurma, kodla katılma, sancak seçme ve hazır olma. Şimdilik aynı tarayıcının sekmeleri arasında çalışır, maç başlatma henüz kapalıdır.
-- **Ses ve Müzik:** Kayıtlı Orta Çağ müzikleri ve ses efektleri (Howler).
+- **Özgün Müzikler:** Oyun için bestelenmiş beş parça: Mehter Yürüyüşü, Konstantinopolis, Roma Lejyonu, Çöl Süvarileri ve Rus Bozkırı.
+- **Üye Girişi (kurulum bekliyor):** Google ve Apple ile giriş kodu hazır, sunucu anahtarları girilince açılır. Adımlar: [docs/GIRIS-KURULUMU.md](docs/GIRIS-KURULUMU.md).
 - **Otomatik Kayıt & Çift Dil:** Zustand `persist` ile `localStorage` üzerinden **Sefere Devam Et** desteği ve dinamik TR (`Bilge Sancak`) / EN (`Mindcrest`) dil değişimi.
 
 ## Teknoloji Yığını
@@ -38,7 +39,7 @@ Bilgi temelli, Orta Çağ temalı ve gerçek Avrupa, Türkiye ve Orta Doğu coğ
     │   ├── realms.ts        # 18 diyar, bonusları ve büyük şehirler
     │   ├── regions.ts       # Bölgeler ve komşuluk grafı (haritadan okunur)
     │   ├── mapPaths.json    # Üretilmiş SVG yolları ve komşuluklar
-    │   └── questions/       # 6 kategorilik modüler JSON soru paketi (şu an 60 soru, hedef 300)
+    │   └── questions/       # 6 kategorilik modüler JSON soru paketi (432 soru)
     ├── multiplayer/         # protocol (mesajlar), transport (taşıyıcı), room (oda yönetimi)
     ├── store/               # Zustand oyun ve ses durumu (otomatik kayıt)
     ├── types/               # TypeScript tip tanımları
@@ -75,11 +76,17 @@ npm run android:live         # 2. terminal: telefonda canlı yenileme (USB ile b
 
 Geri tuşu ve titreşim `src/utils/native.ts` içindedir. Tarayıcıda geri tuşunun yerini Esc alır.
 
+## Soru Paketi Eklemek
+
+```bash
+node scripts/import-questions.mjs sorular.json         # yalnızca denetler ve raporlar
+node scripts/import-questions.mjs sorular.json --yaz   # oyuna ekler
+```
+
 ## Çok Oyunculuyu Çevrimiçi Yapmak
 
 `src/multiplayer/transport.ts` içindeki `Transport` arayüzünün Supabase Realtime sürümü yazılıp `createTransport` içinden döndürülür. Oda kodu değişmez. Ardından `protocol.ts` içinde hazır bekleyen `GameAction` hamleleri ev sahibinin oyun motoruna bağlanır.
 
-## 300 Soruluk Paket Mimarisi
+## Sorular
 
-`src/data/questions/` altında 6 kategori dosyası bulunur (`tarih.json`, `cografya.json`, `genel-kultur.json`, `bilim-teknoloji.json`, `futbol-spor.json`, `kultur-sanat.json`).  
-Şu an her pakette örnek sorular var, toplam **60 soru**. Her kategori **50 soru** (20 `easy`, 20 `medium`, 10 `hard`) olacak şekilde genişletilebilir; `src/data/questions/index.ts` tüm dosyaları otomatik doğrular ve birleştirir.
+`src/data/questions/` altında 6 kategoride toplam **432 soru** bulunur (`tarih.json`, `cografya.json`, `genel-kultur.json`, `bilim-teknoloji.json`, `futbol-spor.json`, `kultur-sanat.json`). `src/data/questions/index.ts` açılışta hepsini doğrular ve birleştirir.

@@ -1,19 +1,5 @@
 [
   {
-    "id": "sports-e-001",
-    "category": "sports",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "Bir futbol takımı sahada kaç oyuncuyla oynar?",
-    "options": [
-      "9",
-      "10",
-      "11",
-      "12"
-    ],
-    "correctIndex": 2
-  },
-  {
     "id": "sports-e-002",
     "category": "sports",
     "difficulty": "easy",
@@ -42,20 +28,6 @@
     "correctIndex": 1
   },
   {
-    "id": "sports-e-004",
-    "category": "sports",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "Klasik maraton yaklaşık kaç kilometredir?",
-    "options": [
-      "10",
-      "21",
-      "50",
-      "42"
-    ],
-    "correctIndex": 3
-  },
-  {
     "id": "sports-m-001",
     "category": "sports",
     "difficulty": "medium",
@@ -68,20 +40,6 @@
       "Dördüncü"
     ],
     "correctIndex": 2
-  },
-  {
-    "id": "sports-m-002",
-    "category": "sports",
-    "difficulty": "medium",
-    "lang": "tr",
-    "question": "İlk modern Olimpiyat Oyunları (1896) hangi şehirde yapılmıştır?",
-    "options": [
-      "Paris",
-      "Atina",
-      "Londra",
-      "Roma"
-    ],
-    "correctIndex": 1
   },
   {
     "id": "sports-m-003",
@@ -126,17 +84,408 @@
     "correctIndex": 1
   },
   {
+    "id": "sports-e-004",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Boksta rakibin belirlenen süre içinde ayağa kalkamamasıyla gelen galibiyete ne denir?",
+    "options": [
+      "Beraberlik",
+      "Diskalifiye",
+      "Nakavt",
+      "Puan hükmü"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hakem yere düşen boksöre ona kadar sayar."
+  },
+  {
+    "id": "sports-m-005",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'ye Olimpiyat tarihindeki ilk altın madalyayı 1936'da kazandıran güreşçi kimdir?",
+    "options": [
+      "Yaşar Erkan",
+      "Celal Atik",
+      "Gazanfer Bilge",
+      "Hamit Kaplan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yaşar Erkan Berlin'de Türkiye'nin ilk Olimpiyat şampiyonu olmuştur."
+  },
+  {
     "id": "sports-h-002",
     "category": "sports",
     "difficulty": "hard",
     "lang": "tr",
-    "question": "İlk FIFA Dünya Kupası (1930) hangi ülkede düzenlenmiştir?",
+    "question": "Atletizmde dekatlon kaç farklı branştan oluşur?",
     "options": [
-      "Brezilya",
+      "12",
+      "8",
+      "10",
+      "7"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dekatlon iki güne yayılır."
+  },
+  {
+    "id": "sports-e-005",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'de ata sporu olarak anılan güreş türü hangisidir?",
+    "options": [
+      "Yağlı güreş",
+      "Sambo güreşi",
+      "Sumo güreşi",
+      "Greko-romen"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kırkpınar yağlı güreşleri Edirne'de yapılır."
+  },
+  {
+    "id": "sports-m-006",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Buz üzerinde ağır taşların kaydırılarak hedefe gönderildiği kış sporu hangisidir?",
+    "options": [
+      "Skeleton",
+      "Curling",
+      "Bobsled",
+      "Biatlon"
+    ],
+    "correctIndex": 1,
+    "explanation": "Curlingde oyuncular buzu süpürerek taşın yolunu etkiler."
+  },
+  {
+    "id": "sports-h-003",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Wimbledon Tenis Turnuvası ilk kez hangi yıl düzenlenmiştir?",
+    "options": [
+      "1860",
+      "1877",
+      "1896",
+      "1905"
+    ],
+    "correctIndex": 1,
+    "explanation": "İlk turnuvada yalnızca tek erkekler oynanmıştır."
+  },
+  {
+    "id": "sports-e-006",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İlk modern Olimpiyat Oyunları 1896'da hangi şehirde yapılmıştır?",
+    "options": [
+      "Londra",
+      "Atina",
+      "Paris",
+      "Roma"
+    ],
+    "correctIndex": 1,
+    "explanation": "Oyunların canlandırılmasına Pierre de Coubertin öncülük etmiştir."
+  },
+  {
+    "id": "sports-m-007",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tour de France hangi spor dalındadır?",
+    "options": [
+      "Yelken",
+      "Ralli",
+      "Kros koşusu",
+      "Yol bisikleti"
+    ],
+    "correctIndex": 3,
+    "explanation": "Genel klasman lideri sarı mayo giyer."
+  },
+  {
+    "id": "sports-e-007",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Maraton koşusunun resmî mesafesi yaklaşık kaç kilometredir?",
+    "options": [
+      "21",
+      "32",
+      "42",
+      "50"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tam mesafe 42,195 kilometredir."
+  },
+  {
+    "id": "sports-m-008",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Eskrimde kullanılan üç silahtan biri hangisidir?",
+    "options": [
+      "Teber",
+      "Gürz",
+      "Mızrak",
+      "Flöre"
+    ],
+    "correctIndex": 3,
+    "explanation": "Diğer iki silah epe ve kılıçtır."
+  },
+  {
+    "id": "sports-e-008",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Modern Yaz Olimpiyatları normalde kaç yılda bir düzenlenir?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "2"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bu dört yıllık döneme \"olimpiyat\" adı verilir."
+  },
+  {
+    "id": "sports-e-009",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Satrançta yalnızca L şeklinde hareket eden taş hangisidir?",
+    "options": [
+      "Fil",
+      "Vezir",
+      "Kale",
+      "At"
+    ],
+    "correctIndex": 3,
+    "explanation": "At diğer taşların üzerinden atlayabilen taştır."
+  },
+  {
+    "id": "sports-m-009",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Cep Herkülü\" lakabıyla anılan Türk halterci kimdir?",
+    "options": [
+      "Halil Mutlu",
+      "Naim Süleymanoğlu",
+      "Taner Sağır",
+      "Nurcan Taylan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Süleymanoğlu 1988, 1992 ve 1996'da Olimpiyat altını kazanmıştır."
+  },
+  {
+    "id": "sports-e-010",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir futbol takımı maça sahada kaç oyuncuyla başlar?",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "9"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kaleci bu on bir oyuncudan biridir."
+  },
+  {
+    "id": "sports-m-010",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İlk FIFA Dünya Kupası 1930'da hangi ülkede düzenlenmiştir?",
+    "options": [
       "Arjantin",
       "Uruguay",
-      "İtalya"
+      "İtalya",
+      "Brezilya"
     ],
-    "correctIndex": 2
+    "correctIndex": 1,
+    "explanation": "Ev sahibi Uruguay şampiyon olmuştur."
+  },
+  {
+    "id": "sports-h-004",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Modern pentatlonda geleneksel olarak yer alan branşlardan biri hangisidir?",
+    "options": [
+      "Eskrim",
+      "Kürek",
+      "Okçuluk",
+      "Güreş"
+    ],
+    "correctIndex": 0,
+    "explanation": "Klasik programda eskrim, yüzme, binicilik, atış ve koşu vardır."
+  },
+  {
+    "id": "sports-h-005",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Basketbolun mucidi James Naismith hangi ülkede doğmuştur?",
+    "options": [
+      "Avustralya",
+      "İskoçya",
+      "Kanada",
+      "İrlanda"
+    ],
+    "correctIndex": 2,
+    "explanation": "Naismith oyunu 1891'de ABD'nin Springfield kentinde geliştirmiştir."
+  },
+  {
+    "id": "sports-e-011",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tenis turnuvalarından çim kortta oynanan Grand Slam hangisidir?",
+    "options": [
+      "Wimbledon",
+      "ABD Açık",
+      "Roland Garros",
+      "Avustralya Açık"
+    ],
+    "correctIndex": 0,
+    "explanation": "Wimbledon en eski tenis turnuvasıdır."
+  },
+  {
+    "id": "sports-e-012",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bowlingde ilk atışta tüm lobutların devrilmesine ne ad verilir?",
+    "options": [
+      "Ace",
+      "Birdie",
+      "Spare",
+      "Strike"
+    ],
+    "correctIndex": 3,
+    "explanation": "Standart bowlingde on lobut vardır."
+  },
+  {
+    "id": "sports-h-006",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Voleybolu 1895'te geliştiren kişi kimdir?",
+    "options": [
+      "William Morgan",
+      "James Naismith",
+      "Abner Doubleday",
+      "Walter Camp"
+    ],
+    "correctIndex": 0,
+    "explanation": "Morgan oyuna başlangıçta \"mintonette\" adını vermiştir."
+  },
+  {
+    "id": "sports-e-013",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Voleybolda sahada bir takımdan kaç oyuncu bulunur?",
+    "options": [
+      "5",
+      "8",
+      "7",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "Oyuncular servis hakkı kazandıkça saat yönünde döner."
+  },
+  {
+    "id": "sports-e-014",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Golfte oyuncuların topu sokmaya çalıştığı hedef nedir?",
+    "options": [
+      "Kale",
+      "File",
+      "Pota",
+      "Delik"
+    ],
+    "correctIndex": 3,
+    "explanation": "Standart bir golf turu 18 delikten oluşur."
+  },
+  {
+    "id": "sports-m-011",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Olimpiyat meşalesinin ateşi geleneksel olarak nerede yakılır?",
+    "options": [
+      "Olympia",
+      "Delfi",
+      "Atina Akropolü",
+      "Lozan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ateş güneş ışığı ve içbükey aynayla yakılır."
+  },
+  {
+    "id": "sports-e-015",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Basketbolda yay çizgisinin gerisinden atılan isabetli şut kaç sayı değerindedir?",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Çizginin içinden atılan basketler iki sayı, serbest atışlar bir sayıdır."
+  },
+  {
+    "id": "sports-m-012",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sumo güreşinin vatanı hangi ülkedir?",
+    "options": [
+      "Çin",
+      "Güney Kore",
+      "Moğolistan",
+      "Japonya"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sumoda Şinto kökenli ritüeller uygulanır."
+  },
+  {
+    "id": "sports-e-016",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Olimpiyat bayrağında kaç halka bulunur?",
+    "options": [
+      "7",
+      "5",
+      "6",
+      "4"
+    ],
+    "correctIndex": 1,
+    "explanation": "Halkalar beş kıtanın birliğini simgeler."
+  },
+  {
+    "id": "sports-m-013",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1936 Berlin Olimpiyatları'nda dört altın madalya kazanan atlet kimdir?",
+    "options": [
+      "Paavo Nurmi",
+      "Jesse Owens",
+      "Emil Zátopek",
+      "Carl Lewis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Owens sprint ve uzun atlamada tarihe geçmiştir."
   }
 ]

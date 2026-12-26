@@ -22,7 +22,7 @@ interface Store {
   sfxVolume: number; // 0..1
   musicOn: boolean; // Orta Çağ müziği açık/kapalı
   musicVolume: number; // 0..1
-  musicTrack: number; // 0: Han & Parşömen, 1: Sefer Yürüyüşü
+  musicTrack: number; // music.ts içindeki TRACKS sırası
   game: GameState | null;
   screen: Screen;
   duel: DuelState | null;

@@ -1,61 +1,5 @@
 [
   {
-    "id": "art-e-001",
-    "category": "art",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "Mona Lisa tablosunun ressamı kimdir?",
-    "options": [
-      "Michelangelo",
-      "Rembrandt",
-      "Leonardo da Vinci",
-      "Picasso"
-    ],
-    "correctIndex": 2
-  },
-  {
-    "id": "art-e-002",
-    "category": "art",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "“Romeo ve Juliet” adlı oyunun yazarı kimdir?",
-    "options": [
-      "Dickens",
-      "Shakespeare",
-      "Tolstoy",
-      "Victor Hugo"
-    ],
-    "correctIndex": 1
-  },
-  {
-    "id": "art-e-003",
-    "category": "art",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "Bir piyanoda kaç tuş bulunur?",
-    "options": [
-      "88",
-      "76",
-      "82",
-      "92"
-    ],
-    "correctIndex": 0
-  },
-  {
-    "id": "art-e-004",
-    "category": "art",
-    "difficulty": "easy",
-    "lang": "tr",
-    "question": "İstiklal Marşı'nın şairi kimdir?",
-    "options": [
-      "Yahya Kemal",
-      "Ziya Gökalp",
-      "Nazım Hikmet",
-      "Mehmet Akif Ersoy"
-    ],
-    "correctIndex": 3
-  },
-  {
     "id": "art-m-001",
     "category": "art",
     "difficulty": "medium",
@@ -84,34 +28,6 @@
     "correctIndex": 2
   },
   {
-    "id": "art-m-003",
-    "category": "art",
-    "difficulty": "medium",
-    "lang": "tr",
-    "question": "Dokuzuncu Senfoni’nin (“Neşeye Övgü”) bestecisi kimdir?",
-    "options": [
-      "Beethoven",
-      "Mozart",
-      "Bach",
-      "Vivaldi"
-    ],
-    "correctIndex": 0
-  },
-  {
-    "id": "art-m-004",
-    "category": "art",
-    "difficulty": "medium",
-    "lang": "tr",
-    "question": "İlahi Komedya’nın yazarı kimdir?",
-    "options": [
-      "Petrarca",
-      "Dante",
-      "Boccaccio",
-      "Machiavelli"
-    ],
-    "correctIndex": 1
-  },
-  {
     "id": "art-h-001",
     "category": "art",
     "difficulty": "hard",
@@ -130,13 +46,1994 @@
     "category": "art",
     "difficulty": "hard",
     "lang": "tr",
-    "question": "Karahanlı döneminde yazılan Kutadgu Bilig'in yazarı kimdir?",
+    "question": "Yunan mitolojisinde tarih ilham perisi (Musa) hangisidir?",
     "options": [
-      "Kaşgarlı Mahmud",
-      "Yusuf Has Hacib",
-      "Ahmed Yesevi",
-      "Yunus Emre"
+      "Urania",
+      "Kleio",
+      "Thalia",
+      "Erato"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "explanation": "Kleio genellikle elinde bir tomarla betimlenir."
+  },
+  {
+    "id": "art-m-003",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Gotik mimarinin ayırt edici unsurlarından olan yapı ögesi hangisidir?",
+    "options": [
+      "Dor sütunu",
+      "At nalı kemer",
+      "Sivri kemer",
+      "Bindirme kubbe"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sivri kemer daha yüksek ve aydınlık yapılara imkân vermiştir."
+  },
+  {
+    "id": "art-e-001",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Küçük Prens\"in yazarı kimdir?",
+    "options": [
+      "Albert Camus",
+      "André Gide",
+      "Jules Verne",
+      "Saint-Exupéry"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yazar aynı zamanda bir pilottu."
+  },
+  {
+    "id": "art-m-004",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türk mitolojisinde kadınları ve çocukları koruduğuna inanılan dişi ruh hangisidir?",
+    "options": [
+      "Umay",
+      "Erlik",
+      "Ülgen",
+      "Albastı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Umay'ın adı Orhun Yazıtları'nda da geçer."
+  },
+  {
+    "id": "art-m-005",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "El Hamra Sarayı hangi şehirdedir?",
+    "options": [
+      "Kurtuba",
+      "Granada",
+      "Toledo",
+      "Malaga"
+    ],
+    "correctIndex": 1,
+    "explanation": "Saray Nasri hanedanının mirasıdır."
+  },
+  {
+    "id": "art-e-002",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Yıldızlı Gece\" tablosunun ressamı kimdir?",
+    "options": [
+      "Vincent van Gogh",
+      "Paul Gauguin",
+      "Claude Monet",
+      "Paul Cézanne"
+    ],
+    "correctIndex": 0,
+    "explanation": "Van Gogh eseri 1889'da Saint-Rémy'de yapmıştır."
+  },
+  {
+    "id": "art-h-003",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Gılgamış'ın yabanıl yaşamdan gelen yakın dostu kimdir?",
+    "options": [
+      "Humbaba",
+      "Dumuzi",
+      "Enkidu",
+      "Utnapiştim"
+    ],
+    "correctIndex": 2,
+    "explanation": "Enkidu'nun ölümü Gılgamış'ı ölümsüzlük arayışına iter."
+  },
+  {
+    "id": "art-m-006",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Susuz Yaz\" filmiyle Berlin'de Altın Ayı kazanan yönetmen kimdir?",
+    "options": [
+      "Atıf Yılmaz",
+      "Lütfi Ömer Akad",
+      "Metin Erksan",
+      "Halit Refiğ"
+    ],
+    "correctIndex": 2,
+    "explanation": "Film 1964'te ödül kazanmıştır."
+  },
+  {
+    "id": "art-e-003",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Kürk Mantolu Madonna\" romanını kim yazmıştır?",
+    "options": [
+      "Oğuz Atay",
+      "Ahmet Hamdi Tanpınar",
+      "Sabahattin Ali",
+      "Sait Faik Abasıyanık"
+    ],
+    "correctIndex": 2,
+    "explanation": "Roman Raif Efendi ile Maria Puder'in öyküsünü anlatır."
+  },
+  {
+    "id": "art-e-004",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Çalıkuşu\" romanını kim yazmıştır?",
+    "options": [
+      "Refik Halit Karay",
+      "Peyami Safa",
+      "Halide Edib Adıvar",
+      "Reşat Nuri Güntekin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Romanın kahramanı öğretmen Feride'dir."
+  },
+  {
+    "id": "art-m-007",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İskandinav mitolojisinde savaşta ölen yiğitlerin ağırlandığı salon hangisidir?",
+    "options": [
+      "Bifröst",
+      "Niflheim",
+      "Valhalla",
+      "Midgard"
+    ],
+    "correctIndex": 2,
+    "explanation": "Valhalla Odin'in Asgard'daki salonudur."
+  },
+  {
+    "id": "art-e-005",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Dokuzuncu Senfoni\"sinde \"Neşeye Övgü\"yü kullanan besteci kimdir?",
+    "options": [
+      "Mozart",
+      "Haydn",
+      "Beethoven",
+      "Brahms"
+    ],
+    "correctIndex": 2,
+    "explanation": "Beethoven bu eseri büyük ölçüde işitme yetisini kaybetmişken bestelemiştir."
+  },
+  {
+    "id": "art-h-004",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Süleymanname gibi yazmaları süsleyen, figürlü küçük boyutlu resim sanatı hangisidir?",
+    "options": [
+      "Fresk",
+      "Gravür",
+      "İkona",
+      "Minyatür"
+    ],
+    "correctIndex": 3,
+    "explanation": "Minyatür Osmanlı saray nakkaşhanesinde gelişmiştir."
+  },
+  {
+    "id": "art-e-006",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Sistina Şapeli'nin tavan fresklerini kim yapmıştır?",
+    "options": [
+      "Donatello",
+      "Tiziano",
+      "Caravaggio",
+      "Michelangelo"
+    ],
+    "correctIndex": 3,
+    "explanation": "Michelangelo tavanı 1508-1512 arasında resimlemiştir."
+  },
+  {
+    "id": "art-m-008",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Sinekli Bakkal\" romanını kim yazmıştır?",
+    "options": [
+      "Nezihe Meriç",
+      "Halide Edib Adıvar",
+      "Suat Derviş",
+      "Fatma Aliye Topuz"
+    ],
+    "correctIndex": 1,
+    "explanation": "Romanın kahramanı Rabia'dır."
+  },
+  {
+    "id": "art-e-007",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İstiklal Marşı'nın bestecisi kimdir?",
+    "options": [
+      "Ulvi Cemal Erkin",
+      "Osman Zeki Üngör",
+      "Ahmet Adnan Saygun",
+      "Cemal Reşit Rey"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bugün kullanılan beste Üngör'e aittir."
+  },
+  {
+    "id": "art-m-009",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Şehname\" adlı İran destanını kim yazmıştır?",
+    "options": [
+      "Hafız",
+      "Firdevsi",
+      "Molla Câmi",
+      "Nizami"
+    ],
+    "correctIndex": 1,
+    "explanation": "Firdevsi eseri yaklaşık 1010 yılında tamamlamıştır."
+  },
+  {
+    "id": "art-h-005",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Decameron\" adlı eser kime aittir?",
+    "options": [
+      "Boccaccio",
+      "Pietro Aretino",
+      "Machiavelli",
+      "Torquato Tasso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eserde on genç on gün boyunca öyküler anlatır."
+  },
+  {
+    "id": "art-e-008",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Romeo ve Juliet\"in yazarı kimdir?",
+    "options": [
+      "Charles Dickens",
+      "William Shakespeare",
+      "Christopher Marlowe",
+      "Oscar Wilde"
+    ],
+    "correctIndex": 1,
+    "explanation": "Oyun Verona'da geçen trajik bir aşkı anlatır."
+  },
+  {
+    "id": "art-m-010",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bilinen en eski büyük edebî eserlerden olan destan hangisidir?",
+    "options": [
+      "Mahabharata",
+      "Gılgamış Destanı",
+      "İlyada Destanı",
+      "Şehname"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gılgamış'ın kökleri Sümer anlatılarına uzanır."
+  },
+  {
+    "id": "art-m-011",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Sihirli Flüt\" operasını kim bestelemiştir?",
+    "options": [
+      "Rossini",
+      "Verdi",
+      "Wagner",
+      "Mozart"
+    ],
+    "correctIndex": 3,
+    "explanation": "Opera 1791'de Viyana'da sahnelenmiştir."
+  },
+  {
+    "id": "art-m-012",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Belleğin Azmi\" adlı eriyen saatler tablosu kime aittir?",
+    "options": [
+      "Marc Chagall",
+      "Salvador Dalí",
+      "René Magritte",
+      "Max Ernst"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eser gerçeküstücülüğün simgelerindendir."
+  },
+  {
+    "id": "art-h-006",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Canterbury Hikâyeleri\"nin yazarı kimdir?",
+    "options": [
+      "Thomas Malory",
+      "Geoffrey Chaucer",
+      "John Milton",
+      "Edmund Spenser"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eser hacıların yolda anlattığı öykülerden oluşur."
+  },
+  {
+    "id": "art-m-013",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Dönüşüm\" adlı eserde bir sabah böceğe dönüşmüş olarak uyanan kimdir?",
+    "options": [
+      "Josef K.",
+      "Gregor Samsa",
+      "Holden Caulfield",
+      "Meursault"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eser Franz Kafka'nın en bilinen anlatısıdır."
+  },
+  {
+    "id": "art-e-009",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Nemrut Dağı'ndaki dev heykeller hangi ilimizdedir?",
+    "options": [
+      "Adıyaman",
+      "Şanlıurfa",
+      "Malatya",
+      "Diyarbakır"
+    ],
+    "correctIndex": 0,
+    "explanation": "Heykeller Kommagene Kralı I. Antiochos'un anıt mezarına aittir."
+  },
+  {
+    "id": "art-m-014",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Madame Bovary\" kimin eseridir?",
+    "options": [
+      "Prosper Mérimée",
+      "George Sand",
+      "Gustave Flaubert",
+      "Théophile Gautier"
+    ],
+    "correctIndex": 2,
+    "explanation": "Roman gerçekçiliğin dönüm noktalarından sayılır."
+  },
+  {
+    "id": "art-h-007",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Sultanahmet Camii'nin mimarı kimdir?",
+    "options": [
+      "Mimar Hayreddin",
+      "Sedefkâr Mehmed Ağa",
+      "Atik Sinan",
+      "Dalgıç Ahmed Çavuş"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mehmed Ağa, Mimar Sinan'ın yetiştirdiği ustalardandır."
+  },
+  {
+    "id": "art-e-010",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Hamlet\" oyununda olaylar hangi ülkede geçer?",
+    "options": [
+      "İskoçya",
+      "Danimarka",
+      "İsveç",
+      "Norveç"
+    ],
+    "correctIndex": 1,
+    "explanation": "Olayların merkezi Elsinore Şatosu'dur."
+  },
+  {
+    "id": "art-m-015",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dor, İyon ve Korint adları neyi tanımlar?",
+    "options": [
+      "Müzik çalgıları",
+      "Seramik fırınları",
+      "Tiyatro türleri",
+      "Sütun düzenleri"
+    ],
+    "correctIndex": 3,
+    "explanation": "Korint düzeni akantus yapraklı başlığıyla tanınır."
+  },
+  {
+    "id": "art-h-008",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Büyük Dalga\" olarak bilinen Japon baskısının sanatçısı kimdir?",
+    "options": [
+      "Hiroshige",
+      "Hokusai",
+      "Utamaro",
+      "Sharaku"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eser \"Fuji Dağı'nın Otuz Altı Görünümü\" serisindendir."
+  },
+  {
+    "id": "art-e-011",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Harry Potter\" serisinin yazarı kimdir?",
+    "options": [
+      "J. R. R. Tolkien",
+      "S. Lewis",
+      "Roald Dahl",
+      "J. K. Rowling"
+    ],
+    "correctIndex": 3,
+    "explanation": "Serinin ilk kitabı 1997'de yayımlanmıştır."
+  },
+  {
+    "id": "art-e-012",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Eyfel Kulesi hangi şehirdedir?",
+    "options": [
+      "Lyon",
+      "Paris",
+      "Brüksel",
+      "Londra"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kule 1889 Paris Dünya Fuarı için inşa edilmiştir."
+  },
+  {
+    "id": "art-e-013",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Sinema tarihinde \"Şarlo\" tiplemesiyle tanınan sanatçı kimdir?",
+    "options": [
+      "Buster Keaton",
+      "Charlie Chaplin",
+      "Harold Lloyd",
+      "Stan Laurel"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chaplin hem oyuncu hem yönetmendi."
+  },
+  {
+    "id": "art-m-016",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tanrılardan ateşi çalıp insanlara veren Yunan mitolojisi figürü kimdir?",
+    "options": [
+      "Tantalos",
+      "İkaros",
+      "Prometheus",
+      "Sisifos"
+    ],
+    "correctIndex": 2,
+    "explanation": "Zeus onu cezalandırmak için kayaya zincirlemiştir."
+  },
+  {
+    "id": "art-m-017",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Öpücük\" adlı altın varaklı tablo hangi ressama aittir?",
+    "options": [
+      "Henri Matisse",
+      "Amedeo Modigliani",
+      "Alphonse Mucha",
+      "Gustav Klimt"
+    ],
+    "correctIndex": 3,
+    "explanation": "Eser Viyana'daki Belvedere'de sergilenir."
+  },
+  {
+    "id": "art-e-014",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Oliver Twist\" romanının yazarı kimdir?",
+    "options": [
+      "Charles Dickens",
+      "Walter Scott",
+      "Mark Twain",
+      "Thomas Hardy"
+    ],
+    "correctIndex": 0,
+    "explanation": "Roman yoksul bir yetimin Londra'daki yaşamını anlatır."
+  },
+  {
+    "id": "art-h-009",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Notayı hece adlarıyla öğretmenin temelini atan Orta Çağ müzik kuramcısı kimdir?",
+    "options": [
+      "Boethius",
+      "Bingenli Hildegard",
+      "Guillaume de Machaut",
+      "Arezzolu Guido"
+    ],
+    "correctIndex": 3,
+    "explanation": "Guido'nun yöntemi do-re-mi hecelerinin atasıdır."
+  },
+  {
+    "id": "art-e-015",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Samba hangi ülkeyle özdeşleşmiş bir müzik ve dans türüdür?",
+    "options": [
+      "Küba",
+      "Meksika",
+      "Brezilya",
+      "Kolombiya"
+    ],
+    "correctIndex": 2,
+    "explanation": "Samba, Rio Karnavalı'nın simgesidir."
+  },
+  {
+    "id": "art-e-016",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tac Mahal hangi ülkededir?",
+    "options": [
+      "Hindistan",
+      "Pakistan",
+      "İran",
+      "Bangladeş"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yapıyı Şah Cihan, eşi Mümtaz Mahal'in anısına yaptırmıştır."
+  },
+  {
+    "id": "art-m-018",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Moai adı verilen dev taş heykeller hangi adadadır?",
+    "options": [
+      "Java Adası",
+      "Paskalya Adası",
+      "Fiji Adası",
+      "Tahiti Adası"
+    ],
+    "correctIndex": 1,
+    "explanation": "Heykeller Rapa Nui halkı tarafından yapılmıştır."
+  },
+  {
+    "id": "art-h-010",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Potemkin Zırhlısı\" filminin yönetmeni kimdir?",
+    "options": [
+      "Sergey Eisenstein",
+      "Dziga Vertov",
+      "Andrey Tarkovski",
+      "Vsevolod Pudovkin"
+    ],
+    "correctIndex": 0,
+    "explanation": "Odessa merdivenleri sahnesi kurgu tarihinin klasiğidir."
+  },
+  {
+    "id": "art-e-017",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yunan mitolojisinde denizlerin tanrısı kimdir?",
+    "options": [
+      "Poseidon",
+      "Ares",
+      "Hermes",
+      "Hephaistos"
+    ],
+    "correctIndex": 0,
+    "explanation": "Poseidon'un simgesi üç çatallı yabadır."
+  },
+  {
+    "id": "art-m-019",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"İlyada\" ve \"Odysseia\" destanları hangi ozana atfedilir?",
+    "options": [
+      "Hesiodos",
+      "Homeros",
+      "Vergilius",
+      "Ovidius"
+    ],
+    "correctIndex": 1,
+    "explanation": "İlyada Truva Savaşı'nın son yılından bir kesiti anlatır."
+  },
+  {
+    "id": "art-m-020",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İzlenimcilik akımı adını hangi ressamın bir tablosundan alır?",
+    "options": [
+      "Édouard Manet",
+      "Edgar Degas",
+      "Claude Monet",
+      "Auguste Renoir"
+    ],
+    "correctIndex": 2,
+    "explanation": "\"İzlenim, Gün Doğumu\" adlı tablo akıma adını vermiştir."
+  },
+  {
+    "id": "art-e-018",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yunan mitolojisinde topuğu dışında yara almayan kahraman kimdir?",
+    "options": [
+      "Theseus",
+      "Perseus",
+      "Akhilleus",
+      "Herakles"
+    ],
+    "correctIndex": 2,
+    "explanation": "\"Aşil topuğu\" deyimi zayıf nokta anlamında kullanılır."
+  },
+  {
+    "id": "art-m-021",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İskandinav mitolojisinde dokuz âlemi birbirine bağlayan dev ağaç hangisidir?",
+    "options": [
+      "Yggdrasil",
+      "Mimir",
+      "Fenrir",
+      "Sleipnir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yggdrasil genellikle dişbudak ağacı olarak betimlenir."
+  },
+  {
+    "id": "art-e-019",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yunan mitolojisinde tanrıların habercisi kimdir?",
+    "options": [
+      "Morpheus",
+      "Hermes",
+      "Eros",
+      "Pan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hermes kanatlı sandaletleriyle betimlenir."
+  },
+  {
+    "id": "art-h-011",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Hüsn ü Aşk\" mesnevisinin şairi kimdir?",
+    "options": [
+      "Fuzuli",
+      "Nef'i",
+      "Şeyh Galip",
+      "Nedim"
+    ],
+    "correctIndex": 2,
+    "explanation": "Eser Divan edebiyatının son büyük mesnevilerindendir."
+  },
+  {
+    "id": "art-e-020",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Âşık Veysel hangi çalgıyla özdeşleşmiştir?",
+    "options": [
+      "Ney",
+      "Kanun",
+      "Bağlama",
+      "Kemençe"
+    ],
+    "correctIndex": 2,
+    "explanation": "Veysel sazıyla halk ozanlığı geleneğinin simgesi olmuştur."
+  },
+  {
+    "id": "art-m-022",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Guernica\" tablosu hangi ressama aittir?",
+    "options": [
+      "Pablo Picasso",
+      "Joan Miró",
+      "Salvador Dalí",
+      "Francisco Goya"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tablo 1937'deki Guernica bombardımanını konu alır."
+  },
+  {
+    "id": "art-h-012",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Mezopotamya yaratılış destanı \"Enuma Eliş\"te Tiamat'ı yenen tanrı kimdir?",
+    "options": [
+      "Nergal",
+      "Enlil",
+      "Şamaş",
+      "Marduk"
+    ],
+    "correctIndex": 3,
+    "explanation": "Marduk bu zaferle Babil panteonunun başına geçer."
+  },
+  {
+    "id": "art-e-021",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Sherlock Holmes karakterini yaratan yazar kimdir?",
+    "options": [
+      "Arthur Conan Doyle",
+      "Edgar Allan Poe",
+      "Wilkie Collins",
+      "Agatha Christie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Holmes ilk kez 1887'de \"Kızıl Dosya\"da görünmüştür."
+  },
+  {
+    "id": "art-e-022",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İskandinav mitolojisinde çekiciyle bilinen gök gürültüsü tanrısı kimdir?",
+    "options": [
+      "Thor",
+      "Loki",
+      "Odin",
+      "Balder"
+    ],
+    "correctIndex": 0,
+    "explanation": "Thor'un çekicinin adı Mjölnir'dir."
+  },
+  {
+    "id": "art-m-023",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Itri olarak bilinen klasik Türk müziği bestekârının ünlü eseri hangisidir?",
+    "options": [
+      "Hüseyni Peşrev",
+      "Nihavent Longa",
+      "Segâh Tekbir",
+      "Ferahfeza Ayini"
+    ],
+    "correctIndex": 2,
+    "explanation": "Buhurizade Mustafa Itri 17. yüzyıl sonu bestekârlarındandır."
+  },
+  {
+    "id": "art-e-023",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tango dansı hangi bölgede doğmuştur?",
+    "options": [
+      "Endülüs",
+      "Karayipler",
+      "Río de la Plata",
+      "And yaylaları"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tango Buenos Aires ve Montevideo çevresinde gelişmiştir."
+  },
+  {
+    "id": "art-m-024",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Yabancı\" romanının yazarı kimdir?",
+    "options": [
+      "Jean-Paul Sartre",
+      "Marcel Proust",
+      "André Malraux",
+      "Albert Camus"
+    ],
+    "correctIndex": 3,
+    "explanation": "Camus 1957 Nobel Edebiyat Ödülü'nü almıştır."
+  },
+  {
+    "id": "art-m-025",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"İlahi Komedya\"nın yazarı kimdir?",
+    "options": [
+      "Dante Alighieri",
+      "Giovanni Boccaccio",
+      "Francesco Petrarca",
+      "Ludovico Ariosto"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eser Cehennem, Araf ve Cennet bölümlerinden oluşur."
+  },
+  {
+    "id": "art-m-026",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Kuğu Gölü\" balesinin bestecisi kimdir?",
+    "options": [
+      "Rimski-Korsakov",
+      "Prokofyev",
+      "Stravinski",
+      "Çaykovski"
+    ],
+    "correctIndex": 3,
+    "explanation": "Çaykovski \"Fındıkkıran\"ın da bestecisidir."
+  },
+  {
+    "id": "art-h-013",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Türk edebiyatında \"Har-name\" adlı hiciv mesnevisinin yazarı kimdir?",
+    "options": [
+      "Necati Bey",
+      "Zâti",
+      "Bâki",
+      "Şeyhi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Eser boynuz peşinde koşan bir eşeğin öyküsünü anlatır."
+  },
+  {
+    "id": "art-e-024",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Petra antik kenti hangi ülkededir?",
+    "options": [
+      "Ürdün",
+      "Suriye",
+      "Lübnan",
+      "Irak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Petra kayalara oyulmuş yapılarıyla Nebatilerin başkentiydi."
+  },
+  {
+    "id": "art-m-027",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Tutunamayanlar\" romanının yazarı kimdir?",
+    "options": [
+      "Yusuf Atılgan",
+      "Oğuz Atay",
+      "Ferit Edgü",
+      "Bilge Karasu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roman Türk edebiyatında modernist anlatının öncülerindendir."
+  },
+  {
+    "id": "art-h-014",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Japonya'nın maskeli klasik sahne sanatı hangisidir?",
+    "options": [
+      "Noh",
+      "Kabuki",
+      "Bunraku",
+      "Rakugo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Noh tiyatrosu 14. yüzyılda olgunlaşmıştır."
+  },
+  {
+    "id": "art-m-028",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Gece Devriyesi\" tablosunun ressamı kimdir?",
+    "options": [
+      "Vermeer",
+      "Rembrandt",
+      "Rubens",
+      "Frans Hals"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eser Amsterdam'daki Rijksmuseum'dadır."
+  },
+  {
+    "id": "art-e-025",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Mona Lisa tablosunu kim yapmıştır?",
+    "options": [
+      "Leonardo da Vinci",
+      "Raffaello",
+      "Sandro Botticelli",
+      "Michelangelo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tablo Paris'teki Louvre Müzesi'nde sergilenir."
+  },
+  {
+    "id": "art-e-026",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Suç ve Ceza\" romanının yazarı kimdir?",
+    "options": [
+      "Turgenyev",
+      "Gogol",
+      "Dostoyevski",
+      "Tolstoy"
+    ],
+    "correctIndex": 2,
+    "explanation": "Romanın kahramanı Raskolnikov'dur."
+  },
+  {
+    "id": "art-h-015",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bauhaus okulunun kurucusu olan mimar kimdir?",
+    "options": [
+      "Mies van der Rohe",
+      "Le Corbusier",
+      "Walter Gropius",
+      "Adolf Loos"
+    ],
+    "correctIndex": 2,
+    "explanation": "Okul 1919'da Weimar'da kurulmuştur."
+  },
+  {
+    "id": "art-m-029",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türk edebiyatında ilk yerli roman kabul edilen \"Taaşşuk-ı Talat ve Fitnat\"ın yazarı kimdir?",
+    "options": [
+      "Ahmet Mithat",
+      "Samipaşazade Sezai",
+      "Şemsettin Sami",
+      "Recaizade Ekrem"
+    ],
+    "correctIndex": 2,
+    "explanation": "Eser 1872'de yayımlanmaya başlamıştır."
+  },
+  {
+    "id": "art-h-016",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kırgızların dünyanın en uzun sözlü anlatılarından sayılan destanı hangisidir?",
+    "options": [
+      "Manas",
+      "Alpamış",
+      "Ural Batır",
+      "Oğuz Kağan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Manas destanını anlatanlara \"manasçı\" denir."
+  },
+  {
+    "id": "art-e-027",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Edirne'deki Selimiye Camii'nin mimarı kimdir?",
+    "options": [
+      "Davud Ağa",
+      "Sedefkâr Mehmed Ağa",
+      "Mimar Sinan",
+      "Mimar Kemaleddin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sinan Selimiye'yi ustalık eseri olarak nitelemiştir."
+  },
+  {
+    "id": "art-m-030",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Moby Dick\" romanında beyaz balinanın peşine düşen kaptan kimdir?",
+    "options": [
+      "Nemo",
+      "Ahab",
+      "Flint",
+      "Ishmael"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roman Herman Melville'in eseridir."
+  },
+  {
+    "id": "art-e-028",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Son Akşam Yemeği\" duvar resmi hangi şehirdedir?",
+    "options": [
+      "Roma",
+      "Floransa",
+      "Milano",
+      "Venedik"
+    ],
+    "correctIndex": 2,
+    "explanation": "Eser Santa Maria delle Grazie Manastırı'ndadır."
+  },
+  {
+    "id": "art-h-017",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Türk edebiyatında ilk psikolojik roman kabul edilen \"Eylül\" kimin eseridir?",
+    "options": [
+      "Halit Ziya",
+      "Nabizade Nazım",
+      "Mehmet Rauf",
+      "Hüseyin Cahit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Roman Servet-i Fünun döneminde yayımlanmıştır."
+  },
+  {
+    "id": "art-e-029",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kolezyum hangi şehirdedir?",
+    "options": [
+      "Roma",
+      "Verona",
+      "Atina",
+      "Napoli"
+    ],
+    "correctIndex": 0,
+    "explanation": "Amfitiyatro MS 80 yılında açılmıştır."
+  },
+  {
+    "id": "art-m-031",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Düşünen Adam\" heykelinin yaratıcısı kimdir?",
+    "options": [
+      "Constantin Brâncuși",
+      "Antonio Canova",
+      "Henry Moore",
+      "Auguste Rodin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Heykel başlangıçta \"Cehennem Kapısı\" için tasarlanmıştır."
+  },
+  {
+    "id": "art-m-032",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Yüzyıllık Yalnızlık\" romanı kime aittir?",
+    "options": [
+      "García Márquez",
+      "Julio Cortázar",
+      "Carlos Fuentes",
+      "Jorge Luis Borges"
+    ],
+    "correctIndex": 0,
+    "explanation": "Roman büyülü gerçekçiliğin başyapıtlarındandır."
+  },
+  {
+    "id": "art-e-030",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yel değirmenlerine saldıran roman kahramanı kimdir?",
+    "options": [
+      "Gulliver",
+      "Don Kişot",
+      "Robinson Crusoe",
+      "D'Artagnan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Don Kişot, Cervantes'in şövalyelik hayaline kapılan kahramanıdır."
+  },
+  {
+    "id": "art-h-018",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Bahar Ayini\" balesinin müziği kime aittir?",
+    "options": [
+      "İgor Stravinski",
+      "Arnold Schönberg",
+      "Aram Haçaturyan",
+      "Béla Bartók"
+    ],
+    "correctIndex": 0,
+    "explanation": "1913 Paris prömiyeri büyük tepkilere yol açmıştır."
+  },
+  {
+    "id": "art-m-033",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mezopotamya mitolojisinde aşk ve savaş tanrıçası İnanna'nın Akadca adı nedir?",
+    "options": [
+      "İştar",
+      "Ereşkigal",
+      "Ninhursag",
+      "Tiamat"
+    ],
+    "correctIndex": 0,
+    "explanation": "İştar'ın simgelerinden biri sekiz köşeli yıldızdır."
+  },
+  {
+    "id": "art-e-031",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Savaş ve Barış\" romanı kime aittir?",
+    "options": [
+      "Anton Çehov",
+      "Aleksandr Puşkin",
+      "Maksim Gorki",
+      "Lev Tolstoy"
+    ],
+    "correctIndex": 3,
+    "explanation": "Roman Napolyon Savaşları dönemini anlatır."
+  },
+  {
+    "id": "art-m-034",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Aida\" operasının bestecisi kimdir?",
+    "options": [
+      "Giuseppe Verdi",
+      "Vincenzo Bellini",
+      "Giacomo Puccini",
+      "Gaetano Donizetti"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eser Antik Mısır'da geçen bir öyküyü anlatır."
+  },
+  {
+    "id": "art-m-035",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Kaplumbağa Terbiyecisi\" tablosunu kim yapmıştır?",
+    "options": [
+      "Hoca Ali Rıza",
+      "İbrahim Çallı",
+      "Şeker Ahmed Paşa",
+      "Osman Hamdi Bey"
+    ],
+    "correctIndex": 3,
+    "explanation": "Osman Hamdi aynı zamanda Türk müzeciliğinin kurucularındandır."
+  },
+  {
+    "id": "art-e-032",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yunan mitolojisinde yeraltı dünyasının hükümdarı kimdir?",
+    "options": [
+      "Helios",
+      "Dionysos",
+      "Kronos",
+      "Hades"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hades, Zeus ve Poseidon'un kardeşidir."
+  },
+  {
+    "id": "art-e-033",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Geleneksel Türk gölge oyununun baş kahramanlarından biri hangisidir?",
+    "options": [
+      "İbiş",
+      "Keloğlan",
+      "Köroğlu",
+      "Karagöz"
+    ],
+    "correctIndex": 3,
+    "explanation": "Karagöz ile Hacivat oyunun iki temel tipidir."
+  },
+  {
+    "id": "art-h-019",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Floransa Katedrali'nin büyük kubbesini tasarlayan mimar kimdir?",
+    "options": [
+      "Palladio",
+      "Alberti",
+      "Bramante",
+      "Brunelleschi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kubbe geleneksel tam iskele kurulmadan inşa edilmiştir."
+  },
+  {
+    "id": "art-m-036",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkçenin ilk büyük sözlüğü sayılan \"Divanü Lügati't-Türk\" kime aittir?",
+    "options": [
+      "Âşık Paşa",
+      "Ali Şir Nevai",
+      "Kaşgarlı Mahmud",
+      "Şeyh Galip"
+    ],
+    "correctIndex": 2,
+    "explanation": "Eser Araplara Türkçe öğretmek amacıyla yazılmıştır."
+  },
+  {
+    "id": "art-m-037",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Faust\" adlı eseriyle tanınan Alman yazar kimdir?",
+    "options": [
+      "Heine",
+      "Lessing",
+      "Goethe",
+      "Schiller"
+    ],
+    "correctIndex": 2,
+    "explanation": "Faust bilgi uğruna ruhunu ortaya koyan bir bilgini anlatır."
+  },
+  {
+    "id": "art-m-038",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Bin Dokuz Yüz Seksen Dört\" romanının yazarı kimdir?",
+    "options": [
+      "Ray Bradbury",
+      "H. G. Wells",
+      "Aldous Huxley",
+      "George Orwell"
+    ],
+    "correctIndex": 3,
+    "explanation": "Romandaki \"Büyük Birader\" gözetimin simgesi olmuştur."
+  },
+  {
+    "id": "art-h-020",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Arnolfini'nin Evlenmesi\" tablosunun ressamı kimdir?",
+    "options": [
+      "Hans Memling",
+      "Hieronymus Bosch",
+      "Albrecht Dürer",
+      "Jan van Eyck"
+    ],
+    "correctIndex": 3,
+    "explanation": "1434 tarihli eser ayrıntılı ayna tasviriyle ünlüdür."
+  },
+  {
+    "id": "art-m-039",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Bolero\" adlı eserin bestecisi kimdir?",
+    "options": [
+      "Claude Debussy",
+      "Maurice Ravel",
+      "Erik Satie",
+      "Georges Bizet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eser tek bir temanın giderek büyüyen orkestrasyonuna dayanır."
+  },
+  {
+    "id": "art-e-034",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Sagrada Familia Bazilikası hangi şehirdedir?",
+    "options": [
+      "Barselona",
+      "Sevilla",
+      "Madrid",
+      "Valensiya"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yapı Antoni Gaudí'nin en ünlü eseridir."
+  },
+  {
+    "id": "art-e-035",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Atina'daki Parthenon Tapınağı hangi tanrıçaya adanmıştır?",
+    "options": [
+      "Athena",
+      "Demeter",
+      "Hera",
+      "Artemis"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tapınak MÖ 5. yüzyılda Akropolis'te yapılmıştır."
+  },
+  {
+    "id": "art-m-040",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Angkor Wat tapınak kompleksi hangi ülkededir?",
+    "options": [
+      "Laos",
+      "Kamboçya",
+      "Myanmar",
+      "Tayland"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yapı 12. yüzyılda Khmer İmparatorluğu döneminde inşa edilmiştir."
+  },
+  {
+    "id": "art-e-036",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Seksen günde dünyayı dolaşan roman kahramanı kimdir?",
+    "options": [
+      "Kaptan Nemo",
+      "Michel Strogoff",
+      "Allan Quatermain",
+      "Phileas Fogg"
+    ],
+    "correctIndex": 3,
+    "explanation": "Karakter Jules Verne'in eserindendir."
+  },
+  {
+    "id": "art-m-041",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Göbeklitepe hangi ilimizin sınırları içindedir?",
+    "options": [
+      "Mardin",
+      "Şanlıurfa",
+      "Gaziantep",
+      "Batman"
+    ],
+    "correctIndex": 1,
+    "explanation": "Anıtsal yapıları günümüzden yaklaşık 11.000 yıl öncesine uzanır."
+  },
+  {
+    "id": "art-e-037",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Burnu yalan söyledikçe uzayan masal kahramanı kimdir?",
+    "options": [
+      "Pinokyo",
+      "Peter Pan",
+      "Tom Sawyer",
+      "Oliver Twist"
+    ],
+    "correctIndex": 0,
+    "explanation": "Karakteri İtalyan yazar Carlo Collodi yaratmıştır."
+  },
+  {
+    "id": "art-h-021",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Nobel Edebiyat Ödülü'nü 1913'te kazanarak Asya'dan bu ödülü alan ilk isim olan şair kimdir?",
+    "options": [
+      "Halil Cibran",
+      "Yasunari Kavabata",
+      "Rabindranath Tagore",
+      "Muhammed İkbal"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tagore \"Gitanjali\" adlı eseriyle tanınır."
+  },
+  {
+    "id": "art-e-038",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Nasreddin Hoca'nın türbesi hangi ilçededir?",
+    "options": [
+      "Beyşehir",
+      "Sivrihisar",
+      "Seydişehir",
+      "Akşehir"
+    ],
+    "correctIndex": 3,
+    "explanation": "Akşehir'de her yıl Hoca adına şenlik düzenlenir."
+  },
+  {
+    "id": "art-e-039",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Çığlık\" adlı tablonun ressamı kimdir?",
+    "options": [
+      "Edvard Munch",
+      "James Ensor",
+      "Egon Schiele",
+      "Gustav Klimt"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eser dışavurumculuğun öncü örneklerindendir."
+  },
+  {
+    "id": "art-m-042",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sydney Opera Binası'nı tasarlayan mimar kimdir?",
+    "options": [
+      "Frank Gehry",
+      "Renzo Piano",
+      "Jørn Utzon",
+      "Oscar Niemeyer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Danimarkalı Utzon'un yapısı 1973'te açılmıştır."
+  },
+  {
+    "id": "art-e-040",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Sefiller\" romanının yazarı kimdir?",
+    "options": [
+      "Alexandre Dumas",
+      "Émile Zola",
+      "Victor Hugo",
+      "Honoré de Balzac"
+    ],
+    "correctIndex": 2,
+    "explanation": "Romanın kahramanı Jean Valjean'dır."
+  },
+  {
+    "id": "art-m-043",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Yedi Samuray\" filmini kim yönetmiştir?",
+    "options": [
+      "Masaki Kobayashi",
+      "Yasujiro Ozu",
+      "Kenji Mizoguchi",
+      "Akira Kurosawa"
+    ],
+    "correctIndex": 3,
+    "explanation": "1954 yapımı film pek çok uyarlamaya ilham vermiştir."
+  },
+  {
+    "id": "art-e-041",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Mevlevi ayinleriyle özdeşleşen üflemeli çalgı hangisidir?",
+    "options": [
+      "Ney",
+      "Zurna",
+      "Kaval",
+      "Mey"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ney kamıştan yapılır."
+  },
+  {
+    "id": "art-e-042",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yunan mitolojisinde aşk ve güzellik tanrıçası kimdir?",
+    "options": [
+      "Afrodit",
+      "Hestia",
+      "Persephone",
+      "Athena"
+    ],
+    "correctIndex": 0,
+    "explanation": "Roma mitolojisindeki karşılığı Venüs'tür."
+  },
+  {
+    "id": "art-e-043",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Dört Mevsim\" adlı keman konçertolarının bestecisi kimdir?",
+    "options": [
+      "Antonio Vivaldi",
+      "Johann Sebastian Bach",
+      "Georg Friedrich Händel",
+      "Arcangelo Corelli"
+    ],
+    "correctIndex": 0,
+    "explanation": "Her konçerto bir mevsimi betimler."
+  },
+  {
+    "id": "art-m-044",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Girit labirentinde yaşayan boğa başlı yaratık hangisidir?",
+    "options": [
+      "Minotauros",
+      "Kiklop",
+      "Kerberos",
+      "Kentauros"
+    ],
+    "correctIndex": 0,
+    "explanation": "Minotauros'u Theseus öldürmüştür."
+  },
+  {
+    "id": "art-e-044",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Machu Picchu hangi uygarlığın eseridir?",
+    "options": [
+      "Aztek",
+      "Olmek",
+      "İnka",
+      "Maya"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kent 15. yüzyılda And Dağları'nda kurulmuştur."
+  },
+  {
+    "id": "art-h-022",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Yunan mitolojisinde ölüleri Styks çevresindeki sulardan geçiren kayıkçı kimdir?",
+    "options": [
+      "Thanatos",
+      "Kharon",
+      "Minos",
+      "Rhadamanthys"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ölünün ağzına konan sikke Kharon'un ücreti sayılırdı."
+  },
+  {
+    "id": "art-h-023",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Finlilerin ulusal destanı hangisidir?",
+    "options": [
+      "Edda",
+      "Nibelungen",
+      "Kalevala",
+      "Beowulf"
+    ],
+    "correctIndex": 2,
+    "explanation": "Destanı 19. yüzyılda Elias Lönnrot derlemiştir."
+  },
+  {
+    "id": "art-m-045",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1895'te Paris'te ilk halka açık ve ücretli film gösterimini yapan kardeşlerin soyadı nedir?",
+    "options": [
+      "Wright",
+      "Lumière",
+      "Montgolfier",
+      "Grimm"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lumière Kardeşler'in gösterimi sinemanın doğuşu kabul edilir."
+  },
+  {
+    "id": "art-m-046",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Vadideki Zambak\" romanının yazarı kimdir?",
+    "options": [
+      "Balzac",
+      "Maupassant",
+      "Stendhal",
+      "Flaubert"
+    ],
+    "correctIndex": 0,
+    "explanation": "Roman \"İnsanlık Komedyası\" dizisi içinde yer alır."
+  },
+  {
+    "id": "art-m-047",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Mesnevi\" adlı altı ciltlik eserin sahibi kimdir?",
+    "options": [
+      "Hacı Bektaş Veli",
+      "Feridüddin Attar",
+      "Mevlâna",
+      "Sadi Şirazi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mevlâna eserini Farsça kaleme almıştır."
+  },
+  {
+    "id": "art-m-048",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Yurttaş Kane\" filminin yönetmeni kimdir?",
+    "options": [
+      "Alfred Hitchcock",
+      "Billy Wilder",
+      "John Ford",
+      "Orson Welles"
+    ],
+    "correctIndex": 3,
+    "explanation": "Film 1941'de gösterime girmiş ve anlatım teknikleriyle çığır açmıştır."
+  },
+  {
+    "id": "art-e-045",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Dede Korkut Hikâyeleri\" hangi Türk boyunun yaşamını yansıtır?",
+    "options": [
+      "Kıpçaklar",
+      "Kırgızlar",
+      "Uygurlar",
+      "Oğuzlar"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hikâyeler sözlü gelenekten yazıya aktarılmıştır."
+  },
+  {
+    "id": "art-h-024",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Milo Venüsü\" hangi müzede sergilenmektedir?",
+    "options": [
+      "Uffizi",
+      "Ermitaj",
+      "Louvre",
+      "Prado"
+    ],
+    "correctIndex": 2,
+    "explanation": "Heykel 1820'de Milos Adası'nda bulunmuştur."
+  },
+  {
+    "id": "art-e-046",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İstiklal Marşı'nın şairi kimdir?",
+    "options": [
+      "Mehmet Akif Ersoy",
+      "Yahya Kemal Beyatlı",
+      "Tevfik Fikret",
+      "Namık Kemal"
+    ],
+    "correctIndex": 0,
+    "explanation": "Marş 12 Mart 1921'de Meclis'te kabul edilmiştir."
+  },
+  {
+    "id": "art-h-025",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Türk mitolojisindeki Ergenekon anlatısında topluluğa yol gösteren hayvan hangisidir?",
+    "options": [
+      "Bozkurt",
+      "Geyik",
+      "Kartal",
+      "At"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bozkurt Türk anlatılarında kılavuzluk simgesidir."
+  },
+  {
+    "id": "art-m-049",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Kutadgu Bilig\"i kim yazmıştır?",
+    "options": [
+      "Ahmet Yesevi",
+      "Edip Ahmet Yükneki",
+      "Kaşgarlı Mahmud",
+      "Yusuf Has Hacib"
+    ],
+    "correctIndex": 3,
+    "explanation": "Eser 11. yüzyılda yazılmış bir siyasetnamedir."
+  },
+  {
+    "id": "art-e-047",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı saraylarından Topkapı hangi şehirdedir?",
+    "options": [
+      "Amasya",
+      "Bursa",
+      "İstanbul",
+      "Edirne"
+    ],
+    "correctIndex": 2,
+    "explanation": "Saray yaklaşık dört yüzyıl boyunca yönetim merkezi olmuştur."
+  },
+  {
+    "id": "art-h-026",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Borobudur Tapınağı hangi dine ait bir anıttır?",
+    "options": [
+      "Budizm",
+      "Şintoizm",
+      "Hinduizm",
+      "Taoizm"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cava Adası'ndaki yapı dünyanın en büyük Budist anıtlarındandır."
+  },
+  {
+    "id": "art-e-048",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yunan mitolojisinde tanrıların kralı kimdir?",
+    "options": [
+      "Zeus",
+      "Poseidon",
+      "Apollon",
+      "Hades"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zeus gök ve yıldırım tanrısıdır."
+  },
+  {
+    "id": "art-e-049",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"İnce Memed\" romanının yazarı kimdir?",
+    "options": [
+      "Kemal Tahir",
+      "Orhan Kemal",
+      "Yaşar Kemal",
+      "Fakir Baykurt"
+    ],
+    "correctIndex": 2,
+    "explanation": "Roman Çukurova'da bir eşkıyanın öyküsünü anlatır."
+  },
+  {
+    "id": "art-e-050",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Su üzerinde boyalarla yapılan geleneksel Türk süsleme sanatı hangisidir?",
+    "options": [
+      "Hat",
+      "Tezhip",
+      "Minyatür",
+      "Ebru"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ebruda desen suyun yüzeyinden kâğıda aktarılır."
+  },
+  {
+    "id": "art-h-027",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İskandinav mitolojisinde dünyanın sonunu getiren büyük savaşa ne ad verilir?",
+    "options": [
+      "Ragnarök",
+      "Gjallarhorn",
+      "Jötunheim",
+      "Vanaheim"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ragnarök'ün ardından dünyanın yeniden doğacağına inanılır."
+  },
+  {
+    "id": "art-m-050",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Saatleri Ayarlama Enstitüsü\"nü kim yazmıştır?",
+    "options": [
+      "Ahmet Hamdi Tanpınar",
+      "Attilâ İlhan",
+      "Haldun Taner",
+      "Yakup Kadri Karaosmanoğlu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Romanın anlatıcısı Hayri İrdal'dır."
+  },
+  {
+    "id": "art-e-051",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Efes Antik Kenti hangi ilimizdedir?",
+    "options": [
+      "Muğla",
+      "İzmir",
+      "Denizli",
+      "Aydın"
+    ],
+    "correctIndex": 1,
+    "explanation": "Efes, Selçuk ilçesindedir ve Dünya Mirası Listesi'ndedir."
+  },
+  {
+    "id": "art-m-051",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Divriği Ulu Camii ve Darüşşifası hangi ilimizdedir?",
+    "options": [
+      "Kayseri",
+      "Konya",
+      "Erzurum",
+      "Sivas"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mengücekli dönemine ait yapı taş işçiliğiyle ünlüdür."
+  },
+  {
+    "id": "art-h-028",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Las Meninas\" tablosunu kim yapmıştır?",
+    "options": [
+      "Diego Velázquez",
+      "El Greco",
+      "Francisco de Zurbarán",
+      "Bartolomé Murillo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ressam tabloda kendisini de çalışırken göstermiştir."
+  },
+  {
+    "id": "art-e-052",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Standart bir piyanoda kaç tuş bulunur?",
+    "options": [
+      "76",
+      "64",
+      "88",
+      "92"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bunların 52'si beyaz, 36'sı siyahtır."
+  },
+  {
+    "id": "art-e-053",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Mitolojide küllerinden yeniden doğan efsanevi kuş hangisidir?",
+    "options": [
+      "Harpi",
+      "Anka",
+      "Roc",
+      "Grifon"
+    ],
+    "correctIndex": 1,
+    "explanation": "Batı geleneğinde Phoenix adıyla bilinen bu kuş yeniden doğuşun simgesidir."
+  },
+  {
+    "id": "art-m-052",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Davut\" heykelinin sergilendiği şehir hangisidir?",
+    "options": [
+      "Torino",
+      "Bologna",
+      "Siena",
+      "Floransa"
+    ],
+    "correctIndex": 3,
+    "explanation": "Heykelin aslı Accademia Galerisi'ndedir."
+  },
+  {
+    "id": "art-m-053",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Yunus Emre Oratoryosu\" hangi bestecimize aittir?",
+    "options": [
+      "Necil Kâzım Akses",
+      "Hasan Ferit Alnar",
+      "İlhan Usmanbaş",
+      "Ahmet Adnan Saygun"
+    ],
+    "correctIndex": 3,
+    "explanation": "Saygun, Türk Beşleri arasında yer alır."
+  },
+  {
+    "id": "art-m-054",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türk mitolojisinde yeraltı dünyasının hâkimi kimdir?",
+    "options": [
+      "Mergen",
+      "Yayık",
+      "Erlik Han",
+      "Kayra Han"
+    ],
+    "correctIndex": 2,
+    "explanation": "Erlik kötülük ve ölümle ilişkilendirilir."
+  },
+  {
+    "id": "art-m-055",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Gurur ve Ön Yargı\" romanının yazarı kimdir?",
+    "options": [
+      "Emily Brontë",
+      "Jane Austen",
+      "Charlotte Brontë",
+      "Mary Shelley"
+    ],
+    "correctIndex": 1,
+    "explanation": "Romanın kahramanı Elizabeth Bennet'tır."
   }
 ]
