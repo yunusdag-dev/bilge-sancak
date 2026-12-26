@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Güneş Akıncıları sancağı (src/components/Banner.tsx ile aynı biçim) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.68" android:scaleY="0.68" android:translateX="30.9" android:translateY="24.1">
+        <path android:pathData="M6,4 H62 V70 L34,84 L6,70 Z" android:fillColor="#8C1C2E" android:strokeColor="#F4C15A" android:strokeWidth="4" />
+        <path android:pathData="M34,28 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" android:fillColor="#F4C15A" />
+        <path android:pathData="M34,10 V14 M34,42 V46 M16,28 H20 M48,28 H52 M21.3,15.3 L24.1,18.1 M43.9,37.9 L46.7,40.7 M21.3,40.7 L24.1,37.9 M43.9,18.1 L46.7,15.3"
+            android:strokeColor="#F4C15A" android:strokeWidth="4" android:strokeLineCap="round" />
+        <path android:pathData="M20,57 H48 M25,64 H43" android:strokeColor="#F4C15A" android:strokeWidth="3" android:strokeLineCap="round" />
+    </group>
+</vector>

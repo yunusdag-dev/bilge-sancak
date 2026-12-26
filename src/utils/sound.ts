@@ -4,6 +4,7 @@
  * - Katmanlı kılıç çarpışması, savaş borazanı, kale çanı, lavta, savaş davulu ve mancınık efektleri
  * - Ayrı SFX ses seviyesi ve sessize alma kontrolü
  */
+import { Howler } from 'howler';
 import { loadSamples, playSample, type SoundName } from './samples';
 
 let ctx: AudioContext | null = null;
@@ -55,10 +56,17 @@ export function getAudioContext(): AudioContext | null {
 
       loadSamples(ctx);
     }
-    if (ctx.state === 'suspended') void ctx.resume();
+    if (ctx.state === 'suspended' && !document.hidden) void ctx.resume();
     return ctx;
   } catch {
     return null;
+  }
+}
+
+/** Uygulama arka plana geçince tüm sesi durdurur, dönünce sürdürür. */
+export function setAudioPaused(paused: boolean) {
+  for (const c of [ctx, Howler.ctx]) {
+    if (c) void (paused ? c.suspend() : c.resume());
   }
 }
 

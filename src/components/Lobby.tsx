@@ -6,6 +6,7 @@ import { MAX_PLAYERS, type RoomState } from '../multiplayer/protocol';
 import { Room, type RoomError } from '../multiplayer/room';
 import type { GameLength } from '../types';
 import { sfx } from '../utils/sound';
+import { useBack } from '../utils/native';
 import { t } from '../utils/i18n';
 import { BannerFlag } from './Banner';
 import { Seg } from './Seg';
@@ -41,6 +42,8 @@ export function Lobby() {
   const create = () => { sfx.conquer(); setError(null); conn.current = Room.host(me(), handlers); };
   const join = () => { sfx.click(); setError(null); setJoining(true); conn.current = Room.join(code, me(), handlers); };
   const leave = () => { sfx.click(); drop(); setRoom(null); };
+  const back = () => { if (room) leave(); else { sfx.click(); goMenu(); } };
+  useBack(true, back);
 
   const selfId = conn.current?.selfId;
   const self = room?.players.find((p) => p.id === selfId);
@@ -50,7 +53,7 @@ export function Lobby() {
     <div className="sea flex h-full flex-col items-center justify-center-safe overflow-y-auto px-5 py-10">
       <div className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
         <div className="flex items-center gap-2">
-          <button onClick={() => { if (room) leave(); else { sfx.click(); goMenu(); } }} aria-label={t(lang, 'back')} className="rounded-full bg-amber-900/15 p-2 active:scale-90">
+          <button onClick={back} aria-label={t(lang, 'back')} className="rounded-full bg-amber-900/15 p-2 active:scale-90">
             <ArrowLeft size={16} />
           </button>
           <h2 className="font-display text-xl font-extrabold">{t(lang, 'multiplayer')}</h2>

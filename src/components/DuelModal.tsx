@@ -9,6 +9,7 @@ import { REWARDS } from '../utils/rules';
 import type { DuelJoker } from '../types';
 import { JOKER_ICONS } from './jokerIcons';
 import { sfx } from '../utils/sound';
+import { haptic } from '../utils/native';
 import { BannerBadge } from './Banner';
 
 const DIFF_STYLE = {
@@ -64,6 +65,7 @@ export function DuelModal() {
   useEffect(() => {
     if (!res || !duel) return;
     const correct = choice === duel.question.correctIndex;
+    haptic(correct ? 'correct' : 'wrong');
     if (correct) {
       if (!youAttack && myWins) sfx.defendSuccess();
       else sfx.correct();

@@ -7,6 +7,7 @@ import { getBanner } from '../data/banners';
 import { thinkDelay } from '../utils/botAI';
 import { conquestConfetti, grandConfetti } from '../utils/effects';
 import { sfx } from '../utils/sound';
+import { haptic, useBack } from '../utils/native';
 import { MapCanvas } from './MapCanvas';
 import { TopBar } from './TopBar';
 import { RegionActionPanel } from './RegionActionPanel';
@@ -16,9 +17,16 @@ import { t } from '../utils/i18n';
 
 /** Harita ekranı: gerçekçi harita + taktik sefer önizlemesi + Orta Çağ sesleri + düello. */
 export function MapScreen() {
-  const { game, lang, duel, fx, botAct, clearFx, realmNotice, clearRealmNotice } = useGame();
+  const { game, lang, duel, fx, botAct, clearFx, realmNotice, clearRealmNotice, goMenu } = useGame();
   const [focus, setFocus] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+
+  // Geri tuşu: düelloda kaçış yok; önce seçim kalkar, sonra menüye dönülür (maç kayıtlı)
+  useBack(true, () => {
+    if (duel) return;
+    if (selected) setSelected(null);
+    else goMenu();
+  });
 
   const myTurn = !!game && game.phase === 'play' && game.currentPlayer === 0 && !duel;
   const attackable = useMemo(
@@ -51,18 +59,21 @@ export function MapScreen() {
         if (!mine) sfx.attackCharge(); // Oyuncu saldırırken buton zaten attackCharge çalar
         break;
       case 'defend':
+        haptic('warn');
         sfx.defendBrace(); // Rakip sana saldırınca kale uyarı çanı + kalkan kilitleme!
         break;
       case 'breach':
+        haptic('heavy');
         sfx.shieldBreak();
         setTimeout(sfx.crumble, 200);
         break;
       case 'capture':
         sfx.conquer();
-        if (mine) conquestConfetti(colors);
+        if (mine) { haptic('heavy'); conquestConfetti(colors); }
         break;
       case 'capital':
         sfx.crumble();
+        haptic('heavy');
         setTimeout(sfx.fanfare, 320);
         if (mine) grandConfetti(colors);
         break;

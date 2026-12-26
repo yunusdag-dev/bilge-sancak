@@ -9,12 +9,14 @@ import { Seg } from './Seg';
 import type { Difficulty, GameLength, GameMode } from '../types';
 import { DIFFICULTY_NAMES, t } from '../utils/i18n';
 import { sfx } from '../utils/sound';
+import { useBack } from '../utils/native';
 
 const spring = { type: 'spring', stiffness: 400, damping: 15 } as const;
 
 export function MainMenu() {
   const { lang, setLang, game, resumeGame, startGame, openLobby } = useGame();
   const [setup, setSetup] = useState(false);
+  useBack(setup, () => setSetup(false));
   const [mode, setMode] = useState<GameMode>('1v1');
   const [bannerId, setBannerId] = useState(BANNERS[0].id);
   const [level, setLevel] = useState<Difficulty>('medium');

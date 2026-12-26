@@ -7,6 +7,7 @@ import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { incomeOf, realmProgress } from '../utils/engine';
 import { EXTRA_TIME_PERK, FORTRESS_DISCOUNT, JOKERS, JOKER_EVERY, JOKER_PRICES } from '../utils/rules';
 import { sfx } from '../utils/sound';
+import { useBack } from '../utils/native';
 import { t } from '../utils/i18n';
 import type { Lang } from '../types';
 import { JOKER_ICONS } from './jokerIcons';
@@ -23,6 +24,7 @@ export function perkText(lang: Lang, r: Realm): string {
 export function Council({ onClose }: { onClose: () => void }) {
   const { game, lang, duel, buyJoker } = useGame();
   const [tab, setTab] = useState<'realms' | 'market'>('realms');
+  useBack(true, onClose);
   if (!game) return null;
   const me = game.players[0];
   const canBuy = game.phase === 'play' && game.currentPlayer === 0 && !duel;

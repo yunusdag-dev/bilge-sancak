@@ -4,7 +4,7 @@ import { MainMenu } from './components/MainMenu';
 import { MapScreen } from './components/MapScreen';
 import { EndScreen } from './components/EndScreen';
 import { Lobby } from './components/Lobby';
-import { getAudioContext, setMusicDucked } from './utils/sound';
+import { getAudioContext, setAudioPaused, setMusicDucked } from './utils/sound';
 import { music } from './utils/music';
 
 export default function App() {
@@ -29,6 +29,13 @@ export default function App() {
       window.removeEventListener('pointerdown', unlock);
       window.removeEventListener('keydown', unlock);
     };
+  }, []);
+
+  // Telefonda başka uygulamaya geçilince müzik arkada çalmaya devam etmesin
+  useEffect(() => {
+    const onVis = () => setAudioPaused(document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
   }, []);
 
   // Müzik açma/kapama senkronizasyonu

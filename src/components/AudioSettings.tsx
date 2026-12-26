@@ -4,11 +4,13 @@ import { Music, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle } fro
 import { useGame } from '../store/useGame';
 import { TRACKS } from '../utils/music';
 import { sfx } from '../utils/sound';
+import { useBack } from '../utils/native';
 import { t } from '../utils/i18n';
 
 /** Üst çubuk ve ana menüde kullanılan Ses Ayarları butonu + açılır modalı. */
 export function AudioSettingsButton() {
   const [open, setOpen] = useState(false);
+  useBack(open, () => setOpen(false));
   const {
     lang,
     soundOn,

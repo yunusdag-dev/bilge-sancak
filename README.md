@@ -62,6 +62,19 @@ npm run preview      # Üretim derlemesini önizleme
 node scripts/build-map.mjs  # Harita SVG yollarını yeniden üretme
 ```
 
+## Android
+
+Oyun Capacitor 9 ile Android uygulamasına paketlenir (`com.bilgesancak.app`, Android 8.0 ve üstü). Gerekenler: Node 24+, Android Studio 2026.1.4+ ve Android SDK 37. Proje yolu Türkçe karakter içermemelidir.
+
+```bash
+npm run android:apk   # APK üretir: android/app/build/outputs/apk/debug/app-debug.apk
+npm run android       # Derler, bağlı telefona kurar ve açar
+npm run dev -- --port 5199   # 1. terminal: canlı yenileme sunucusu
+npm run android:live         # 2. terminal: telefonda canlı yenileme (USB ile bağlıyken)
+```
+
+Geri tuşu ve titreşim `src/utils/native.ts` içindedir. Tarayıcıda geri tuşunun yerini Esc alır.
+
 ## Çok Oyunculuyu Çevrimiçi Yapmak
 
 `src/multiplayer/transport.ts` içindeki `Transport` arayüzünün Supabase Realtime sürümü yazılıp `createTransport` içinden döndürülür. Oda kodu değişmez. Ardından `protocol.ts` içinde hazır bekleyen `GameAction` hamleleri ev sahibinin oyun motoruna bağlanır.
