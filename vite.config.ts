@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -24,6 +24,12 @@ const securityHeaders = (): Plugin => ({
   ],
 });
 
-export default defineConfig({
-  plugins: [react(), tailwindcss(), securityHeaders()],
+export default defineConfig(({ mode }) => {
+  // Mağaza sürümü, veri sorumlusu bilgisi ve gerçek reklam kimlikleri olmadan derlenmez
+  if (mode === 'magaza') {
+    const env = loadEnv(mode, process.cwd(), 'VITE_');
+    const missing = ['VITE_CONTROLLER_NAME', 'VITE_CONTROLLER_EMAIL', 'VITE_ADMOB_REWARDED', 'VITE_ADMOB_INTERSTITIAL'].filter((k) => !env[k]);
+    if (missing.length) throw new Error(`Mağaza sürümü için .env ya da .env.magaza içinde eksik: ${missing.join(', ')}`);
+  }
+  return { plugins: [react(), tailwindcss(), securityHeaders()] };
 });

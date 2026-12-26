@@ -3,7 +3,6 @@
  * sunucumuza geçerken yeni bir adaptör yazıp index.ts'te seçmek yeterlidir.
  */
 import type { GameLength } from '../types';
-import type { Provider } from '../utils/auth';
 import type { Entry, Move } from '../multiplayer/match';
 
 export interface RoomMember { seat: number; name: string; banner: string; host: boolean; me: boolean }
@@ -60,18 +59,14 @@ export interface RoomService {
   connect(room: RoomView): Promise<RoomLink>;
 }
 
-export interface AccountService {
-  signIn(provider: Provider): Promise<void>;
-  signOut(): Promise<void>;
-  deleteAccount(): Promise<void>;
-}
-
 export interface SaveService {
   backup(payload: string, saveV: number): Promise<void>;
   restore(): Promise<{ payload: string; saveV: number } | null>;
 }
 
 export interface Backend {
+  /** Sunucudaki oyuncuyu ve ona bağlı her satırı siler. Hesap yoksa bir şey yapmaz; ulaşılamazsa hata verir. */
+  deleteAccount(): Promise<void>;
   /** false: odalar yalnızca bu cihazda çalışır (deneme). */
   online: boolean;
   rooms: RoomService;

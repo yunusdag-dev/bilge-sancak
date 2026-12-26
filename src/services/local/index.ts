@@ -36,6 +36,7 @@ export function localBackend(
 
   return {
     online: false,
+    deleteAccount: async () => {},
     rooms: {
       async setProfile(p) {
         profile = p;

@@ -53,6 +53,7 @@ export function Lobby() {
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={16} placeholder={t(lang, 'mpDefaultName')}
                 className="mt-1 w-full select-text rounded-lg border-2 border-amber-900/40 bg-amber-50/80 px-3 py-2 text-base font-semibold outline-none focus:border-amber-900" />
             </label>
+            {backend().online && <p className="text-xs opacity-80">{t(lang, 'pvLobby')}</p>}
             <button onClick={() => { sfx.conquer(); void create(profile(), length); }} disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-800 py-3 font-extrabold text-white shadow active:scale-95 disabled:opacity-50">
               <Plus size={18} /> {t(lang, 'mpCreate')}
             </button>

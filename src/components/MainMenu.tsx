@@ -8,6 +8,7 @@ import { statePerks } from './Council';
 import { BannerFlag } from './Banner';
 import { AudioSettingsButton } from './AudioSettings';
 import { AccountButton } from './Account';
+import { PrivacyButton } from './Privacy';
 import { Seg } from './Seg';
 import type { Difficulty, GameLength, GameMode } from '../types';
 import { DIFFICULTY_NAMES, t } from '../utils/i18n';
@@ -47,7 +48,8 @@ export function MainMenu() {
       <motion.div className="pointer-events-none absolute -inset-10 opacity-40" style={{ x: farX, y: farY, backgroundImage: 'radial-gradient(circle, #8fd0e0 1.4px, transparent 1.8px)', backgroundSize: '50px 50px' }} />
       <motion.div className="pointer-events-none absolute -inset-10 opacity-30" style={{ x: nearX, y: nearY, backgroundImage: 'radial-gradient(circle, #fff 2px, transparent 2.4px)', backgroundSize: '140px 140px' }} />
 
-      <div className="absolute left-3 top-[max(env(safe-area-inset-top),0.75rem)] z-10">
+      <div className="absolute left-3 top-[max(env(safe-area-inset-top),0.75rem)] z-10 flex gap-2">
+        <PrivacyButton />
         <AccountButton />
       </div>
       <div className="absolute right-3 top-[max(env(safe-area-inset-top),0.75rem)] z-10 flex gap-2">

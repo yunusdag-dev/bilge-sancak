@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { CircleUserRound, LogOut, X } from 'lucide-react';
 import { useGame } from '../store/useGame';
-import { showPrivacyOptions, useAds } from '../ads';
-import { authReady, signIn, signOut, useAuth, type Provider } from '../utils/auth';
+import { authReady, PROVIDERS, signIn, signOut, useAuth, type Provider } from '../utils/auth';
 import { useBack } from '../utils/native';
 import { sfx } from '../utils/sound';
 import { t } from '../utils/i18n';
@@ -34,10 +33,10 @@ const STYLE: Record<Provider, string> = {
 export function AccountButton() {
   const { lang } = useGame();
   const { status, name, error } = useAuth();
-  const privacy = useAds((s) => s.privacy);
   const [open, setOpen] = useState(false);
   const close = () => { sfx.click(); setOpen(false); };
   useBack(open, close);
+  if (!authReady) return null;
 
   return (
     <>
@@ -53,11 +52,6 @@ export function AccountButton() {
               <h2 className="font-display text-lg font-extrabold">{t(lang, 'account')}</h2>
               <button onClick={close} aria-label={t(lang, 'close')} className="rounded-full bg-amber-900/15 p-2 active:scale-90"><X size={16} /></button>
             </div>
-            {privacy && (
-              <button onClick={() => { sfx.click(); void showPrivacyOptions(); }} className="w-full rounded-xl bg-amber-900/15 py-2 text-xs font-bold active:scale-95">
-                {t(lang, 'adPrivacy')}
-              </button>
-            )}
             {status === 'member' ? (
               <>
                 <p className="text-sm font-semibold">{t(lang, 'signedInAs', { a: name ?? '' })}</p>
@@ -67,9 +61,9 @@ export function AccountButton() {
               </>
             ) : (
               <>
-                <p className="text-sm">{t(lang, authReady ? 'signInWhy' : 'signInSoon')}</p>
-                {(['google', 'apple'] as const).map((p) => (
-                  <button key={p} disabled={!authReady || status === 'busy'} onClick={() => { sfx.click(); void signIn(p); }}
+                <p className="text-sm">{t(lang, 'signInWhy')}</p>
+                {PROVIDERS.map((p) => (
+                  <button key={p} disabled={status === 'busy'} onClick={() => { sfx.click(); void signIn(p); }}
                     className={`flex w-full items-center justify-center gap-2.5 rounded-xl py-3 text-sm font-bold active:scale-95 disabled:opacity-50 ${STYLE[p]}`}>
                     {p === 'google' ? <GoogleMark /> : <AppleMark />} {t(lang, p === 'google' ? 'withGoogle' : 'withApple')}
                   </button>

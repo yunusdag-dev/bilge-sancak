@@ -58,8 +58,22 @@ async function connect(room: RoomView): Promise<RoomLink> {
   };
 }
 
+async function deleteAccount() {
+  // Hiç çevrimiçi oynamamış kişinin sunucuda verisi yoktur; silmek için hesap açma
+  if (!Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k))) return;
+  const sb = await supabase();
+  const { data, error } = await sb.auth.getSession();
+  if (!data.session) {
+    if (error?.name === 'AuthRetryableFetchError') throw new RoomError('offline');
+    return; // hesap sunucuda zaten silinmiş
+  }
+  const r = await sb.rpc('delete_account');
+  if (r.error) throw new RoomError('offline');
+}
+
 export const supabaseBackend: Backend = {
   online: true,
+  deleteAccount,
   rooms: {
     setProfile: (p) => call<void>('save_profile', { p_name: p.name, p_banner: p.banner }),
     create: (o) => call('create_room', { p_length: o.length, p_proto: o.proto, p_questions_v: o.qv }),

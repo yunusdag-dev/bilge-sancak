@@ -7,6 +7,9 @@ import { Lobby } from './components/Lobby';
 import { useNet } from './multiplayer/net';
 import { checkForPack, loadPack } from './questions/pack';
 import { initAds } from './ads';
+import { initAuth } from './utils/auth';
+import { informed, needsAdChoice, usePrivacy } from './legal/privacy';
+import { PrivacyGate } from './components/Privacy';
 import { getAudioContext, setAudioPaused, setMusicDucked, wakeAudio } from './utils/sound';
 import { music } from './utils/music';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -22,8 +25,12 @@ export default function App() {
   const inDuel = netPhase ? netDuel : localDuel;
 
   // Soru güncellemesi: yalnızca açılışta ve ana menüdeyken; maç sırasında ağ isteği yok
-  useEffect(() => { void loadPack().then(() => checkForPack()); }, []);
-  useEffect(() => { void initAds(); }, []);
+  // Aydınlatma okunmadan dışarıya hiçbir bağlantı kurulmaz; reklam SDK'sı reklam tercihini de bekler
+  const mayConnect = usePrivacy(informed);
+  const askAds = usePrivacy(needsAdChoice);
+  useEffect(() => { void loadPack(); }, []);
+  useEffect(() => { if (mayConnect) { void initAuth(); void checkForPack(); } }, [mayConnect]);
+  useEffect(() => { if (mayConnect && !askAds) void initAds(); }, [mayConnect, askAds]);
 
   // Tarayıcı autoplay kuralı: ilk dokunuşta/tıklamada AudioContext'i aç ve Orta Çağ müziğini başlat
   useEffect(() => {
@@ -73,7 +80,7 @@ export default function App() {
   return (
     <div className="mx-auto h-[100dvh] w-full overflow-hidden bg-[#1b1410]">
       <ErrorBoundary>
-        {screen === 'menu' ? <MainMenu /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
+        {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
       </ErrorBoundary>
     </div>
   );

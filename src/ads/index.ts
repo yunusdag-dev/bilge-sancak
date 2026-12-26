@@ -6,6 +6,7 @@ import { create } from 'zustand';
 import { Capacitor } from '@capacitor/core';
 import { AdMob, InterstitialAdPluginEvents, MaxAdContentRating, RewardAdPluginEvents } from '@capacitor-community/admob';
 import { setAudioPaused } from '../utils/sound';
+import { informed, needsAdChoice, personalisedAds, usePrivacy } from '../legal/privacy';
 import { mayShowInterstitial, type AdMemory } from './policy';
 
 const env = import.meta.env;
@@ -24,13 +25,14 @@ const remember = (m: Partial<AdMemory>) => localStorage.setItem(MEMORY, JSON.str
 let started: Promise<boolean> | null = null;
 /** İzin formu (gereken ülkelerde) ve SDK kurulumu; bir kez. */
 export function initAds(): Promise<boolean> {
-  if (!Capacitor.isNativePlatform()) return Promise.resolve(false);
+  const p = usePrivacy.getState();
+  if (!Capacitor.isNativePlatform() || !informed(p) || needsAdChoice(p)) return Promise.resolve(false);
   started ??= (async () => {
     try {
-      let consent = await AdMob.requestConsentInfo();
+      let consent = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: !p.adult });
       if (consent.isConsentFormAvailable && consent.status === 'REQUIRED') consent = await AdMob.showConsentForm();
       if (!consent.canRequestAds) { started = null; return false; }
-      await AdMob.initialize({ maxAdContentRating: MaxAdContentRating.ParentalGuidance });
+      await AdMob.initialize({ maxAdContentRating: MaxAdContentRating.ParentalGuidance, tagForUnderAgeOfConsent: !p.adult });
       useAds.setState({ ready: true, privacy: consent.privacyOptionsRequirementStatus === 'REQUIRED' });
       return true;
     } catch {
@@ -40,6 +42,9 @@ export function initAds(): Promise<boolean> {
   })();
   return started;
 }
+
+/** Rıza yoksa (ya da oyuncu 18 yaşından küçükse) yalnızca kişiselleştirilmemiş reklam istenir. */
+const npa = () => !personalisedAds(usePrivacy.getState());
 
 export const showPrivacyOptions = () => AdMob.showPrivacyOptionsForm().catch(() => {});
 
@@ -70,7 +75,7 @@ export async function watchRewarded(): Promise<boolean> {
   let earned = false;
   let handle: { remove: () => Promise<void> } | null = null;
   try {
-    await AdMob.prepareRewardVideoAd({ adId: REWARDED, isTesting: TESTING });
+    await AdMob.prepareRewardVideoAd({ adId: REWARDED, isTesting: TESTING, npa: npa() });
     handle = await AdMob.addListener(RewardAdPluginEvents.Rewarded, () => { earned = true; });
     await present([RewardAdPluginEvents.Dismissed, RewardAdPluginEvents.FailedToShow], () => AdMob.showRewardVideoAd());
     if (earned) remember({ lastAdAt: Date.now() });
@@ -89,7 +94,7 @@ export function matchEnded(watchedRewarded: boolean) {
   loaded = null;
   if (!useAds.getState().ready || !navigator.onLine) return;
   if (!mayShowInterstitial(memory(), { now: Date.now(), watchedRewarded })) return;
-  loaded = AdMob.prepareInterstitial({ adId: INTERSTITIAL, isTesting: TESTING }).then(() => true, () => false);
+  loaded = AdMob.prepareInterstitial({ adId: INTERSTITIAL, isTesting: TESTING, npa: npa() }).then(() => true, () => false);
 }
 
 /** Maç bitip menüye dönülürken. Reklam hazır değilse en çok 1 saniye bekler. */

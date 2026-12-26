@@ -16,8 +16,9 @@ type AuthError = 'failed' | 'cancelled' | null;
 
 const APP_CALLBACK = 'com.bilgesancak.app://giris';
 
-/** Sunucu anahtarları tanımlı mı? Değilse giriş düğmeleri kapalı görünür. */
-export const authReady = configured;
+/** Panelde gerçekten kurulmuş girişler (VITE_AUTH_PROVIDERS=google,apple). Boşsa giriş düğmesi hiç görünmez. */
+export const PROVIDERS = (['google', 'apple'] as const).filter((p) => String(import.meta.env.VITE_AUTH_PROVIDERS ?? '').split(',').includes(p));
+export const authReady = configured && PROVIDERS.length > 0;
 
 interface AuthStore {
   status: Status;

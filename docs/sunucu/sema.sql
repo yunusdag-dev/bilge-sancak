@@ -235,6 +235,7 @@ language sql security definer set search_path = '' as $$
   delete from auth.users u where u.is_anonymous and coalesce(u.last_sign_in_at, u.created_at) < now() - interval '30 days'
     and not exists (select 1 from public.match_results m where m.user_id = u.id and m.ended_at > now() - interval '30 days')
     and not exists (select 1 from public.room_players x where x.user_id = u.id);
+  delete from auth.audit_log_entries where created_at < now() - interval '30 days'; -- IP adresi içerir (KVKK: saklama süresi)
   delete from cron.job_run_details where end_time < now() - interval '2 days'; $$;
 revoke execute on function private.cleanup(), private.cleanup_daily() from public, authenticated;
 select cron.schedule('oda-temizligi', '* * * * *', 'select private.cleanup()');
