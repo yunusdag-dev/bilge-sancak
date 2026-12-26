@@ -4,7 +4,6 @@
  * - Katmanlı kılıç çarpışması, savaş borazanı, kale çanı, lavta, savaş davulu ve mancınık efektleri
  * - Ayrı SFX ses seviyesi ve sessize alma kontrolü
  */
-import { Howler } from 'howler';
 import { loadSamples, playSample, type SoundName } from './samples';
 
 let ctx: AudioContext | null = null;
@@ -54,6 +53,7 @@ export function getAudioContext(): AudioContext | null {
       sfxBus.connect(reverbNode);
 
 
+      registerContext(ctx);
       loadSamples(ctx);
     }
     if (ctx.state === 'suspended' && !document.hidden) void ctx.resume();
@@ -63,11 +63,33 @@ export function getAudioContext(): AudioContext | null {
   }
 }
 
-/** Uygulama arka plana geçince tüm sesi durdurur, dönünce sürdürür. */
-export function setAudioPaused(paused: boolean) {
-  for (const c of [ctx, Howler.ctx]) {
-    if (c) void (paused ? c.suspend() : c.resume());
+const contexts: { c: AudioContext; wanted: () => boolean }[] = [];
+let paused = false;
+
+/**
+ * Ses bağlamını yaşam döngüsüne bağlar. Android; arama, bildirim veya uygulama değişiminde bağlamı
+ * kendisi durdurabilir ve ilk uyandırma denemesi boşa gidebilir. O yüzden durum her değiştiğinde yeniden denenir.
+ */
+export function registerContext(c: AudioContext, wanted: () => boolean = () => true) {
+  contexts.push({ c, wanted });
+  c.addEventListener('statechange', () => {
+    if (c.state !== 'running') setTimeout(wakeAudio, 400);
+  });
+}
+
+/** Çalması gerektiği halde durmuş olan sesleri uyandırır. Sık çağrılması zararsızdır. */
+export function wakeAudio() {
+  if (paused || document.hidden) return;
+  for (const { c, wanted } of contexts) {
+    if (c.state !== 'running' && c.state !== 'closed' && wanted()) void c.resume().catch(() => {});
   }
+}
+
+/** Uygulama arka plana geçince tüm sesi durdurur, dönünce sürdürür. */
+export function setAudioPaused(p: boolean) {
+  paused = p;
+  if (!p) return wakeAudio();
+  for (const { c } of contexts) void c.suspend().catch(() => {});
 }
 
 const musicListeners: ((level: number) => void)[] = [];

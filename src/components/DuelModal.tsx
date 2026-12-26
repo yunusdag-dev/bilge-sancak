@@ -18,42 +18,61 @@ const DIFF_STYLE = {
   hard: 'bg-red-700 text-white',
 } as const;
 
+/**
+ * Geri sayım. Çubuğu her karede React yerine doğrudan boyar: yalnızca GPU'nun taşıdığı bir
+ * ölçekleme değişir, soru ekranı saniyede 60 kez yeniden kurulmaz (telefonda ısınma ve ses kesilmesi yapıyordu).
+ */
+function Countdown({ start, seconds, stopped, onTimeUp }: { start: React.RefObject<number>; seconds: number; stopped: boolean; onTimeUp: () => void }) {
+  const bar = useRef<HTMLDivElement>(null);
+  const [left, setLeft] = useState(seconds);
+  const timeUp = useRef(onTimeUp);
+  timeUp.current = onTimeUp;
+
+  useEffect(() => {
+    if (stopped) return;
+    let raf = 0;
+    let last = -1;
+    const loop = () => {
+      const remain = Math.max(0, seconds - (performance.now() - start.current) / 1000);
+      const pct = remain / seconds;
+      if (bar.current) {
+        bar.current.style.transform = `scaleX(${pct})`;
+        bar.current.style.background = pct > 0.5 ? '#4ade80' : pct > 0.25 ? '#fbbf24' : '#ef4444';
+      }
+      const s = Math.ceil(remain);
+      if (s !== last) {
+        if (s > 0 && s <= 3) sfx.tick();
+        last = s;
+        setLeft(s);
+      }
+      if (remain <= 0) return timeUp.current();
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [start, seconds, stopped]);
+
+  return (
+    <div className="mb-3 flex items-center gap-2">
+      <div className="h-3 flex-1 overflow-hidden rounded-full bg-black/25">
+        <div ref={bar} className="h-full origin-left rounded-full" />
+      </div>
+      <span className="flex w-10 items-center justify-end gap-1 text-xs font-extrabold tabular-nums"><Zap size={13} className="text-amber-700" />{left}s</span>
+    </div>
+  );
+}
+
 export function DuelModal() {
   const { duel, game, lang, answerDuel, closeDuel, playJoker } = useGame();
-  const [elapsed, setElapsed] = useState(0);
-  const [choice, setChoice] = useState<number | null>(null);
   const seconds = duel?.seconds ?? 0;
+  const choice = duel?.choice ?? null;
   const startRef = useRef(performance.now());
-  const lastTick = useRef(-1);
   const answered = !!duel?.result;
   const qid = duel && `${duel.question.id}-${duel.stage}-${duel.used.includes('swap')}`;
 
   useEffect(() => {
     startRef.current = performance.now();
-    lastTick.current = -1;
-    setElapsed(0);
-    setChoice(null);
   }, [qid]);
-
-  useEffect(() => {
-    if (!duel || answered) return;
-    let raf = 0;
-    const loop = () => {
-      const e = performance.now() - startRef.current;
-      if (e >= seconds * 1000) {
-        setElapsed(seconds * 1000);
-        sfx.wrong();
-        answerDuel(null, seconds * 1000);
-        return;
-      }
-      const secsLeft = Math.ceil(seconds - e / 1000);
-      if (secsLeft <= 3 && secsLeft !== lastTick.current) { lastTick.current = secsLeft; sfx.tick(); }
-      setElapsed(e);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [qid, answered, seconds]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const res = duel?.result;
   const me = game?.players[0];
@@ -86,16 +105,12 @@ export function DuelModal() {
   const besieged = duel.stage > 1 ? 2 : 1;
   const defender = game.players.find((p) => p.id === duel.defenderId);
   const bot = game.players.find((p) => p.id === duel.botId);
-  const pct = Math.max(0, 1 - elapsed / (seconds * 1000));
-  const secs = Math.ceil(pct * seconds);
   const myPerk = getBanner(me.bannerId).perk;
   const defPerk = defender ? getBanner(defender.bannerId) : null;
-  const barColor = pct > 0.5 ? '#4ade80' : pct > 0.25 ? '#fbbf24' : '#ef4444';
 
   const pick = (i: number) => {
     if (answered || removed.includes(i)) return;
-    setChoice(i);
-    answerDuel(i, performance.now() - startRef.current);
+    answerDuel(i, Math.min(seconds * 1000, performance.now() - startRef.current));
   };
   const joker = (kind: DuelJoker) => {
     if (playJoker(kind)) sfx.joker();
@@ -103,7 +118,7 @@ export function DuelModal() {
 
   return (
     <AnimatePresence>
-      <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-sm sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
         <motion.div
           initial={{ y: 80, scale: 0.9, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}
@@ -139,13 +154,9 @@ export function DuelModal() {
             <span className="flex items-center gap-1 rounded-full bg-yellow-500 px-2.5 py-1 text-black"><Coins size={12} />{REWARDS[q.difficulty]}</span>
             {q.category === myPerk.category && <span className="rounded-full bg-emerald-800 px-2.5 py-1 text-white">{t(lang, 'perkExpert', { n: Math.round(myPerk.categoryBonus * 100) })}</span>}
             {defPerk?.perk.defenceSeconds && <span className="rounded-full bg-sky-900 px-2.5 py-1 text-white">{t(lang, 'perkRivalDefence', { a: defPerk.name[lang], n: defPerk.perk.defenceSeconds.toLocaleString(lang) })}</span>}
-            <span className="ml-auto flex items-center gap-1 text-xs font-extrabold tabular-nums"><Zap size={13} className="text-amber-700" />{secs}s</span>
           </div>
 
-          {/* geri sayım çubuğu */}
-          <div className="mb-3 h-3 overflow-hidden rounded-full bg-black/25">
-            <div className="h-full rounded-full" style={{ width: `${pct * 100}%`, background: barColor, transition: 'background 0.3s' }} />
-          </div>
+          <Countdown key={qid} start={startRef} seconds={seconds} stopped={answered} onTimeUp={() => answerDuel(null, seconds * 1000)} />
 
           <p className="mb-3 min-h-[3.5rem] text-[17px] font-bold leading-snug">{q.question}</p>
 

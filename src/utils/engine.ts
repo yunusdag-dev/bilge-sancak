@@ -10,7 +10,7 @@ import { GREAT_CITIES, REALMS, REALM_MAP, type Realm } from '../data/realms';
 import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { outcomeKey, t } from './i18n';
 import {
-  CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, INCOME_PER_REGION,
+  CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, INCOME_PER_REGION,
   JOKER_EVERY, REALM_SCORE, REWARDS, ROUNDS, START_GOLD, START_JOKERS, speedBonus, streakMultiplier,
 } from './rules';
 
@@ -46,9 +46,9 @@ export function incomeOf(g: GameState, pid: string): number {
     + heldRealms(g, pid).reduce((sum, r) => sum + r.gold, 0) + (perkOf(player(g, pid)!).gold ?? 0);
 }
 
-export const fortressCost = (g: GameState, pid: string) =>
+export const fortressCost = (g: GameState, pid: string) => Math.max(FORTRESS_MIN,
   FORTRESS_COST - heldRealms(g, pid).filter((r) => r.cheapFort).length * FORTRESS_DISCOUNT
-  - (perkOf(player(g, pid)!).fortDiscount ?? 0);
+  - (perkOf(player(g, pid)!).fortDiscount ?? 0));
 
 export const duelSeconds = (g: GameState, pid: string) =>
   DUEL_SECONDS + heldRealms(g, pid).filter((r) => r.extraTime).length * EXTRA_TIME_PERK

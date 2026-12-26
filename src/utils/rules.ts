@@ -5,6 +5,7 @@ export const EXTRA_TIME_PERK = 3; // Arabistan / Acem diyarı
 export const TIME_JOKER_SECONDS = 8;
 export const FORTRESS_COST = 200;
 export const FORTRESS_DISCOUNT = 50; // indirimli diyar başına
+export const FORTRESS_MIN = 50; // indirimler üst üste binse de kale bedavaya gelmez
 export const CAPITAL_SHIELDS = 2;
 export const START_GOLD = 200;
 export const INCOME_PER_REGION = 10;

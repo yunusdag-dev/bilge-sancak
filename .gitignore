@@ -22,3 +22,8 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Mağaza imza anahtarı asla depoya girmez
+*.jks
+*.keystore
+keystore.properties

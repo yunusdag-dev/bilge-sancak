@@ -124,6 +124,7 @@ export interface DuelState {
   used: DuelJoker[]; // bu soruda kullanılan jokerler
   question: Question;
   botResult: AnswerResult | null;
+  choice?: number | null; // oyuncunun işaretlediği şık; null = süre doldu
   botId: string | null;
   result: DuelResult | null;
 }

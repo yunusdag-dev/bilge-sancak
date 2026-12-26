@@ -2,6 +2,9 @@ import type { Category, Difficulty, DuelOutcome, Lang } from '../types';
 
 const tr = {
   title: 'Bilge Sancak',
+  crashTitle: 'Beklenmedik bir hata oldu',
+  crashMenu: 'Ana menüye dön',
+  crashReset: 'Kayıtlı seferi sil ve dön',
   tagline: 'Bilgiyle fethet, sancağını dikili tut.',
   continue: 'Sefere Devam Et',
   continueSub: 'Kayıtlı seferin seni bekliyor',
@@ -159,6 +162,9 @@ const tr = {
 
 const en: typeof tr = {
   title: 'Mindcrest',
+  crashTitle: 'Something went wrong',
+  crashMenu: 'Back to main menu',
+  crashReset: 'Delete the saved campaign',
   tagline: 'Conquer with knowledge, keep your banner flying.',
   continue: 'Continue Campaign',
   continueSub: 'Your saved campaign awaits',

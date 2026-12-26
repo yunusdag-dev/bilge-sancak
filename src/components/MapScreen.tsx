@@ -81,7 +81,9 @@ export function MapScreen() {
         if (!mine) sfx.build();
         break;
       case 'repel':
-        sfx.defendSuccess();
+        // Zafer sesi yalnızca kendi savunmanda; başarısız saldırıda kılıç kalkana çarpar
+        if (mine && game.regions[fx.regionId].owner === 'p0') sfx.defendSuccess();
+        else sfx.sword();
         break;
     }
     const id = setTimeout(clearFx, fx.kind === 'capital' ? 2200 : 1500);

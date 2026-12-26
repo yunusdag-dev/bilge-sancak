@@ -14,6 +14,7 @@ import { getBanner } from '../data/banners';
 import { t } from '../utils/i18n';
 import { applyAudioSettings } from '../utils/sound';
 import { music } from '../utils/music';
+import { isPlayableDuel, isPlayableGame } from '../utils/save';
 
 type Screen = 'menu' | 'game' | 'lobby';
 
@@ -160,6 +161,7 @@ export const useGame = create<Store>()(
 
         passTurn: () => {
           const lang = get().lang;
+          if (get().game?.phase !== 'play' || get().duel) return;
           mutate((g) => {
             pushLog(g, t(lang, 'log_pass', { a: pName(lang, g.players[g.currentPlayer]) }));
             advance(g);
@@ -240,7 +242,7 @@ export const useGame = create<Store>()(
           const humanAttacks = !game.players.find((p) => p.id === duel.attackerId)!.isBot;
           const att = humanAttacks ? human : duel.botResult!;
           const def = duel.defenderId ? (humanAttacks ? duel.botResult : human) : null;
-          set({ duel: { ...duel, result: computeResult(game, duel, att, def) } });
+          set({ duel: { ...duel, choice, result: computeResult(game, duel, att, def) } });
         },
 
         closeDuel: () => {
@@ -275,6 +277,11 @@ export const useGame = create<Store>()(
       version: 4,
       // Devletler ve müzik listesi değişti: eski maç açılamaz, dil ve ses ayarları korunur.
       migrate: (old) => ({ ...(old as Partial<Store>), game: null, duel: null, musicTrack: 0 }) as Store,
+      merge: (saved, fresh) => {
+        const s = { ...fresh, ...(saved as Partial<Store>) };
+        const game = isPlayableGame(s.game) ? s.game : null;
+        return { ...s, game, duel: game && isPlayableDuel(s.duel, game) ? s.duel : null };
+      },
       partialize: (s) => ({
         lang: s.lang,
         soundOn: s.soundOn,

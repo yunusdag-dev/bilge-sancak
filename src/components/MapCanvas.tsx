@@ -101,19 +101,7 @@ const RegionMarks = memo(function RegionMarks(p: ShapeProps) {
 
       {/* Seçili saldırılabilir hedef için dönen kuşatma halkası */}
       {p.selected && p.highlighted && (
-        <motion.circle
-          cx={r.cx}
-          cy={r.cy}
-          r={18}
-          fill="none"
-          stroke="#ffd24a"
-          strokeWidth="2.2"
-          strokeDasharray="6 4"
-          animate={{ rotate: 360 }}
-          transition={{ repeat: Infinity, duration: 5, ease: 'linear' }}
-          style={{ transformOrigin: `${r.cx}px ${r.cy}px` }}
-          pointerEvents="none"
-        />
+        <circle cx={r.cx} cy={r.cy} r={18} fill="none" stroke="#ffd24a" strokeWidth="2.2" strokeDasharray="6 4" className="march" />
       )}
 
       <g pointerEvents="none" transform={`translate(${r.cx} ${r.cy}) scale(${p.mark})`}>
@@ -183,12 +171,180 @@ function arcPath(ax: number, ay: number, bx: number, by: number) {
   return { d: `M${ax},${ay} Q${cx},${cy} ${bx},${by}`, cx, cy };
 }
 
+/** Haritanın tüm katmanları. Kaydırma ve yakınlaştırma bunu yeniden çalıştırmaz, yalnızca dıştaki <g> taşınır. */
+const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, previewRoute, fx, mark }: Omit<Props, 'focusId' | 'onSelect'> & { mark: number }) {
+  const hl = new Set(highlight);
+  const from = fx?.fromId ? REGION_MAP[fx.fromId] : null;
+  const to = fx?.regionId ? REGION_MAP[fx.regionId] : null;
+  const fxBanner = fx?.bannerId ? getBanner(fx.bannerId) : null;
+  const labels = useMemo(() => visibleLabels(lang, mark, selectedId), [lang, mark, selectedId]);
+
+  const prevFrom = previewRoute ? REGION_MAP[previewRoute.fromId] : null;
+  const prevTo = previewRoute ? REGION_MAP[previewRoute.toId] : null;
+  const prevArc = prevFrom && prevTo ? arcPath(prevFrom.cx, prevFrom.cy, prevTo.cx, prevTo.cy) : null;
+  const fxArc = from && to ? arcPath(from.cx, from.cy, to.cx, to.cy) : null;
+
+  return (
+    <>
+      {/* Antik harita enlem/boylam çizgileri */}
+      <g stroke="#7cc2d6" strokeOpacity="0.1" strokeWidth="0.8" pointerEvents="none">
+        {[200, 400, 600, 800, 1000, 1200, 1400].map((x) => (
+          <line key={`v${x}`} x1={x} y1={0} x2={x} y2={MAP_HEIGHT} />
+        ))}
+        {[200, 400, 600, 800, 1000, 1200, 1400, 1600].map((y) => (
+          <line key={`h${y}`} x1={0} y1={y} x2={MAP_WIDTH} y2={y} />
+        ))}
+      </g>
+
+      {/* Oynanmayan çevre topraklar: harita kenarının dışına doğru devam eder */}
+      <g pointerEvents="none" strokeLinejoin="round">
+        <path d={ALL_LAND} fill="none" stroke="#7cc2d6" strokeOpacity="0.14" strokeWidth="14" />
+        <path d={ALL_LAND} fill="none" stroke="#061218" strokeOpacity="0.55" strokeWidth="5" />
+        <path d={MAP_BACKDROP} fill="url(#fadeLand)" />
+      </g>
+
+      {/* Gerçek il sınırlarından oluşan oynanabilir bölgeler */}
+      <g>
+        {REGIONS.map((r) => {
+          const s = game.regions[r.id];
+          if (!s) return null;
+          const owner = game.players.find((p) => p.id === s.owner);
+          const isFx = fx?.regionId === r.id;
+          return (
+            <RegionShape
+              key={r.id}
+              id={r.id}
+              bannerId={owner?.bannerId ?? null}
+              highlighted={hl.has(r.id)}
+              fxKind={isFx ? fx!.kind : null}
+              fxId={isFx ? fx!.id : 0}
+            />
+          );
+        })}
+      </g>
+
+      <g pointerEvents="none">
+        <path d={MAP_RIVERS} fill="none" stroke="url(#fadeRiver)" strokeOpacity="0.55" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
+        <path d={MAP_LAKES} fill="url(#fadeLake)" />
+      </g>
+
+      <g>
+        {REGIONS.map((r) => {
+          const s = game.regions[r.id];
+          if (!s) return null;
+          const isFx = fx?.regionId === r.id;
+          return (
+            <RegionMarks
+              key={r.id}
+              id={r.id}
+              bannerId={game.players.find((p) => p.id === s.owner)?.bannerId ?? null}
+              shields={s.shields}
+              hasFortress={s.hasFortress}
+              isCapital={s.isCapital}
+              selected={selectedId === r.id}
+              highlighted={hl.has(r.id)}
+              fxKind={isFx ? fx!.kind : null}
+              fxId={isFx ? fx!.id : 0}
+              showLabel={labels.has(r.id)}
+              mark={mark}
+              lang={lang}
+            />
+          );
+        })}
+      </g>
+
+      {/* Taktik Saldırı Önizleme Rotası (seçili düşman/tarafsız bölgeye doğru akan kesikli ok) */}
+      {prevArc && previewRoute && (
+        <g pointerEvents="none">
+          <path d={prevArc.d} fill="none" stroke="#00000080" strokeWidth="5.5" strokeLinecap="round" />
+          <path
+            d={prevArc.d}
+            fill="none"
+            stroke="#ffd24a"
+            strokeWidth="3"
+            strokeDasharray="8 6"
+            strokeLinecap="round"
+            markerEnd="url(#arrowGold)"
+            className="march"
+          />
+        </g>
+      )}
+
+      {/* Aktif Saldırı / Savunma Sefer Animasyonu */}
+      {fxArc && from && to && fxBanner && (
+        <g pointerEvents="none">
+          <motion.path
+            key={`a${fx!.id}`}
+            d={fxArc.d}
+            fill="none"
+            stroke={fx!.kind === 'defend' ? '#f87171' : fxBanner.accent}
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            markerEnd={fx!.kind === 'defend' ? 'url(#arrowRed)' : 'url(#arrowGold)'}
+            initial={{ pathLength: 0, opacity: 1 }}
+            animate={{ pathLength: 1, opacity: [1, 1, 0] }}
+            transition={{ duration: 1.15 }}
+          />
+          {/* Yay boyunca ilerleyen ordu/kılıç nişanı */}
+          <motion.g
+            key={`m${fx!.id}`}
+            initial={{ x: from.cx, y: from.cy, scale: 0.6, opacity: 1 }}
+            animate={{
+              x: [from.cx, fxArc.cx, to.cx],
+              y: [from.cy, fxArc.cy, to.cy],
+              scale: [0.8, 1.25, 1],
+              opacity: [1, 1, 0],
+            }}
+            transition={{ duration: 0.95, ease: 'easeInOut' }}
+          >
+            <circle r="11" fill={fxBanner.color} stroke={fxBanner.accent} strokeWidth="2" />
+            {fx!.kind === 'defend' ? (
+              <Shield x={-6} y={-6} size={12} color="#fff" />
+            ) : (
+              <Swords x={-6} y={-6} size={12} color="#fff" />
+            )}
+          </motion.g>
+          {/* Çarpışma kıvılcımı */}
+          <motion.circle
+            key={`h${fx!.id}`}
+            cx={to.cx}
+            cy={to.cy}
+            r="10"
+            fill={fx!.kind === 'defend' ? '#f87171' : fxBanner.accent}
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: [0, 2.2, 0], opacity: [0, 0.9, 0] }}
+            transition={{ duration: 0.55, delay: 0.65 }}
+          />
+        </g>
+      )}
+
+      {/* Orta Çağ Pusula Gülü (Atlantik köşesinde dekoratif) */}
+      <g transform="translate(110 640)" opacity="0.35" pointerEvents="none">
+        <circle r="34" fill="none" stroke="#e3b341" strokeWidth="1.2" />
+        <circle r="28" fill="none" stroke="#e3b341" strokeWidth="0.6" strokeDasharray="3 3" />
+        <polygon points="0,-32 6,-6 32,0 6,6 0,32 -6,6 -32,0 -6,-6" fill="#e3b341" />
+        <polygon points="0,-20 4,-4 20,0 4,4 0,20 -4,4 -20,0 -4,-4" fill="#14323f" />
+        <text y="-38" textAnchor="middle" fontSize="10" fontWeight="800" fill="#e3b341" fontFamily="Cinzel, serif">N</text>
+      </g>
+    </>
+  );
+});
+
 export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, onSelect }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 360, h: 560 });
   const [view, setView] = useState<View>({ k: 0.5, x: 0, y: 0 });
+  // Parmak saniyede 120'den çok olay üretebilir; hepsi burada birikir, ekrana karede bir kez yansır
   const viewRef = useRef(view);
-  viewRef.current = view;
+  const frame = useRef(0);
+  const move = useCallback((fn: (v: View) => View) => {
+    viewRef.current = fn(viewRef.current);
+    frame.current ||= requestAnimationFrame(() => { frame.current = 0; setView(viewRef.current); });
+  }, []);
+  useEffect(() => {
+    setView(viewRef.current);
+    return () => { cancelAnimationFrame(frame.current); frame.current = 0; };
+  }, []);
   const inited = useRef(false);
 
   const fitK = Math.min(size.w / MAP_WIDTH, size.h / MAP_HEIGHT);
@@ -205,8 +361,8 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
   }, [size.w, size.h]);
 
   const centerOn = useCallback((mx: number, my: number, k: number) => {
-    setView(clamp({ k, x: size.w / 2 - mx * k, y: size.h / 2 - my * k }));
-  }, [clamp, size.w, size.h]);
+    move(() => clamp({ k, x: size.w / 2 - mx * k, y: size.h / 2 - my * k }));
+  }, [clamp, move, size.w, size.h]);
 
   useLayoutEffect(() => {
     const el = box.current!;
@@ -230,17 +386,19 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
   }, [focusId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const zoomAt = useCallback((cx: number, cy: number, factor: number) => {
-    setView((v) => {
+    move((v) => {
       const k = Math.min(5, Math.max(minK, v.k * factor));
       const f = k / v.k;
       return clamp({ k, x: cx - (cx - v.x) * f, y: cy - (cy - v.y) * f });
     });
-  }, [clamp, minK]);
+  }, [clamp, minK, move]);
 
   const pts = useRef(new Map<number, { x: number; y: number }>());
   const moved = useRef(0);
 
   const onPointerDown = (e: React.PointerEvent) => {
+    // Sürüklerken düello açılırsa veya bölge yeniden çizilirse parmağın kalktığı bilgisi kaybolmasın
+    try { box.current!.setPointerCapture(e.pointerId); } catch { /* parmak çoktan kalkmış */ }
     pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     moved.current = pts.current.size === 1 ? 0 : 999;
   };
@@ -252,7 +410,7 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
       const dx = e.clientX - prev.x;
       const dy = e.clientY - prev.y;
       moved.current += Math.abs(dx) + Math.abs(dy);
-      if (moved.current > 6) setView((v) => clamp({ ...v, x: v.x + dx, y: v.y + dy }));
+      if (moved.current > 6) move((v) => clamp({ ...v, x: v.x + dx, y: v.y + dy }));
     } else if (pts.current.size === 2) {
       const others = [...pts.current.entries()].find(([id]) => id !== e.pointerId)![1];
       const d0 = Math.hypot(prev.x - others.x, prev.y - others.y);
@@ -262,6 +420,7 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
     pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
   };
   const onPointerUp = (e: React.PointerEvent) => {
+    if (!pts.current.has(e.pointerId)) return;
     const wasSingle = pts.current.size === 1;
     pts.current.delete(e.pointerId);
     if (wasSingle && moved.current < 8 && e.type === 'pointerup') {
@@ -274,18 +433,17 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
     zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.16 : 1 / 1.16);
   };
 
-  const hl = new Set(highlight);
-  const from = fx?.fromId ? REGION_MAP[fx.fromId] : null;
-  const to = fx?.regionId ? REGION_MAP[fx.regionId] : null;
-  const fxBanner = fx?.bannerId ? getBanner(fx.bannerId) : null;
+  // Harita ekran kartında hazır bir resim gibi durur: kaydırmak onu yeniden çizdirmez.
+  // Yakınlaştırırken resim büyütülür, parmak durunca yeni ölçekte net olarak çizilir.
+  const [drawnK, setDrawnK] = useState(view.k);
+  useEffect(() => {
+    if (drawnK === view.k) return;
+    const id = setTimeout(() => setDrawnK(view.k), 140);
+    return () => clearTimeout(id);
+  }, [view.k, drawnK]);
+
   // 0.1'lik adımlar: yakınlaştırma sırasında 81 bölgenin her karede yeniden çizilmesini önler
   const mark = Math.max(0.3, Math.round(12 * Math.pow(view.k, -0.65)) / 10);
-  const labels = useMemo(() => visibleLabels(lang, mark, selectedId), [lang, mark, selectedId]);
-
-  const prevFrom = previewRoute ? REGION_MAP[previewRoute.fromId] : null;
-  const prevTo = previewRoute ? REGION_MAP[previewRoute.toId] : null;
-  const prevArc = prevFrom && prevTo ? arcPath(prevFrom.cx, prevFrom.cy, prevTo.cx, prevTo.cy) : null;
-  const fxArc = from && to ? arcPath(from.cx, from.cy, to.cx, to.cy) : null;
 
   return (
     <div
@@ -295,19 +453,22 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
+      onLostPointerCapture={onPointerUp}
       onWheel={onWheel}
     >
       {/* Antik deniz paralaks dokusu */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-25"
+        className="pointer-events-none absolute -inset-[52px] opacity-25 will-change-transform"
         style={{
           backgroundImage: 'radial-gradient(circle, #79b8cb 1px, transparent 1.5px)',
           backgroundSize: '52px 52px',
-          backgroundPosition: `${view.x * 0.12}px ${view.y * 0.12}px`,
+          transform: `translate3d(${(view.x * 0.12) % 52}px, ${(view.y * 0.12) % 52}px, 0)`,
         }}
       />
 
-      <svg width="100%" height="100%" className="absolute inset-0">
+      <div className="absolute left-0 top-0 origin-top-left will-change-transform"
+        style={{ transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.k / drawnK})` }}>
+      <svg width={MAP_WIDTH * drawnK} height={MAP_HEIGHT * drawnK} viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} className="block max-w-none overflow-visible">
         <defs>
           {/* Oynanmayan topraklar uzaklaştıkça denize karışır; haritanın dışında yarım kalmış kıta görünmez */}
           {[['fadeLand', '#4a4231'], ['fadeRiver', '#2f6f86'], ['fadeLake', '#1b4456']].map(([id, color]) => (
@@ -324,150 +485,9 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
           </marker>
         </defs>
 
-        <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
-          {/* Antik harita enlem/boylam çizgileri */}
-          <g stroke="#7cc2d6" strokeOpacity="0.1" strokeWidth="0.8" pointerEvents="none">
-            {[200, 400, 600, 800, 1000, 1200, 1400].map((x) => (
-              <line key={`v${x}`} x1={x} y1={0} x2={x} y2={MAP_HEIGHT} />
-            ))}
-            {[200, 400, 600, 800, 1000, 1200, 1400, 1600].map((y) => (
-              <line key={`h${y}`} x1={0} y1={y} x2={MAP_WIDTH} y2={y} />
-            ))}
-          </g>
-
-          {/* Oynanmayan çevre topraklar: harita kenarının dışına doğru devam eder */}
-          <g pointerEvents="none" strokeLinejoin="round">
-            <path d={ALL_LAND} fill="none" stroke="#7cc2d6" strokeOpacity="0.14" strokeWidth="14" />
-            <path d={ALL_LAND} fill="none" stroke="#061218" strokeOpacity="0.55" strokeWidth="5" />
-            <path d={MAP_BACKDROP} fill="url(#fadeLand)" />
-          </g>
-
-          {/* Gerçek il sınırlarından oluşan oynanabilir bölgeler */}
-          <g>
-            {REGIONS.map((r) => {
-              const s = game.regions[r.id];
-              if (!s) return null;
-              const owner = game.players.find((p) => p.id === s.owner);
-              const isFx = fx?.regionId === r.id;
-              return (
-                <RegionShape
-                  key={r.id}
-                  id={r.id}
-                  bannerId={owner?.bannerId ?? null}
-                  highlighted={hl.has(r.id)}
-                  fxKind={isFx ? fx!.kind : null}
-                  fxId={isFx ? fx!.id : 0}
-                />
-              );
-            })}
-          </g>
-
-          <g pointerEvents="none">
-            <path d={MAP_RIVERS} fill="none" stroke="url(#fadeRiver)" strokeOpacity="0.55" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
-            <path d={MAP_LAKES} fill="url(#fadeLake)" />
-          </g>
-
-          <g>
-            {REGIONS.map((r) => {
-              const s = game.regions[r.id];
-              if (!s) return null;
-              const isFx = fx?.regionId === r.id;
-              return (
-                <RegionMarks
-                  key={r.id}
-                  id={r.id}
-                  bannerId={game.players.find((p) => p.id === s.owner)?.bannerId ?? null}
-                  shields={s.shields}
-                  hasFortress={s.hasFortress}
-                  isCapital={s.isCapital}
-                  selected={selectedId === r.id}
-                  highlighted={hl.has(r.id)}
-                  fxKind={isFx ? fx!.kind : null}
-                  fxId={isFx ? fx!.id : 0}
-                  showLabel={labels.has(r.id)}
-                  mark={mark}
-                  lang={lang}
-                />
-              );
-            })}
-          </g>
-
-          {/* Taktik Saldırı Önizleme Rotası (seçili düşman/tarafsız bölgeye doğru akan kesikli ok) */}
-          {prevArc && previewRoute && (
-            <g pointerEvents="none">
-              <path d={prevArc.d} fill="none" stroke="#00000080" strokeWidth="5.5" strokeLinecap="round" />
-              <motion.path
-                d={prevArc.d}
-                fill="none"
-                stroke="#ffd24a"
-                strokeWidth="3"
-                strokeDasharray="8 6"
-                strokeLinecap="round"
-                markerEnd="url(#arrowGold)"
-                animate={{ strokeDashoffset: [28, 0] }}
-                transition={{ repeat: Infinity, duration: 0.9, ease: 'linear' }}
-              />
-            </g>
-          )}
-
-          {/* Aktif Saldırı / Savunma Sefer Animasyonu */}
-          {fxArc && from && to && fxBanner && (
-            <g pointerEvents="none">
-              <motion.path
-                key={`a${fx!.id}`}
-                d={fxArc.d}
-                fill="none"
-                stroke={fx!.kind === 'defend' ? '#f87171' : fxBanner.accent}
-                strokeWidth="4.2"
-                strokeLinecap="round"
-                markerEnd={fx!.kind === 'defend' ? 'url(#arrowRed)' : 'url(#arrowGold)'}
-                initial={{ pathLength: 0, opacity: 1 }}
-                animate={{ pathLength: 1, opacity: [1, 1, 0] }}
-                transition={{ duration: 1.15 }}
-              />
-              {/* Yay boyunca ilerleyen ordu/kılıç nişanı */}
-              <motion.g
-                key={`m${fx!.id}`}
-                initial={{ x: from.cx, y: from.cy, scale: 0.6, opacity: 1 }}
-                animate={{
-                  x: [from.cx, fxArc.cx, to.cx],
-                  y: [from.cy, fxArc.cy, to.cy],
-                  scale: [0.8, 1.25, 1],
-                  opacity: [1, 1, 0],
-                }}
-                transition={{ duration: 0.95, ease: 'easeInOut' }}
-              >
-                <circle r="11" fill={fxBanner.color} stroke={fxBanner.accent} strokeWidth="2" />
-                {fx!.kind === 'defend' ? (
-                  <Shield x={-6} y={-6} size={12} color="#fff" />
-                ) : (
-                  <Swords x={-6} y={-6} size={12} color="#fff" />
-                )}
-              </motion.g>
-              {/* Çarpışma kıvılcımı */}
-              <motion.circle
-                key={`h${fx!.id}`}
-                cx={to.cx}
-                cy={to.cy}
-                r="10"
-                fill={fx!.kind === 'defend' ? '#f87171' : fxBanner.accent}
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: [0, 2.2, 0], opacity: [0, 0.9, 0] }}
-                transition={{ duration: 0.55, delay: 0.65 }}
-              />
-            </g>
-          )}
-
-          {/* Orta Çağ Pusula Gülü (Atlantik köşesinde dekoratif) */}
-          <g transform="translate(110 640)" opacity="0.35" pointerEvents="none">
-            <circle r="34" fill="none" stroke="#e3b341" strokeWidth="1.2" />
-            <circle r="28" fill="none" stroke="#e3b341" strokeWidth="0.6" strokeDasharray="3 3" />
-            <polygon points="0,-32 6,-6 32,0 6,6 0,32 -6,6 -32,0 -6,-6" fill="#e3b341" />
-            <polygon points="0,-20 4,-4 20,0 4,4 0,20 -4,4 -20,0 -4,-4" fill="#14323f" />
-            <text y="-38" textAnchor="middle" fontSize="10" fontWeight="800" fill="#e3b341" fontFamily="Cinzel, serif">N</text>
-          </g>
-        </g>
+        <MapLayers game={game} lang={lang} selectedId={selectedId} highlight={highlight} previewRoute={previewRoute} fx={fx} mark={mark} />
       </svg>
+      </div>
 
       {/* Kenarlara doğru koyulaşan eski harita havası */}
       <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_70px_20px_rgba(8,18,24,.75)]" />

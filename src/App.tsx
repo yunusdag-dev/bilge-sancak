@@ -4,8 +4,9 @@ import { MainMenu } from './components/MainMenu';
 import { MapScreen } from './components/MapScreen';
 import { EndScreen } from './components/EndScreen';
 import { Lobby } from './components/Lobby';
-import { getAudioContext, setAudioPaused, setMusicDucked } from './utils/sound';
+import { getAudioContext, setAudioPaused, setMusicDucked, wakeAudio } from './utils/sound';
 import { music } from './utils/music';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 export default function App() {
   const screen = useGame((s) => s.screen);
@@ -35,7 +36,13 @@ export default function App() {
   useEffect(() => {
     const onVis = () => setAudioPaused(document.hidden);
     document.addEventListener('visibilitychange', onVis);
-    return () => document.removeEventListener('visibilitychange', onVis);
+    window.addEventListener('focus', wakeAudio);
+    window.addEventListener('pointerdown', wakeAudio, { passive: true }); // son çare: ilk dokunuş sesi geri getirir
+    return () => {
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('focus', wakeAudio);
+      window.removeEventListener('pointerdown', wakeAudio);
+    };
   }, []);
 
   // Müzik açma/kapama senkronizasyonu
@@ -54,7 +61,9 @@ export default function App() {
 
   return (
     <div className="mx-auto h-[100dvh] w-full overflow-hidden bg-[#1b1410]">
-      {screen === 'menu' ? <MainMenu /> : screen === 'lobby' ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
+      <ErrorBoundary>
+        {screen === 'menu' ? <MainMenu /> : screen === 'lobby' ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
+      </ErrorBoundary>
     </div>
   );
 }
