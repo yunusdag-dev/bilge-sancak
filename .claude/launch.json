@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bilge-sancak",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Projeler/bilge-sancak",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5199",
+        "--strictPort",
+        "--host"
+      ],
+      "port": 5199
+    }
+  ]
+}
