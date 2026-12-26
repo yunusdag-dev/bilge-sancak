@@ -4,10 +4,11 @@
  * - Katmanlı kılıç çarpışması, savaş borazanı, kale çanı, lavta, savaş davulu ve mancınık efektleri
  * - Ayrı SFX ses seviyesi ve sessize alma kontrolü
  */
+import { loadSamples, playSample, type SoundName } from './samples';
+
 let ctx: AudioContext | null = null;
 let sfxBus: GainNode | null = null;
 let reverbNode: ConvolverNode | null = null;
-let musicBus: GainNode | null = null;
 
 let sfxEnabled = true;
 let sfxVolume = 0.85;
@@ -51,12 +52,8 @@ export function getAudioContext(): AudioContext | null {
       sfxBus.connect(comp);
       sfxBus.connect(reverbNode);
 
-      musicBus = ctx.createGain();
-      musicBus.gain.value = musicEnabled ? musicVolume : 0;
-      musicBus.connect(comp);
-      const musicRev = ctx.createGain();
-      musicRev.gain.value = 0.28;
-      musicBus.connect(musicRev).connect(reverbNode);
+
+      loadSamples(ctx);
     }
     if (ctx.state === 'suspended') void ctx.resume();
     return ctx;
@@ -65,9 +62,15 @@ export function getAudioContext(): AudioContext | null {
   }
 }
 
-export function getMusicBus(): GainNode | null {
-  getAudioContext();
-  return musicBus;
+const musicListeners: ((level: number) => void)[] = [];
+
+/** Müziğin şu anki hedef ses seviyesi (0-1). */
+export function getMusicLevel(): number {
+  return musicEnabled ? musicVolume * (ducked ? 0.35 : 1) : 0;
+}
+
+export function onMusicLevel(fn: (level: number) => void) {
+  musicListeners.push(fn);
 }
 
 export function applyAudioSettings(cfg: { sfxOn?: boolean; sfxVol?: number; musicOn?: boolean; musicVol?: number }) {
@@ -89,9 +92,7 @@ export function setMusicDucked(d: boolean) {
 }
 
 function updateMusicGain() {
-  if (!ctx || !musicBus) return;
-  const target = musicEnabled ? musicVolume * (ducked ? 0.35 : 1) : 0;
-  musicBus.gain.setTargetAtTime(target, ctx.currentTime, 0.25);
+  musicListeners.forEach((fn) => fn(getMusicLevel()));
 }
 
 /** Geriye dönük uyumluluk */
@@ -104,6 +105,12 @@ function ready(): { c: AudioContext; out: GainNode } | null {
   const c = getAudioContext();
   if (!c || !sfxBus) return null;
   return { c, out: sfxBus };
+}
+
+/** Kayıtlı efekti, efekt seviyesi ve yankı zincirinden çalar. */
+function sample(name: SoundName, delay = 0, vol = 0.6): boolean {
+  const r = ready();
+  return r ? playSample(r.c, r.out, name, delay, vol) : false;
 }
 
 /** Zengin detuned pirinç savaş borazanı (War Horn). */
@@ -166,6 +173,7 @@ function warDrum(freq = 115, delay = 0, vol = 0.42) {
 
 /** Çelik kılıç çarpışması (FM metalik tını + kıvılcım sürtünmesi). */
 function steelClash(baseFreq = 2200, delay = 0, vol = 0.2) {
+  if (sample('clash', delay, vol * 3)) return;
   const r = ready();
   if (!r) return;
   const { c, out } = r;
@@ -261,7 +269,7 @@ function noiseBurst(dur: number, delay = 0, vol = 0.25, freqStart = 2000, freqEn
 export const sfx = {
   /** Parşömen / ahşap tıklama */
   click: () => {
-    warDrum(270, 0, 0.11);
+    if (!sample('click', 0, 0.45)) warDrum(270, 0, 0.11);
   },
 
   /** Son 3 saniye nabız davulu */
@@ -290,6 +298,7 @@ export const sfx = {
 
   /** Altın sikke kesesi şıngırtısı */
   gold: () => {
+    if (sample('gold', 0, 0.7)) return;
     bell(1920, 0.28, 0, 0.09);
     bell(2480, 0.3, 0.06, 0.09);
     bell(3120, 0.35, 0.13, 0.08);
@@ -302,7 +311,8 @@ export const sfx = {
     warDrum(135, 0.14, 0.3);
     warDrum(105, 0.28, 0.46);
     // Kılıç çekme + 3 çelik kılıç çarpışması!
-    noiseBurst(0.25, 0.02, 0.24, 3200, 7200, 'bandpass'); // kınından sıyırma
+    sample('unsheathe', 0.02, 0.7); // kınından sıyırma
+    sample('swing', 0.3, 0.6);
     steelClash(2100, 0.16, 0.22);
     steelClash(2650, 0.34, 0.24);
     steelClash(1850, 0.5, 0.18);
@@ -352,6 +362,8 @@ export const sfx = {
 
   /** Kale Dikme: Örs üstünde çekiç darbeleri + taş yerleşme */
   build: () => {
+    sample('wood', 0.05, 0.8);
+    sample('wood', 0.27, 0.8);
     bell(1180, 0.28, 0, 0.15);
     warDrum(145, 0, 0.26);
     bell(1260, 0.28, 0.22, 0.15);
@@ -361,6 +373,7 @@ export const sfx = {
 
   /** %50 Eleme Jokeri: gizemli arp */
   joker: () => {
+    sample('magic', 0, 0.45);
     lute(523.25, 0, 0.18);
     lute(659.25, 0.07, 0.18);
     lute(783.99, 0.14, 0.18);
@@ -376,6 +389,7 @@ export const sfx = {
 
   /** Bölge Fethi: Orta Çağ zafer borusu + lavta + savaş davulu */
   conquer: () => {
+    sample('armor', 0, 0.6);
     warDrum(110, 0, 0.38);
     warDrum(125, 0.18, 0.32);
     warHorn(293.66, 0.22, 0.05, 0.18);

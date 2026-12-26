@@ -1,0 +1,4 @@
+Tumu CC0 (sayfalarinda belirtildigi gibi), opengameart.org, indirme: 2026-12-26
+music/fair-loop.ogg    https://opengameart.org/content/medieval-fair-loop
+music/kings-feast.mp3  https://opengameart.org/content/medieval-kings-feast
+sfx/*.wav              https://opengameart.org/content/rpg-sound-pack
