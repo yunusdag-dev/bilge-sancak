@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Coins, X } from 'lucide-react';
+import { Clapperboard, Coins, X } from 'lucide-react';
 import { useGame } from '../store/useGame';
+import { useAds, watchRewarded } from '../ads';
+import { REWARDED_PER_MATCH } from '../ads/policy';
+import { useBoard } from '../multiplayer/board';
 import { REALMS, type Realm } from '../data/realms';
 import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
@@ -35,15 +38,21 @@ export function statePerks(lang: Lang, { perk }: Banner): string[] {
 
 /** Divan: diyar bonuslarının ilerlemesi ve joker pazarı. */
 export function Council({ onClose }: { onClose: () => void }) {
-  const { game, lang, duel, buyJoker } = useGame();
+  const { game, lang, duel, buyJoker, myId, online } = useBoard();
+  const rewardJoker = useGame((s) => s.rewardJoker);
+  const ads = useAds();
   const [tab, setTab] = useState<'realms' | 'market'>('realms');
   useBack(true, onClose);
   if (!game) return null;
-  const me = game.players[0];
+  const me = game.players.find((p) => p.id === myId)!;
   const state = getBanner(me.bannerId);
-  const canBuy = game.phase === 'play' && game.currentPlayer === 0 && !duel;
+  const canBuy = game.phase === 'play' && game.players[game.currentPlayer].id === myId && !duel;
   const rows = REALMS.map((r) => ({ r, ...realmProgress(game, me.id, r.id) }))
     .sort((a, b) => b.owned / b.total - a.owned / a.total);
+
+  // Ücretsiz joker yalnızca bota karşı maçta: arkadaş maçında iki taraf eşit kalsın
+  const adsLeft = REWARDED_PER_MATCH - (game.adJokers ?? 0);
+  const adOffer = ads.ready && !online && game.phase === 'play' && adsLeft > 0 && navigator.onLine;
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose}
@@ -93,6 +102,12 @@ export function Council({ onClose }: { onClose: () => void }) {
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-extrabold">{t(lang, `joker_${k}`)} <span className="opacity-60">×{me.jokers[k]}</span></div>
                       <div className="text-xs">{t(lang, `jokerInfo_${k}`)}</div>
+                      {adOffer && k !== 'catapult' && (
+                        <button disabled={ads.busy} onClick={() => { sfx.click(); void watchRewarded().then((ok) => { if (ok) { rewardJoker(k); sfx.joker(); } }); }}
+                          className="mt-1 flex items-center gap-1 rounded-lg border border-indigo-900/50 px-2 py-1 text-[11px] font-bold text-indigo-900 disabled:opacity-40 active:scale-95">
+                          <Clapperboard size={12} /> {t(lang, 'adJoker', { n: adsLeft })}
+                        </button>
+                      )}
                     </div>
                     <button disabled={!canBuy || me.gold < JOKER_PRICES[k]} onClick={() => { if (buyJoker(k)) sfx.gold(); }}
                       aria-label={`${t(lang, 'buy')}: ${t(lang, `joker_${k}`)}`}

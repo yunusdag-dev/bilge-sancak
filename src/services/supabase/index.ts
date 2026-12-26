@@ -1,0 +1,82 @@
+import type { RealtimeChannel } from '@supabase/supabase-js';
+import { RoomError, type Backend, type Packet, type RoomFailure, type RoomLink, type RoomView } from '../types';
+import { supabase } from './client';
+
+const FAIL: Record<string, RoomFailure> = {
+  not_found: 'notFound', full: 'full', started: 'started', version: 'version', server_full: 'serverFull', rate_limited: 'rateLimited',
+};
+
+async function session() {
+  const sb = await supabase();
+  const { data } = await sb.auth.getSession();
+  if (!data.session) {
+    const { error } = await sb.auth.signInAnonymously();
+    if (error) throw new RoomError(error.status === 429 ? 'rateLimited' : 'offline');
+  }
+  return sb;
+}
+
+/** Sunucu işlevini çağırır; hataları oyunun anladığı nedenlere çevirir. */
+async function call<T>(fn: string, args: Record<string, unknown>): Promise<T> {
+  const sb = await session();
+  const { data, error } = await sb.rpc(fn, args);
+  if (error) throw new RoomError(Object.entries(FAIL).find(([k]) => error.message.includes(k))?.[1] ?? 'offline');
+  const soft = (data as { error?: string } | null)?.error;
+  if (soft) throw new RoomError(FAIL[soft] ?? 'offline');
+  return data as T;
+}
+
+/** Her koltuğun kendi kanalı: herkes hepsini dinler, yalnızca kendi kanalına yazar (RLS denetler). */
+async function connect(room: RoomView): Promise<RoomLink> {
+  const sb = await session();
+  await sb.realtime.setAuth();
+  const me = room.players.find((p) => p.me)!.seat;
+  let onPacket: (seat: number, p: Packet) => void = () => {};
+  let onStatus: (s: 'open' | 'lost') => void = () => {};
+  const ready = new Set<number>();
+  const channels: RealtimeChannel[] = [];
+  let own: RealtimeChannel | null = null;
+  // Lobide sonradan katılanları duymak için altı koltuğun tamamı dinlenir
+  for (let seat = 0; seat < 6; seat++) {
+    const ch = sb.channel(`r:${room.id}:${seat}`, { config: { private: true, broadcast: { self: false } } });
+    ch.on('broadcast', { event: 'p' }, ({ payload }) => {
+      if (seat !== me && Array.isArray(payload?.d)) onPacket(seat, payload.d as Packet);
+    });
+    ch.subscribe((status) => {
+      if (status === 'SUBSCRIBED') ready.add(seat);
+      else ready.delete(seat);
+      onStatus(ready.size === 6 ? 'open' : 'lost');
+    });
+    if (seat === me) own = ch;
+    channels.push(ch);
+  }
+  return {
+    send: (d) => { if (ready.has(me)) void own!.send({ type: 'broadcast', event: 'p', payload: { d } }); },
+    onPacket: (fn) => { onPacket = fn; },
+    onStatus: (fn) => { onStatus = fn; if (ready.size === 6) fn('open'); },
+    close: () => { for (const ch of channels) void sb.removeChannel(ch); },
+  };
+}
+
+export const supabaseBackend: Backend = {
+  online: true,
+  rooms: {
+    setProfile: (p) => call<void>('save_profile', { p_name: p.name, p_banner: p.banner }),
+    create: (o) => call('create_room', { p_length: o.length, p_proto: o.proto, p_questions_v: o.qv }),
+    join: (code, o) => call('join_room', { p_code: code, p_proto: o.proto, p_questions_v: o.qv }),
+    get: (id) => call<RoomView | null>('room_view', { p_room: id }),
+    start: (id, o) => call('start_room', { p_room: id, p_length: o.length, p_bots: o.bots }),
+    touch: (id) => call<void>('touch_room', { p_room: id }),
+    leave: (id) => call<void>('leave_room', { p_room: id }),
+    finish: async (id, seat) => { await call('finish_room', { p_room: id, p_winner: seat }); },
+    connect,
+  },
+  saves: {
+    backup: (payload, saveV) => call<void>('backup_save', { p_payload: payload, p_save_v: saveV }),
+    async restore() {
+      const sb = await session();
+      const { data } = await sb.from('cloud_saves').select('payload, save_v').maybeSingle();
+      return data ? { payload: data.payload as string, saveV: data.save_v as number } : null;
+    },
+  },
+};

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useGame } from '../store/useGame';
+import { useBoard } from '../multiplayer/board';
 import { attackableRegions, nearestOwnedNeighbor, pName } from '../utils/engine';
 import { REALM_MAP } from '../data/realms';
 import { getBanner } from '../data/banners';
@@ -17,7 +17,7 @@ import { t } from '../utils/i18n';
 
 /** Harita ekranı: gerçekçi harita + taktik sefer önizlemesi + Orta Çağ sesleri + düello. */
 export function MapScreen() {
-  const { game, lang, duel, fx, botAct, clearFx, realmNotice, clearRealmNotice, goMenu } = useGame();
+  const { game, lang, duel, fx, botAct, clearFx, realmNotice, clearRealmNotice, goMenu, myId, online, link } = useBoard();
   const [focus, setFocus] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
 
@@ -28,18 +28,19 @@ export function MapScreen() {
     else goMenu();
   });
 
-  const myTurn = !!game && game.phase === 'play' && game.currentPlayer === 0 && !duel;
+  const me = game?.players.find((p) => p.id === myId);
+  const myTurn = !!game && game.phase === 'play' && game.players[game.currentPlayer].id === myId && !duel;
   const attackable = useMemo(
-    () => (game && myTurn ? attackableRegions(game, 'p0') : []),
-    [game, myTurn],
+    () => (game && myTurn ? attackableRegions(game, myId) : []),
+    [game, myTurn, myId],
   );
 
   // Seçili saldırılabilir hedef için canlı sefer önizleme oku
   const previewRoute = useMemo(() => {
     if (!game || !myTurn || !selected || !attackable.includes(selected)) return null;
-    const fromId = nearestOwnedNeighbor(game, 'p0', selected);
+    const fromId = nearestOwnedNeighbor(game, myId, selected);
     if (!fromId) return null;
-    return { fromId, toId: selected, color: getBanner(game.players[0].bannerId).accent };
+    return { fromId, toId: selected, color: getBanner(me!.bannerId).accent };
   }, [game, myTurn, selected, attackable]);
 
   const cur = game?.players[game.currentPlayer];
@@ -52,7 +53,7 @@ export function MapScreen() {
   // Orta Çağ ses efektleri ve konfeti (Saldırı vs Savunma ayrı sesler)
   useEffect(() => {
     if (!fx || !game) return;
-    const mine = fx.bannerId === game.players[0].bannerId;
+    const mine = fx.bannerId === me?.bannerId;
     const colors = fx.bannerId ? [getBanner(fx.bannerId).color, getBanner(fx.bannerId).accent, '#ffd24a'] : ['#ffd24a'];
     switch (fx.kind) {
       case 'attack':
@@ -82,7 +83,7 @@ export function MapScreen() {
         break;
       case 'repel':
         // Zafer sesi yalnızca kendi savunmanda; başarısız saldırıda kılıç kalkana çarpar
-        if (mine && game.regions[fx.regionId].owner === 'p0') sfx.defendSuccess();
+        if (mine && game.regions[fx.regionId].owner === myId) sfx.defendSuccess();
         else sfx.sword();
         break;
     }
@@ -91,9 +92,9 @@ export function MapScreen() {
   }, [fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Başkent seçilince ve düello başlayınca harita oraya gider; düello bitince yerinde kalır
-  const myCapital = game?.players[0].capitalId ?? null;
+  const myCapital = me?.capitalId ?? null;
   const picking = game?.phase === 'pickCapital';
-  const home = getBanner(game?.players[0].bannerId ?? '').home;
+  const home = getBanner(me?.bannerId ?? '').home;
   useEffect(() => {
     setFocus(myCapital ?? (picking ? home : null));
     if (picking) setSelected(home); // tarihî başkent önerilir; oyuncu başka yer seçebilir
@@ -105,7 +106,7 @@ export function MapScreen() {
   // Diyar tamamlanınca kısa kutlama
   useEffect(() => {
     if (!realmNotice) return;
-    if (realmNotice.playerId === 'p0') sfx.fanfare();
+    if (realmNotice.playerId === myId) sfx.fanfare();
     const id = setTimeout(clearRealmNotice, 5000);
     return () => clearTimeout(id);
   }, [realmNotice, clearRealmNotice]);
@@ -116,6 +117,7 @@ export function MapScreen() {
   return (
     <div className="flex h-full flex-col">
       <TopBar />
+      {online && link !== 'open' && <div role="status" className="bg-red-800 py-1 text-center text-xs font-bold text-white">{t(lang, 'mpReconnecting')}</div>}
       <div className="relative min-h-0 flex-1">
         <MapCanvas
           game={game}
@@ -139,7 +141,7 @@ export function MapScreen() {
           {realmNotice && noticeRealm && (
             <motion.div key={realmNotice.realmId} role="status" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }}
               className="parchment pointer-events-none absolute inset-x-4 top-14 mx-auto max-w-sm rounded-xl border-2 border-amber-900 px-4 py-3 text-center font-bold shadow-2xl">
-              {realmNotice.playerId === 'p0'
+              {realmNotice.playerId === myId
                 ? t(lang, 'realmDone', { m: noticeRealm.name[lang], p: perkText(lang, noticeRealm) })
                 : t(lang, 'realmDoneRival', { a: pName(lang, game.players.find((p) => p.id === realmNotice.playerId)), m: noticeRealm.name[lang] })}
             </motion.div>

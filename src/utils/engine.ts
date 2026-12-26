@@ -9,6 +9,7 @@ import { BANNERS, getBanner } from '../data/banners';
 import { GREAT_CITIES, REALMS, REALM_MAP, type Realm } from '../data/realms';
 import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { outcomeKey, t } from './i18n';
+import { random, shuffle } from './rng';
 import {
   CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, INCOME_PER_REGION,
   JOKER_EVERY, REALM_SCORE, REWARDS, ROUNDS, START_GOLD, START_JOKERS, speedBonus, streakMultiplier,
@@ -69,10 +70,14 @@ export function attackableRegions(g: GameState, pid: string): string[] {
   return [...set];
 }
 
+/** Math.hypot cihaza göre son basamakta oynayabilir; karekök her yerde aynıdır. */
+export const distance = (a: { cx: number; cy: number }, b: { cx: number; cy: number }) =>
+  Math.sqrt((a.cx - b.cx) * (a.cx - b.cx) + (a.cy - b.cy) * (a.cy - b.cy));
+
 export function nearestOwnedNeighbor(g: GameState, pid: string, regionId: string): string | null {
   const target = REGION_MAP[regionId];
   if (!target) return null;
-  const dist = (id: string) => Math.hypot(REGION_MAP[id].cx - target.cx, REGION_MAP[id].cy - target.cy);
+  const dist = (id: string) => distance(REGION_MAP[id], target);
   return target.neighbors.filter((n) => g.regions[n]?.owner === pid).sort((a, b) => dist(a) - dist(b))[0] ?? null;
 }
 
@@ -80,14 +85,19 @@ export function pickDifficulty(g: GameState, regionId: string, stage: number): D
   const r = g.regions[regionId];
   const tough = stage > 1 || r.isCapital || r.hasFortress;
   const w = tough ? { easy: 0.15, medium: 0.5 } : { easy: 0.5, medium: 0.38 };
-  const x = Math.random();
+  const x = random();
   return x < w.easy ? 'easy' : x < w.easy + w.medium ? 'medium' : 'hard';
 }
 
 // ---------- kurulum ----------
 
 export function newGameState(mode: GameMode, bannerId: string, botLevel: Difficulty, length: GameLength): GameState {
-  const others = BANNERS.filter((b) => b.id !== bannerId).sort(() => Math.random() - 0.5);
+  return { ...newMatchState([bannerId], Number(mode[2]), botLevel, length), mode };
+}
+
+/** İnsanlar verilen sırayla p0, p1…; ardından kalan sancaklardan rastgele botlar. */
+export function newMatchState(humans: string[], bots: number, botLevel: Difficulty, length: GameLength): GameState {
+  const others = shuffle(BANNERS.filter((b) => !humans.includes(b.id)));
   const mk = (id: string, banner: string, isBot: boolean): Player => {
     // Botlar yalnızca devletlerinin ve diyarlarının verdiği jokerleri kullanır
     const jokers = isBot ? { fifty: 0, time: 0, swap: 0, double: 0, catapult: 0 } : { ...START_JOKERS };
@@ -99,14 +109,14 @@ export function newGameState(mode: GameMode, bannerId: string, botLevel: Difficu
     };
   };
   const players = [
-    mk('p0', bannerId, false),
-    ...others.slice(0, Number(mode[2])).map((b, i) => mk(`p${i + 1}`, b.id, true)),
+    ...humans.map((b, i) => mk(`p${i}`, b, false)),
+    ...others.slice(0, bots).map((b, i) => mk(`p${humans.length + i}`, b.id, true)),
   ];
   const regions = Object.fromEntries(
     Object.keys(REGION_MAP).map((id) => [id, { owner: null, shields: 1, hasFortress: false, isCapital: false }]),
   );
   return {
-    mode, players, regions, currentPlayer: 0, round: 1, maxRounds: ROUNDS[length],
+    mode: `1v${players.length - 1}` as GameMode, players, regions, currentPlayer: 0, round: 1, maxRounds: ROUNDS[length],
     phase: 'pickCapital', winnerId: null, usedQuestionIds: [], log: [],
   };
 }
@@ -185,18 +195,19 @@ export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, 
   const head = defender ? (perkOf(defender).defenceSeconds ?? 0) * 1000 : 0;
   const attackerWins = att.correct && (!def?.correct || att.timeMs < def.timeMs - head);
   const gold: Record<string, number> = {};
-  let streakBonus = 0;
+  const bonus: Record<string, number> = {};
 
   const award = (pid: string | null, r: AnswerResult | null) => {
     const p = player(g, pid);
     if (!p || !r?.correct) return;
+    const own = duel.sides?.[p.id] ?? duel; // iki insanlı düelloda süre ve jokerler kişiye özeldir
     const mult = streakMultiplier(p.streak + 1);
     const perk = perkOf(p);
     const expert = q.category === perk.category ? 1 + perk.categoryBonus : 1;
-    const base = Math.round(((REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, duel.seconds)) * expert) / 5) * 5;
+    const base = Math.round(((REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, own.seconds)) * expert) / 5) * 5;
     const total = Math.round((base * mult) / 5) * 5;
-    if (!p.isBot && mult > 1) streakBonus = total - base;
-    gold[p.id] = total * (!p.isBot && duel.used.includes('double') ? 2 : 1);
+    if (!p.isBot && mult > 1) bonus[p.id] = total - base;
+    gold[p.id] = total * (!p.isBot && own.used.includes('double') ? 2 : 1);
   };
   award(duel.attackerId, att);
   award(duel.defenderId, def);
@@ -206,7 +217,7 @@ export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, 
     : reg.hasFortress ? 'fortressBroken'
       : reg.shields > 1 ? 'shieldDown'
         : reg.isCapital && duel.defenderId ? 'capitalFell' : 'captured';
-  return { outcome, attackerWins, gold, streakBonus };
+  return { outcome, attackerWins, gold, bonus };
 }
 
 /**

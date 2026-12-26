@@ -4,15 +4,26 @@ import { MainMenu } from './components/MainMenu';
 import { MapScreen } from './components/MapScreen';
 import { EndScreen } from './components/EndScreen';
 import { Lobby } from './components/Lobby';
+import { useNet } from './multiplayer/net';
+import { checkForPack, loadPack } from './questions/pack';
+import { initAds } from './ads';
 import { getAudioContext, setAudioPaused, setMusicDucked, wakeAudio } from './utils/sound';
 import { music } from './utils/music';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 export default function App() {
   const screen = useGame((s) => s.screen);
-  const ended = useGame((s) => s.game?.phase === 'ended');
+  const localEnded = useGame((s) => s.game?.phase === 'ended');
+  const netPhase = useNet((s) => s.match?.game.phase ?? null);
+  const ended = netPhase ? netPhase === 'ended' : localEnded;
   const musicOn = useGame((s) => s.musicOn);
-  const inDuel = useGame((s) => !!s.duel);
+  const localDuel = useGame((s) => !!s.duel);
+  const netDuel = useNet((s) => !!(s.match?.duel ?? s.shown));
+  const inDuel = netPhase ? netDuel : localDuel;
+
+  // Soru güncellemesi: yalnızca açılışta ve ana menüdeyken; maç sırasında ağ isteği yok
+  useEffect(() => { void loadPack().then(() => checkForPack()); }, []);
+  useEffect(() => { void initAds(); }, []);
 
   // Tarayıcı autoplay kuralı: ilk dokunuşta/tıklamada AudioContext'i aç ve Orta Çağ müziğini başlat
   useEffect(() => {
@@ -62,7 +73,7 @@ export default function App() {
   return (
     <div className="mx-auto h-[100dvh] w-full overflow-hidden bg-[#1b1410]">
       <ErrorBoundary>
-        {screen === 'menu' ? <MainMenu /> : screen === 'lobby' ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
+        {screen === 'menu' ? <MainMenu /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
       </ErrorBoundary>
     </div>
   );

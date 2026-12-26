@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Coins, Flame, Home, ScrollText } from 'lucide-react';
-import { useGame } from '../store/useGame';
+import { useBoard } from '../multiplayer/board';
 import { incomeOf, regionCount } from '../utils/engine';
 import { Council } from './Council';
 import { BannerBadge } from './Banner';
@@ -12,12 +12,12 @@ import { sfx } from '../utils/sound';
 import { t } from '../utils/i18n';
 
 export function TopBar() {
-  const { game, lang, goMenu } = useGame();
+  const { game, lang, goMenu, myId } = useBoard();
   const [council, setCouncil] = useState(false);
   if (!game) return null;
   const turnP = game.players[game.currentPlayer];
   const totalRegions = REGIONS.length;
-  const me = game.players[0];
+  const me = game.players.find((p) => p.id === myId)!;
 
   return (
     <header className="relative z-20 border-b border-amber-900/60 bg-gradient-to-b from-[#2a1d14] to-[#1b1410] px-2 pb-2 pt-[max(env(safe-area-inset-top),0.5rem)]">
@@ -62,7 +62,7 @@ export function TopBar() {
               <BannerBadge bannerId={p.bannerId} size={22} />
               <div className="min-w-0 flex-1 leading-tight">
                 <div className="flex justify-between gap-1 text-[11px] font-bold text-amber-50">
-                  <span className={game.players.length === 4 && p.isBot ? 'hidden truncate sm:inline' : 'truncate'}>{p.isBot ? b.short[lang] : t(lang, 'you')}</span>
+                  <span className={game.players.length === 4 && p.id !== myId ? 'hidden truncate sm:inline' : 'truncate'}>{p.id === myId ? t(lang, 'you') : b.short[lang]}</span>
                   <span className="shrink-0">⛨{regionCount(game, p.id)}</span>
                 </div>
                 <div className="text-[11px]">

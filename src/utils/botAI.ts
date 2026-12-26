@@ -1,10 +1,11 @@
 import type { Difficulty, GameState, Player, AnswerResult, Question } from '../types';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { attackableRegions, duelSeconds, fortressCost, realmProgress, scoreOf, spendJoker } from './engine';
+import { attackableRegions, distance, duelSeconds, fortressCost, realmProgress, scoreOf, spendJoker } from './engine';
 import { DUEL_SECONDS, JOKER_PRICES } from './rules';
+import { random } from './rng';
 
-const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+const rnd = (a: number, b: number) => a + random() * (b - a);
 
 const ACCURACY: Record<Difficulty, Record<Difficulty, number>> = {
   easy: { easy: 0.8, medium: 0.6, hard: 0.38 },
@@ -26,12 +27,12 @@ export function thinkDelay(level: Difficulty, bots = 1): number {
 
 /** Botun bir soruyu nasıl cevapladığını simüle eder. */
 export function botAnswer(level: Difficulty, q: Question, extraSeconds = 0): AnswerResult {
-  const correct = Math.random() < Math.min(0.99, ACCURACY[level][q.difficulty] + extraSeconds * EXTRA_SECOND_ACCURACY);
+  const correct = random() < Math.min(0.99, ACCURACY[level][q.difficulty] + extraSeconds * EXTRA_SECOND_ACCURACY);
   const [a, b] = SPEED[level];
   const timeMs = Math.min(DUEL_SECONDS * 1000 - 200, rnd(a, b) * 1000);
   if (correct) return { correct: true, timeMs, choice: q.correctIndex };
   const wrong = [0, 1, 2, 3].filter((i) => i !== q.correctIndex);
-  return { correct: false, timeMs, choice: wrong[Math.floor(Math.random() * 3)] };
+  return { correct: false, timeMs, choice: wrong[Math.floor(random() * 3)] };
 }
 
 /** Maçtaki botun cevabı: ek süre doğruluğunu artırır, yanlışta elindeki yardım jokerini harcar. */
@@ -79,12 +80,12 @@ export function chooseBotAction(game: GameState, bot: Player): BotAction {
   // 1) İnşa kararı
   const buildable = mine.filter(([, s]) => !s.hasFortress);
   const wantBuild = { easy: 0.12, medium: 0.2, hard: 0.28 }[level];
-  if (bot.gold >= fortressCost(game, bot.id) && buildable.length > 0 && Math.random() < wantBuild) {
+  if (bot.gold >= fortressCost(game, bot.id) && buildable.length > 0 && random() < wantBuild) {
     const border = (id: string) => REGION_MAP[id].neighbors.filter((n) => game.regions[n].owner !== bot.id).length;
     const scored = buildable
-      .map(([id, s]) => ({ id, v: (s.isCapital ? 5 : 0) + border(id) + Math.random() }))
+      .map(([id, s]) => ({ id, v: (s.isCapital ? 5 : 0) + border(id) + random() }))
       .sort((a, b) => b.v - a.v);
-    const pick = level === 'easy' ? scored[Math.floor(Math.random() * scored.length)] : scored[0];
+    const pick = level === 'easy' ? scored[Math.floor(random() * scored.length)] : scored[0];
     return { type: 'build', regionId: pick.id };
   }
 
@@ -93,12 +94,12 @@ export function chooseBotAction(game: GameState, bot: Player): BotAction {
   if (targets.length === 0) return { type: 'pass' };
   const attack = (regionId: string): BotAction => (
     { type: 'attack', regionId, catapult: game.regions[regionId].hasFortress && bot.jokers.catapult > 0 });
-  if (level === 'easy' && Math.random() < 0.35) return attack(targets[Math.floor(Math.random() * targets.length)]);
+  if (level === 'easy' && random() < 0.35) return attack(targets[Math.floor(random() * targets.length)]);
 
   const leader = [...game.players].filter((p) => p.alive && p.id !== bot.id).sort((a, b) => scoreOf(game, b) - scoreOf(game, a))[0];
   const scored = targets.map((id) => {
     const s = game.regions[id];
-    let v = 4 - s.shields * (level === 'hard' ? 1.2 : 0.8) + Math.random() * 1.5;
+    let v = 4 - s.shields * (level === 'hard' ? 1.2 : 0.8) + random() * 1.5;
     if (s.owner === null) v += 1.5; // tarafsız toprak kolay lokma
     if (s.isCapital) v += level === 'hard' ? 2.5 : 0.5;
     if (s.owner === leader?.id) v += level === 'hard' ? 1.2 : 0.6; // öne geçeni durdur
@@ -120,8 +121,8 @@ export function chooseBotCapital(game: GameState, bot: Player): string {
   const caps = Object.entries(game.regions).filter(([, s]) => s.isCapital).map(([id]) => REGION_MAP[id]);
   const free = Object.entries(game.regions).filter(([, s]) => s.owner === null).map(([id]) => REGION_MAP[id]);
   const scored = free.map((r) => {
-    const d = caps.length ? Math.min(...caps.map((c) => Math.hypot(c.cx - r.cx, c.cy - r.cy))) : 100;
-    return { id: r.id, v: Math.min(d, 400) + r.neighbors.length * 12 + Math.random() * 40 };
+    const d = caps.length ? Math.min(...caps.map((c) => distance(c, r))) : 100;
+    return { id: r.id, v: Math.min(d, 400) + r.neighbors.length * 12 + random() * 40 };
   });
   scored.sort((a, b) => b.v - a.v);
   return scored[0].id;

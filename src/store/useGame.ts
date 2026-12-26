@@ -3,18 +3,19 @@ import { persist } from 'zustand/middleware';
 import type {
   AnswerResult, Difficulty, DuelJoker, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang,
 } from '../types';
-import { difficultyOf, pickQuestion } from '../data/questions';
+import { openStage, resolveBotAttack } from '../utils/turn';
 import {
   advance, applyResult, attackableRegions, build, canBuild, computeResult, duelSeconds, fireCatapult, mkFx,
-  nearestOwnedNeighbor, newGameState, pName, pickDifficulty, pushLog, setCapital, spendJoker,
+  nearestOwnedNeighbor, newGameState, pName, pushLog, setCapital, spendJoker,
 } from '../utils/engine';
 import { JOKER_PRICES, TIME_JOKER_SECONDS } from '../utils/rules';
-import { botReply, botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
+import { botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
 import { getBanner } from '../data/banners';
 import { t } from '../utils/i18n';
 import { applyAudioSettings } from '../utils/sound';
 import { music } from '../utils/music';
 import { isPlayableDuel, isPlayableGame } from '../utils/save';
+import { REWARDED_PER_MATCH } from '../ads/policy';
 
 type Screen = 'menu' | 'game' | 'lobby';
 
@@ -47,32 +48,12 @@ interface Store {
   beginAttack: (regionId: string, catapult?: boolean) => boolean;
   playJoker: (kind: DuelJoker) => boolean;
   buyJoker: (kind: JokerKind) => boolean;
+  rewardJoker: (kind: DuelJoker) => void; // ödüllü reklam izlenince
   answerDuel: (choice: number | null, timeMs: number) => void;
   closeDuel: () => void;
   botAct: () => void;
   clearFx: () => void;
   clearRealmNotice: () => void;
-}
-
-/** Yeni bir soru çeker ve düello aşamasını kurar (botun cevabı dahil). */
-function openStage(g: GameState, base: { attackerId: string; regionId: string; fromId: string; stage: number; siege: boolean }): DuelState {
-  const { question, resetPool } = pickQuestion(pickDifficulty(g, base.regionId, base.stage), g.usedQuestionIds);
-  const att = g.players.find((p) => p.id === base.attackerId)!;
-  const def = g.players.find((p) => p.id === g.regions[base.regionId].owner) ?? null;
-  const human = [att, def].find((p) => p && !p.isBot) ?? null;
-  // Botların kendi savaşları soru havuzunu tüketmez; havuz bitince yalnızca o zorluk sıfırlanır.
-  if (human) {
-    const kept = resetPool ? g.usedQuestionIds.filter((id) => difficultyOf(id) !== question.difficulty) : g.usedQuestionIds;
-    g.usedQuestionIds = [...kept, question.id];
-  }
-  const bot = [att, def].find((p) => p?.isBot) ?? null;
-  return {
-    ...base, question, defenderId: def?.id ?? null,
-    seconds: duelSeconds(g, (human ?? att).id), removed: [], used: [],
-    botId: human ? bot?.id ?? null : null,
-    botResult: human && bot ? botReply(g, bot, question) : null,
-    result: null,
-  };
 }
 
 export const useGame = create<Store>()(
@@ -187,18 +168,9 @@ export const useGame = create<Store>()(
             return true;
           }
 
-          // Yalnızca botlar: kuşatmanın tüm aşamaları tek seferde çözülür.
-          const lang = get().lang;
-          for (let stage = 1; ; stage++) {
-            const duel = openStage(g, { ...base, stage });
-            const a = botReply(g, att, duel.question);
-            const d = owner ? botReply(g, owner, duel.question) : null;
-            const { fx, continues, gained } = applyResult(g, duel, computeResult(g, duel, a, d), lang);
-            if (continues) continue;
-            advance(g);
-            set({ game: g, fx, ...(gained ? { realmNotice: { playerId: att.id, realmId: gained } } : {}) });
-            return true;
-          }
+          const { fx, gained } = resolveBotAttack(g, base, get().lang);
+          set({ game: g, fx, ...(gained ? { realmNotice: { playerId: att.id, realmId: gained } } : {}) });
+          return true;
         },
 
         playJoker: (kind) => {
@@ -233,6 +205,14 @@ export const useGame = create<Store>()(
             p.jokers[kind] += 1;
           });
           return true;
+        },
+
+        rewardJoker: (kind) => {
+          if (!get().game || (get().game!.adJokers ?? 0) >= REWARDED_PER_MATCH) return;
+          mutate((g) => {
+            g.players[0].jokers[kind] += 1;
+            g.adJokers = (g.adJokers ?? 0) + 1;
+          });
         },
 
         answerDuel: (choice, timeMs) => {

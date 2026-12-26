@@ -7,18 +7,17 @@ import { create } from 'zustand';
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
-import type { SupabaseClient, User } from '@supabase/supabase-js';
+import type { User } from '@supabase/supabase-js';
+import { configured, supabase } from '../services/supabase/client';
 
 export type Provider = 'google' | 'apple';
 type Status = 'guest' | 'busy' | 'member';
 type AuthError = 'failed' | 'cancelled' | null;
 
-const URL_ = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 const APP_CALLBACK = 'com.bilgesancak.app://giris';
 
 /** Sunucu anahtarları tanımlı mı? Değilse giriş düğmeleri kapalı görünür. */
-export const authReady = !!URL_ && !!KEY;
+export const authReady = configured;
 
 interface AuthStore {
   status: Status;
@@ -26,14 +25,6 @@ interface AuthStore {
   error: AuthError;
 }
 export const useAuth = create<AuthStore>()(() => ({ status: 'guest', name: null, error: null }));
-
-/** Kütüphane yalnızca gerektiğinde iner; misafir oyuncunun açılışını yavaşlatmaz. */
-let client: Promise<SupabaseClient> | null = null;
-function supabase() {
-  client ??= import('@supabase/supabase-js').then(({ createClient }) =>
-    createClient(URL_!, KEY!, { auth: { flowType: 'pkce', detectSessionInUrl: false, persistSession: true } }));
-  return client;
-}
 
 export function displayName(user: Pick<User, 'user_metadata' | 'email'>): string {
   const m = user.user_metadata ?? {};
@@ -81,7 +72,7 @@ export async function initAuth() {
       return await finish(back);
     }
     const { data } = await (await supabase()).auth.getSession();
-    if (data.session) useAuth.setState({ status: 'member', name: displayName(data.session.user) });
+    if (data.session && !data.session.user.is_anonymous) useAuth.setState({ status: 'member', name: displayName(data.session.user) });
   } catch {
     useAuth.setState({ status: 'guest', error: 'failed' });
   }

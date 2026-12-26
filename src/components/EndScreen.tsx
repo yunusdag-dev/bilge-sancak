@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Coins, Crown, Map as MapIcon, RotateCcw, Trophy, Skull } from 'lucide-react';
-import { useGame } from '../store/useGame';
+import { useBoard } from '../multiplayer/board';
+import { matchEnded, maybeInterstitial } from '../ads';
 import { regionCount, scoreOf } from '../utils/engine';
 import { getBanner } from '../data/banners';
 import { BannerFlag } from './Banner';
@@ -10,20 +11,21 @@ import { sfx } from '../utils/sound';
 import { t } from '../utils/i18n';
 
 export function EndScreen() {
-  const { game, lang, goMenu } = useGame();
-  const humanWon = !!game && game.winnerId === 'p0';
+  const { game, lang, goMenu, myId } = useBoard();
+  const humanWon = !!game && game.winnerId === myId;
 
   useEffect(() => {
     if (!game) return;
     if (humanWon) {
       sfx.fanfare();
-      grandConfetti(['#ffd24a', '#ffffff', getBanner(game.players[0].bannerId).color]);
+      grandConfetti(['#ffd24a', '#ffffff', getBanner(game.players.find((p) => p.id === myId)!.bannerId).color]);
     } else sfx.defeat();
+    matchEnded((game.adJokers ?? 0) > 0);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!game) return null;
   const winner = game.players.find((p) => p.id === game.winnerId);
-  const human = game.players[0];
+  const human = game.players.find((p) => p.id === myId)!;
   const sub = humanWon ? t(lang, 'victorySub') : !human.alive ? t(lang, 'defeatSub') : t(lang, 'timeEndSub');
   const ranked = [...game.players].sort((a, b) => scoreOf(game, b) - scoreOf(game, a));
 
@@ -50,7 +52,7 @@ export function EndScreen() {
           return (
             <motion.div key={p.id} initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.6 + i * 0.12 }}
               className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm" style={{ borderColor: b.accent, background: b.dark }}>
-              <span className="flex items-center gap-1.5 font-bold">{i === 0 && <Crown size={14} className="text-yellow-300" />}{p.isBot ? b.name[lang] : `${t(lang, 'you')} · ${b.name[lang]}`}</span>
+              <span className="flex items-center gap-1.5 font-bold">{i === 0 && <Crown size={14} className="text-yellow-300" />}{p.id === myId ? `${t(lang, 'you')} · ${b.name[lang]}` : b.name[lang]}</span>
               <span className="flex items-center gap-3 text-xs">
                 <span className="flex items-center gap-1"><MapIcon size={12} />{regionCount(game, p.id)}</span>
                 <span className="flex items-center gap-1 text-yellow-200"><Coins size={12} />{p.gold}</span>
@@ -62,7 +64,7 @@ export function EndScreen() {
       </div>
 
       <div className="flex w-full max-w-sm gap-2">
-        <button onClick={() => { sfx.click(); goMenu(); }} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 font-bold text-black shadow active:scale-95">
+        <button onClick={() => { sfx.click(); void maybeInterstitial().finally(goMenu); }} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 font-bold text-black shadow active:scale-95">
           <RotateCcw size={18} /> {t(lang, 'mainMenu')}
         </button>
       </div>

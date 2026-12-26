@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Castle, Coins, Flame, Swords, Shield, Zap } from 'lucide-react';
-import { useGame } from '../store/useGame';
+import { useBoard } from '../multiplayer/board';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { CATEGORY_NAMES, DIFFICULTY_NAMES, outcomeKey, t } from '../utils/i18n';
@@ -63,11 +63,11 @@ function Countdown({ start, seconds, stopped, onTimeUp }: { start: React.RefObje
 }
 
 export function DuelModal() {
-  const { duel, game, lang, answerDuel, closeDuel, playJoker } = useGame();
+  const { duel, game, lang, answerDuel, closeDuel, playJoker, myId, online } = useBoard();
   const seconds = duel?.seconds ?? 0;
   const choice = duel?.choice ?? null;
   const startRef = useRef(performance.now());
-  const answered = !!duel?.result;
+  const answered = !!duel?.result || !!duel?.waiting;
   const qid = duel && `${duel.question.id}-${duel.stage}-${duel.used.includes('swap')}`;
 
   useEffect(() => {
@@ -75,10 +75,11 @@ export function DuelModal() {
   }, [qid]);
 
   const res = duel?.result;
-  const me = game?.players[0];
+  const me = game?.players.find((p) => p.id === myId);
   const youAttack = duel?.attackerId === me?.id;
   const myWins = res ? (youAttack ? res.attackerWins : !res.attackerWins) : false;
   const myGold = res && me ? res.gold[me.id] ?? 0 : 0;
+  const myBonus = res && me ? res.bonus?.[me.id] ?? 0 : 0;
 
   // Sonuç sesleri: Saldırı zaferi vs Savunma zaferi vs Seri bonusu ayrı sesler!
   useEffect(() => {
@@ -89,7 +90,7 @@ export function DuelModal() {
       if (!youAttack && myWins) sfx.defendSuccess();
       else sfx.correct();
       setTimeout(() => {
-        if ((res.streakBonus ?? 0) > 0) sfx.streak();
+        if (myBonus > 0) sfx.streak();
         else sfx.gold();
       }, 320);
     } else {
@@ -162,8 +163,9 @@ export function DuelModal() {
 
           <div className="grid gap-2">
             {q.options.map((o, i) => {
-              const isCorrect = answered && i === q.correctIndex;
-              const isWrong = answered && choice === i && i !== q.correctIndex;
+              const isCorrect = !!res && i === q.correctIndex; // rakip cevaplamadan doğru şık gösterilmez
+              const isWrong = !!res && choice === i && i !== q.correctIndex;
+              const mineWaiting = !res && answered && choice === i;
               const gone = removed.includes(i);
               return (
                 <motion.button
@@ -174,7 +176,7 @@ export function DuelModal() {
                   onClick={() => pick(i)}
                   className={`flex min-h-[3rem] items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-left text-[15px] font-semibold transition-colors
                     ${gone ? 'invisible' : ''}
-                    ${isCorrect ? 'border-emerald-700 bg-emerald-400 text-emerald-950' : isWrong ? 'border-red-800 bg-red-400 text-red-950' : 'border-amber-900/50 bg-amber-50/70 active:bg-amber-200'}`}
+                    ${mineWaiting ? 'border-amber-900 bg-amber-300' : isCorrect ? 'border-emerald-700 bg-emerald-400 text-emerald-950' : isWrong ? 'border-red-800 bg-red-400 text-red-950' : 'border-amber-900/50 bg-amber-50/70 active:bg-amber-200'}`}
                 >
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-900 text-xs font-extrabold text-amber-100">{'ABCD'[i]}</span>
                   {o}
@@ -188,8 +190,9 @@ export function DuelModal() {
               {(['fifty', 'time', 'swap', 'double'] as const).map((k) => {
                 const Icon = JOKER_ICONS[k];
                 const used = duel.used.includes(k);
+                const locked = k === 'swap' && online && !!defender && !defender.isBot && !game.players.find((p) => p.id === duel.attackerId)!.isBot;
                 return (
-                  <button key={k} onClick={() => joker(k)} disabled={used || me.jokers[k] <= 0} title={t(lang, `jokerInfo_${k}`)}
+                  <button key={k} onClick={() => joker(k)} disabled={used || locked || me.jokers[k] <= 0} title={t(lang, `jokerInfo_${k}`)}
                     className={`relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[11px] font-bold leading-tight text-white shadow active:scale-95 ${used ? 'bg-emerald-800' : 'bg-indigo-800 disabled:opacity-40'}`}>
                     <Icon size={18} /> {t(lang, `joker_${k}`)}
                     <span className="absolute -right-1 -top-1.5 rounded-full bg-amber-400 px-1.5 text-[11px] font-extrabold text-black">{me.jokers[k]}</span>
@@ -198,6 +201,8 @@ export function DuelModal() {
               })}
             </div>
           )}
+
+          {duel.waiting && <div role="status" className="mt-3 text-center text-sm font-bold">{t(lang, 'mpWaitRival')}</div>}
 
           {/* sonuç */}
           {res && (
@@ -214,9 +219,9 @@ export function DuelModal() {
               {myGold > 0 && (
                 <motion.div initial={{ scale: 0 }} animate={{ scale: [0, 1.3, 1] }} className="mt-1 flex items-center justify-center gap-2 font-extrabold text-yellow-700">
                   <span className="flex items-center gap-1"><Coins size={16} /> +{myGold} {t(lang, 'gold')}</span>
-                  {(res.streakBonus ?? 0) > 0 && (
+                  {myBonus > 0 && (
                     <span className="flex items-center gap-0.5 rounded-full bg-orange-600 px-2 py-0.5 text-[11px] text-white">
-                      <Flame size={12} /> +{res.streakBonus}
+                      <Flame size={12} /> +{myBonus}
                     </span>
                   )}
                 </motion.div>

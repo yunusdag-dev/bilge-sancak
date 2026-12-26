@@ -16,6 +16,8 @@ export interface Question {
   options: string[]; // 4 şık
   correctIndex: number;
   explanation?: string;
+  v?: number; // pakete eklendiği sürüm (yoksa 1)
+  x?: number; // emekliye ayrıldığı sürüm; eski sürümle oynanan maç için dosyada kalır
 }
 
 
@@ -87,6 +89,7 @@ export interface GameState {
   maxRounds: number;
   phase: GamePhase;
   winnerId: string | null;
+  adJokers?: number; // bu maçta reklamla alınan joker sayısı
   usedQuestionIds: string[];
   log: string[];
 }
@@ -109,7 +112,15 @@ export interface DuelResult {
   outcome: DuelOutcome;
   attackerWins: boolean;
   gold: Record<string, number>; // oyuncu id -> kazanılan altın
-  streakBonus?: number;
+  bonus?: Record<string, number>; // seri bonusu, oyuncu id -> altın
+}
+
+/** Arkadaş maçında her insanın kendi süresi, jokerleri ve cevabı. */
+export interface DuelSide {
+  seconds: number;
+  removed: number[];
+  used: DuelJoker[];
+  answer: AnswerResult | null;
 }
 
 export interface DuelState {
@@ -127,6 +138,8 @@ export interface DuelState {
   choice?: number | null; // oyuncunun işaretlediği şık; null = süre doldu
   botId: string | null;
   result: DuelResult | null;
+  sides?: Record<string, DuelSide>; // yalnızca arkadaş maçında
+  waiting?: boolean; // cevap verildi, rakip bekleniyor
 }
 
 export type FxKind = 'attack' | 'defend' | 'breach' | 'capture' | 'capital' | 'build' | 'repel';

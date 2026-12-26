@@ -1,0 +1,11 @@
+import { expect, it } from 'vitest';
+import { mayShowInterstitial, MIN_GAP_MS } from './policy';
+
+const now = 10 * MIN_GAP_MS;
+it('ilk maç, sık aralık ve ödüllü izleyen reklamsız kalır', () => {
+  const ok = { matches: 2, lastAdAt: now - MIN_GAP_MS };
+  expect(mayShowInterstitial(ok, { now, watchedRewarded: false })).toBe(true);
+  expect(mayShowInterstitial({ ...ok, matches: 1 }, { now, watchedRewarded: false })).toBe(false);
+  expect(mayShowInterstitial({ ...ok, lastAdAt: now - 1000 }, { now, watchedRewarded: false })).toBe(false);
+  expect(mayShowInterstitial(ok, { now, watchedRewarded: true })).toBe(false);
+});

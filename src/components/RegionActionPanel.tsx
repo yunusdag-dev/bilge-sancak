@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Bomb, Castle, Coins, Crown, Hammer, Swords, SkipForward, Shield, ArrowRight } from 'lucide-react';
-import { useGame } from '../store/useGame';
+import { useBoard } from '../multiplayer/board';
 import { fortressCost, nearestOwnedNeighbor, realmProgress } from '../utils/engine';
 import { GREAT_CITIES, REALM_MAP } from '../data/realms';
 import { perkText } from './Council';
@@ -19,12 +19,12 @@ const btn = 'flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 
 
 /** Alt panel: seçili bölgeye göre Başkent Yap / Saldır (rota bilgili) / Kale Dik / Pas Geç. */
 export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
-  const { game, lang, pickCapital, beginAttack, buildFortress, passTurn } = useGame();
+  const { game, lang, pickCapital, beginAttack, buildFortress, passTurn, myId } = useBoard();
   if (!game || game.phase === 'ended') return null;
 
-  const me = game.players[0];
-  const myTurn = game.phase === 'play' && game.currentPlayer === 0;
-  const picking = game.phase === 'pickCapital';
+  const me = game.players.find((p) => p.id === myId)!;
+  const myTurn = game.phase === 'play' && game.players[game.currentPlayer].id === myId;
+  const picking = game.phase === 'pickCapital' && game.players[game.currentPlayer].id === myId;
   const region = selectedId ? REGION_MAP[selectedId] : null;
   const st = selectedId ? game.regions[selectedId] : null;
   const owner = st ? game.players.find((p) => p.id === st.owner) : null;
@@ -66,7 +66,7 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
         </motion.div>
       ) : (
         <div className="mb-2.5 text-center text-xs text-amber-200/70">
-          {picking ? t(lang, 'pickCapital') : myTurn ? t(lang, 'tapRegion') : t(lang, 'botTurn', { name: getBanner(game.players[game.currentPlayer].bannerId).name[lang] })}
+          {picking ? t(lang, 'pickCapital') : game.phase === 'pickCapital' ? t(lang, 'botTurn', { name: getBanner(game.players[game.currentPlayer].bannerId).name[lang] }) : myTurn ? t(lang, 'tapRegion') : t(lang, 'botTurn', { name: getBanner(game.players[game.currentPlayer].bannerId).name[lang] })}
         </div>
       )}
 
