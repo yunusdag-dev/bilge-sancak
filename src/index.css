@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-ink: #1b1410;
+  --color-parchment: #f1e4c3;
+  --color-gold: #e3b341;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #1b1410;
+  color: #f1e4c3;
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.font-display { font-family: var(--font-display); }
+
+.parchment {
+  background: linear-gradient(160deg, #f4e8c9, #dcc791);
+  color: #2b1d10;
+}
+
+.sea {
+  background:
+    radial-gradient(ellipse at 30% 20%, #1f4a5e 0%, transparent 60%),
+    linear-gradient(180deg, #14323f, #0d2029);
+}

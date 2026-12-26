@@ -1,0 +1,142 @@
+[
+  {
+    "id": "science-e-001",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünya'nın doğal uydusu hangisidir?",
+    "options": [
+      "Mars",
+      "Ay",
+      "Venüs",
+      "Titan"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "science-e-002",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Güneş Sistemi'nin en büyük gezegeni hangisidir?",
+    "options": [
+      "Satürn",
+      "Neptün",
+      "Dünya",
+      "Jüpiter"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "science-e-003",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İnsan vücudunda kanı pompalayan organ hangisidir?",
+    "options": [
+      "Karaciğer",
+      "Akciğer",
+      "Kalp",
+      "Böbrek"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "science-e-004",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bitkiler fotosentez sırasında hangi gazı alır?",
+    "options": [
+      "Karbondioksit",
+      "Oksijen",
+      "Azot",
+      "Hidrojen"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "science-m-001",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Elementlerin periyodik tablosunu hazırlayan bilim insanı kimdir?",
+    "options": [
+      "Pasteur",
+      "Newton",
+      "Mendeleyev",
+      "Darwin"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "science-m-002",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Telefonun mucidi olarak bilinen kişi kimdir?",
+    "options": [
+      "Edison",
+      "Graham Bell",
+      "Tesla",
+      "Marconi"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "science-m-003",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kanda oksijen taşıyan hücreler hangileridir?",
+    "options": [
+      "Akyuvarlar",
+      "Trombositler",
+      "Plazma",
+      "Alyuvarlar"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "science-m-004",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hangi gezegen “Kızıl Gezegen” olarak bilinir?",
+    "options": [
+      "Mars",
+      "Venüs",
+      "Merkür",
+      "Uranüs"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "science-h-001",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Güneş merkezli evren modelini “De revolutionibus” adlı eserinde yayımlayan bilim insanı kimdir?",
+    "options": [
+      "Galileo",
+      "Kopernik",
+      "Kepler",
+      "Tycho Brahe"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "science-h-002",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Saniye tanımı hangi elementin atom salınımına dayanır?",
+    "options": [
+      "Hidrojen",
+      "Sezyum",
+      "Karbon",
+      "Uranyum"
+    ],
+    "correctIndex": 1
+  }
+]

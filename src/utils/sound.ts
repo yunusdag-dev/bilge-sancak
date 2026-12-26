@@ -1,0 +1,415 @@
+/**
+ * Sinematik Orta Çağ Ses Motoru (Web Audio API)
+ * - Master DynamicsCompressor + Yapay Taş Salon Yankısı (ConvolverNode Reverb)
+ * - Katmanlı kılıç çarpışması, savaş borazanı, kale çanı, lavta, savaş davulu ve mancınık efektleri
+ * - Ayrı SFX ses seviyesi ve sessize alma kontrolü
+ */
+let ctx: AudioContext | null = null;
+let sfxBus: GainNode | null = null;
+let reverbNode: ConvolverNode | null = null;
+let musicBus: GainNode | null = null;
+
+let sfxEnabled = true;
+let sfxVolume = 0.85;
+let musicEnabled = true;
+let musicVolume = 0.45;
+let ducked = false;
+
+/** Paylaşılan AudioContext ve master efekt zincirini döndürür. */
+export function getAudioContext(): AudioContext | null {
+  try {
+    if (!ctx) {
+      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      ctx = new AC();
+
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -16;
+      comp.knee.value = 18;
+      comp.ratio.value = 4;
+      comp.attack.value = 0.005;
+      comp.release.value = 0.18;
+      comp.connect(ctx.destination);
+
+      // Yapay Orta Çağ taş salonu / açık alan yankısı (1.6sn impulse response)
+      reverbNode = ctx.createConvolver();
+      const len = Math.floor(ctx.sampleRate * 1.6);
+      const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = ir.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          const decay = Math.pow(1 - i / len, 2.8);
+          d[i] = (Math.random() * 2 - 1) * decay * 0.45;
+        }
+      }
+      reverbNode.buffer = ir;
+      const revGain = ctx.createGain();
+      revGain.gain.value = 0.34;
+      reverbNode.connect(revGain).connect(comp);
+
+      sfxBus = ctx.createGain();
+      sfxBus.gain.value = sfxEnabled ? sfxVolume : 0;
+      sfxBus.connect(comp);
+      sfxBus.connect(reverbNode);
+
+      musicBus = ctx.createGain();
+      musicBus.gain.value = musicEnabled ? musicVolume : 0;
+      musicBus.connect(comp);
+      const musicRev = ctx.createGain();
+      musicRev.gain.value = 0.28;
+      musicBus.connect(musicRev).connect(reverbNode);
+    }
+    if (ctx.state === 'suspended') void ctx.resume();
+    return ctx;
+  } catch {
+    return null;
+  }
+}
+
+export function getMusicBus(): GainNode | null {
+  getAudioContext();
+  return musicBus;
+}
+
+export function applyAudioSettings(cfg: { sfxOn?: boolean; sfxVol?: number; musicOn?: boolean; musicVol?: number }) {
+  if (cfg.sfxOn !== undefined) sfxEnabled = cfg.sfxOn;
+  if (cfg.sfxVol !== undefined) sfxVolume = cfg.sfxVol;
+  if (cfg.musicOn !== undefined) musicEnabled = cfg.musicOn;
+  if (cfg.musicVol !== undefined) musicVolume = cfg.musicVol;
+
+  if (ctx && sfxBus) {
+    sfxBus.gain.setTargetAtTime(sfxEnabled ? sfxVolume : 0, ctx.currentTime, 0.03);
+  }
+  updateMusicGain();
+}
+
+/** Düello açılınca müziği yumuşakça kısar (ducking). */
+export function setMusicDucked(d: boolean) {
+  ducked = d;
+  updateMusicGain();
+}
+
+function updateMusicGain() {
+  if (!ctx || !musicBus) return;
+  const target = musicEnabled ? musicVolume * (ducked ? 0.35 : 1) : 0;
+  musicBus.gain.setTargetAtTime(target, ctx.currentTime, 0.25);
+}
+
+/** Geriye dönük uyumluluk */
+export function setMuted(m: boolean) {
+  applyAudioSettings({ sfxOn: !m });
+}
+
+function ready(): { c: AudioContext; out: GainNode } | null {
+  if (!sfxEnabled) return null;
+  const c = getAudioContext();
+  if (!c || !sfxBus) return null;
+  return { c, out: sfxBus };
+}
+
+/** Zengin detuned pirinç savaş borazanı (War Horn). */
+function warHorn(freq: number, dur: number, delay = 0, vol = 0.22, bendTo?: number) {
+  const r = ready();
+  if (!r) return;
+  const { c, out } = r;
+  const t0 = c.currentTime + delay;
+
+  const f = c.createBiquadFilter();
+  f.type = 'lowpass';
+  f.Q.value = 2.8;
+  f.frequency.setValueAtTime(freq * 1.5, t0);
+  f.frequency.exponentialRampToValueAtTime(freq * 5.2, t0 + 0.14);
+  f.frequency.exponentialRampToValueAtTime(freq * 2.4, t0 + dur);
+
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + 0.08);
+  g.gain.setValueAtTime(vol * 0.9, t0 + dur * 0.72);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  f.connect(g).connect(out);
+
+  // 3 katmanlı detuned brass osilatörü
+  const ratios: [OscillatorType, number, number][] = [
+    ['sawtooth', 1, 0],
+    ['sawtooth', 1.006, 0.5],
+    ['triangle', 0.5, 0],
+  ];
+  for (const [type, mult] of ratios) {
+    const o = c.createOscillator();
+    o.type = type;
+    o.frequency.setValueAtTime(freq * mult, t0);
+    if (bendTo) o.frequency.exponentialRampToValueAtTime(bendTo * mult, t0 + dur * 0.85);
+    o.connect(f);
+    o.start(t0);
+    o.stop(t0 + dur + 0.06);
+  }
+}
+
+/** Derin savaş davulu (Taiko / Medieval War Drum). */
+function warDrum(freq = 115, delay = 0, vol = 0.42) {
+  const r = ready();
+  if (!r) return;
+  const { c, out } = r;
+  const t0 = c.currentTime + delay;
+  const o = c.createOscillator();
+  const g = c.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(freq, t0);
+  o.frequency.exponentialRampToValueAtTime(34, t0 + 0.28);
+  g.gain.setValueAtTime(vol, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.38);
+  o.connect(g).connect(out);
+  o.start(t0);
+  o.stop(t0 + 0.42);
+  // Tok deri vuruş tıkırtısı
+  noiseBurst(0.06, delay, vol * 0.35, 650, 180, 'lowpass');
+}
+
+/** Çelik kılıç çarpışması (FM metalik tını + kıvılcım sürtünmesi). */
+function steelClash(baseFreq = 2200, delay = 0, vol = 0.2) {
+  const r = ready();
+  if (!r) return;
+  const { c, out } = r;
+  const t0 = c.currentTime + delay;
+  const ratios = [1, 1.41, 1.73, 2.38, 3.12];
+  ratios.forEach((ratio, i) => {
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = i % 2 === 0 ? 'triangle' : 'sine';
+    o.frequency.setValueAtTime(baseFreq * ratio, t0);
+    o.frequency.exponentialRampToValueAtTime(baseFreq * ratio * 0.96, t0 + 0.32);
+    g.gain.setValueAtTime(vol / (i + 1.1), t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34 / (i * 0.35 + 1));
+    o.connect(g).connect(out);
+    o.start(t0);
+    o.stop(t0 + 0.38);
+  });
+  noiseBurst(0.14, delay, vol * 1.1, 6800, 1900, 'bandpass');
+}
+
+/** Orta Çağ katedral/kale çanı. */
+function bell(freq: number, dur = 0.9, delay = 0, vol = 0.17) {
+  const r = ready();
+  if (!r) return;
+  const { c, out } = r;
+  const t0 = c.currentTime + delay;
+  const partials = [0.5, 1, 1.19, 2.01, 2.76, 4.07];
+  partials.forEach((p, idx) => {
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq * p, t0);
+    g.gain.setValueAtTime(vol / (idx + 1), t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur / (idx * 0.45 + 1));
+    o.connect(g).connect(out);
+    o.start(t0);
+    o.stop(t0 + dur + 0.06);
+  });
+}
+
+/** Orta Çağ lavta / arp teli. */
+function lute(freq: number, delay = 0, vol = 0.2) {
+  const r = ready();
+  if (!r) return;
+  const { c, out } = r;
+  const t0 = c.currentTime + delay;
+  const o = c.createOscillator();
+  const o2 = c.createOscillator();
+  const f = c.createBiquadFilter();
+  const g = c.createGain();
+  o.type = 'triangle';
+  o2.type = 'sawtooth';
+  o.frequency.setValueAtTime(freq, t0);
+  o2.frequency.setValueAtTime(freq * 2, t0);
+  f.type = 'lowpass';
+  f.frequency.setValueAtTime(freq * 7, t0);
+  f.frequency.exponentialRampToValueAtTime(freq * 1.3, t0 + 0.4);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+  o.connect(f);
+  o2.connect(f);
+  f.connect(g).connect(out);
+  o.start(t0);
+  o2.start(t0);
+  o.stop(t0 + 0.58);
+  o2.stop(t0 + 0.58);
+}
+
+/** Filtreli gürültü patlaması (kılıç çekme, taş yıkımı, ok vınlaması). */
+function noiseBurst(dur: number, delay = 0, vol = 0.25, freqStart = 2000, freqEnd = 800, type: BiquadFilterType = 'bandpass') {
+  const r = ready();
+  if (!r) return;
+  const { c, out } = r;
+  const t0 = c.currentTime + delay;
+  const buf = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 1.25);
+  const s = c.createBufferSource();
+  s.buffer = buf;
+  const f = c.createBiquadFilter();
+  f.type = type;
+  f.Q.value = type === 'bandpass' ? 2.4 : 0.9;
+  f.frequency.setValueAtTime(freqStart, t0);
+  f.frequency.exponentialRampToValueAtTime(Math.max(60, freqEnd), t0 + dur);
+  const g = c.createGain();
+  g.gain.setValueAtTime(vol, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  s.connect(f).connect(g).connect(out);
+  s.start(t0);
+}
+
+export const sfx = {
+  /** Parşömen / ahşap tıklama */
+  click: () => {
+    warDrum(270, 0, 0.11);
+  },
+
+  /** Son 3 saniye nabız davulu */
+  tick: () => {
+    warDrum(195, 0, 0.18);
+  },
+
+  /** DOĞRU CEVAP: Net, görkemli zafer akoru (lavta + parlak pirinç boru + hafif kılıç parlaklığı) */
+  correct: () => {
+    warDrum(140, 0, 0.22);
+    lute(392.0, 0, 0.2);       // G4
+    lute(493.88, 0.06, 0.2);   // B4
+    lute(587.33, 0.12, 0.22);  // D5
+    lute(783.99, 0.18, 0.22);  // G5
+    warHorn(392.0, 0.32, 0.08, 0.14, 587.33);
+    bell(1174.66, 0.45, 0.16, 0.08);
+  },
+
+  /** YANLIŞ CEVAP: Net yenilgi hissi (kalkan çatlağı + ağır davul + karanlık minör borazan düşüşü) */
+  wrong: () => {
+    warDrum(85, 0, 0.4);
+    noiseBurst(0.24, 0.02, 0.26, 1300, 260, 'lowpass');
+    warHorn(196.0, 0.25, 0.02, 0.18);          // G3
+    warHorn(155.56, 0.55, 0.22, 0.2, 130.81);  // Eb3 -> C3 karanlık düşüş
+  },
+
+  /** Altın sikke kesesi şıngırtısı */
+  gold: () => {
+    bell(1920, 0.28, 0, 0.09);
+    bell(2480, 0.3, 0.06, 0.09);
+    bell(3120, 0.35, 0.13, 0.08);
+  },
+
+  /** SALDIRI BAŞLANGICI: Savaş davulları + kılıç çekme + ardışık çelik çarpışması + hücum borazanı */
+  attackCharge: () => {
+    // Yürüyüş davulları (DUM-dum-DUM!)
+    warDrum(110, 0, 0.42);
+    warDrum(135, 0.14, 0.3);
+    warDrum(105, 0.28, 0.46);
+    // Kılıç çekme + 3 çelik kılıç çarpışması!
+    noiseBurst(0.25, 0.02, 0.24, 3200, 7200, 'bandpass'); // kınından sıyırma
+    steelClash(2100, 0.16, 0.22);
+    steelClash(2650, 0.34, 0.24);
+    steelClash(1850, 0.5, 0.18);
+    // Epik hücum borazanı
+    warHorn(220, 0.65, 0.22, 0.22, 329.63); // A3 -> E4
+  },
+
+  /** SAVUNMA BAŞLANGICI: Kale uyarı çanı + kalkan duvarı kilitlenme + pes savunma borusu */
+  defendBrace: () => {
+    bell(440, 1.1, 0, 0.18);      // Derin kale uyarı çanı
+    bell(440, 1.0, 0.34, 0.15);
+    warDrum(85, 0.12, 0.45);      // Kalkanların yere vurulması
+    warDrum(80, 0.28, 0.42);
+    steelClash(1450, 0.24, 0.16); // Zırh/kalkan kilitleme
+    warHorn(146.83, 0.75, 0.35, 0.2, 130.81); // D3 -> C3 ağır savunma borusu
+  },
+
+  /** Kılıç çarpışması */
+  sword: () => {
+    steelClash(2300, 0, 0.24);
+    steelClash(1900, 0.14, 0.18);
+  },
+
+  /** SAVUNMA BAŞARILI / PÜSKÜRTME: Ağır kalkan bloğu + çelik sektirme + zafer çanı */
+  defendSuccess: () => {
+    warDrum(100, 0, 0.42);
+    steelClash(1650, 0.04, 0.24);
+    bell(587.33, 0.85, 0.14, 0.16);
+    bell(880, 0.75, 0.26, 0.12);
+    warHorn(293.66, 0.45, 0.22, 0.16);
+  },
+
+  /** Kalkan kırılması */
+  shieldBreak: () => {
+    warDrum(90, 0, 0.44);
+    noiseBurst(0.42, 0.03, 0.36, 1200, 220, 'lowpass');
+    steelClash(1300, 0.05, 0.2);
+  },
+
+  /** Kale suru / mancınık yıkımı */
+  crumble: () => {
+    warDrum(70, 0, 0.48);
+    noiseBurst(0.95, 0.06, 0.42, 750, 130, 'lowpass');
+    noiseBurst(0.6, 0.28, 0.28, 1700, 320, 'bandpass');
+    warDrum(65, 0.32, 0.35);
+  },
+
+  /** Kale Dikme: Örs üstünde çekiç darbeleri + taş yerleşme */
+  build: () => {
+    bell(1180, 0.28, 0, 0.15);
+    warDrum(145, 0, 0.26);
+    bell(1260, 0.28, 0.22, 0.15);
+    warDrum(145, 0.22, 0.26);
+    bell(1560, 0.48, 0.44, 0.17);
+  },
+
+  /** %50 Eleme Jokeri: gizemli arp */
+  joker: () => {
+    lute(523.25, 0, 0.18);
+    lute(659.25, 0.07, 0.18);
+    lute(783.99, 0.14, 0.18);
+    lute(1046.5, 0.21, 0.2);
+  },
+
+  /** Seri Bonusu (Streak) */
+  streak: () => {
+    warHorn(329.63, 0.24, 0, 0.17);
+    warHorn(440, 0.36, 0.16, 0.19);
+    bell(1318.5, 0.4, 0.2, 0.09);
+  },
+
+  /** Bölge Fethi: Orta Çağ zafer borusu + lavta + savaş davulu */
+  conquer: () => {
+    warDrum(110, 0, 0.38);
+    warDrum(125, 0.18, 0.32);
+    warHorn(293.66, 0.22, 0.05, 0.18);
+    warHorn(369.99, 0.22, 0.22, 0.18);
+    warHorn(440, 0.5, 0.4, 0.21);
+    lute(587.33, 0.44, 0.18);
+    lute(880, 0.52, 0.16);
+  },
+
+  /** Başkent Düşüşü / Büyük Zafer Fanfarı */
+  fanfare: () => {
+    warDrum(90, 0, 0.45);
+    warDrum(90, 0.22, 0.4);
+    warDrum(110, 0.44, 0.46);
+    const notes: [number, number, number][] = [
+      [293.66, 0.18, 0.08],
+      [293.66, 0.18, 0.28],
+      [293.66, 0.18, 0.48],
+      [369.99, 0.26, 0.68],
+      [440.0, 0.26, 0.96],
+      [369.99, 0.18, 1.24],
+      [440.0, 0.22, 1.44],
+      [587.33, 0.9, 1.68],
+    ];
+    for (const [f, d, t] of notes) warHorn(f, d, t, 0.19);
+    bell(587.33, 1.2, 1.68, 0.14);
+  },
+
+  /** Yenilgi: ağır ağıt borazanı */
+  defeat: () => {
+    warDrum(80, 0, 0.42);
+    warHorn(220, 0.45, 0.05, 0.18);
+    warHorn(196, 0.45, 0.5, 0.18);
+    warHorn(174.6, 0.45, 0.95, 0.18);
+    warHorn(146.8, 0.9, 1.4, 0.2, 138);
+  },
+};

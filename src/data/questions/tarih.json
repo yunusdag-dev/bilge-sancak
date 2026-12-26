@@ -1,0 +1,144 @@
+[
+  {
+    "id": "history-e-001",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İstanbul'u 1453'te fetheden Osmanlı padişahı kimdir?",
+    "options": [
+      "Yavuz Sultan Selim",
+      "Fatih Sultan Mehmet",
+      "Kanuni Sultan Süleyman",
+      "Osman Gazi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fatih Sultan Mehmet 29 Mayıs 1453'te İstanbul'u fethetti."
+  },
+  {
+    "id": "history-e-002",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı Devleti'nin kurucusu kimdir?",
+    "options": [
+      "Orhan Gazi",
+      "Osman Gazi",
+      "I. Murad",
+      "Yıldırım Bayezid"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "history-e-003",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Malazgirt Savaşı hangi yılda yapılmıştır?",
+    "options": [
+      "1071",
+      "1176",
+      "1299",
+      "1453"
+    ],
+    "correctIndex": 0,
+    "explanation": "Alparslan 1071'de Bizans ordusunu yendi; Anadolu'nun kapıları Türklere açıldı."
+  },
+  {
+    "id": "history-e-004",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye Cumhuriyeti hangi yılda ilan edilmiştir?",
+    "options": [
+      "1919",
+      "1920",
+      "1938",
+      "1923"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "history-m-001",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "I. Haçlı Seferi'ni başlatan çağrıyı (Clermont, 1095) yapan papa kimdir?",
+    "options": [
+      "III. Innocentius",
+      "II. Urbanus",
+      "X. Leo",
+      "I. Gregorius"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "history-m-002",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İngiltere kralının yetkilerini sınırlayan Magna Carta hangi yıl imzalanmıştır?",
+    "options": [
+      "1066",
+      "1215",
+      "1346",
+      "1415"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "history-m-003",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yüzyıl Savaşları hangi iki krallık arasında yapılmıştır?",
+    "options": [
+      "İngiltere ve Fransa",
+      "İspanya ve Portekiz",
+      "Almanya ve Polonya",
+      "Bizans ve Venedik"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "history-m-004",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1538 Preveze Deniz Savaşı'nda Osmanlı donanmasının komutanı kimdir?",
+    "options": [
+      "Turgut Reis",
+      "Piri Reis",
+      "Barbaros Hayreddin Paşa",
+      "Kılıç Ali Paşa"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "history-h-001",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1389 I. Kosova Savaşı sırasında hayatını kaybeden Osmanlı hükümdarı kimdir?",
+    "options": [
+      "I. Murad",
+      "I. Bayezid",
+      "II. Murad",
+      "I. Mehmed"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "history-h-002",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Otuz Yıl Savaşları'nı sona erdiren Vestfalya Barışı hangi yıl imzalandı?",
+    "options": [
+      "1555",
+      "1618",
+      "1648",
+      "1713"
+    ],
+    "correctIndex": 2
+  }
+]

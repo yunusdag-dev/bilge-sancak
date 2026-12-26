@@ -1,0 +1,127 @@
+import { useState } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { Play, Swords, Languages } from 'lucide-react';
+import { useGame, hasSavedGame } from '../store/useGame';
+import { BANNERS } from '../data/banners';
+import { BannerFlag } from './Banner';
+import { AudioSettingsButton } from './AudioSettings';
+import type { Difficulty, GameMode } from '../types';
+import { DIFFICULTY_NAMES, t } from '../utils/i18n';
+import { sfx } from '../utils/sound';
+
+const spring = { type: 'spring', stiffness: 400, damping: 15 } as const;
+
+export function MainMenu() {
+  const { lang, setLang, game, resumeGame, startGame } = useGame();
+  const [setup, setSetup] = useState(false);
+  const [mode, setMode] = useState<GameMode>('1v1');
+  const [bannerId, setBannerId] = useState(BANNERS[0].id);
+  const [level, setLevel] = useState<Difficulty>('medium');
+  const canContinue = hasSavedGame(game);
+
+  // fare/dokunma ile hafif paralaks derinlik
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 60, damping: 20 });
+  const sy = useSpring(my, { stiffness: 60, damping: 20 });
+  const farX = useTransform(sx, (v) => v * -14);
+  const farY = useTransform(sy, (v) => v * -14);
+  const nearX = useTransform(sx, (v) => v * 26);
+  const nearY = useTransform(sy, (v) => v * 26);
+
+  const onMove = (e: React.PointerEvent) => {
+    mx.set(e.clientX / window.innerWidth - 0.5);
+    my.set(e.clientY / window.innerHeight - 0.5);
+  };
+
+  return (
+    <div className="sea relative h-full overflow-hidden" onPointerMove={onMove}>
+      <motion.div className="pointer-events-none absolute -inset-10 opacity-40" style={{ x: farX, y: farY, backgroundImage: 'radial-gradient(circle, #8fd0e0 1.4px, transparent 1.8px)', backgroundSize: '50px 50px' }} />
+      <motion.div className="pointer-events-none absolute -inset-10 opacity-30" style={{ x: nearX, y: nearY, backgroundImage: 'radial-gradient(circle, #fff 2px, transparent 2.4px)', backgroundSize: '140px 140px' }} />
+
+      <div className="absolute right-3 top-[max(env(safe-area-inset-top),0.75rem)] z-10 flex gap-2">
+        <button onClick={() => { sfx.click(); setLang(lang === 'tr' ? 'en' : 'tr'); }} className="flex items-center gap-1 rounded-full bg-black/50 px-3 py-2 text-xs font-bold text-amber-100 active:scale-90" aria-label={t(lang, 'language')}>
+          <Languages size={14} /> {lang.toUpperCase()}
+        </button>
+        <AudioSettingsButton />
+      </div>
+
+      <div className="relative z-[1] flex h-full flex-col items-center justify-center gap-5 overflow-y-auto px-5 py-10">
+        {/* sancak sırası */}
+        <div className="flex items-end gap-3">
+          {BANNERS.map((b, i) => (
+            <motion.div key={b.id} initial={{ y: -120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', delay: i * 0.1, damping: 9 }}>
+              <motion.div animate={{ rotate: [-2, 2, -2] }} transition={{ repeat: Infinity, duration: 3 + i * 0.4, ease: 'easeInOut' }} style={{ transformOrigin: 'top center' }}>
+                <BannerFlag bannerId={b.id} width={46} />
+              </motion.div>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
+            className="font-display bg-gradient-to-b from-yellow-200 to-amber-500 bg-clip-text text-5xl font-extrabold tracking-wider text-transparent drop-shadow-[0_3px_0_rgba(0,0,0,.6)]">
+            {t(lang, 'title')}
+          </motion.h1>
+          <p className="mt-1 text-sm text-amber-100/80">{t(lang, 'tagline')}</p>
+        </div>
+
+        {!setup ? (
+          <div className="flex w-full max-w-xs flex-col gap-3">
+            <motion.button whileTap={{ scale: 0.94 }} whileHover={{ scale: 1.03 }} disabled={!canContinue}
+              onClick={() => { sfx.conquer(); resumeGame(); }}
+              className="flex items-center justify-center gap-2 rounded-2xl border-2 border-yellow-300 bg-gradient-to-b from-amber-400 to-amber-600 py-4 text-lg font-extrabold text-black shadow-[0_6px_0_#7a4a05] disabled:border-stone-600 disabled:from-stone-600 disabled:to-stone-700 disabled:text-stone-400 disabled:shadow-[0_6px_0_#2b2b2b]">
+              <Play size={20} fill="currentColor" /> {t(lang, 'continue')}
+            </motion.button>
+            <div className="-mt-1 text-center text-[11px] text-amber-100/60">{canContinue ? t(lang, 'continueSub') : t(lang, 'noSave')}</div>
+            <motion.button whileTap={{ scale: 0.94 }} whileHover={{ scale: 1.03 }} onClick={() => { sfx.click(); setSetup(true); }}
+              className="flex items-center justify-center gap-2 rounded-2xl border-2 border-red-300/60 bg-gradient-to-b from-red-700 to-red-900 py-4 text-lg font-extrabold shadow-[0_6px_0_#4d0d19]">
+              <Swords size={20} /> {t(lang, 'newGame')}
+            </motion.button>
+          </div>
+        ) : (
+          <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
+            <h2 className="font-display text-center text-xl font-extrabold">{t(lang, 'setupTitle')}</h2>
+            <Seg label={t(lang, 'mode')} value={mode} onChange={(v) => setMode(v as GameMode)}
+              items={[['1v1', t(lang, 'mode1v1')], ['1v2', t(lang, 'mode1v2')]]} />
+            <Seg label={t(lang, 'botLevel')} value={level} onChange={(v) => setLevel(v as Difficulty)}
+              items={(['easy', 'medium', 'hard'] as Difficulty[]).map((d) => [d, DIFFICULTY_NAMES[d][lang]])} />
+            <div>
+              <div className="mb-1 text-xs font-bold uppercase tracking-wide opacity-70">{t(lang, 'banner')}</div>
+              <div className="grid grid-cols-4 gap-2">
+                {BANNERS.map((b) => (
+                  <button key={b.id} onClick={() => { sfx.click(); setBannerId(b.id); }}
+                    className={`flex flex-col items-center rounded-xl border-2 p-1.5 transition active:scale-95 ${bannerId === b.id ? 'scale-105 border-amber-900 bg-amber-200 shadow-lg' : 'border-transparent opacity-70'}`}>
+                    <BannerFlag bannerId={b.id} width={38} />
+                    <span className="mt-1 text-center text-[9px] font-bold leading-tight">{b.name[lang]}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex gap-2 pt-1">
+              <button onClick={() => { sfx.click(); setSetup(false); }} className="flex-1 rounded-xl bg-stone-600 py-3 font-bold text-white active:scale-95">{t(lang, 'back')}</button>
+              <button onClick={() => { sfx.conquer(); startGame({ mode, bannerId, botLevel: level }); }} className="flex-[2] rounded-xl bg-red-800 py-3 font-extrabold text-white shadow active:scale-95">
+                {t(lang, 'start')}
+              </button>
+            </div>
+          </motion.div>
+        )}
+        <div className="text-[11px] text-amber-100/50">{t(lang, 'rules')}</div>
+      </div>
+    </div>
+  );
+}
+
+function Seg({ label, value, onChange, items }: { label: string; value: string; onChange: (v: string) => void; items: string[][] }) {
+  return (
+    <div>
+      <div className="mb-1 text-xs font-bold uppercase tracking-wide opacity-70">{label}</div>
+      <div className="flex gap-1.5 rounded-xl bg-black/15 p-1">
+        {items.map(([v, l]) => (
+          <button key={v} onClick={() => { sfx.click(); onChange(v); }}
+            className={`flex-1 rounded-lg py-2 text-sm font-bold transition active:scale-95 ${value === v ? 'bg-amber-900 text-amber-50 shadow' : ''}`}>{l}</button>
+        ))}
+      </div>
+    </div>
+  );
+}

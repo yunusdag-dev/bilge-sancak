@@ -1,0 +1,142 @@
+[
+  {
+    "id": "sports-e-001",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir futbol takımı sahada kaç oyuncuyla oynar?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "sports-e-002",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "FIFA Dünya Kupası kaç yılda bir düzenlenir?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "5"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "sports-e-003",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Wimbledon hangi sporun turnuvasıdır?",
+    "options": [
+      "Golf",
+      "Tenis",
+      "Kriket",
+      "Ragbi"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "sports-e-004",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Klasik maraton yaklaşık kaç kilometredir?",
+    "options": [
+      "10",
+      "21",
+      "50",
+      "42"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "sports-m-001",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye, 2002 Dünya Kupası'nda kaçıncı olmuştur?",
+    "options": [
+      "Şampiyon",
+      "İkinci",
+      "Üçüncü",
+      "Dördüncü"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "sports-m-002",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İlk modern Olimpiyat Oyunları (1896) hangi şehirde yapılmıştır?",
+    "options": [
+      "Paris",
+      "Atina",
+      "Londra",
+      "Roma"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "sports-m-003",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ballon d'Or ödülünü en çok kazanan futbolcu kimdir?",
+    "options": [
+      "Cristiano Ronaldo",
+      "Pele",
+      "Michel Platini",
+      "Lionel Messi"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "sports-m-004",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tenisin “Grand Slam” turnuvaları kaç tanedir?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "sports-h-001",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1966 FIFA Dünya Kupası'nı hangi ülke kazanmıştır?",
+    "options": [
+      "Batı Almanya",
+      "İngiltere",
+      "Brezilya",
+      "İtalya"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "sports-h-002",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İlk FIFA Dünya Kupası (1930) hangi ülkede düzenlenmiştir?",
+    "options": [
+      "Brezilya",
+      "Arjantin",
+      "Uruguay",
+      "İtalya"
+    ],
+    "correctIndex": 2
+  }
+]

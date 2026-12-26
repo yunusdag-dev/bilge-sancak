@@ -1,0 +1,142 @@
+[
+  {
+    "id": "geography-e-001",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'nin başkenti neresidir?",
+    "options": [
+      "İstanbul",
+      "İzmir",
+      "Bursa",
+      "Ankara"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "geography-e-002",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Avrupa'nın en uzun nehri hangisidir?",
+    "options": [
+      "Volga",
+      "Tuna",
+      "Ren",
+      "Sen"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "geography-e-003",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Eyfel Kulesi hangi şehirdedir?",
+    "options": [
+      "Londra",
+      "Roma",
+      "Madrid",
+      "Paris"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "geography-e-004",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünyanın en büyük okyanusu hangisidir?",
+    "options": [
+      "Atlas Okyanusu",
+      "Hint Okyanusu",
+      "Pasifik Okyanusu",
+      "Arktik Okyanusu"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "geography-m-001",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'nin en yüksek dağı hangisidir?",
+    "options": [
+      "Erciyes",
+      "Uludağ",
+      "Ağrı Dağı",
+      "Kaçkar Dağı"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "geography-m-002",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Çanakkale Boğazı hangi iki denizi birbirine bağlar?",
+    "options": [
+      "Karadeniz - Marmara",
+      "Marmara - Ege",
+      "Ege - Akdeniz",
+      "Akdeniz - Karadeniz"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "geography-m-003",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İzlanda'nın başkenti neresidir?",
+    "options": [
+      "Oslo",
+      "Reykjavik",
+      "Helsinki",
+      "Kopenhag"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "geography-m-004",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tuna Nehri hangi denize dökülür?",
+    "options": [
+      "Ege Denizi",
+      "Adriyatik Denizi",
+      "Baltık Denizi",
+      "Karadeniz"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "geography-h-001",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dinyeper (Dnipro) Nehri hangi başkentin içinden geçer?",
+    "options": [
+      "Kiev",
+      "Varşova",
+      "Budapeşte",
+      "Belgrad"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "geography-h-002",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Avrupa'nın (Kafkasya sınırına göre) en yüksek zirvesi hangisidir?",
+    "options": [
+      "Mont Blanc",
+      "Elbrus",
+      "Matterhorn",
+      "Olimpos"
+    ],
+    "correctIndex": 1
+  }
+]

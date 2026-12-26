@@ -1,0 +1,99 @@
+import { motion } from 'framer-motion';
+import { Castle, Coins, Crown, Hammer, Swords, SkipForward, Shield, ArrowRight } from 'lucide-react';
+import { useGame, nearestOwnedNeighbor } from '../store/useGame';
+import { REGION_MAP } from '../data/regions';
+import { getBanner } from '../data/banners';
+import { FORTRESS_COST } from '../utils/rules';
+import { sfx } from '../utils/sound';
+import { t } from '../utils/i18n';
+
+interface Props {
+  selectedId: string | null;
+  attackable: string[];
+  onDone: () => void;
+}
+
+const btn = 'flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold shadow-lg transition active:scale-95 disabled:opacity-40 disabled:active:scale-100';
+
+/** Alt panel: seçili bölgeye göre Başkent Yap / Saldır (rota bilgili) / Kale Dik / Pas Geç. */
+export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
+  const { game, lang, pickCapital, beginAttack, buildFortress, passTurn } = useGame();
+  if (!game || game.phase === 'ended') return null;
+
+  const me = game.players[0];
+  const myTurn = game.phase === 'play' && game.currentPlayer === 0;
+  const picking = game.phase === 'pickCapital';
+  const region = selectedId ? REGION_MAP[selectedId] : null;
+  const st = selectedId ? game.regions[selectedId] : null;
+  const owner = st ? game.players.find((p) => p.id === st.owner) : null;
+  const banner = owner ? getBanner(owner.bannerId) : null;
+  const isMine = st?.owner === me.id;
+  const canAttack = !!selectedId && myTurn && attackable.includes(selectedId);
+  const canBuild = isMine && myTurn && !st!.hasFortress && me.gold >= FORTRESS_COST;
+  const attackFrom = canAttack && selectedId ? nearestOwnedNeighbor(game, me.id, selectedId) : null;
+
+  return (
+    <div className="z-10 border-t-2 border-amber-700/70 bg-gradient-to-t from-[#1b1410] to-[#2a1d14] px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2.5">
+      {region && st ? (
+        <motion.div key={selectedId} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-2.5 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="font-display truncate text-lg font-extrabold leading-tight text-amber-100">{region.name[lang]}</div>
+            <div className="flex items-center gap-1 truncate text-xs text-amber-200/80">
+              {attackFrom && REGION_MAP[attackFrom] ? (
+                <span className="flex items-center gap-1 text-amber-300">
+                  {REGION_MAP[attackFrom].name[lang]} <ArrowRight size={12} /> {region.name[lang]}
+                </span>
+              ) : (
+                <span>{owner ? banner!.name[lang] : t(lang, 'neutral')}</span>
+              )}
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-2 text-xs text-amber-100">
+            <span className="flex items-center gap-1 rounded-md bg-black/40 px-2 py-1"><Shield size={13} /> {st.shields}</span>
+            {st.hasFortress && <span className="flex items-center gap-1 rounded-md bg-black/40 px-2 py-1"><Castle size={13} /></span>}
+            {st.isCapital && <span className="flex items-center gap-1 rounded-md bg-black/40 px-2 py-1"><Crown size={13} /></span>}
+          </div>
+        </motion.div>
+      ) : (
+        <div className="mb-2.5 text-center text-xs text-amber-200/70">
+          {picking ? t(lang, 'pickCapital') : myTurn ? t(lang, 'tapRegion') : t(lang, 'botTurn', { name: getBanner(game.players[game.currentPlayer].bannerId).name[lang] })}
+        </div>
+      )}
+
+      <div className="flex gap-2">
+        {picking && (
+          <button className={`${btn} bg-amber-500 text-black`} disabled={!st || st.owner !== null}
+            onClick={() => { sfx.conquer(); pickCapital(selectedId!); onDone(); }}>
+            <Crown size={18} /> {t(lang, 'pickCapitalBtn')}
+          </button>
+        )}
+        {!picking && canAttack && (
+          <button className={`${btn} bg-gradient-to-b from-red-700 to-red-900 text-white border border-red-400/40`}
+            onClick={() => { sfx.attackCharge(); if (beginAttack(selectedId!)) onDone(); }}>
+            <Swords size={18} /> {t(lang, 'attack')}
+          </button>
+        )}
+        {!picking && isMine && (
+          <button className={`${btn} bg-amber-500 text-black`} disabled={!canBuild}
+            onClick={() => { sfx.build(); if (buildFortress(selectedId!)) onDone(); }}>
+            <Hammer size={18} /> {st!.hasFortress ? t(lang, 'fortressBuilt') : <>{t(lang, 'buildFortress')} · <Coins size={14} />{FORTRESS_COST}</>}
+          </button>
+        )}
+        {!picking && myTurn && (
+          <button className={`${btn} max-w-[7rem] bg-stone-700 text-amber-100`} onClick={() => { sfx.click(); passTurn(); onDone(); }}>
+            <SkipForward size={16} /> {t(lang, 'pass')}
+          </button>
+        )}
+      </div>
+      {isMine && myTurn && !st!.hasFortress && me.gold < FORTRESS_COST && (
+        <div className="mt-1.5 text-center text-[11px] text-red-300">{t(lang, 'notEnoughGold')} ({me.gold}/{FORTRESS_COST})</div>
+      )}
+      {selectedId && myTurn && !isMine && !canAttack && (
+        <div className="mt-1.5 text-center text-[11px] text-amber-300/80">{t(lang, 'cantReach')}</div>
+      )}
+      {canAttack && st!.hasFortress && (
+        <div className="mt-1.5 text-center text-[11px] text-amber-300/80">{t(lang, 'attackRival')}</div>
+      )}
+    </div>
+  );
+}

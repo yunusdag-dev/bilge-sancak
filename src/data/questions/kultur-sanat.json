@@ -1,0 +1,142 @@
+[
+  {
+    "id": "art-e-001",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Mona Lisa tablosunun ressamı kimdir?",
+    "options": [
+      "Michelangelo",
+      "Rembrandt",
+      "Leonardo da Vinci",
+      "Picasso"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "art-e-002",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "“Romeo ve Juliet” adlı oyunun yazarı kimdir?",
+    "options": [
+      "Dickens",
+      "Shakespeare",
+      "Tolstoy",
+      "Victor Hugo"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "art-e-003",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir piyanoda kaç tuş bulunur?",
+    "options": [
+      "88",
+      "76",
+      "82",
+      "92"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "art-e-004",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İstiklal Marşı'nın şairi kimdir?",
+    "options": [
+      "Yahya Kemal",
+      "Ziya Gökalp",
+      "Nazım Hikmet",
+      "Mehmet Akif Ersoy"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "art-m-001",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ayasofya'yı inşa ettiren Bizans imparatoru kimdir?",
+    "options": [
+      "Konstantinos",
+      "Iustinianos",
+      "Herakleios",
+      "Theodosius"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "art-m-002",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mimar Sinan’ın “ustalık eseri” saydığı Selimiye Camii hangi şehirdedir?",
+    "options": [
+      "İstanbul",
+      "Bursa",
+      "Edirne",
+      "Konya"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "art-m-003",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dokuzuncu Senfoni’nin (“Neşeye Övgü”) bestecisi kimdir?",
+    "options": [
+      "Beethoven",
+      "Mozart",
+      "Bach",
+      "Vivaldi"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "art-m-004",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İlahi Komedya’nın yazarı kimdir?",
+    "options": [
+      "Petrarca",
+      "Dante",
+      "Boccaccio",
+      "Machiavelli"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "art-h-001",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Mevlana’nın Mesnevi’si kaç ciltten oluşur?",
+    "options": [
+      "3",
+      "4",
+      "6",
+      "7"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "art-h-002",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Karahanlı döneminde yazılan Kutadgu Bilig'in yazarı kimdir?",
+    "options": [
+      "Kaşgarlı Mahmud",
+      "Yusuf Has Hacib",
+      "Ahmed Yesevi",
+      "Yunus Emre"
+    ],
+    "correctIndex": 1
+  }
+]

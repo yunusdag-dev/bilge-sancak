@@ -1,0 +1,454 @@
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Castle, Crown, Minus, Plus, LocateFixed, Swords, Shield } from 'lucide-react';
+import type { FxEvent, GameState, Lang } from '../types';
+import { MAP_BACKDROP, MAP_HEIGHT, MAP_WIDTH, REGIONS, REGION_MAP } from '../data/regions';
+import { getBanner } from '../data/banners';
+import { t } from '../utils/i18n';
+
+interface View { k: number; x: number; y: number }
+
+interface Props {
+  game: GameState;
+  lang: Lang;
+  selectedId: string | null;
+  highlight: string[];
+  previewRoute?: { fromId: string; toId: string; color: string } | null;
+  fx: FxEvent | null;
+  focusId: string | null;
+  onSelect: (id: string | null) => void;
+}
+
+const NEUTRAL = { fill: '#b8a47c', stroke: '#5d4d32' };
+
+interface ShapeProps {
+  id: string;
+  bannerId: string | null;
+  shields: number;
+  hasFortress: boolean;
+  isCapital: boolean;
+  selected: boolean;
+  highlighted: boolean;
+  fxKind: FxEvent['kind'] | null;
+  fxId: number;
+  showLabel: boolean;
+  lang: Lang;
+}
+
+const RegionShape = memo(function RegionShape(p: ShapeProps) {
+  const r = REGION_MAP[p.id];
+  const b = p.bannerId ? getBanner(p.bannerId) : null;
+  const fill = b ? b.color : NEUTRAL.fill;
+  const stroke = p.selected ? '#ffffff' : p.highlighted ? '#ffd24a' : b ? b.accent : NEUTRAL.stroke;
+  const shake = p.fxKind === 'breach' || p.fxKind === 'capital';
+
+  return (
+    <motion.g
+      key={p.fxId}
+      animate={shake ? { x: [0, -6, 6, -5, 5, -2, 2, 0], y: [0, 2, -2, 2, -1, 1, 0, 0] } : { x: 0, y: 0 }}
+      transition={{ duration: 0.55 }}
+    >
+      <path
+        data-rid={p.id}
+        d={r.d}
+        fill={fill}
+        fillOpacity={b ? 0.9 : 0.84}
+        stroke={stroke}
+        strokeWidth={p.selected ? 2.8 : p.highlighted ? 2.1 : 1.1}
+        strokeLinejoin="round"
+        style={{
+          cursor: 'pointer',
+          transition: 'fill 0.35s, fill-opacity 0.25s',
+          filter: p.selected ? 'brightness(1.15)' : undefined,
+        }}
+      />
+
+      {/* Seçili saldırılabilir hedef için dönen kuşatma halkası */}
+      {p.selected && p.highlighted && (
+        <motion.circle
+          cx={r.cx}
+          cy={r.cy}
+          r={18}
+          fill="none"
+          stroke="#ffd24a"
+          strokeWidth="2.2"
+          strokeDasharray="6 4"
+          animate={{ rotate: 360 }}
+          transition={{ repeat: Infinity, duration: 5, ease: 'linear' }}
+          style={{ transformOrigin: `${r.cx}px ${r.cy}px` }}
+          pointerEvents="none"
+        />
+      )}
+
+      <g pointerEvents="none">
+        {p.isCapital && (
+          <Crown
+            x={r.cx - 7}
+            y={r.cy - 26}
+            size={14}
+            color={b?.accent ?? '#ffd24a'}
+            fill={b?.accent ?? '#ffd24a'}
+            strokeWidth={1.5}
+          />
+        )}
+        {/* Kalkan rozeti */}
+        <g transform={`translate(${r.cx} ${r.cy - 3})`}>
+          <path
+            d="M0,-9 L8,-6 V1.5 Q8,8 0,11 Q-8,8 -8,1.5 V-6 Z"
+            fill={b?.dark ?? '#3d3321'}
+            stroke={b?.accent ?? '#e5d4a1'}
+            strokeWidth="1.3"
+          />
+          <text y="3.5" textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff" fontFamily="Inter, sans-serif">
+            {p.shields}
+          </text>
+        </g>
+        {p.hasFortress && (
+          <Castle x={r.cx + 9} y={r.cy - 11} size={14} color="#ffffff" fill={b?.dark ?? '#2a2217'} strokeWidth={1.8} />
+        )}
+        {p.showLabel && (
+          <text
+            x={r.cx}
+            y={r.cy + 19}
+            textAnchor="middle"
+            fontSize="8.5"
+            fontWeight="700"
+            fill="#fff8e7"
+            stroke="#160f09"
+            strokeWidth="2.2"
+            paintOrder="stroke"
+            fontFamily="Inter, sans-serif"
+          >
+            {r.name[p.lang]}
+          </text>
+        )}
+      </g>
+
+      {/* Kale / Kalkan kırılma çatlağı */}
+      {p.fxKind === 'breach' && (
+        <motion.path
+          key={`c${p.fxId}`}
+          d={`M${r.cx - 16},${r.cy - 18} L${r.cx - 4},${r.cy - 3} L${r.cx - 12},${r.cy + 6} L${r.cx + 2},${r.cy + 15} M${r.cx - 4},${r.cy - 3} L${r.cx + 12},${r.cy - 8} L${r.cx + 18},${r.cy + 5}`}
+          fill="none"
+          stroke="#140c06"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0, opacity: 1 }}
+          animate={{ pathLength: 1, opacity: [1, 1, 0] }}
+          transition={{ duration: 1.15 }}
+          pointerEvents="none"
+        />
+      )}
+
+      {/* Fetih / İnşa / Savunma halkası */}
+      {(p.fxKind === 'capture' || p.fxKind === 'capital' || p.fxKind === 'build' || p.fxKind === 'repel') && (
+        <motion.circle
+          key={`o${p.fxId}`}
+          cx={r.cx}
+          cy={r.cy}
+          fill="none"
+          stroke={p.fxKind === 'repel' ? '#60a5fa' : b?.accent ?? '#ffd24a'}
+          strokeWidth="3.5"
+          initial={{ r: 5, opacity: 0.95 }}
+          animate={{ r: p.fxKind === 'capital' ? 64 : 36, opacity: 0 }}
+          transition={{ duration: 0.85 }}
+          pointerEvents="none"
+        />
+      )}
+    </motion.g>
+  );
+});
+
+/** İki bölge arasında kavisli sefer yayı (Quadratic Bezier) hesaplar. */
+function arcPath(ax: number, ay: number, bx: number, by: number) {
+  const mx = (ax + bx) / 2;
+  const my = (ay + by) / 2;
+  const dist = Math.hypot(bx - ax, by - ay);
+  const lift = Math.min(48, Math.max(18, dist * 0.25));
+  const cx = mx;
+  const cy = my - lift;
+  return { d: `M${ax},${ay} Q${cx},${cy} ${bx},${by}`, cx, cy };
+}
+
+export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, onSelect }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ w: 360, h: 560 });
+  const [view, setView] = useState<View>({ k: 0.9, x: 0, y: 0 });
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const inited = useRef(false);
+
+  const fitK = Math.min(size.w / MAP_WIDTH, size.h / MAP_HEIGHT);
+  const minK = fitK * 0.85;
+
+  const clamp = useCallback((v: View, w = size.w, h = size.h): View => {
+    const mw = MAP_WIDTH * v.k;
+    const mh = MAP_HEIGHT * v.k;
+    const m = 90;
+    const x = mw + m * 2 <= w ? (w - mw) / 2 : Math.min(m, Math.max(w - mw - m, v.x));
+    const y = mh + m * 2 <= h ? (h - mh) / 2 : Math.min(m, Math.max(h - mh - m, v.y));
+    return { k: v.k, x, y };
+  }, [size.w, size.h]);
+
+  const centerOn = useCallback((mx: number, my: number, k: number) => {
+    setView(clamp({ k, x: size.w / 2 - mx * k, y: size.h / 2 - my * k }));
+  }, [clamp, size.w, size.h]);
+
+  useLayoutEffect(() => {
+    const el = box.current!;
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    setSize({ w: el.clientWidth, h: el.clientHeight });
+    return () => ro.disconnect();
+  }, []);
+
+  // İlk açılış: Avrupa & Anadolu'nun merkezine (Balkanlar-Anadolu hattı) odakla
+  useEffect(() => {
+    if (inited.current || size.w < 50) return;
+    inited.current = true;
+    const k = Math.max(fitK * 1.15, size.h / MAP_HEIGHT);
+    centerOn(620, 410, Math.min(k, 2.2));
+  }, [size, fitK, centerOn]);
+
+  useEffect(() => {
+    if (!focusId || !REGION_MAP[focusId]) return;
+    const r = REGION_MAP[focusId];
+    centerOn(r.cx, r.cy, Math.max(viewRef.current.k, fitK * 1.55));
+  }, [focusId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const zoomAt = useCallback((cx: number, cy: number, factor: number) => {
+    setView((v) => {
+      const k = Math.min(4.2, Math.max(minK, v.k * factor));
+      const f = k / v.k;
+      return clamp({ k, x: cx - (cx - v.x) * f, y: cy - (cy - v.y) * f });
+    });
+  }, [clamp, minK]);
+
+  const pts = useRef(new Map<number, { x: number; y: number }>());
+  const moved = useRef(0);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    moved.current = pts.current.size === 1 ? 0 : 999;
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const prev = pts.current.get(e.pointerId);
+    if (!prev) return;
+    const rect = box.current!.getBoundingClientRect();
+    if (pts.current.size === 1) {
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      moved.current += Math.abs(dx) + Math.abs(dy);
+      if (moved.current > 6) setView((v) => clamp({ ...v, x: v.x + dx, y: v.y + dy }));
+    } else if (pts.current.size === 2) {
+      const others = [...pts.current.entries()].find(([id]) => id !== e.pointerId)![1];
+      const d0 = Math.hypot(prev.x - others.x, prev.y - others.y);
+      const d1 = Math.hypot(e.clientX - others.x, e.clientY - others.y);
+      if (d0 > 0) zoomAt((e.clientX + others.x) / 2 - rect.left, (e.clientY + others.y) / 2 - rect.top, d1 / d0);
+    }
+    pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const wasSingle = pts.current.size === 1;
+    pts.current.delete(e.pointerId);
+    if (wasSingle && moved.current < 8 && e.type === 'pointerup') {
+      const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-rid]') as HTMLElement | null;
+      onSelect(el ? el.dataset.rid! : null);
+    }
+  };
+  const onWheel = (e: React.WheelEvent) => {
+    const rect = box.current!.getBoundingClientRect();
+    zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.16 : 1 / 1.16);
+  };
+
+  const hl = new Set(highlight);
+  const from = fx?.fromId ? REGION_MAP[fx.fromId] : null;
+  const to = fx?.regionId ? REGION_MAP[fx.regionId] : null;
+  const fxBanner = fx?.bannerId ? getBanner(fx.bannerId) : null;
+  const showLabel = view.k > 0.78;
+
+  const prevFrom = previewRoute ? REGION_MAP[previewRoute.fromId] : null;
+  const prevTo = previewRoute ? REGION_MAP[previewRoute.toId] : null;
+  const prevArc = prevFrom && prevTo ? arcPath(prevFrom.cx, prevFrom.cy, prevTo.cx, prevTo.cy) : null;
+  const fxArc = from && to ? arcPath(from.cx, from.cy, to.cx, to.cy) : null;
+
+  return (
+    <div
+      ref={box}
+      className="sea relative h-full w-full touch-none overflow-hidden"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+      onWheel={onWheel}
+    >
+      {/* Antik deniz paralaks dokusu */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-25"
+        style={{
+          backgroundImage: 'radial-gradient(circle, #79b8cb 1px, transparent 1.5px)',
+          backgroundSize: '52px 52px',
+          backgroundPosition: `${view.x * 0.12}px ${view.y * 0.12}px`,
+        }}
+      />
+
+      <svg width="100%" height="100%" className="absolute inset-0">
+        <defs>
+          <filter id="coastShadow" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#041118" floodOpacity="0.65" />
+          </filter>
+          <marker id="arrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffd24a" />
+          </marker>
+          <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+          </marker>
+        </defs>
+
+        <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
+          {/* Antik harita enlem/boylam çizgileri */}
+          <g stroke="#7cc2d6" strokeOpacity="0.1" strokeWidth="0.8" pointerEvents="none">
+            {[160, 320, 480, 640, 800, 960].map((x) => (
+              <line key={`v${x}`} x1={x} y1={0} x2={x} y2={MAP_HEIGHT} />
+            ))}
+            {[120, 240, 360, 480, 600].map((y) => (
+              <line key={`h${y}`} x1={0} y1={y} x2={MAP_WIDTH} y2={y} />
+            ))}
+          </g>
+
+          {/* Harita dışı çevre kıyı şeritleri (Kuzey Afrika, Ortadoğu, küçük komşu topraklar) */}
+          <path
+            d={MAP_BACKDROP}
+            fill="#2b261e"
+            stroke="#1a1712"
+            strokeWidth="0.9"
+            pointerEvents="none"
+            filter="url(#coastShadow)"
+          />
+
+          {/* Gerçek kıyı şeritli oynanabilir bölgeler */}
+          <g filter="url(#coastShadow)">
+            {REGIONS.map((r) => {
+              const s = game.regions[r.id];
+              if (!s) return null;
+              const owner = game.players.find((p) => p.id === s.owner);
+              const isFx = fx?.regionId === r.id;
+              return (
+                <RegionShape
+                  key={r.id}
+                  id={r.id}
+                  bannerId={owner?.bannerId ?? null}
+                  shields={s.shields}
+                  hasFortress={s.hasFortress}
+                  isCapital={s.isCapital}
+                  selected={selectedId === r.id}
+                  highlighted={hl.has(r.id)}
+                  fxKind={isFx ? fx!.kind : null}
+                  fxId={isFx ? fx!.id : 0}
+                  showLabel={showLabel}
+                  lang={lang}
+                />
+              );
+            })}
+          </g>
+
+          {/* Taktik Saldırı Önizleme Rotası (seçili düşman/tarafsız bölgeye doğru akan kesikli ok) */}
+          {prevArc && previewRoute && (
+            <g pointerEvents="none">
+              <path d={prevArc.d} fill="none" stroke="#00000080" strokeWidth="5.5" strokeLinecap="round" />
+              <motion.path
+                d={prevArc.d}
+                fill="none"
+                stroke="#ffd24a"
+                strokeWidth="3"
+                strokeDasharray="8 6"
+                strokeLinecap="round"
+                markerEnd="url(#arrowGold)"
+                animate={{ strokeDashoffset: [28, 0] }}
+                transition={{ repeat: Infinity, duration: 0.9, ease: 'linear' }}
+              />
+            </g>
+          )}
+
+          {/* Aktif Saldırı / Savunma Sefer Animasyonu */}
+          {fxArc && from && to && fxBanner && (
+            <g pointerEvents="none">
+              <motion.path
+                key={`a${fx!.id}`}
+                d={fxArc.d}
+                fill="none"
+                stroke={fx!.kind === 'defend' ? '#f87171' : fxBanner.accent}
+                strokeWidth="4.2"
+                strokeLinecap="round"
+                markerEnd={fx!.kind === 'defend' ? 'url(#arrowRed)' : 'url(#arrowGold)'}
+                initial={{ pathLength: 0, opacity: 1 }}
+                animate={{ pathLength: 1, opacity: [1, 1, 0] }}
+                transition={{ duration: 1.15 }}
+              />
+              {/* Yay boyunca ilerleyen ordu/kılıç nişanı */}
+              <motion.g
+                key={`m${fx!.id}`}
+                initial={{ x: from.cx, y: from.cy, scale: 0.6, opacity: 1 }}
+                animate={{
+                  x: [from.cx, fxArc.cx, to.cx],
+                  y: [from.cy, fxArc.cy, to.cy],
+                  scale: [0.8, 1.25, 1],
+                  opacity: [1, 1, 0],
+                }}
+                transition={{ duration: 0.95, ease: 'easeInOut' }}
+              >
+                <circle r="11" fill={fxBanner.color} stroke={fxBanner.accent} strokeWidth="2" />
+                {fx!.kind === 'defend' ? (
+                  <Shield x={-6} y={-6} size={12} color="#fff" />
+                ) : (
+                  <Swords x={-6} y={-6} size={12} color="#fff" />
+                )}
+              </motion.g>
+              {/* Çarpışma kıvılcımı */}
+              <motion.circle
+                key={`h${fx!.id}`}
+                cx={to.cx}
+                cy={to.cy}
+                r="10"
+                fill={fx!.kind === 'defend' ? '#f87171' : fxBanner.accent}
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: [0, 2.2, 0], opacity: [0, 0.9, 0] }}
+                transition={{ duration: 0.55, delay: 0.65 }}
+              />
+            </g>
+          )}
+
+          {/* Orta Çağ Pusula Gülü (Atlantik köşesinde dekoratif) */}
+          <g transform="translate(95 620)" opacity="0.35" pointerEvents="none">
+            <circle r="34" fill="none" stroke="#e3b341" strokeWidth="1.2" />
+            <circle r="28" fill="none" stroke="#e3b341" strokeWidth="0.6" strokeDasharray="3 3" />
+            <polygon points="0,-32 6,-6 32,0 6,6 0,32 -6,6 -32,0 -6,-6" fill="#e3b341" />
+            <polygon points="0,-20 4,-4 20,0 4,4 0,20 -4,4 -20,0 -4,-4" fill="#14323f" />
+            <text y="-38" textAnchor="middle" fontSize="10" fontWeight="800" fill="#e3b341" fontFamily="Cinzel, serif">N</text>
+          </g>
+        </g>
+      </svg>
+
+      {/* Yakınlaştırma & Ortalama kontrolleri */}
+      <div className="absolute bottom-3 right-3 flex flex-col gap-2">
+        {[
+          { icon: <Plus size={18} />, f: () => zoomAt(size.w / 2, size.h / 2, 1.3), l: '+' },
+          { icon: <Minus size={18} />, f: () => zoomAt(size.w / 2, size.h / 2, 1 / 1.3), l: '-' },
+          { icon: <LocateFixed size={18} />, f: () => centerOn(620, 410, Math.max(fitK * 1.15, size.h / MAP_HEIGHT)), l: t(lang, 'recenter') },
+        ].map((b, i) => (
+          <button
+            key={i}
+            aria-label={b.l}
+            onPointerDown={(e) => e.stopPropagation()}
+            onPointerUp={(e) => e.stopPropagation()}
+            onClick={b.f}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-amber-200/40 bg-black/65 text-amber-100 shadow-lg active:scale-90"
+          >
+            {b.icon}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

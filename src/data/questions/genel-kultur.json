@@ -1,0 +1,142 @@
+[
+  {
+    "id": "general-e-001",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir yılda kaç ay vardır?",
+    "options": [
+      "12",
+      "10",
+      "11",
+      "13"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "general-e-002",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Gökkuşağında kaç renk vardır?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "general-e-003",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Suyun kimyasal formülü nedir?",
+    "options": [
+      "CO2",
+      "H2O",
+      "O2",
+      "NaCl"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "general-e-004",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Satrançta hangi taş en güçlü kabul edilir?",
+    "options": [
+      "Piyon",
+      "Fil",
+      "Kale",
+      "Vezir"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "general-m-001",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünya Kadınlar Günü hangi tarihte kutlanır?",
+    "options": [
+      "8 Mart",
+      "23 Nisan",
+      "19 Mayıs",
+      "1 Mayıs"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "general-m-002",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Olimpiyat bayrağında kaç halka vardır?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "general-m-003",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyada en çok kişinin ana dili olan dil hangisidir?",
+    "options": [
+      "İngilizce",
+      "İspanyolca",
+      "Mandarin Çincesi",
+      "Hintçe"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "general-m-004",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir üçgenin iç açıları toplamı kaç derecedir?",
+    "options": [
+      "90",
+      "180",
+      "270",
+      "360"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "general-h-001",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dikdörtgen biçiminde olmayan tek ulusal bayrak hangi ülkeye aittir?",
+    "options": [
+      "İsviçre",
+      "Nepal",
+      "Vatikan",
+      "Katar"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "general-h-002",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dünyanın en küçük bağımsız devleti hangisidir?",
+    "options": [
+      "Monako",
+      "San Marino",
+      "Vatikan",
+      "Nauru"
+    ],
+    "correctIndex": 2
+  }
+]

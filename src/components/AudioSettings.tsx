@@ -1,0 +1,152 @@
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Music, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle } from 'lucide-react';
+import { useGame } from '../store/useGame';
+import { TRACKS } from '../utils/music';
+import { sfx } from '../utils/sound';
+import { t } from '../utils/i18n';
+
+/** Üst çubuk ve ana menüde kullanılan Ses Ayarları butonu + açılır modalı. */
+export function AudioSettingsButton() {
+  const [open, setOpen] = useState(false);
+  const {
+    lang,
+    soundOn,
+    sfxVolume,
+    musicOn,
+    musicVolume,
+    musicTrack,
+    toggleSound,
+    setSfxVolume,
+    toggleMusic,
+    setMusicVolume,
+    setMusicTrack,
+  } = useGame();
+
+  const anyOn = soundOn || musicOn;
+
+  return (
+    <>
+      <button
+        onClick={() => {
+          sfx.click();
+          setOpen(true);
+        }}
+        aria-label={t(lang, 'audioSettings')}
+        className="flex items-center gap-1 rounded-full bg-black/50 p-2 text-amber-100 active:scale-90"
+      >
+        {anyOn ? <Volume2 size={16} /> : <VolumeX size={16} className="text-red-300" />}
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 20, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.9, y: 20, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="parchment w-full max-w-sm space-y-4 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-amber-900/25 pb-2">
+                <h3 className="font-display text-lg font-extrabold">{t(lang, 'audioSettings')}</h3>
+                <button
+                  onClick={() => { sfx.click(); setOpen(false); }}
+                  aria-label={t(lang, 'close')}
+                  className="rounded-full bg-amber-900/15 p-1.5 active:scale-90"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              {/* Orta Çağ Müziği */}
+              <div className="space-y-2 rounded-xl border border-amber-900/25 bg-amber-50/50 p-3">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-2 text-sm font-bold">
+                    <Music size={16} className="text-amber-900" /> {t(lang, 'musicLabel')}
+                  </span>
+                  <button
+                    onClick={() => { sfx.click(); toggleMusic(); }}
+                    className={`rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${musicOn ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}
+                  >
+                    {musicOn ? 'ON' : 'OFF'}
+                  </button>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={Math.round(musicVolume * 100)}
+                  onChange={(e) => setMusicVolume(Number(e.target.value) / 100)}
+                  className="h-2 w-full accent-amber-900"
+                />
+                {/* Melodi seçimi */}
+                <div className="pt-1">
+                  <div className="mb-1 text-[11px] font-bold uppercase opacity-70">{t(lang, 'trackLabel')}</div>
+                  <div className="flex gap-1.5">
+                    {TRACKS.map((tr) => (
+                      <button
+                        key={tr.id}
+                        onClick={() => { sfx.click(); setMusicTrack(tr.id); }}
+                        className={`flex-1 rounded-lg px-2 py-1.5 text-xs font-bold transition active:scale-95 ${musicTrack === tr.id ? 'bg-amber-900 text-amber-50 shadow' : 'bg-amber-900/15'}`}
+                      >
+                        {tr.name[lang]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Savaş & Efekt Sesleri */}
+              <div className="space-y-2 rounded-xl border border-amber-900/25 bg-amber-50/50 p-3">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-2 text-sm font-bold">
+                    <Volume2 size={16} className="text-amber-900" /> {t(lang, 'sfxLabel')}
+                  </span>
+                  <button
+                    onClick={() => { toggleSound(); }}
+                    className={`rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${soundOn ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}
+                  >
+                    {soundOn ? 'ON' : 'OFF'}
+                  </button>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={Math.round(sfxVolume * 100)}
+                  onChange={(e) => setSfxVolume(Number(e.target.value) / 100)}
+                  className="h-2 w-full accent-amber-900"
+                />
+                {/* Efekt önizleme butonları */}
+                <div className="pt-1">
+                  <div className="mb-1 text-[11px] font-bold uppercase opacity-70">{t(lang, 'testSfx')}</div>
+                  <div className="grid grid-cols-2 gap-1.5 text-xs font-bold">
+                    <button onClick={() => sfx.attackCharge()} className="flex items-center justify-center gap-1 rounded-lg bg-red-800/90 py-1.5 text-white active:scale-95">
+                      <Swords size={13} /> {t(lang, 'testAttack')}
+                    </button>
+                    <button onClick={() => sfx.defendBrace()} className="flex items-center justify-center gap-1 rounded-lg bg-sky-900/90 py-1.5 text-white active:scale-95">
+                      <Shield size={13} /> {t(lang, 'testDefend')}
+                    </button>
+                    <button onClick={() => sfx.correct()} className="flex items-center justify-center gap-1 rounded-lg bg-emerald-700/90 py-1.5 text-white active:scale-95">
+                      <CheckCircle2 size={13} /> {t(lang, 'testCorrect')}
+                    </button>
+                    <button onClick={() => sfx.wrong()} className="flex items-center justify-center gap-1 rounded-lg bg-stone-700 py-1.5 text-white active:scale-95">
+                      <XCircle size={13} /> {t(lang, 'testWrong')}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
