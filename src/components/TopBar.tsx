@@ -1,5 +1,8 @@
-import { Coins, Flame, Home } from 'lucide-react';
-import { useGame, regionCount } from '../store/useGame';
+import { useState } from 'react';
+import { Coins, Flame, Home, ScrollText } from 'lucide-react';
+import { useGame } from '../store/useGame';
+import { incomeOf, regionCount } from '../utils/engine';
+import { Council } from './Council';
 import { BannerBadge } from './Banner';
 import { AudioSettingsButton } from './AudioSettings';
 import { getBanner } from '../data/banners';
@@ -10,13 +13,14 @@ import { t } from '../utils/i18n';
 
 export function TopBar() {
   const { game, lang, goMenu } = useGame();
+  const [council, setCouncil] = useState(false);
   if (!game) return null;
   const turnP = game.players[game.currentPlayer];
   const totalRegions = REGIONS.length;
   const me = game.players[0];
 
   return (
-    <header className="z-10 border-b border-amber-900/60 bg-gradient-to-b from-[#2a1d14] to-[#1b1410] px-2 pb-2 pt-[max(env(safe-area-inset-top),0.5rem)]">
+    <header className="relative z-20 border-b border-amber-900/60 bg-gradient-to-b from-[#2a1d14] to-[#1b1410] px-2 pb-2 pt-[max(env(safe-area-inset-top),0.5rem)]">
       <div className="mb-1.5 flex items-center justify-between text-xs">
         <button onClick={() => { sfx.click(); goMenu(); }} aria-label={t(lang, 'quit')} className="rounded-full bg-black/40 p-2 text-amber-100 active:scale-90">
           <Home size={16} />
@@ -36,7 +40,12 @@ export function TopBar() {
           )}
         </div>
 
-        <AudioSettingsButton />
+        <div className="flex gap-1.5">
+          <button onClick={() => { sfx.click(); setCouncil(true); }} className="flex items-center gap-1.5 rounded-full bg-amber-500 px-3 py-1.5 font-extrabold text-black active:scale-90">
+            <ScrollText size={15} /> {t(lang, 'council')}
+          </button>
+          <AudioSettingsButton />
+        </div>
       </div>
 
       {/* Oyuncu kartları */}
@@ -50,12 +59,14 @@ export function TopBar() {
               className={`flex min-w-0 flex-1 items-center gap-1.5 rounded-lg border px-1.5 py-1 transition ${active ? 'scale-[1.03] shadow-[0_0_12px_rgba(255,210,74,.5)]' : 'opacity-80'} ${p.alive ? '' : 'grayscale line-through opacity-40'}`}
               style={{ borderColor: active ? '#ffd24a' : b.dark, background: `linear-gradient(135deg, ${b.dark}, ${b.color}66)` }}
             >
-              <BannerBadge bannerId={p.bannerId} size={26} />
-              <div className="min-w-0 leading-tight">
-                <div className="truncate text-[10px] font-bold text-amber-50">{p.isBot ? b.name[lang] : t(lang, 'you')}</div>
-                <div className="flex items-center gap-1.5 text-[11px] text-amber-100">
-                  <span className="flex items-center gap-0.5 text-yellow-300"><Coins size={11} />{p.gold}</span>
-                  <span>⛨ {regionCount(game, p.id)}</span>
+              <BannerBadge bannerId={p.bannerId} size={22} />
+              <div className="min-w-0 flex-1 leading-tight">
+                <div className="flex justify-between gap-1 text-[11px] font-bold text-amber-50">
+                  <span className={game.players.length > 3 && p.isBot ? 'hidden truncate sm:inline' : 'truncate'}>{p.isBot ? b.name[lang] : t(lang, 'you')}</span>
+                  <span className="shrink-0">⛨{regionCount(game, p.id)}</span>
+                </div>
+                <div className="text-[11px]">
+                  <span className="flex items-center gap-0.5 text-yellow-300"><Coins size={11} />{p.gold}<span className="text-[10px] text-emerald-300">+{incomeOf(game, p.id)}</span></span>
                 </div>
               </div>
             </div>
@@ -78,6 +89,7 @@ export function TopBar() {
           );
         })}
       </div>
+      {council && <Council onClose={() => setCouncil(false)} />}
     </header>
   );
 }

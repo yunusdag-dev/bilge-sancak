@@ -1,9 +1,10 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Castle, Crown, Minus, Plus, LocateFixed, Swords, Shield } from 'lucide-react';
 import type { FxEvent, GameState, Lang } from '../types';
-import { MAP_BACKDROP, MAP_HEIGHT, MAP_WIDTH, REGIONS, REGION_MAP } from '../data/regions';
+import { MAP_BACKDROP, MAP_HEIGHT, MAP_LAKES, MAP_RIVERS, MAP_WIDTH, REGIONS, REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
+import { GREAT_CITIES, REALM_MAP } from '../data/realms';
 import { t } from '../utils/i18n';
 
 interface View { k: number; x: number; y: number }
@@ -19,7 +20,25 @@ interface Props {
   onSelect: (id: string | null) => void;
 }
 
-const NEUTRAL = { fill: '#b8a47c', stroke: '#5d4d32' };
+const NEUTRAL_STROKE = '#5d4d32';
+/** Kıyı gölgesi: tüm oynanabilir toprakların altına tek parça çizilir (filtreden çok daha hızlı). */
+const ALL_LAND = REGIONS.map((r) => r.d).join('');
+const HOME = REGION_MAP.istanbul;
+const LABEL_SIZE = 10.5;
+
+/** Üst üste binmeyen bölge adlarını seçer. Öncelik: seçili bölge, büyük şehirler, sonra diğerleri. */
+function visibleLabels(lang: Lang, mark: number, selectedId: string | null): Set<string> {
+  const rank = (id: string) => (id === selectedId ? 0 : GREAT_CITIES.has(id) ? 1 : 2);
+  const placed: { x: number; y: number; w: number }[] = [];
+  const shown = new Set<string>();
+  for (const r of [...REGIONS].sort((a, b) => rank(a.id) - rank(b.id))) {
+    const w = r.name[lang].length * LABEL_SIZE * 0.56 * mark;
+    if (placed.some((p) => Math.abs(p.x - r.cx) < (p.w + w) / 2 && Math.abs(p.y - r.cy) < LABEL_SIZE * 1.5 * mark)) continue;
+    placed.push({ x: r.cx, y: r.cy, w });
+    shown.add(r.id);
+  }
+  return shown;
+}
 
 interface ShapeProps {
   id: string;
@@ -32,14 +51,16 @@ interface ShapeProps {
   fxKind: FxEvent['kind'] | null;
   fxId: number;
   showLabel: boolean;
+  mark: number; // işaretlerin ölçeği: uzaklaştıkça büyür ki okunabilsin
   lang: Lang;
 }
 
-const RegionShape = memo(function RegionShape(p: ShapeProps) {
+/** Bölgenin zemini. */
+const RegionShape = memo(function RegionShape(p: Pick<ShapeProps, 'id' | 'bannerId' | 'highlighted' | 'fxKind' | 'fxId'>) {
   const r = REGION_MAP[p.id];
   const b = p.bannerId ? getBanner(p.bannerId) : null;
-  const fill = b ? b.color : NEUTRAL.fill;
-  const stroke = p.selected ? '#ffffff' : p.highlighted ? '#ffd24a' : b ? b.accent : NEUTRAL.stroke;
+  const fill = b ? b.color : REALM_MAP[r.realm].tint;
+  const stroke = p.highlighted ? '#ffd24a' : b ? b.accent : NEUTRAL_STROKE;
   const shake = p.fxKind === 'breach' || p.fxKind === 'capital';
 
   return (
@@ -52,16 +73,31 @@ const RegionShape = memo(function RegionShape(p: ShapeProps) {
         data-rid={p.id}
         d={r.d}
         fill={fill}
-        fillOpacity={b ? 0.9 : 0.84}
+        fillOpacity={b ? 0.92 : 1}
         stroke={stroke}
-        strokeWidth={p.selected ? 2.8 : p.highlighted ? 2.1 : 1.1}
+        strokeWidth={p.highlighted ? 2.4 : 1.1}
+        vectorEffect="non-scaling-stroke"
         strokeLinejoin="round"
         style={{
           cursor: 'pointer',
           transition: 'fill 0.35s, fill-opacity 0.25s',
-          filter: p.selected ? 'brightness(1.15)' : undefined,
         }}
       />
+    </motion.g>
+  );
+});
+
+/** Bölgenin üstündeki işaretler; komşu zeminlerin altında kalmasın diye ayrı katmanda çizilir. */
+const RegionMarks = memo(function RegionMarks(p: ShapeProps) {
+  const r = REGION_MAP[p.id];
+  const b = p.bannerId ? getBanner(p.bannerId) : null;
+  const showShield = p.shields > 1 || p.hasFortress || p.isCapital;
+
+  return (
+    <g key={p.fxId} pointerEvents="none">
+      {p.selected && (
+        <path d={r.d} fill="#ffffff" fillOpacity="0.16" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      )}
 
       {/* Seçili saldırılabilir hedef için dönen kuşatma halkası */}
       {p.selected && p.highlighted && (
@@ -80,45 +116,21 @@ const RegionShape = memo(function RegionShape(p: ShapeProps) {
         />
       )}
 
-      <g pointerEvents="none">
+      <g pointerEvents="none" transform={`translate(${r.cx} ${r.cy}) scale(${p.mark})`}>
         {p.isCapital && (
-          <Crown
-            x={r.cx - 7}
-            y={r.cy - 26}
-            size={14}
-            color={b?.accent ?? '#ffd24a'}
-            fill={b?.accent ?? '#ffd24a'}
-            strokeWidth={1.5}
-          />
+          <Crown x={-8} y={-29} size={16} color={b?.accent ?? '#ffd24a'} fill={b?.accent ?? '#ffd24a'} strokeWidth={1.5} />
         )}
-        {/* Kalkan rozeti */}
-        <g transform={`translate(${r.cx} ${r.cy - 3})`}>
-          <path
-            d="M0,-9 L8,-6 V1.5 Q8,8 0,11 Q-8,8 -8,1.5 V-6 Z"
-            fill={b?.dark ?? '#3d3321'}
-            stroke={b?.accent ?? '#e5d4a1'}
-            strokeWidth="1.3"
-          />
-          <text y="3.5" textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff" fontFamily="Inter, sans-serif">
-            {p.shields}
-          </text>
-        </g>
-        {p.hasFortress && (
-          <Castle x={r.cx + 9} y={r.cy - 11} size={14} color="#ffffff" fill={b?.dark ?? '#2a2217'} strokeWidth={1.8} />
+        {showShield && (
+          <g transform="translate(0 -3)">
+            <path d="M0,-9 L8,-6 V1.5 Q8,8 0,11 Q-8,8 -8,1.5 V-6 Z" fill={b?.dark ?? '#3d3321'} stroke={b?.accent ?? '#e5d4a1'} strokeWidth="1.3" />
+            {p.hasFortress
+              ? <Castle x={-5.5} y={-5.5} size={11} color="#fff" strokeWidth={2.2} />
+              : <text y="3.5" textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff" fontFamily="Inter, sans-serif">{p.shields}</text>}
+          </g>
         )}
+        {!showShield && GREAT_CITIES.has(p.id) && <circle r="3.2" fill="#ffd24a" stroke="#3d2a0c" strokeWidth="1.2" />}
         {p.showLabel && (
-          <text
-            x={r.cx}
-            y={r.cy + 19}
-            textAnchor="middle"
-            fontSize="8.5"
-            fontWeight="700"
-            fill="#fff8e7"
-            stroke="#160f09"
-            strokeWidth="2.2"
-            paintOrder="stroke"
-            fontFamily="Inter, sans-serif"
-          >
+          <text y={showShield ? 19 : 14} textAnchor="middle" fontSize={LABEL_SIZE} fontWeight="700" fill="#fff8e7" stroke="#160f09" strokeWidth="2.4" paintOrder="stroke" fontFamily="Inter, sans-serif">
             {r.name[p.lang]}
           </text>
         )}
@@ -156,7 +168,7 @@ const RegionShape = memo(function RegionShape(p: ShapeProps) {
           pointerEvents="none"
         />
       )}
-    </motion.g>
+    </g>
   );
 });
 
@@ -174,13 +186,14 @@ function arcPath(ax: number, ay: number, bx: number, by: number) {
 export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, onSelect }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 360, h: 560 });
-  const [view, setView] = useState<View>({ k: 0.9, x: 0, y: 0 });
+  const [view, setView] = useState<View>({ k: 0.5, x: 0, y: 0 });
   const viewRef = useRef(view);
   viewRef.current = view;
   const inited = useRef(false);
 
   const fitK = Math.min(size.w / MAP_WIDTH, size.h / MAP_HEIGHT);
-  const minK = fitK * 0.85;
+  const minK = fitK * 0.95;
+  const homeK = Math.min(1.1, Math.max(fitK * 1.7, 0.8));
 
   const clamp = useCallback((v: View, w = size.w, h = size.h): View => {
     const mw = MAP_WIDTH * v.k;
@@ -203,23 +216,22 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
     return () => ro.disconnect();
   }, []);
 
-  // İlk açılış: Avrupa & Anadolu'nun merkezine (Balkanlar-Anadolu hattı) odakla
+  // İlk açılış: haritanın kalbine, İstanbul'a odakla
   useEffect(() => {
     if (inited.current || size.w < 50) return;
     inited.current = true;
-    const k = Math.max(fitK * 1.15, size.h / MAP_HEIGHT);
-    centerOn(620, 410, Math.min(k, 2.2));
-  }, [size, fitK, centerOn]);
+    centerOn(HOME.cx, HOME.cy, homeK);
+  }, [size, homeK, centerOn]);
 
   useEffect(() => {
     if (!focusId || !REGION_MAP[focusId]) return;
     const r = REGION_MAP[focusId];
-    centerOn(r.cx, r.cy, Math.max(viewRef.current.k, fitK * 1.55));
+    centerOn(r.cx, r.cy, Math.max(viewRef.current.k, homeK));
   }, [focusId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const zoomAt = useCallback((cx: number, cy: number, factor: number) => {
     setView((v) => {
-      const k = Math.min(4.2, Math.max(minK, v.k * factor));
+      const k = Math.min(5, Math.max(minK, v.k * factor));
       const f = k / v.k;
       return clamp({ k, x: cx - (cx - v.x) * f, y: cy - (cy - v.y) * f });
     });
@@ -266,7 +278,9 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
   const from = fx?.fromId ? REGION_MAP[fx.fromId] : null;
   const to = fx?.regionId ? REGION_MAP[fx.regionId] : null;
   const fxBanner = fx?.bannerId ? getBanner(fx.bannerId) : null;
-  const showLabel = view.k > 0.78;
+  // 0.1'lik adımlar: yakınlaştırma sırasında 81 bölgenin her karede yeniden çizilmesini önler
+  const mark = Math.max(0.3, Math.round(12 * Math.pow(view.k, -0.65)) / 10);
+  const labels = useMemo(() => visibleLabels(lang, mark, selectedId), [lang, mark, selectedId]);
 
   const prevFrom = previewRoute ? REGION_MAP[previewRoute.fromId] : null;
   const prevTo = previewRoute ? REGION_MAP[previewRoute.toId] : null;
@@ -295,9 +309,13 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
 
       <svg width="100%" height="100%" className="absolute inset-0">
         <defs>
-          <filter id="coastShadow" x="-5%" y="-5%" width="110%" height="110%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#041118" floodOpacity="0.65" />
-          </filter>
+          {/* Oynanmayan topraklar uzaklaştıkça denize karışır; haritanın dışında yarım kalmış kıta görünmez */}
+          {[['fadeLand', '#4a4231'], ['fadeRiver', '#2f6f86'], ['fadeLake', '#1b4456']].map(([id, color]) => (
+            <radialGradient key={id} id={id} gradientUnits="userSpaceOnUse" cx={MAP_WIDTH / 2} cy={MAP_HEIGHT * 0.58} r={MAP_WIDTH * 0.76}>
+              <stop offset="0.68" stopColor={color} />
+              <stop offset="1" stopColor={color} stopOpacity="0" />
+            </radialGradient>
+          ))}
           <marker id="arrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffd24a" />
           </marker>
@@ -309,26 +327,23 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
         <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
           {/* Antik harita enlem/boylam çizgileri */}
           <g stroke="#7cc2d6" strokeOpacity="0.1" strokeWidth="0.8" pointerEvents="none">
-            {[160, 320, 480, 640, 800, 960].map((x) => (
+            {[200, 400, 600, 800, 1000, 1200, 1400].map((x) => (
               <line key={`v${x}`} x1={x} y1={0} x2={x} y2={MAP_HEIGHT} />
             ))}
-            {[120, 240, 360, 480, 600].map((y) => (
+            {[200, 400, 600, 800, 1000, 1200, 1400, 1600].map((y) => (
               <line key={`h${y}`} x1={0} y1={y} x2={MAP_WIDTH} y2={y} />
             ))}
           </g>
 
-          {/* Harita dışı çevre kıyı şeritleri (Kuzey Afrika, Ortadoğu, küçük komşu topraklar) */}
-          <path
-            d={MAP_BACKDROP}
-            fill="#2b261e"
-            stroke="#1a1712"
-            strokeWidth="0.9"
-            pointerEvents="none"
-            filter="url(#coastShadow)"
-          />
+          {/* Oynanmayan çevre topraklar: harita kenarının dışına doğru devam eder */}
+          <g pointerEvents="none" strokeLinejoin="round">
+            <path d={ALL_LAND} fill="none" stroke="#7cc2d6" strokeOpacity="0.14" strokeWidth="14" />
+            <path d={ALL_LAND} fill="none" stroke="#061218" strokeOpacity="0.55" strokeWidth="5" />
+            <path d={MAP_BACKDROP} fill="url(#fadeLand)" />
+          </g>
 
-          {/* Gerçek kıyı şeritli oynanabilir bölgeler */}
-          <g filter="url(#coastShadow)">
+          {/* Gerçek il sınırlarından oluşan oynanabilir bölgeler */}
+          <g>
             {REGIONS.map((r) => {
               const s = game.regions[r.id];
               if (!s) return null;
@@ -339,6 +354,29 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
                   key={r.id}
                   id={r.id}
                   bannerId={owner?.bannerId ?? null}
+                  highlighted={hl.has(r.id)}
+                  fxKind={isFx ? fx!.kind : null}
+                  fxId={isFx ? fx!.id : 0}
+                />
+              );
+            })}
+          </g>
+
+          <g pointerEvents="none">
+            <path d={MAP_RIVERS} fill="none" stroke="url(#fadeRiver)" strokeOpacity="0.55" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
+            <path d={MAP_LAKES} fill="url(#fadeLake)" />
+          </g>
+
+          <g>
+            {REGIONS.map((r) => {
+              const s = game.regions[r.id];
+              if (!s) return null;
+              const isFx = fx?.regionId === r.id;
+              return (
+                <RegionMarks
+                  key={r.id}
+                  id={r.id}
+                  bannerId={game.players.find((p) => p.id === s.owner)?.bannerId ?? null}
                   shields={s.shields}
                   hasFortress={s.hasFortress}
                   isCapital={s.isCapital}
@@ -346,7 +384,8 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
                   highlighted={hl.has(r.id)}
                   fxKind={isFx ? fx!.kind : null}
                   fxId={isFx ? fx!.id : 0}
-                  showLabel={showLabel}
+                  showLabel={labels.has(r.id)}
+                  mark={mark}
                   lang={lang}
                 />
               );
@@ -420,7 +459,7 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
           )}
 
           {/* Orta Çağ Pusula Gülü (Atlantik köşesinde dekoratif) */}
-          <g transform="translate(95 620)" opacity="0.35" pointerEvents="none">
+          <g transform="translate(110 640)" opacity="0.35" pointerEvents="none">
             <circle r="34" fill="none" stroke="#e3b341" strokeWidth="1.2" />
             <circle r="28" fill="none" stroke="#e3b341" strokeWidth="0.6" strokeDasharray="3 3" />
             <polygon points="0,-32 6,-6 32,0 6,6 0,32 -6,6 -32,0 -6,-6" fill="#e3b341" />
@@ -430,12 +469,15 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
         </g>
       </svg>
 
+      {/* Kenarlara doğru koyulaşan eski harita havası */}
+      <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_70px_20px_rgba(8,18,24,.75)]" />
+
       {/* Yakınlaştırma & Ortalama kontrolleri */}
       <div className="absolute bottom-3 right-3 flex flex-col gap-2">
         {[
           { icon: <Plus size={18} />, f: () => zoomAt(size.w / 2, size.h / 2, 1.3), l: '+' },
           { icon: <Minus size={18} />, f: () => zoomAt(size.w / 2, size.h / 2, 1 / 1.3), l: '-' },
-          { icon: <LocateFixed size={18} />, f: () => centerOn(620, 410, Math.max(fitK * 1.15, size.h / MAP_HEIGHT)), l: t(lang, 'recenter') },
+          { icon: <LocateFixed size={18} />, f: () => centerOn(MAP_WIDTH / 2, MAP_HEIGHT / 2, minK), l: t(lang, 'recenter') },
         ].map((b, i) => (
           <button
             key={i}

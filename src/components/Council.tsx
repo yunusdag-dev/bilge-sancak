@@ -1,0 +1,91 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Coins, X } from 'lucide-react';
+import { useGame } from '../store/useGame';
+import { REALMS, type Realm } from '../data/realms';
+import { REALM_REGIONS, REGION_MAP } from '../data/regions';
+import { incomeOf, realmProgress } from '../utils/engine';
+import { EXTRA_TIME_PERK, FORTRESS_DISCOUNT, JOKERS, JOKER_EVERY, JOKER_PRICES } from '../utils/rules';
+import { sfx } from '../utils/sound';
+import { t } from '../utils/i18n';
+import type { Lang } from '../types';
+import { JOKER_ICONS } from './jokerIcons';
+
+export function perkText(lang: Lang, r: Realm): string {
+  const parts = [t(lang, 'perkGold', { n: r.gold })];
+  if (r.joker) parts.push(t(lang, 'perkJoker', { n: JOKER_EVERY, j: t(lang, `joker_${r.joker}`) }));
+  if (r.cheapFort) parts.push(t(lang, 'perkFort', { n: FORTRESS_DISCOUNT }));
+  if (r.extraTime) parts.push(t(lang, 'perkTime', { n: EXTRA_TIME_PERK }));
+  return parts.join(' · ');
+}
+
+/** Divan: diyar bonuslarının ilerlemesi ve joker pazarı. */
+export function Council({ onClose }: { onClose: () => void }) {
+  const { game, lang, duel, buyJoker } = useGame();
+  const [tab, setTab] = useState<'realms' | 'market'>('realms');
+  if (!game) return null;
+  const me = game.players[0];
+  const canBuy = game.phase === 'play' && game.currentPlayer === 0 && !duel;
+  const rows = REALMS.map((r) => ({ r, ...realmProgress(game, me.id, r.id) }))
+    .sort((a, b) => b.owned / b.total - a.owned / a.total);
+
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose}
+      className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-3 py-6">
+      <div role="dialog" aria-label={t(lang, 'council')} onClick={(e) => e.stopPropagation()}
+        className="parchment flex max-h-full w-full max-w-md flex-col rounded-2xl border-4 border-amber-900 shadow-2xl">
+        <div className="flex items-center gap-1.5 p-3 pb-2">
+          {(['realms', 'market'] as const).map((k) => (
+            <button key={k} onClick={() => { sfx.click(); setTab(k); }} aria-pressed={tab === k}
+              className={`font-display rounded-lg px-3 py-1.5 text-base font-extrabold ${tab === k ? 'bg-amber-900 text-amber-50' : 'bg-amber-900/10'}`}>{t(lang, k)}</button>
+          ))}
+          <button onClick={() => { sfx.click(); onClose(); }} aria-label={t(lang, 'close')} className="ml-auto rounded-full bg-amber-900/15 p-2 active:scale-90"><X size={16} /></button>
+        </div>
+        <div className="flex gap-4 px-4 pb-2 text-xs font-bold">
+          <span className="flex items-center gap-1"><Coins size={13} /> {me.gold}</span>
+          <span>{t(lang, 'incomePerTurn', { n: incomeOf(game, me.id) })}</span>
+        </div>
+
+        <div className="min-h-0 flex-1 overflow-y-auto border-t border-amber-900/25 p-3">
+          {tab === 'realms' ? (
+            <ul className="space-y-2">
+              {rows.map(({ r, owned, total }) => (
+                <li key={r.id} className={`rounded-xl p-2.5 ${owned === total ? 'bg-emerald-800 text-emerald-50' : 'bg-black/8'}`}>
+                  <div className="flex justify-between text-sm font-extrabold"><span>{r.name[lang]}</span><span className="tabular-nums">{owned}/{total}</span></div>
+                  <div className="my-1 h-1.5 overflow-hidden rounded-full bg-black/15">
+                    <div className={`h-full ${owned === total ? 'bg-emerald-300' : 'bg-amber-800'}`} style={{ width: `${(owned / total) * 100}%` }} />
+                  </div>
+                  <div className="text-xs font-semibold">{perkText(lang, r)}</div>
+                  <div className="mt-0.5 text-[11px] opacity-75">
+                    {REALM_REGIONS[r.id].map((id) => REGION_MAP[id].name[lang]).join(', ')}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="space-y-2">
+              {JOKERS.map((k) => {
+                const Icon = JOKER_ICONS[k];
+                return (
+                  <li key={k} className="flex items-center gap-3 rounded-xl bg-black/8 p-2.5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-900 text-white"><Icon size={20} /></span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-extrabold">{t(lang, `joker_${k}`)} <span className="opacity-60">×{me.jokers[k]}</span></div>
+                      <div className="text-xs">{t(lang, `jokerInfo_${k}`)}</div>
+                    </div>
+                    <button disabled={!canBuy || me.gold < JOKER_PRICES[k]} onClick={() => { if (buyJoker(k)) sfx.gold(); }}
+                      aria-label={`${t(lang, 'buy')}: ${t(lang, `joker_${k}`)}`}
+                      className="flex shrink-0 items-center gap-1 rounded-lg bg-amber-500 px-3 py-2 text-sm font-extrabold text-black disabled:opacity-40 active:scale-95">
+                      <Coins size={14} /> {JOKER_PRICES[k]}
+                    </button>
+                  </li>
+                );
+              })}
+              {!canBuy && <li className="text-center text-xs font-semibold opacity-75">{t(lang, 'marketClosed')}</li>}
+            </ul>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}

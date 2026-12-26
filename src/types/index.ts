@@ -1,7 +1,11 @@
 export type Lang = 'tr' | 'en';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type Category = 'history' | 'geography' | 'general' | 'science' | 'sports' | 'art';
-export type GameMode = '1v1' | '1v2';
+export type GameMode = '1v1' | '1v2' | '1v3';
+export type GameLength = 'short' | 'normal' | 'long';
+/** fifty, time, swap, double düelloda; catapult kaleye saldırırken kullanılır. */
+export type JokerKind = 'fifty' | 'time' | 'swap' | 'double' | 'catapult';
+export type DuelJoker = Exclude<JokerKind, 'catapult'>;
 
 export interface Question {
   id: string;
@@ -28,11 +32,10 @@ export interface Banner {
 export interface Region {
   id: string;
   name: Record<Lang, string>;
-  d: string; // Gerçek SVG path (Natural Earth 50m)
+  realm: string; // ait olduğu diyar (bonus grubu)
+  d: string; // Gerçek SVG path (Natural Earth il sınırları)
   cx: number; // etiket ve ikon merkezi
   cy: number;
-  x: number; // cx ile aynı (mesafe hesapları için)
-  y: number;
   neighbors: string[];
 }
 
@@ -51,7 +54,7 @@ export interface Player {
   gold: number;
   alive: boolean;
   capitalId: string | null;
-  jokers: number;
+  jokers: Record<JokerKind, number>;
   streak: number; // üst üste doğru cevap serisi
   conquests: number; // toplam fethedilen bölge
 }
@@ -97,6 +100,11 @@ export interface DuelState {
   defenderId: string | null;
   regionId: string;
   fromId: string;
+  stage: number; // kuşatmada 1 = kale, 2 = bölge
+  siege: boolean; // kaleli bölgeye saldırı
+  seconds: number;
+  removed: number[]; // %50 jokeriyle elenen şıklar
+  used: DuelJoker[]; // bu soruda kullanılan jokerler
   question: Question;
   botResult: AnswerResult | null;
   botId: string | null;

@@ -1,6 +1,7 @@
 import type { Difficulty, GameState, Player, AnswerResult, Question } from '../types';
 import { REGION_MAP } from '../data/regions';
-import { DUEL_SECONDS, FORTRESS_COST } from './rules';
+import { attackableRegions, fortressCost, realmProgress } from './engine';
+import { DUEL_SECONDS } from './rules';
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
@@ -36,17 +37,6 @@ export type BotAction =
   | { type: 'build'; regionId: string }
   | { type: 'pass' };
 
-export function attackableRegions(game: GameState, playerId: string): string[] {
-  const set = new Set<string>();
-  for (const [id, st] of Object.entries(game.regions)) {
-    if (st.owner !== playerId) continue;
-    for (const n of REGION_MAP[id].neighbors) {
-      if (game.regions[n].owner !== playerId) set.add(n);
-    }
-  }
-  return [...set];
-}
-
 /** Bot karar motoru: zorluk seviyesi arttıkça daha akıllı hedef/inşa seçimi. */
 export function chooseBotAction(game: GameState, bot: Player): BotAction {
   const level = bot.botLevel ?? 'medium';
@@ -54,8 +44,8 @@ export function chooseBotAction(game: GameState, bot: Player): BotAction {
 
   // 1) İnşa kararı
   const buildable = mine.filter(([, s]) => !s.hasFortress);
-  const wantBuild = { easy: 0.25, medium: 0.45, hard: 0.65 }[level];
-  if (bot.gold >= FORTRESS_COST && buildable.length > 0 && Math.random() < wantBuild) {
+  const wantBuild = { easy: 0.12, medium: 0.2, hard: 0.28 }[level];
+  if (bot.gold >= fortressCost(game, bot.id) && buildable.length > 0 && Math.random() < wantBuild) {
     const border = (id: string) => REGION_MAP[id].neighbors.filter((n) => game.regions[n].owner !== bot.id).length;
     const scored = buildable
       .map(([id, s]) => ({ id, v: (s.isCapital ? 5 : 0) + border(id) + Math.random() }))
@@ -76,6 +66,9 @@ export function chooseBotAction(game: GameState, bot: Player): BotAction {
     if (s.isCapital) v += level === 'hard' ? 2.5 : 0.5;
     if (s.owner && game.players.find((p) => p.id === s.owner && !p.isBot)) v += level === 'hard' ? 1 : 0;
     if (s.hasFortress) v -= 1.5;
+    // Tamamlanmaya yakın diyarlar daha değerli
+    const { owned, total } = realmProgress(game, bot.id, REGION_MAP[id].realm);
+    v += (owned / total) * (level === 'hard' ? 3 : 1.5) + (owned === total - 1 ? 1.5 : 0);
     return { id, v };
   });
   scored.sort((a, b) => b.v - a.v);
@@ -87,7 +80,7 @@ export function chooseBotCapital(game: GameState): string {
   const caps = Object.entries(game.regions).filter(([, s]) => s.isCapital).map(([id]) => REGION_MAP[id]);
   const free = Object.entries(game.regions).filter(([, s]) => s.owner === null).map(([id]) => REGION_MAP[id]);
   const scored = free.map((r) => {
-    const d = caps.length ? Math.min(...caps.map((c) => Math.hypot(c.x - r.x, c.y - r.y))) : 100;
+    const d = caps.length ? Math.min(...caps.map((c) => Math.hypot(c.cx - r.cx, c.cy - r.cy))) : 100;
     return { id: r.id, v: Math.min(d, 400) + r.neighbors.length * 12 + Math.random() * 40 };
   });
   scored.sort((a, b) => b.v - a.v);

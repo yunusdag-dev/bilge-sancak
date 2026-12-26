@@ -47,6 +47,9 @@ export function mergeQuestions(sources: Question[][]): Question[] {
 
 export const ALL_QUESTIONS: Question[] = mergeQuestions(SOURCES);
 
+const DIFFICULTY_BY_ID = new Map(ALL_QUESTIONS.map((q) => [q.id, q.difficulty]));
+export const difficultyOf = (id: string) => DIFFICULTY_BY_ID.get(id);
+
 /** Kategori / zorluk bazında paketin ne kadar dolu olduğunu raporlar. */
 export function questionStats() {
   const stats: Record<string, Record<Difficulty, number>> = {};

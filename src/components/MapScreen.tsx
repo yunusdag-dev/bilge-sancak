@@ -1,18 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useGame, nearestOwnedNeighbor } from '../store/useGame';
+import { useGame } from '../store/useGame';
+import { attackableRegions, nearestOwnedNeighbor, pName } from '../utils/engine';
+import { REALM_MAP } from '../data/realms';
 import { getBanner } from '../data/banners';
-import { attackableRegions, thinkDelay } from '../utils/botAI';
+import { thinkDelay } from '../utils/botAI';
 import { conquestConfetti, grandConfetti } from '../utils/effects';
 import { sfx } from '../utils/sound';
 import { MapCanvas } from './MapCanvas';
 import { TopBar } from './TopBar';
 import { RegionActionPanel } from './RegionActionPanel';
 import { DuelModal } from './DuelModal';
+import { perkText } from './Council';
+import { t } from '../utils/i18n';
 
 /** Harita ekranı: gerçekçi harita + taktik sefer önizlemesi + Orta Çağ sesleri + düello. */
 export function MapScreen() {
-  const { game, lang, duel, fx, botAct, clearFx } = useGame();
+  const { game, lang, duel, fx, botAct, clearFx, realmNotice, clearRealmNotice } = useGame();
+  const [focus, setFocus] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
 
   const myTurn = !!game && game.phase === 'play' && game.currentPlayer === 0 && !duel;
@@ -72,8 +77,23 @@ export function MapScreen() {
     return () => clearTimeout(id);
   }, [fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Başkent seçilince ve düello başlayınca harita oraya gider; düello bitince yerinde kalır
+  const myCapital = game?.players[0].capitalId ?? null;
+  useEffect(() => setFocus(myCapital), [myCapital]);
+  useEffect(() => {
+    if (duel) setFocus(duel.regionId);
+  }, [duel?.regionId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Diyar tamamlanınca kısa kutlama
+  useEffect(() => {
+    if (!realmNotice) return;
+    if (realmNotice.playerId === 'p0') sfx.fanfare();
+    const id = setTimeout(clearRealmNotice, 5000);
+    return () => clearTimeout(id);
+  }, [realmNotice, clearRealmNotice]);
+
   if (!game) return null;
-  const myCapital = game.players[0].capitalId;
+  const noticeRealm = realmNotice && REALM_MAP[realmNotice.realmId];
 
   return (
     <div className="flex h-full flex-col">
@@ -86,14 +106,24 @@ export function MapScreen() {
           highlight={attackable}
           previewRoute={previewRoute}
           fx={fx}
-          focusId={myCapital}
+          focusId={focus}
           onSelect={(id) => { if (id) sfx.click(); setSelected(id); }}
         />
         <AnimatePresence mode="wait">
-          {game.log[0] && (
+          {game.log[0] && !realmNotice && (
             <motion.div key={game.log[0]} initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }}
               className="pointer-events-none absolute left-1/2 top-2 max-w-[92%] -translate-x-1/2 rounded-full border border-amber-700/60 bg-black/75 px-3 py-1 text-center text-[11px] font-semibold text-amber-100 shadow-lg">
               {game.log[0]}
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <AnimatePresence>
+          {realmNotice && noticeRealm && (
+            <motion.div key={realmNotice.realmId} role="status" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }}
+              className="parchment pointer-events-none absolute inset-x-4 top-14 mx-auto max-w-sm rounded-xl border-2 border-amber-900 px-4 py-3 text-center font-bold shadow-2xl">
+              {realmNotice.playerId === 'p0'
+                ? t(lang, 'realmDone', { m: noticeRealm.name[lang], p: perkText(lang, noticeRealm) })
+                : t(lang, 'realmDoneRival', { a: pName(lang, game.players.find((p) => p.id === realmNotice.playerId)), m: noticeRealm.name[lang] })}
             </motion.div>
           )}
         </AnimatePresence>

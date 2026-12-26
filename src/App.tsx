@@ -3,6 +3,7 @@ import { useGame } from './store/useGame';
 import { MainMenu } from './components/MainMenu';
 import { MapScreen } from './components/MapScreen';
 import { EndScreen } from './components/EndScreen';
+import { Lobby } from './components/Lobby';
 import { getAudioContext, setMusicDucked } from './utils/sound';
 import { music } from './utils/music';
 
@@ -45,8 +46,8 @@ export default function App() {
   }, [inDuel]);
 
   return (
-    <div className="mx-auto h-[100dvh] w-full max-w-5xl overflow-hidden bg-[#1b1410]">
-      {screen === 'menu' ? <MainMenu /> : ended ? <EndScreen /> : <MapScreen />}
+    <div className="mx-auto h-[100dvh] w-full overflow-hidden bg-[#1b1410]">
+      {screen === 'menu' ? <MainMenu /> : screen === 'lobby' ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
     </div>
   );
 }

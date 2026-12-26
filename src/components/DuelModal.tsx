@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Coins, Flame, Lightbulb, Swords, Shield, Zap } from 'lucide-react';
+import { Castle, Coins, Flame, Swords, Shield, Zap } from 'lucide-react';
 import { useGame } from '../store/useGame';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { CATEGORY_NAMES, DIFFICULTY_NAMES, outcomeKey, t } from '../utils/i18n';
-import { DUEL_SECONDS, REWARDS } from '../utils/rules';
+import { REWARDS } from '../utils/rules';
+import type { DuelJoker } from '../types';
+import { JOKER_ICONS } from './jokerIcons';
 import { sfx } from '../utils/sound';
 import { BannerBadge } from './Banner';
 
@@ -16,21 +18,20 @@ const DIFF_STYLE = {
 } as const;
 
 export function DuelModal() {
-  const { duel, game, lang, answerDuel, closeDuel, useJoker } = useGame();
+  const { duel, game, lang, answerDuel, closeDuel, playJoker } = useGame();
   const [elapsed, setElapsed] = useState(0);
   const [choice, setChoice] = useState<number | null>(null);
-  const [removed, setRemoved] = useState<number[]>([]);
+  const seconds = duel?.seconds ?? 0;
   const startRef = useRef(performance.now());
   const lastTick = useRef(-1);
   const answered = !!duel?.result;
-  const qid = duel?.question.id;
+  const qid = duel && `${duel.question.id}-${duel.stage}-${duel.used.includes('swap')}`;
 
   useEffect(() => {
     startRef.current = performance.now();
     lastTick.current = -1;
     setElapsed(0);
     setChoice(null);
-    setRemoved([]);
   }, [qid]);
 
   useEffect(() => {
@@ -38,20 +39,20 @@ export function DuelModal() {
     let raf = 0;
     const loop = () => {
       const e = performance.now() - startRef.current;
-      if (e >= DUEL_SECONDS * 1000) {
-        setElapsed(DUEL_SECONDS * 1000);
+      if (e >= seconds * 1000) {
+        setElapsed(seconds * 1000);
         sfx.wrong();
-        answerDuel(null, DUEL_SECONDS * 1000);
+        answerDuel(null, seconds * 1000);
         return;
       }
-      const secsLeft = Math.ceil(DUEL_SECONDS - e / 1000);
+      const secsLeft = Math.ceil(seconds - e / 1000);
       if (secsLeft <= 3 && secsLeft !== lastTick.current) { lastTick.current = secsLeft; sfx.tick(); }
       setElapsed(e);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [qid, answered]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [qid, answered, seconds]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const res = duel?.result;
   const me = game?.players[0];
@@ -79,10 +80,12 @@ export function DuelModal() {
   if (!duel || !game || !me || !attackerBanner) return null;
 
   const q = duel.question;
+  const removed = duel.removed;
+  const besieged = duel.stage > 1 ? 2 : 1;
   const defender = game.players.find((p) => p.id === duel.defenderId);
   const bot = game.players.find((p) => p.id === duel.botId);
-  const pct = Math.max(0, 1 - elapsed / (DUEL_SECONDS * 1000));
-  const secs = Math.ceil(pct * DUEL_SECONDS);
+  const pct = Math.max(0, 1 - elapsed / (seconds * 1000));
+  const secs = Math.ceil(pct * seconds);
   const barColor = pct > 0.5 ? '#4ade80' : pct > 0.25 ? '#fbbf24' : '#ef4444';
 
   const pick = (i: number) => {
@@ -90,11 +93,8 @@ export function DuelModal() {
     setChoice(i);
     answerDuel(i, performance.now() - startRef.current);
   };
-  const joker = () => {
-    if (answered || removed.length || me.jokers <= 0 || !useJoker()) return;
-    sfx.joker();
-    const wrong = [0, 1, 2, 3].filter((i) => i !== q.correctIndex).sort(() => Math.random() - 0.5).slice(0, 2);
-    setRemoved(wrong);
+  const joker = (kind: DuelJoker) => {
+    if (playJoker(kind)) sfx.joker();
   };
 
   return (
@@ -121,6 +121,12 @@ export function DuelModal() {
               </div>
             </div>
           </div>
+
+          {duel.siege && (
+            <div className="mb-2 flex items-center gap-2 rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-bold text-amber-100">
+              <Castle size={16} className="shrink-0" /> {t(lang, `${youAttack ? 'siegeStage' : 'siegeDefend'}${besieged}`)}
+            </div>
+          )}
 
           {/* rozetler */}
           <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
@@ -161,10 +167,19 @@ export function DuelModal() {
           </div>
 
           {!answered && (
-            <button onClick={joker} disabled={me.jokers <= 0 || removed.length > 0}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-800 py-2.5 text-sm font-bold text-white shadow disabled:opacity-40 active:scale-95">
-              <Lightbulb size={16} /> {t(lang, 'joker')} ({me.jokers})
-            </button>
+            <div className="mt-3 grid grid-cols-4 gap-1.5">
+              {(['fifty', 'time', 'swap', 'double'] as const).map((k) => {
+                const Icon = JOKER_ICONS[k];
+                const used = duel.used.includes(k);
+                return (
+                  <button key={k} onClick={() => joker(k)} disabled={used || me.jokers[k] <= 0} title={t(lang, `jokerInfo_${k}`)}
+                    className={`relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[11px] font-bold leading-tight text-white shadow active:scale-95 ${used ? 'bg-emerald-800' : 'bg-indigo-800 disabled:opacity-40'}`}>
+                    <Icon size={18} /> {t(lang, `joker_${k}`)}
+                    <span className="absolute -right-1 -top-1.5 rounded-full bg-amber-400 px-1.5 text-[11px] font-extrabold text-black">{me.jokers[k]}</span>
+                  </button>
+                );
+              })}
+            </div>
           )}
 
           {/* sonuç */}
@@ -191,7 +206,7 @@ export function DuelModal() {
               )}
               {q.explanation && <div className="mt-1 text-xs italic opacity-80">{q.explanation}</div>}
               <button onClick={() => { sfx.click(); closeDuel(); }} className="mt-2.5 w-full rounded-xl bg-amber-900 py-3 font-bold text-amber-50 shadow active:scale-95">
-                {t(lang, 'proceed')}
+                {t(lang, res.outcome === 'fortressBroken' ? 'nextStage' : 'proceed')}
               </button>
             </motion.div>
           )}

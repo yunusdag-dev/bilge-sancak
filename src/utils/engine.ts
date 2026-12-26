@@ -1,0 +1,248 @@
+/**
+ * Oyun kuralları: ekrandan, sesten ve ağdan bağımsız fonksiyonlar.
+ * Verilen GameState kopyasını değiştirir; kopyayı almak çağıranın işidir.
+ */
+import type {
+  AnswerResult, Difficulty, DuelResult, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player,
+} from '../types';
+import { BANNERS, getBanner } from '../data/banners';
+import { GREAT_CITIES, REALMS, REALM_MAP, type Realm } from '../data/realms';
+import { REALM_REGIONS, REGION_MAP } from '../data/regions';
+import { outcomeKey, t } from './i18n';
+import {
+  CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, INCOME_PER_REGION,
+  JOKER_EVERY, REWARDS, ROUNDS, START_GOLD, START_JOKERS, speedBonus, streakMultiplier,
+} from './rules';
+
+let fxCounter = 1;
+export const mkFx = (kind: FxEvent['kind'], regionId: string, bannerId?: string, fromId?: string): FxEvent => ({
+  id: fxCounter++, kind, regionId, bannerId, fromId,
+});
+
+export const pName = (lang: Lang, p: Player | undefined | null) => (p ? getBanner(p.bannerId).name[lang] : t(lang, 'neutral'));
+export const rName = (lang: Lang, id: string) => REGION_MAP[id]?.name[lang] ?? id;
+export const pushLog = (g: GameState, line: string) => {
+  g.log = [line, ...g.log].slice(0, 30);
+};
+const player = (g: GameState, id: string | null) => g.players.find((p) => p.id === id) ?? null;
+
+// ---------- sorgular ----------
+
+export const regionCount = (g: GameState, pid: string) =>
+  Object.values(g.regions).filter((r) => r.owner === pid).length;
+
+export function realmProgress(g: GameState, pid: string, realmId: string) {
+  const ids = REALM_REGIONS[realmId];
+  return { owned: ids.filter((id) => g.regions[id].owner === pid).length, total: ids.length };
+}
+
+export const heldRealms = (g: GameState, pid: string): Realm[] =>
+  REALMS.filter((r) => REALM_REGIONS[r.id].every((id) => g.regions[id].owner === pid));
+
+export function incomeOf(g: GameState, pid: string): number {
+  const cities = [...GREAT_CITIES].filter((id) => g.regions[id]?.owner === pid).length;
+  return regionCount(g, pid) * INCOME_PER_REGION + cities * CITY_INCOME
+    + heldRealms(g, pid).reduce((sum, r) => sum + r.gold, 0);
+}
+
+export const fortressCost = (g: GameState, pid: string) =>
+  FORTRESS_COST - heldRealms(g, pid).filter((r) => r.cheapFort).length * FORTRESS_DISCOUNT;
+
+export const duelSeconds = (g: GameState, pid: string) =>
+  DUEL_SECONDS + heldRealms(g, pid).filter((r) => r.extraTime).length * EXTRA_TIME_PERK;
+
+export const scoreOf = (g: GameState, p: Player) => {
+  const rs = Object.values(g.regions).filter((r) => r.owner === p.id);
+  return rs.length * 10 + rs.filter((r) => r.hasFortress).length * 3
+    + heldRealms(g, p.id).length * 30 + Math.floor(p.gold / 500);
+};
+
+export function attackableRegions(g: GameState, pid: string): string[] {
+  const set = new Set<string>();
+  for (const [id, st] of Object.entries(g.regions)) {
+    if (st.owner !== pid) continue;
+    for (const n of REGION_MAP[id].neighbors) if (g.regions[n].owner !== pid) set.add(n);
+  }
+  return [...set];
+}
+
+export function nearestOwnedNeighbor(g: GameState, pid: string, regionId: string): string | null {
+  const target = REGION_MAP[regionId];
+  if (!target) return null;
+  const dist = (id: string) => Math.hypot(REGION_MAP[id].cx - target.cx, REGION_MAP[id].cy - target.cy);
+  return target.neighbors.filter((n) => g.regions[n]?.owner === pid).sort((a, b) => dist(a) - dist(b))[0] ?? null;
+}
+
+export function pickDifficulty(g: GameState, regionId: string, stage: number): Difficulty {
+  const r = g.regions[regionId];
+  const tough = stage > 1 || r.isCapital || r.hasFortress;
+  const w = tough ? { easy: 0.15, medium: 0.5 } : { easy: 0.5, medium: 0.38 };
+  const x = Math.random();
+  return x < w.easy ? 'easy' : x < w.easy + w.medium ? 'medium' : 'hard';
+}
+
+// ---------- kurulum ----------
+
+export function newGameState(mode: GameMode, bannerId: string, botLevel: Difficulty, length: GameLength): GameState {
+  const others = BANNERS.filter((b) => b.id !== bannerId).sort(() => Math.random() - 0.5);
+  const mk = (id: string, banner: string, isBot: boolean): Player => ({
+    id, bannerId: banner, isBot, botLevel: isBot ? botLevel : undefined, gold: START_GOLD,
+    alive: true, capitalId: null, jokers: { ...START_JOKERS }, streak: 0, conquests: 0,
+  });
+  const players = [
+    mk('p0', bannerId, false),
+    ...others.slice(0, Number(mode[2])).map((b, i) => mk(`p${i + 1}`, b.id, true)),
+  ];
+  const regions = Object.fromEntries(
+    Object.keys(REGION_MAP).map((id) => [id, { owner: null, shields: 1, hasFortress: false, isCapital: false }]),
+  );
+  return {
+    mode, players, regions, currentPlayer: 0, round: 1, maxRounds: ROUNDS[length],
+    phase: 'pickCapital', winnerId: null, usedQuestionIds: [], log: [],
+  };
+}
+
+export function setCapital(g: GameState, pid: string, regionId: string, lang: Lang) {
+  const p = player(g, pid)!;
+  Object.assign(g.regions[regionId], { owner: pid, shields: CAPITAL_SHIELDS, isCapital: true, hasFortress: false });
+  p.capitalId = regionId;
+  pushLog(g, t(lang, 'log_capital', { a: pName(lang, p), r: rName(lang, regionId) }));
+}
+
+// ---------- tur akışı ----------
+
+function finish(g: GameState) {
+  g.phase = 'ended';
+  const alive = g.players.filter((p) => p.alive);
+  g.winnerId = [...alive].sort((a, b) => scoreOf(g, b) - scoreOf(g, a))[0]?.id ?? null;
+}
+
+export function advance(g: GameState) {
+  if (g.phase === 'ended') return;
+  const alive = g.players.filter((p) => p.alive);
+  if (alive.length <= 1 || alive.every((p) => p.isBot)) return finish(g);
+  let idx = g.currentPlayer;
+  do {
+    idx = (idx + 1) % g.players.length;
+    if (idx === 0) g.round++;
+  } while (!g.players[idx].alive);
+  if (g.round > g.maxRounds) return finish(g);
+  g.currentPlayer = idx;
+  const p = g.players[idx];
+  p.gold += incomeOf(g, p.id);
+  if (g.round % JOKER_EVERY === 0) {
+    for (const r of heldRealms(g, p.id)) if (r.joker) p.jokers[r.joker] += 1;
+  }
+}
+
+export function canBuild(g: GameState, regionId: string): boolean {
+  const p = g.players[g.currentPlayer];
+  const r = g.regions[regionId];
+  return g.phase === 'play' && !!r && r.owner === p.id && !r.hasFortress && p.gold >= fortressCost(g, p.id);
+}
+
+export function build(g: GameState, regionId: string, lang: Lang): FxEvent {
+  const p = g.players[g.currentPlayer];
+  p.gold -= fortressCost(g, p.id);
+  g.regions[regionId].hasFortress = true;
+  pushLog(g, t(lang, 'log_build', { a: pName(lang, p), r: rName(lang, regionId) }));
+  advance(g);
+  return mkFx('build', regionId, p.bannerId);
+}
+
+export function spendJoker(g: GameState, pid: string, kind: JokerKind): boolean {
+  const p = player(g, pid);
+  if (!p || p.jokers[kind] <= 0) return false;
+  p.jokers[kind] -= 1;
+  return true;
+}
+
+/** Mancınık: kaleyi soru sormadan yıkar; ardından tek soruluk normal saldırı gelir. */
+export function fireCatapult(g: GameState, pid: string, regionId: string): boolean {
+  if (!g.regions[regionId].hasFortress || !spendJoker(g, pid, 'catapult')) return false;
+  g.regions[regionId].hasFortress = false;
+  return true;
+}
+
+// ---------- düello ----------
+
+export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, def: AnswerResult | null): DuelResult {
+  const q = duel.question;
+  const attackerWins = att.correct && (!def?.correct || att.timeMs < def.timeMs);
+  const gold: Record<string, number> = {};
+  let streakBonus = 0;
+
+  const award = (pid: string | null, r: AnswerResult | null) => {
+    const p = player(g, pid);
+    if (!p || !r?.correct) return;
+    const mult = streakMultiplier(p.streak + 1);
+    const base = REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, duel.seconds);
+    const total = Math.round((base * mult) / 5) * 5;
+    if (!p.isBot && mult > 1) streakBonus = total - base;
+    gold[p.id] = total * (!p.isBot && duel.used.includes('double') ? 2 : 1);
+  };
+  award(duel.attackerId, att);
+  award(duel.defenderId, def);
+
+  const reg = g.regions[duel.regionId];
+  const outcome = !attackerWins ? (duel.defenderId ? 'repelled' : 'failed')
+    : reg.hasFortress ? 'fortressBroken'
+      : reg.shields > 1 ? 'shieldDown'
+        : reg.isCapital && duel.defenderId ? 'capitalFell' : 'captured';
+  return { outcome, attackerWins, gold, streakBonus };
+}
+
+/**
+ * Sonucu haritaya işler. `continues` true ise kale yıkılmıştır ve saldıran, aynı hamlede
+ * bölgeyi almak için bir soru daha çözer; false ise sırayı ilerletmek (advance) çağırana kalır.
+ */
+export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang: Lang) {
+  const reg = g.regions[duel.regionId];
+  const att = player(g, duel.attackerId)!;
+  const def = player(g, duel.defenderId);
+  const before = new Set(heldRealms(g, att.id).map((r) => r.id));
+
+  for (const p of [att, def]) {
+    if (!p) continue;
+    const won = res.gold[p.id] ?? 0;
+    p.gold += won;
+    p.streak = won ? p.streak + 1 : 0;
+  }
+
+  let fx: FxEvent;
+  switch (res.outcome) {
+    case 'fortressBroken':
+      reg.hasFortress = false;
+      fx = mkFx('breach', duel.regionId, att.bannerId, duel.fromId);
+      break;
+    case 'shieldDown':
+      reg.shields -= 1;
+      fx = mkFx('breach', duel.regionId, att.bannerId, duel.fromId);
+      break;
+    case 'captured':
+    case 'capitalFell':
+      Object.assign(reg, { owner: att.id, shields: 1, hasFortress: false, isCapital: false });
+      att.conquests += 1;
+      fx = mkFx(res.outcome === 'capitalFell' ? 'capital' : 'capture', duel.regionId, att.bannerId, duel.fromId);
+      if (res.outcome === 'capitalFell' && def) {
+        def.alive = false;
+        for (const r of Object.values(g.regions)) {
+          if (r.owner === def.id) Object.assign(r, { owner: null, shields: 1, hasFortress: false, isCapital: false });
+        }
+        pushLog(g, t(lang, 'log_elim', { d: pName(lang, def) }));
+      }
+      break;
+    default:
+      fx = mkFx('repel', duel.regionId, def?.bannerId ?? att.bannerId, duel.fromId);
+  }
+
+  const names = { a: pName(lang, att), r: rName(lang, duel.regionId) };
+  pushLog(g, res.attackerWins
+    ? t(lang, 'log_attackWin', { ...names, o: t(lang, outcomeKey(res.outcome)) })
+    : t(lang, 'log_attackFail', names));
+
+  const gained = heldRealms(g, att.id).find((r) => !before.has(r.id)) ?? null;
+  if (gained) pushLog(g, t(lang, 'log_realm', { a: pName(lang, att), m: REALM_MAP[gained.id].name[lang] }));
+
+  return { fx, continues: res.outcome === 'fortressBroken', gained: gained?.id ?? null };
+}

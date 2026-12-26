@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
-import { Castle, Coins, Crown, Hammer, Swords, SkipForward, Shield, ArrowRight } from 'lucide-react';
-import { useGame, nearestOwnedNeighbor } from '../store/useGame';
+import { Bomb, Castle, Coins, Crown, Hammer, Swords, SkipForward, Shield, ArrowRight } from 'lucide-react';
+import { useGame } from '../store/useGame';
+import { fortressCost, nearestOwnedNeighbor, realmProgress } from '../utils/engine';
+import { GREAT_CITIES, REALM_MAP } from '../data/realms';
+import { perkText } from './Council';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { FORTRESS_COST } from '../utils/rules';
 import { sfx } from '../utils/sound';
 import { t } from '../utils/i18n';
 
@@ -29,15 +31,22 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
   const banner = owner ? getBanner(owner.bannerId) : null;
   const isMine = st?.owner === me.id;
   const canAttack = !!selectedId && myTurn && attackable.includes(selectedId);
-  const canBuild = isMine && myTurn && !st!.hasFortress && me.gold >= FORTRESS_COST;
+  const cost = fortressCost(game, me.id);
+  const canBuild = isMine && myTurn && !st!.hasFortress && me.gold >= cost;
+  const realm = region ? REALM_MAP[region.realm] : null;
+  const progress = realm ? realmProgress(game, me.id, realm.id) : null;
   const attackFrom = canAttack && selectedId ? nearestOwnedNeighbor(game, me.id, selectedId) : null;
 
   return (
     <div className="z-10 border-t-2 border-amber-700/70 bg-gradient-to-t from-[#1b1410] to-[#2a1d14] px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2.5">
+      <div className="mx-auto max-w-2xl">
       {region && st ? (
         <motion.div key={selectedId} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-2.5 flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="font-display truncate text-lg font-extrabold leading-tight text-amber-100">{region.name[lang]}</div>
+            <div className="text-xs font-semibold text-amber-200">
+              {realm!.name[lang]} {progress!.owned}/{progress!.total} · {perkText(lang, realm!)}{GREAT_CITIES.has(region.id) && ` · ${t(lang, 'greatCity')}`}
+            </div>
             <div className="flex items-center gap-1 truncate text-xs text-amber-200/80">
               {attackFrom && REGION_MAP[attackFrom] ? (
                 <span className="flex items-center gap-1 text-amber-300">
@@ -73,10 +82,16 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
             <Swords size={18} /> {t(lang, 'attack')}
           </button>
         )}
+        {!picking && canAttack && st!.hasFortress && me.jokers.catapult > 0 && (
+          <button className={`${btn} bg-indigo-800 text-white`}
+            onClick={() => { sfx.crumble(); if (beginAttack(selectedId!, true)) onDone(); }}>
+            <Bomb size={18} /> {t(lang, 'catapultBtn')} ×{me.jokers.catapult}
+          </button>
+        )}
         {!picking && isMine && (
           <button className={`${btn} bg-amber-500 text-black`} disabled={!canBuild}
             onClick={() => { sfx.build(); if (buildFortress(selectedId!)) onDone(); }}>
-            <Hammer size={18} /> {st!.hasFortress ? t(lang, 'fortressBuilt') : <>{t(lang, 'buildFortress')} · <Coins size={14} />{FORTRESS_COST}</>}
+            <Hammer size={18} /> {st!.hasFortress ? t(lang, 'fortressBuilt') : <>{t(lang, 'buildFortress')} · <Coins size={14} />{cost}</>}
           </button>
         )}
         {!picking && myTurn && (
@@ -85,15 +100,16 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
           </button>
         )}
       </div>
-      {isMine && myTurn && !st!.hasFortress && me.gold < FORTRESS_COST && (
-        <div className="mt-1.5 text-center text-[11px] text-red-300">{t(lang, 'notEnoughGold')} ({me.gold}/{FORTRESS_COST})</div>
+      {isMine && myTurn && !st!.hasFortress && me.gold < cost && (
+        <div className="mt-1.5 text-center text-[11px] text-red-300">{t(lang, 'notEnoughGold')} ({me.gold}/{cost})</div>
       )}
       {selectedId && myTurn && !isMine && !canAttack && (
         <div className="mt-1.5 text-center text-[11px] text-amber-300/80">{t(lang, 'cantReach')}</div>
       )}
-      {canAttack && st!.hasFortress && (
-        <div className="mt-1.5 text-center text-[11px] text-amber-300/80">{t(lang, 'attackRival')}</div>
+      {canAttack && (st!.hasFortress || st!.isCapital) && (
+        <div className="mt-1.5 text-center text-xs text-amber-200">{t(lang, st!.hasFortress ? 'siegeInfo' : 'capitalInfo')}</div>
       )}
+      </div>
     </div>
   );
 }

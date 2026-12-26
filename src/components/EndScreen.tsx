@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Coins, Crown, Map as MapIcon, RotateCcw, Trophy, Skull } from 'lucide-react';
-import { useGame, regionCount, scoreOf } from '../store/useGame';
+import { useGame } from '../store/useGame';
+import { regionCount, scoreOf } from '../utils/engine';
 import { getBanner } from '../data/banners';
 import { BannerFlag } from './Banner';
 import { grandConfetti } from '../utils/effects';
