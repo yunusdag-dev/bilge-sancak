@@ -7,6 +7,12 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// Mağaza imzası deponun DIŞINDA durur (scripts/imza-olustur.ps1). Yoksa yayın paketi imzasız çıkar.
+def signDir = rootProject.file('../../bilge-sancak-imza')
+def signFile = new File(signDir, 'keystore.properties')
+def signProps = new Properties()
+if (signFile.exists()) signFile.withInputStream { signProps.load(it) }
+
 android {
     namespace = "com.bilgesancak.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -22,8 +28,19 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (signFile.exists()) {
+            magaza {
+                storeFile new File(signDir, signProps['storeFile'])
+                storePassword signProps['password']
+                keyAlias signProps['keyAlias']
+                keyPassword signProps['password']
+            }
+        }
+    }
     buildTypes {
         release {
+            if (signFile.exists()) signingConfig signingConfigs.magaza
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

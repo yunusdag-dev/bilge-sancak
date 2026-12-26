@@ -27,3 +27,6 @@ Thumbs.db
 *.jks
 *.keystore
 keystore.properties
+
+# Yalnızca bu bilgisayarda kalan notlar
+magaza/ozel/
