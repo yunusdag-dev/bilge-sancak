@@ -93,7 +93,7 @@ export function Lobby() {
                 <li key={p?.id ?? i} className="flex h-12 items-center gap-2 rounded-lg bg-black/10 px-2 text-sm">
                   {p ? (
                     <>
-                      <BannerFlag bannerId={p.bannerId} width={22} />
+                      <BannerFlag bannerId={p.bannerId} width={34} />
                       <span className="min-w-0 flex-1 truncate font-bold">{p.name}{p.id === selfId && ` (${t(lang, 'you')})`}</span>
                       {p.id === room.hostId ? <Crown size={16} className="text-amber-700" />
                         : <span className={`text-xs font-bold ${p.ready ? 'text-emerald-800' : 'opacity-60'}`}>{t(lang, p.ready ? 'mpReady' : 'mpWaiting')}</span>}
@@ -109,7 +109,7 @@ export function Lobby() {
                 return (
                   <button key={b.id} disabled={taken} aria-label={b.name[lang]} onClick={() => { sfx.click(); conn.current?.setBanner(b.id); }}
                     className={`flex justify-center rounded-xl border-2 p-1.5 active:scale-95 disabled:opacity-25 ${self.bannerId === b.id ? 'border-amber-900 bg-amber-200' : 'border-transparent'}`}>
-                    <BannerFlag bannerId={b.id} width={30} />
+                    <BannerFlag bannerId={b.id} width={40} />
                   </button>
                 );
               })}

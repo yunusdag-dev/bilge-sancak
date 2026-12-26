@@ -25,7 +25,7 @@ Bilgi temelli, Orta Çağ temalı ve gerçek Avrupa, Türkiye ve Orta Doğu coğ
 - **Ses & Müzik:** Howler
 - **Test:** Vitest
 
-**Sembol kaynakları:** Zambak: Lorc, [game-icons.net](https://game-icons.net) (CC BY 3.0). Kartal ve aslan: [flag-icons](https://github.com/lipis/flag-icons) (MIT), uyarlandı. Zülfikar, Memlük kadehi ve Burgonya haçı bu oyun için çizildi.
+**Sancak kaynakları:** Tuğra, Memlük, Safevî, Burgonya ve Rus sancakları Wikimedia Commons (kamu malı / CC0). Zambak: Lorc, [game-icons.net](https://game-icons.net) (CC BY 3.0). Dosya adları `public/KAYNAKLAR.txt` içinde.
 
 ## Klasör Yapısı
 
@@ -38,7 +38,6 @@ Bilgi temelli, Orta Çağ temalı ve gerçek Avrupa, Türkiye ve Orta Doğu coğ
     ├── components/          # MainMenu, Lobby, MapScreen, MapCanvas, DuelModal, Council, TopBar, EndScreen...
     ├── data/
     │   ├── banners.ts       # 6 devlet: sancak, bonus, başkent, müzik
-    │   ├── emblems.json     # Sancak sembolleri (SVG)
     │   ├── realms.ts        # 18 diyar, bonusları ve büyük şehirler
     │   ├── regions.ts       # Bölgeler ve komşuluk grafı (haritadan okunur)
     │   ├── mapPaths.json    # Üretilmiş SVG yolları ve komşuluklar

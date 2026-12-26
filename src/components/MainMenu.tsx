@@ -63,7 +63,7 @@ export function MainMenu() {
           {BANNERS.map((b, i) => (
             <motion.div key={b.id} initial={{ y: -120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', delay: i * 0.1, damping: 9 }}>
               <motion.div animate={{ rotate: [-2, 2, -2] }} transition={{ repeat: Infinity, duration: 3 + i * 0.4, ease: 'easeInOut' }} style={{ transformOrigin: 'top center' }}>
-                <BannerFlag bannerId={b.id} width={42} />
+                <BannerFlag bannerId={b.id} width={46} />
               </motion.div>
             </motion.div>
           ))}
@@ -109,7 +109,7 @@ export function MainMenu() {
                 {BANNERS.map((b) => (
                   <button key={b.id} onClick={() => { sfx.click(); setBannerId(b.id); }} aria-pressed={bannerId === b.id}
                     className={`flex flex-col items-center rounded-xl border-2 p-1.5 transition active:scale-95 ${bannerId === b.id ? 'scale-105 border-amber-900 bg-amber-200 shadow-lg' : 'border-transparent opacity-70'}`}>
-                    <BannerFlag bannerId={b.id} width={38} />
+                    <BannerFlag bannerId={b.id} width={72} />
                     <span className="mt-1 text-center text-[11px] font-bold leading-tight">{b.name[lang]}</span>
                   </button>
                 ))}

@@ -18,7 +18,6 @@ export interface Question {
   explanation?: string;
 }
 
-export type EmblemKind = 'zulfikar' | 'cup' | 'lionSun' | 'saltire' | 'lilies' | 'eagle';
 
 /** Devlete özel bonus: her devletin bir uzmanlık kategorisi ve bir üstünlüğü vardır. */
 export interface StatePerk {
@@ -40,8 +39,6 @@ export interface Banner {
   color: string; // ana renk
   dark: string; // kenar / gölge
   accent: string; // vurgu
-  ink?: string; // sembol rengi (yoksa vurgu rengi)
-  emblem: EmblemKind;
   years: string;
   home: string; // tarihî başkent (bölge id)
   lands: string[]; // tarihî başkenti seçerse elinde olan ata toprakları

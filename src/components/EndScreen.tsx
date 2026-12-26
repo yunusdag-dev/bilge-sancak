@@ -38,7 +38,7 @@ export function EndScreen() {
       </motion.h1>
       {winner && (
         <motion.div initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', delay: 0.4, damping: 10 }} className="flex flex-col items-center gap-1">
-          <BannerFlag bannerId={winner.bannerId} width={70} />
+          <BannerFlag bannerId={winner.bannerId} width={130} />
           <div className="font-display text-lg text-amber-100">{getBanner(winner.bannerId).name[lang]}</div>
         </motion.div>
       )}

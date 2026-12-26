@@ -9,7 +9,7 @@ import {
   nearestOwnedNeighbor, newGameState, pName, pickDifficulty, pushLog, setCapital, spendJoker,
 } from '../utils/engine';
 import { JOKER_PRICES, TIME_JOKER_SECONDS } from '../utils/rules';
-import { botReply, chooseBotAction, chooseBotCapital } from '../utils/botAI';
+import { botReply, botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
 import { getBanner } from '../data/banners';
 import { t } from '../utils/i18n';
 import { applyAudioSettings } from '../utils/sound';
@@ -258,7 +258,9 @@ export const useGame = create<Store>()(
           if (!g || g.phase !== 'play' || get().duel) return;
           const bot = g.players[g.currentPlayer];
           if (!bot.isBot) return;
-          const act = chooseBotAction(g, bot);
+          mutate((s) => botShop(s, s.players[s.currentPlayer]));
+          const now = get().game!;
+          const act = chooseBotAction(now, now.players[now.currentPlayer]);
           if (act.type === 'build') get().buildFortress(act.regionId);
           else if (act.type === 'attack') get().beginAttack(act.regionId, act.catapult);
           else get().passTurn();

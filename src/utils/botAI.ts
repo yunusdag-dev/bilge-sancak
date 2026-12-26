@@ -1,21 +1,21 @@
 import type { Difficulty, GameState, Player, AnswerResult, Question } from '../types';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { attackableRegions, duelSeconds, fortressCost, realmProgress, spendJoker } from './engine';
-import { DUEL_SECONDS } from './rules';
+import { attackableRegions, duelSeconds, fortressCost, realmProgress, scoreOf, spendJoker } from './engine';
+import { DUEL_SECONDS, JOKER_PRICES } from './rules';
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
 const ACCURACY: Record<Difficulty, Record<Difficulty, number>> = {
-  easy: { easy: 0.75, medium: 0.5, hard: 0.28 },
-  medium: { easy: 0.92, medium: 0.7, hard: 0.45 },
-  hard: { easy: 0.98, medium: 0.88, hard: 0.7 },
+  easy: { easy: 0.8, medium: 0.6, hard: 0.38 },
+  medium: { easy: 0.93, medium: 0.74, hard: 0.52 },
+  hard: { easy: 0.97, medium: 0.87, hard: 0.72 },
 };
 const EXTRA_SECOND_ACCURACY = 0.015;
 const SPEED: Record<Difficulty, [number, number]> = {
-  easy: [6.5, 11.5],
-  medium: [4, 8.5],
-  hard: [2.5, 6],
+  easy: [5, 10],
+  medium: [3.3, 7.8],
+  hard: [2.3, 5.8],
 };
 
 /** Botun "düşünme" gecikmesi (ms). Üçten fazla bot varsa tur uzamasın diye kısalır. */
@@ -48,10 +48,33 @@ export type BotAction =
   | { type: 'build'; regionId: string }
   | { type: 'pass' };
 
+/** Botlar da pazardan alışveriş yapar: fiyat oyuncununkiyle aynıdır, elde tutulan sayı seviyeye bağlıdır. */
+const STOCK: Record<Difficulty, { swap: number; catapult: number }> = {
+  easy: { swap: 0, catapult: 0 },
+  medium: { swap: 1, catapult: 1 },
+  hard: { swap: 2, catapult: 1 },
+};
+export function botShop(g: GameState, bot: Player) {
+  const level = bot.botLevel ?? 'medium';
+  for (const kind of ['swap', 'catapult'] as const) {
+    // Kale parası kenarda kalır; tur başına her jokerden en çok bir tane alınır
+    if (bot.jokers[kind] >= STOCK[level][kind] || bot.gold < JOKER_PRICES[kind] + fortressCost(g, bot.id)) continue;
+    bot.gold -= JOKER_PRICES[kind];
+    bot.jokers[kind] += 1;
+  }
+}
+
 /** Bot karar motoru: zorluk seviyesi arttıkça daha akıllı hedef/inşa seçimi. */
 export function chooseBotAction(game: GameState, bot: Player): BotAction {
   const level = bot.botLevel ?? 'medium';
   const mine = Object.entries(game.regions).filter(([, s]) => s.owner === bot.id);
+
+  // 0) Başkent tehdit altındaysa önce oraya kale (kolay botlar bunu düşünmez)
+  const cap = bot.capitalId;
+  if (level !== 'easy' && cap && !game.regions[cap].hasFortress && bot.gold >= fortressCost(game, bot.id)
+    && REGION_MAP[cap].neighbors.some((n) => game.regions[n].owner && game.regions[n].owner !== bot.id)) {
+    return { type: 'build', regionId: cap };
+  }
 
   // 1) İnşa kararı
   const buildable = mine.filter(([, s]) => !s.hasFortress);
@@ -70,14 +93,16 @@ export function chooseBotAction(game: GameState, bot: Player): BotAction {
   if (targets.length === 0) return { type: 'pass' };
   const attack = (regionId: string): BotAction => (
     { type: 'attack', regionId, catapult: game.regions[regionId].hasFortress && bot.jokers.catapult > 0 });
-  if (level === 'easy') return attack(targets[Math.floor(Math.random() * targets.length)]);
+  if (level === 'easy' && Math.random() < 0.35) return attack(targets[Math.floor(Math.random() * targets.length)]);
 
+  const leader = [...game.players].filter((p) => p.alive && p.id !== bot.id).sort((a, b) => scoreOf(game, b) - scoreOf(game, a))[0];
   const scored = targets.map((id) => {
     const s = game.regions[id];
     let v = 4 - s.shields * (level === 'hard' ? 1.2 : 0.8) + Math.random() * 1.5;
     if (s.owner === null) v += 1.5; // tarafsız toprak kolay lokma
     if (s.isCapital) v += level === 'hard' ? 2.5 : 0.5;
-    if (s.owner && game.players.find((p) => p.id === s.owner && !p.isBot)) v += level === 'hard' ? 1 : 0;
+    if (s.owner === leader?.id) v += level === 'hard' ? 1.2 : 0.6; // öne geçeni durdur
+    if (s.isCapital && s.owner && s.shields === 1) v += level === 'hard' ? 2 : 1.5; // düşmek üzere olan başkent
     if (s.hasFortress && !bot.jokers.catapult) v -= 1.5;
     // Tamamlanmaya yakın diyarlar daha değerli
     const { owned, total } = realmProgress(game, bot.id, REGION_MAP[id].realm);

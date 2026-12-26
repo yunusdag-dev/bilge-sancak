@@ -33,5 +33,3 @@ html, body, #root {
 }
 
 /* Sancak sembolleri: koyu ayrıntılar sancağın zemin rengini alır */
-.emblem .d { fill: var(--detail); }
-.emblem .o { stroke: var(--detail); stroke-width: 9; paint-order: stroke; }

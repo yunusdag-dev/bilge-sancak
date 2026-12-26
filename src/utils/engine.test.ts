@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { DuelState, GameState } from '../types';
-import { BANNERS } from '../data/banners';
+import { BANNERS, getBanner } from '../data/banners';
 import { REALMS, GREAT_CITIES } from '../data/realms';
 import { REALM_REGIONS, REGIONS, REGION_MAP } from '../data/regions';
 import { chooseBotAction, chooseBotCapital, botAnswer } from './botAI';
@@ -202,7 +202,8 @@ describe('devletler', () => {
     const s = as('france');
     setCapital(s, 'p0', 'paris', 'tr');
     const gold = (category: string) => computeResult(s, duelOn(s, 'aquitaine', { question: { ...question, category } as DuelState['question'] }), right, null).gold.p0;
-    expect(gold('sports')).toBe(gold('art') * 2);
+    const { categoryBonus } = getBanner('france').perk;
+    expect(Math.abs(gold('sports') - gold('art') * (1 + categoryBonus))).toBeLessThanOrEqual(5); // ödüller 5'e yuvarlanır
   });
   it('gelir, süre, kale ve joker üstünlükleri işler', () => {
     const plain = as('russia');
@@ -219,7 +220,8 @@ describe('devletler', () => {
     const s = as('france', 'russia');
     s.regions.moscow.owner = 'p1';
     const late = (timeMs: number) => computeResult(s, duelOn(s, 'moscow'), right, { ...right, timeMs }).attackerWins;
-    expect(late(1500)).toBe(false);
-    expect(late(2500)).toBe(true);
+    const head = getBanner('russia').perk.defenceSeconds! * 1000;
+    expect(late(right.timeMs + head - 100)).toBe(false);
+    expect(late(right.timeMs + head + 100)).toBe(true);
   });
 });

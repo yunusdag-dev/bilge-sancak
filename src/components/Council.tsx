@@ -29,7 +29,7 @@ export function statePerks(lang: Lang, { perk }: Banner): string[] {
   if (perk.gold) out.push(t(lang, 'perkGold', { n: perk.gold }));
   if (perk.seconds) out.push(t(lang, 'perkTime', { n: perk.seconds }));
   if (perk.fortDiscount) out.push(t(lang, 'perkFort', { n: perk.fortDiscount }));
-  if (perk.defenceSeconds) out.push(t(lang, 'perkDefence', { n: perk.defenceSeconds }));
+  if (perk.defenceSeconds) out.push(t(lang, 'perkDefence', { n: perk.defenceSeconds.toLocaleString(lang) }));
   return out;
 }
 
