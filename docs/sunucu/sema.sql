@@ -1,3 +1,5 @@
+create extension if not exists pg_cron;                -- otomatik temizlik görevleri için
+
 -- Oyuncu profili. E-posta ve şifre burada TUTULMAZ; onlar yalnızca auth.users içindedir.
 create table public.profiles (
   id           uuid primary key references auth.users on delete cascade,

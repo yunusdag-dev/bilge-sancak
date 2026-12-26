@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Yalnızca yayın (release) derlemesinde: gerçek AdMob uygulama kimliği -->
+    <string name="admob_app_id">ca-app-pub-7456186783699904~7149554512</string>
+</resources>

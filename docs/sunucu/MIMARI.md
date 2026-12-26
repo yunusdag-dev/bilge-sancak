@@ -1,6 +1,6 @@
 # Bilge Sancak: veri, kayıt ve sunucu mimarisi
 
-Durum: **onaylandı; ilk üç adım kodda (0.6.0).** Supabase bağlantısı gerçek projede henüz sınanmadı. Fiyatlar ve limitler 26 Aralık 2026'da kontrol edildi.
+Durum: **onaylandı; ilk üç adım kodda (0.6.0).** Supabase projesi kuruldu; arkadaş maçı gerçek sunucuda iki tarayıcı penceresiyle sınandı. Fiyatlar ve limitler 26 Aralık 2026'da kontrol edildi.
 
 ## 1. Özet
 
