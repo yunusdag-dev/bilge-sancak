@@ -12,6 +12,7 @@ import { PrivacyButton } from './Privacy';
 import { Seg } from './Seg';
 import type { Difficulty, GameLength, GameMode } from '../types';
 import { DIFFICULTY_NAMES, t } from '../utils/i18n';
+import { ROUNDS } from '../config/gameBalance';
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
 
@@ -102,7 +103,7 @@ export function MainMenu() {
             <Seg label={t(lang, 'mode')} value={mode} onChange={(v) => setMode(v as GameMode)}
               items={(['1v1', '1v2', '1v3', '1v4', '1v5'] as GameMode[]).map((m) => [m, t(lang, `mode${m}`)])} />
             <Seg label={t(lang, 'length')} value={length} onChange={(v) => setLength(v as GameLength)}
-              items={[['short', t(lang, 'len_short')], ['normal', t(lang, 'len_normal')], ['long', t(lang, 'len_long')]]} />
+              items={(['short', 'normal', 'long'] as const).map((k) => [k, t(lang, 'lenRounds', { n: ROUNDS[k] })])} />
             <Seg label={t(lang, 'botLevel')} value={level} onChange={(v) => setLevel(v as Difficulty)}
               items={(['easy', 'medium', 'hard'] as Difficulty[]).map((d) => [d, DIFFICULTY_NAMES[d][lang]])} />
             <div>

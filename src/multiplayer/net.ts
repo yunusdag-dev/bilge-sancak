@@ -3,7 +3,7 @@
  * tamamen ayrıdır; bota karşı maç bu dosyaya hiç uğramaz.
  */
 import { create } from 'zustand';
-import type { DuelState, FxEvent, GameLength, Lang, Tactic } from '../types';
+import type { DuelState, FxEvent, GameLength, Lang, PendingWatch, Tactic } from '../types';
 import { backend } from '../services';
 import { RoomError, type Packet, type RoomFailure, type RoomLink, type RoomView, type Profile } from '../services/types';
 import { bankVersion } from '../data/questions';
@@ -33,6 +33,8 @@ interface NetStore {
   seat: number;
   match: Match | null;
   shown: DuelState | null; // biten düellonun sonucu, oyuncu "Devam" diyene dek
+  myChoice: number | null; // işaretlediğim şık; yalnızca bu telefonda durur
+  watch: PendingWatch | null; // başkasının sorusu ekranda oynuyor
   fx: FxEvent | null;
   realmNotice: { playerId: string; realmId: string } | null;
   link: 'open' | 'lost';
@@ -46,6 +48,8 @@ interface NetStore {
   leave(): void;
   suspend(): void; // ana menüye dön; maç kayıtlı kalır
   act(mv: Move): boolean;
+  answer(choice: number | null, timeMs: number): void;
+  endWatch(): void;
   stepBot(): void;
   closeDuel(tactic?: Tactic): void;
   clearFx(): void;
@@ -59,6 +63,7 @@ let sentAt = 0;
 let movedAt = 0;
 let touchedAt = 0;
 let lastTick = 0;
+let watchId = 1;
 let generation = 0; // ayrıldıktan sonra geç gelen cevaplar yok sayılır
 
 const lang = (): Lang => useGame.getState().lang;
@@ -77,11 +82,14 @@ export const useNet = create<NetStore>()((set, get) => {
   const publish = (match: Match, step: Step | null) => {
     const me = `p${get().seat}`;
     const finished = step?.finished?.sides?.[me] ? step.finished : null;
+    // Katılmadığım savaş önce ekranda oynar; harita ve ses sonuç açıklanınca güncellenir
+    const watch = step?.watch && step.before && !finished
+      ? { ...step.watch, id: watchId++, before: step.before, fx: step.fx, realm: step.realm } : null;
     set({
-      match: { ...match },
+      match: { ...match }, watch,
       ...(finished ? { shown: finished } : {}),
-      ...(step?.fx ? { fx: step.fx } : {}),
-      ...(step?.realm ? { realmNotice: step.realm } : {}),
+      ...(!watch && step?.fx ? { fx: step.fx } : {}),
+      ...(!watch && step?.realm ? { realmNotice: step.realm } : {}),
     });
     persist();
     if (match.game.phase === 'ended') {
@@ -146,7 +154,7 @@ export const useNet = create<NetStore>()((set, get) => {
         });
         movedAt = Date.now();
         heard = Object.fromEntries(room.players.map((p) => [p.seat, Date.now()]));
-        set({ match, shown: null, fx: null, realmNotice: null });
+        set({ match, shown: null, watch: null, fx: null, realmNotice: null });
         persist();
       }
     } catch { /* bir sonraki turda yeniden denenir */ }
@@ -163,7 +171,7 @@ export const useNet = create<NetStore>()((set, get) => {
   const fail = (error: NetError) => {
     stop();
     forget();
-    set({ room: null, match: null, shown: null, busy: false, error });
+    set({ room: null, match: null, shown: null, watch: null, busy: false, error });
   };
 
   /** 5 saniyede bir: yaşam sinyali, kopan oyuncu, boşta kalan oda. */
@@ -221,7 +229,7 @@ export const useNet = create<NetStore>()((set, get) => {
   /** Oda kurma ve katılma ortak akışı. */
   const enter = async (profile: Profile, get_: () => Promise<RoomView>) => {
     if (get().busy) return;
-    set({ busy: true, error: null, match: null, shown: null });
+    set({ busy: true, error: null, match: null, shown: null, watch: null });
     try {
       await backend().rooms.setProfile(profile);
       let room = await get_();
@@ -240,7 +248,7 @@ export const useNet = create<NetStore>()((set, get) => {
   };
 
   return {
-    room: null, seat: 0, match: null, shown: null, fx: null, realmNotice: null, link: 'lost', busy: false, error: null,
+    room: null, seat: 0, match: null, shown: null, myChoice: null, watch: null, fx: null, realmNotice: null, link: 'lost', busy: false, error: null,
 
     create: (profile, length) => enter(profile, () => backend().rooms.create({ length, proto: PROTO, qv: bankVersion() })),
     join: (profile, code) => enter(profile, () => backend().rooms.join(code, { proto: PROTO, qv: bankVersion() })),
@@ -272,7 +280,7 @@ export const useNet = create<NetStore>()((set, get) => {
         const room = await backend().rooms.join(saved.code, { proto: PROTO, qv: saved.cfg.qv });
         const match = replay(saved.cfg, saved.log, lang());
         if (room.id !== saved.roomId || !match) return fail('notFound');
-        set({ match, shown: null, fx: null, realmNotice: null });
+        set({ match, shown: null, watch: null, fx: null, realmNotice: null });
         await open(room);
         // Yokken yerime bot geçtiyse geri al (karşıdaki liste gelince de yinelenir)
         setTimeout(() => {
@@ -291,11 +299,11 @@ export const useNet = create<NetStore>()((set, get) => {
       send(['u']);
       stop();
       forget();
-      set({ room: null, match: null, shown: null, fx: null, realmNotice: null, busy: false, error: null });
+      set({ room: null, match: null, shown: null, watch: null, fx: null, realmNotice: null, busy: false, error: null });
     },
     suspend() {
       stop();
-      set({ room: null, match: null, shown: null, fx: null, realmNotice: null, busy: false, error: null });
+      set({ room: null, match: null, shown: null, watch: null, fx: null, realmNotice: null, busy: false, error: null });
     },
     act(mv) {
       const { match, seat, link } = get();
@@ -308,9 +316,20 @@ export const useNet = create<NetStore>()((set, get) => {
       publish(match, step);
       return true;
     },
+    answer(choice, timeMs) {
+      const q = get().match?.duel?.question;
+      if (!q) return;
+      const kept = get().myChoice;
+      set({ myChoice: choice });
+      if (!get().act(['q', choice === q.correctIndex ? 1 : 0, Math.round(timeMs)])) set({ myChoice: kept });
+    },
+    endWatch() {
+      const { watch } = get();
+      if (watch) set({ watch: null, ...(watch.fx ? { fx: watch.fx } : {}), ...(watch.realm ? { realmNotice: watch.realm } : {}) });
+    },
     stepBot() {
       const { match } = get();
-      if (!match) return;
+      if (!match || get().watch) return;
       const step = stepBot(match, lang());
       if (step) publish(match, step);
     },

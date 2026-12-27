@@ -1,49 +1,54 @@
-import type { Difficulty, GameState, Player, AnswerResult, Question } from '../types';
+import type { Difficulty, GameState, Player, AnswerResult, Question, SiegePhase } from '../types';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { attackableRegions, distance, duelSeconds, fortressCost, realmProgress, scoreOf, spendJoker } from './engine';
-import { DUEL_SECONDS, JOKER_PRICES } from './rules';
+import { attackableRegions, canBuild, distance, duelSeconds, fortressCost, isStrategic, realmProgress, scoreOf, spendJoker } from './engine';
+import {
+  BOT_ACCURACY, BOT_ANSWER_SECONDS, BOT_BUILD_CHANCE, BOT_DECIDE_FULL_SPEED, BOT_DECIDE_MS, BOT_EXTRA_SECOND_ACCURACY, BOT_RETREAT_CHANCE,
+  BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, JOKER_PRICES, WATCH,
+} from '../config/gameBalance';
 import { random } from './rng';
 
 const rnd = (a: number, b: number) => a + random() * (b - a);
 
-const ACCURACY: Record<Difficulty, Record<Difficulty, number>> = {
-  easy: { easy: 0.8, medium: 0.6, hard: 0.38 },
-  medium: { easy: 0.93, medium: 0.74, hard: 0.52 },
-  hard: { easy: 0.97, medium: 0.87, hard: 0.72 },
-};
-const EXTRA_SECOND_ACCURACY = 0.015;
-/** Bot bölgeyi alacağı son soruda bu kadar saniye kısalmış gibi oynar (iki aşamalı fetihte oyuncunun şansı eskisi gibi kalsın). */
-const STORM_SECONDS = 4;
-const SPEED: Record<Difficulty, [number, number]> = {
-  easy: [5, 10],
-  medium: [3.3, 7.8],
-  hard: [2.3, 5.8],
-};
-
-/** Botun "düşünme" gecikmesi (ms). Üçten fazla bot varsa tur uzamasın diye kısalır. */
+/** Botun "düşünme" gecikmesi (ms). Çok bot varsa tur uzamasın diye kısalır. */
 export function thinkDelay(level: Difficulty, bots = 1): number {
-  const [a, b] = { easy: [1700, 2800], medium: [1200, 2100], hard: [800, 1500] }[level];
-  return rnd(a, b) * Math.min(1, 3 / bots);
+  const [a, b] = BOT_DECIDE_MS[level];
+  return rnd(a, b) * Math.min(1, BOT_DECIDE_FULL_SPEED / bots);
 }
+
+const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
+
+/** Rakibin sorusu ekranımda kaç ms "düşünülüyor" görünsün? */
+export const watchDelay = (timeMs: number, rivals: number) =>
+  clamp(timeMs * WATCH.speed * Math.min(1, WATCH.fullRivals / rivals), WATCH.minMs, WATCH.maxMs);
+
+/** Ben cevapladıktan sonra botun cevabı kaç ms sonra gelsin? */
+export const duelWait = (myMs: number, botMs: number) => clamp(botMs - myMs, DUEL_WAIT.minMs, DUEL_WAIT.maxMs);
 
 /** Botun bir soruyu nasıl cevapladığını simüle eder. */
 export function botAnswer(level: Difficulty, q: Question, extraSeconds = 0): AnswerResult {
-  const correct = random() < Math.min(0.99, ACCURACY[level][q.difficulty] + extraSeconds * EXTRA_SECOND_ACCURACY);
-  const [a, b] = SPEED[level];
+  const correct = random() < Math.min(0.99, BOT_ACCURACY[level][q.difficulty] + extraSeconds * BOT_EXTRA_SECOND_ACCURACY);
+  const [a, b] = BOT_ANSWER_SECONDS[level];
   const timeMs = Math.min(DUEL_SECONDS * 1000 - 200, rnd(a, b) * 1000);
   if (correct) return { correct: true, timeMs, choice: q.correctIndex };
   const wrong = [0, 1, 2, 3].filter((i) => i !== q.correctIndex);
   return { correct: false, timeMs, choice: wrong[Math.floor(random() * 3)] };
 }
 
-/** Maçtaki botun cevabı: ek süre doğruluğunu artırır, yanlışta elindeki yardım jokerini harcar. */
-export function botReply(g: GameState, bot: Player, q: Question, storming = false): AnswerResult {
+/**
+ * Maçtaki botun cevabı: ek süre doğruluğunu artırır, yanlışta elindeki yardım jokerini harcar.
+ * attacking: bot saldırıyorsa kuşatmanın aşaması; o zaman bilemeyeceği soruda geri de çekilebilir.
+ */
+export function botReply(g: GameState, bot: Player, q: Question, attacking: SiegePhase | null = null): AnswerResult {
   const level = bot.botLevel ?? 'medium';
-  const extra = duelSeconds(g, bot.id) - DUEL_SECONDS - (storming ? STORM_SECONDS : 0);
-  const first = botAnswer(level, q, extra);
-  if (first.correct || !(spendJoker(g, bot.id, 'swap') || spendJoker(g, bot.id, 'fifty'))) return first;
-  return botAnswer(level, q, extra);
+  const extra = duelSeconds(g, bot.id) - DUEL_SECONDS - (attacking === 'storm' ? BOT_STORM_SECONDS : 0);
+  let reply = botAnswer(level, q, extra);
+  if (!reply.correct && (spendJoker(g, bot.id, 'swap') || spendJoker(g, bot.id, 'fifty'))) reply = botAnswer(level, q, extra);
+  const atStake = attacking === 'storm' || bot.streak >= 2;
+  if (!reply.correct && attacking && atStake && bot.retreats > 0 && random() < BOT_RETREAT_CHANCE[level]) {
+    return { correct: false, timeMs: reply.timeMs, choice: null, passed: true };
+  }
+  return reply;
 }
 
 export type BotAction =
@@ -51,17 +56,12 @@ export type BotAction =
   | { type: 'build'; regionId: string }
   | { type: 'pass' };
 
-/** Botlar da pazardan alışveriş yapar: fiyat oyuncununkiyle aynıdır, elde tutulan sayı seviyeye bağlıdır. */
-const STOCK: Record<Difficulty, { swap: number; catapult: number }> = {
-  easy: { swap: 0, catapult: 0 },
-  medium: { swap: 1, catapult: 1 },
-  hard: { swap: 2, catapult: 1 },
-};
+/** Botlar da pazardan alışveriş yapar. */
 export function botShop(g: GameState, bot: Player) {
   const level = bot.botLevel ?? 'medium';
   for (const kind of ['swap', 'catapult'] as const) {
     // Kale parası kenarda kalır; tur başına her jokerden en çok bir tane alınır
-    if (bot.jokers[kind] >= STOCK[level][kind] || bot.gold < JOKER_PRICES[kind] + fortressCost(g, bot.id)) continue;
+    if (bot.jokers[kind] >= BOT_STOCK[level][kind] || bot.gold < JOKER_PRICES[kind] + fortressCost(g, bot.id)) continue;
     bot.gold -= JOKER_PRICES[kind];
     bot.jokers[kind] += 1;
   }
@@ -70,22 +70,20 @@ export function botShop(g: GameState, bot: Player) {
 /** Bot karar motoru: zorluk seviyesi arttıkça daha akıllı hedef/inşa seçimi. */
 export function chooseBotAction(game: GameState, bot: Player): BotAction {
   const level = bot.botLevel ?? 'medium';
-  const mine = Object.entries(game.regions).filter(([, s]) => s.owner === bot.id);
+  const buildable = Object.keys(game.regions).filter((id) => canBuild(game, id)); // para ve kale hakkı dahil
 
   // 0) Başkent tehdit altındaysa önce oraya kale (kolay botlar bunu düşünmez)
   const cap = bot.capitalId;
-  if (level !== 'easy' && cap && !game.regions[cap].hasFortress && bot.gold >= fortressCost(game, bot.id)
+  if (level !== 'easy' && cap && buildable.includes(cap)
     && REGION_MAP[cap].neighbors.some((n) => game.regions[n].owner && game.regions[n].owner !== bot.id)) {
     return { type: 'build', regionId: cap };
   }
 
   // 1) İnşa kararı
-  const buildable = mine.filter(([, s]) => !s.hasFortress);
-  const wantBuild = { easy: 0.12, medium: 0.2, hard: 0.28 }[level];
-  if (bot.gold >= fortressCost(game, bot.id) && buildable.length > 0 && random() < wantBuild) {
+  if (buildable.length > 0 && random() < BOT_BUILD_CHANCE[level]) {
     const border = (id: string) => REGION_MAP[id].neighbors.filter((n) => game.regions[n].owner !== bot.id).length;
     const scored = buildable
-      .map(([id, s]) => ({ id, v: (s.isCapital ? 5 : 0) + border(id) + random() }))
+      .map((id) => ({ id, v: (game.regions[id].isCapital ? 5 : 0) + (isStrategic(game, bot.id, id) ? 4 : 0) + border(id) + random() }))
       .sort((a, b) => b.v - a.v);
     const pick = level === 'easy' ? scored[Math.floor(random() * scored.length)] : scored[0];
     return { type: 'build', regionId: pick.id };

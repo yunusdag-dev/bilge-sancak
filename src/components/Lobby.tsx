@@ -9,6 +9,7 @@ import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
 import { useAuth } from '../utils/auth';
 import { t } from '../utils/i18n';
+import { ROUNDS } from '../config/gameBalance';
 import { BannerFlag } from './Banner';
 import { Seg } from './Seg';
 
@@ -99,7 +100,7 @@ export function Lobby() {
             {self.host ? (
               <>
                 <Seg label={t(lang, 'length')} value={length} onChange={(v) => setLength(v as GameLength)}
-                  items={[['short', t(lang, 'len_short')], ['normal', t(lang, 'len_normal')], ['long', t(lang, 'len_long')]]} />
+                  items={(['short', 'normal', 'long'] as const).map((k) => [k, t(lang, 'lenRounds', { n: ROUNDS[k] })])} />
                 <Seg label={t(lang, 'mpBots')} value={String(Math.min(Number(bots), maxBots))} onChange={setBots}
                   items={Array.from({ length: maxBots + 1 }, (_, i) => [String(i), String(i)] as [string, string])} />
                 <button disabled={busy || room.players.length < 2} onClick={() => { sfx.conquer(); void start(length, Math.min(Number(bots), maxBots)); }}

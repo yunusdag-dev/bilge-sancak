@@ -9,7 +9,7 @@ import {
   answersNeeded, heldRealms, incomeOf, newGameState, pickDifficulty, raid, regionCount, setCapital, siegePhase,
 } from './engine';
 import { TRACKS } from './music';
-import { DUEL_SECONDS, FORTRESS_COST, GARRISON_SHIELDS, INCOME_PER_REGION, RAID_GOLD } from './rules';
+import { DUEL_SECONDS, FORTRESS_COST, GARRISON_SHIELDS, INCOME_PER_REGION, RAID_GOLD } from '../config/gameBalance';
 
 const right = { correct: true, timeMs: 1000, choice: 0 };
 const wrong = { correct: false, timeMs: 1000, choice: 1 };

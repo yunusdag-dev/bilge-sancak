@@ -81,6 +81,7 @@ export interface Player {
   jokers: Record<JokerKind, number>;
   streak: number; // üst üste doğru cevap serisi
   conquests: number; // toplam fethedilen bölge
+  retreats: number; // kalan geri çekilme hakkı
 }
 
 export type GamePhase = 'pickCapital' | 'play' | 'ended';
@@ -97,6 +98,7 @@ export interface GameState {
   adJokers?: number; // bu maçta reklamla alınan joker sayısı
   usedQuestionIds: string[];
   log: string[];
+  simulated?: boolean; // denge ölçümü: yalnızca botlar kalsa da maç sürer
 }
 
 export type DuelOutcome =
@@ -106,12 +108,14 @@ export type DuelOutcome =
   | 'breached'
   | 'shieldDown'
   | 'repelled'
+  | 'retreated'
   | 'failed';
 
 export interface AnswerResult {
   correct: boolean;
   timeMs: number;
-  choice: number | null;
+  choice: number | null; // arkadaş maçında hep null: işaretlenen şık karşı telefona gönderilmez
+  passed?: boolean; // saldıran soruyu pas geçip geri çekildi
 }
 
 export interface DuelResult {
@@ -148,6 +152,29 @@ export interface DuelState {
   result: DuelResult | null;
   sides?: Record<string, DuelSide>; // yalnızca arkadaş maçında
   waiting?: boolean; // cevap verildi, rakip bekleniyor
+}
+
+/** Rakibin sorusu benim ekranımda. Doğru şık, açıklama ve rakibin seçimi bilerek yok. */
+export interface WatchStep {
+  question: Pick<Question, 'category' | 'difficulty' | 'question' | 'options'>;
+  phase: SiegePhase;
+  timeMs: number; // rakibin cevap süresi
+  verdict: 'right' | 'late' | 'wrong' | 'retreat' | null; // late: bildi ama savunan daha hızlıydı; null: henüz cevaplamadı
+}
+
+export interface Watch {
+  id: number;
+  attackerId: string;
+  regionId: string;
+  fromId: string;
+  steps: WatchStep[];
+}
+
+/** Hamle hesaplandı ama ekranda oynuyor: bitene dek harita önceki haliyle (before) kalır. */
+export interface PendingWatch extends Watch {
+  before: GameState;
+  fx: FxEvent | null;
+  realm: { playerId: string; realmId: string } | null;
 }
 
 export type FxKind = 'attack' | 'defend' | 'breach' | 'capture' | 'capital' | 'build' | 'repel';

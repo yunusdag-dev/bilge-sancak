@@ -16,9 +16,10 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 
 export default function App() {
   const screen = useGame((s) => s.screen);
-  const localEnded = useGame((s) => s.game?.phase === 'ended');
+  const localEnded = useGame((s) => s.game?.phase === 'ended' && !s.watch); // son savaş ekranda bitsin
   const netPhase = useNet((s) => s.match?.game.phase ?? null);
-  const ended = netPhase ? netPhase === 'ended' : localEnded;
+  const netWatch = useNet((s) => !!s.watch);
+  const ended = netPhase ? netPhase === 'ended' && !netWatch : localEnded;
   const musicOn = useGame((s) => s.musicOn);
   const localDuel = useGame((s) => !!s.duel);
   const netDuel = useNet((s) => !!(s.match?.duel ?? s.shown));

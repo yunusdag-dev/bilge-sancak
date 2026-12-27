@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { applyMove, botPending, createMatch, digest, replay, stepBot, uniqueBanners, type Match, type MatchConfig, type Move } from './match';
 import { attackableRegions, canBuild } from '../utils/engine';
 import { BANNERS } from '../data/banners';
-import { JOKERS } from '../utils/rules';
+import { JOKERS } from '../config/gameBalance';
 
 const any = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)];
 const cfg = (seed: number, humans = 2, bots = 2): MatchConfig => ({ seed, banners: BANNERS.slice(0, humans).map((b) => b.id), bots, length: 'short', qv: 1 });
@@ -15,7 +15,8 @@ function choose(m: Match): [number, Move] {
     const [id] = any(open);
     const seat = Number(id.slice(1));
     if (Math.random() < 0.3) return [seat, ['j', any(['fifty', 'time', 'swap', 'double'] as const)]];
-    return [seat, ['q', Math.random() < 0.7 ? m.duel.question.correctIndex : any([-1, 0, 1, 2, 3]), Math.floor(Math.random() * 12000)]];
+    if (Math.random() < 0.1 && m.duel.attackerId === id && m.game.players[seat].retreats > 0) return [seat, ['r']];
+    return [seat, ['q', Math.random() < 0.7 ? 1 : 0, Math.floor(Math.random() * 12000)]];
   }
   const g = m.game;
   const seat = g.currentPlayer;

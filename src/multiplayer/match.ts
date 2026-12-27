@@ -2,20 +2,19 @@
  * Arkadaş maçı: ağdan ve ekrandan bağımsız. İki telefon aynı ayarla (seed) kurar, aynı hamleleri
  * uygular ve birebir aynı haritaya ulaşır. Sunucu haritayı hiç görmez.
  */
-import type { DuelJoker, DuelSide, DuelState, FxEvent, GameLength, GameState, JokerKind, Lang, Player, Tactic } from '../types';
+import type { DuelJoker, DuelSide, DuelState, FxEvent, GameLength, GameState, JokerKind, Lang, Player, Tactic, Watch } from '../types';
 import { botReply, botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
 import {
-  advance, applyResult, attackableRegions, build, canBuild, computeResult, duelSeconds, fireCatapult, mkFx,
-  nearestOwnedNeighbor, newMatchState, pName, pushLog, raid, setCapital, spendJoker,
+  advance, applyResult, build, canBuild, computeResult, duelSeconds, mkFx, newMatchState, pName, pushLog, raid, setCapital, spendJoker,
 } from '../utils/engine';
 import { BANNERS } from '../data/banners';
-import { JOKER_PRICES, TIME_JOKER_SECONDS } from '../utils/rules';
+import { JOKER_PRICES, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { hash32, nextRandom, withRng, type Rng } from '../utils/rng';
-import { openStage, resolveBotAttack, type AttackBase } from '../utils/turn';
+import { openStage, resolveBotAttack, startAttack, watchStep, type AttackBase } from '../utils/turn';
 import { t } from '../utils/i18n';
 
 /** Kurallar değişince artırılır; farklı sürümler aynı odaya giremez. */
-export const PROTO = 2;
+export const PROTO = 3;
 
 export interface MatchConfig {
   seed: number;
@@ -33,7 +32,8 @@ export type Move =
   | ['s', JokerKind] // joker satın al
   | ['x', Tactic] // gedik açıldıktan sonraki karar
   | ['j', DuelJoker] // düelloda joker
-  | ['q', number, number] // şık (-1: süre doldu), süre ms
+  | ['q', 0 | 1, number] // cevabım doğru mu, süre ms. Hangi şıkkı seçtiğim bilerek gönderilmez.
+  | ['r'] // saldırırken geri çekil (soruyu pas geç)
   | ['t'] // koltuk bota geçti
   | ['u']; // oyuncu geri döndü
 export type Entry = [seat: number, ...move: Move];
@@ -51,8 +51,10 @@ export interface Step {
   fx: FxEvent | null;
   finished: DuelState | null; // sonucu belli olan düello (ekranda göstermek için)
   realm: { playerId: string; realmId: string } | null;
+  watch: Omit<Watch, 'id'> | null; // başkasının sorusu: katılmayanların ekranında oynar
+  before: GameState | null; // hamleden önceki harita
 }
-const nothing = (): Step => ({ fx: null, finished: null, realm: null });
+const nothing = (): Step => ({ fx: null, finished: null, realm: null, watch: null, before: null });
 
 /** Aynı sancağı iki kişi seçtiyse sonrakine boştaki ilk sancak verilir. */
 export function uniqueBanners(wanted: string[]): string[] {
@@ -87,17 +89,20 @@ function open(m: Match, base: AttackBase): DuelState {
 /** Sıradaki botun tek hamlesi. */
 export function stepBot(m: Match, lang: Lang): Step | null {
   if (!botPending(m)) return null;
-  return withRng(m.rng, () => {
+  const before = m.game;
+  const step = withRng(m.rng, () => {
     const g = (m.game = structuredClone(m.game));
     const bot = g.players[g.currentPlayer];
     botShop(g, bot);
     const act = chooseBotAction(g, bot);
     if (act.type === 'build' && canBuild(g, act.regionId)) return { ...nothing(), fx: build(g, act.regionId, lang) };
-    if (act.type === 'attack' && attackableRegions(g, bot.id).includes(act.regionId)) return attack(m, bot, act.regionId, act.catapult, lang)!;
+    const fought = act.type === 'attack' ? attack(m, bot, act.regionId, act.catapult, lang) : null;
+    if (fought) return fought;
     pushLog(g, t(lang, 'log_pass', { a: pName(lang, bot) }));
     advance(g);
     return nothing();
   });
+  return { ...step, before };
 }
 
 /** Kuşatmanın sıradaki sorusu. İki taraf da botsa (yerine bot geçen oyuncu dahil) kalanı hemen çözülür. */
@@ -108,24 +113,25 @@ function carryOn(m: Match, base: AttackBase, lang: Lang): Step {
     return nothing();
   }
   m.duel = null;
-  const { fx, gained } = resolveBotAttack(m.game, base, lang, m.cfg.qv);
-  return { fx, finished: null, realm: gained ? { playerId: base.attackerId, realmId: gained } : null };
+  return botWar(m.game, base, lang, m.cfg.qv);
+}
+
+function botWar(g: GameState, base: AttackBase, lang: Lang, qv: number): Step {
+  const { fx, gained, steps } = resolveBotAttack(g, base, lang, qv);
+  const { attackerId, regionId, fromId } = base;
+  return { ...nothing(), fx, realm: gained ? { playerId: attackerId, realmId: gained } : null, watch: { attackerId, regionId, fromId, steps } };
 }
 
 function attack(m: Match, att: Player, regionId: string, catapult: boolean, lang: Lang): Step | null {
   const g = m.game;
-  if (catapult && !fireCatapult(g, att.id, regionId)) return null;
-  const base = {
-    attackerId: att.id, regionId, stage: 1, siege: g.regions[regionId].hasFortress,
-    fromId: nearestOwnedNeighbor(g, att.id, regionId) ?? regionId,
-  };
+  const base = startAttack(g, att.id, regionId, catapult);
+  if (!base) return null;
   const owner = g.players.find((p) => p.id === g.regions[regionId].owner);
   if (!att.isBot || (owner && !owner.isBot)) {
     m.duel = open(m, base);
     return { ...nothing(), fx: mkFx(att.isBot ? 'defend' : 'attack', regionId, att.bannerId, base.fromId) };
   }
-  const { fx, gained } = resolveBotAttack(g, base, lang, m.cfg.qv);
-  return { fx, finished: null, realm: gained ? { playerId: att.id, realmId: gained } : null };
+  return botWar(g, base, lang, m.cfg.qv);
 }
 
 /** Herkes cevapladıysa sonucu haritaya işler. */
@@ -139,17 +145,19 @@ function settle(m: Match, lang: Lang): Step {
   const result = computeResult(g, duel, att, def);
   const { fx, continues, gained } = applyResult(g, duel, result, lang);
   const finished = { ...duel, result };
+  const { attackerId, regionId, fromId } = duel;
+  const watch = { attackerId, regionId, fromId, steps: [watchStep(duel, 0, att.passed ? 'retreat' : !att.correct ? 'wrong' : result.attackerWins ? 'right' : 'late')] };
   m.duel = null;
   if (continues) {
     if (result.outcome === 'breached' && !g.players.find((p) => p.id === duel.attackerId)!.isBot) {
       m.pending = finished;
-      return { ...nothing(), fx, finished };
+      return { ...nothing(), fx, finished, watch };
     }
     const rest = carryOn(m, { ...duel, stage: duel.stage + 1, tactic: undefined }, lang);
-    return { fx: rest.fx ?? fx, finished, realm: rest.realm };
+    return { ...rest, fx: rest.fx ?? fx, finished, watch: { ...watch, steps: [...watch.steps, ...(rest.watch?.steps ?? [])] } };
   }
   advance(g);
-  return { fx, finished, realm: gained ? { playerId: duel.attackerId, realmId: gained } : null };
+  return { ...nothing(), fx, finished, realm: gained ? { playerId: duel.attackerId, realmId: gained } : null, watch };
 }
 
 function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
@@ -177,7 +185,7 @@ function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
   }
   if (p.isBot || g.phase === 'ended') return null;
 
-  if (mv[0] === 'j' || mv[0] === 'q') {
+  if (mv[0] === 'j' || mv[0] === 'q' || mv[0] === 'r') {
     const duel = m.duel;
     const side = duel?.sides?.[id];
     if (!duel || !side || side.answer) return null;
@@ -185,9 +193,14 @@ function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
       m.duel = { ...duel, ...extra, sides: { ...duel.sides!, [id]: next } };
     };
     if (mv[0] === 'q') {
-      const choice = mv[1] >= 0 && mv[1] < 4 ? mv[1] : null;
       const timeMs = Math.max(0, Math.min(side.seconds * 1000, Number(mv[2]) || 0));
-      put({ ...side, answer: { choice, timeMs, correct: choice === duel.question.correctIndex } });
+      put({ ...side, answer: { choice: null, timeMs, correct: mv[1] === 1 } });
+      return settle(m, lang);
+    }
+    // Geri çekilme de bir cevaptır: savunanın yolda olan cevabıyla hangi sırada gelirse gelsin sonuç aynı kalır
+    if (mv[0] === 'r') {
+      if (duel.attackerId !== id || p.retreats <= 0) return null;
+      put({ ...side, answer: { choice: null, timeMs: 0, correct: false, passed: true } });
       return settle(m, lang);
     }
     const kind = mv[1];
@@ -243,7 +256,7 @@ function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
     p.jokers[mv[1]] += 1;
     return nothing();
   }
-  if (mv[0] === 'a') return attackableRegions(g, id).includes(mv[1]) ? attack(m, p, mv[1], !!mv[2], lang) : null;
+  if (mv[0] === 'a') return attack(m, p, mv[1], !!mv[2], lang);
   return null;
 }
 
@@ -276,7 +289,7 @@ export function applyMove(m: Match, seat: number, mv: Move, lang: Lang): Step | 
     return null;
   }
   m.log = [...m.log, [seat, ...mv] as Entry];
-  return { fx: step.fx ?? bots?.fx ?? null, finished: step.finished, realm: step.realm ?? bots?.realm ?? null };
+  return { ...step, fx: step.fx ?? bots?.fx ?? null, realm: step.realm ?? bots?.realm ?? null, before: before.game };
 }
 
 /** Kayıttan veya karşı telefondan gelen hamle listesinden maçı baştan kurar. Bozuksa null. */
@@ -290,5 +303,5 @@ export function replay(cfg: MatchConfig, log: Entry[], lang: Lang): Match | null
 export function digest(m: Match): number {
   const g = m.game;
   return hash32(JSON.stringify([!!m.pending, g.round, g.currentPlayer, g.phase, g.regions, g.usedQuestionIds,
-    g.players.map((p) => [p.gold, p.alive, p.isBot, p.streak, p.jokers])]));
+    g.players.map((p) => [p.gold, p.alive, p.isBot, p.streak, p.jokers, p.retreats])]));
 }

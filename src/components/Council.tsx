@@ -8,8 +8,8 @@ import { useBoard } from '../multiplayer/board';
 import { REALMS, type Realm } from '../data/realms';
 import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { incomeOf, realmProgress } from '../utils/engine';
-import { EXTRA_TIME_PERK, FORTRESS_DISCOUNT, JOKERS, JOKER_EVERY, JOKER_PRICES } from '../utils/rules';
+import { fortCount, fortQuota, incomeOf, realmProgress } from '../utils/engine';
+import { EXTRA_TIME_PERK, FORTRESS_DISCOUNT, JOKERS, JOKER_EVERY, JOKER_PRICES, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
 import { CATEGORY_NAMES, t } from '../utils/i18n';
@@ -69,6 +69,7 @@ export function Council({ onClose }: { onClose: () => void }) {
         <div className="flex gap-4 px-4 pb-2 text-xs font-bold">
           <span className="flex items-center gap-1"><Coins size={13} /> {me.gold}</span>
           <span>{t(lang, 'incomePerTurn', { n: incomeOf(game, me.id) })}</span>
+          <span>{t(lang, 'fortUse', { n: fortCount(game, me.id), m: fortQuota(game, me.id) })}</span>
         </div>
 
         <div className="flex items-center gap-2 px-4 pb-2">
@@ -101,7 +102,7 @@ export function Council({ onClose }: { onClose: () => void }) {
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-900 text-white"><Icon size={20} /></span>
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-extrabold">{t(lang, `joker_${k}`)} <span className="opacity-60">×{me.jokers[k]}</span></div>
-                      <div className="text-xs">{t(lang, `jokerInfo_${k}`)}</div>
+                      <div className="text-xs">{t(lang, `jokerInfo_${k}`, { n: TIME_JOKER_SECONDS })}</div>
                       {adOffer && k !== 'catapult' && (
                         <button disabled={ads.busy} onClick={() => { sfx.click(); void watchRewarded().then((ok) => { if (ok) { rewardJoker(k); sfx.joker(); } }); }}
                           className="mt-1 flex items-center gap-1 rounded-lg border border-indigo-900/50 px-2 py-1 text-[11px] font-bold text-indigo-900 disabled:opacity-40 active:scale-95">

@@ -1,10 +1,24 @@
 /** Bir saldırının soru aşamaları. Hem tek oyunculu mağaza hem arkadaş maçı bunu kullanır. */
-import type { DuelState, FxEvent, GameState, Lang, Tactic } from '../types';
+import type { DuelState, FxEvent, GameState, Lang, Tactic, WatchStep } from '../types';
 import { pickQuestion, difficultyOf } from '../data/questions';
 import { botReply } from './botAI';
-import { advance, applyResult, computeResult, duelSeconds, pickDifficulty, siegePhase } from './engine';
+import { advance, applyResult, canAttack, computeResult, duelSeconds, fireCatapult, nearestOwnedNeighbor, pickDifficulty, siegePhase } from './engine';
 
 export interface AttackBase { attackerId: string; regionId: string; fromId: string; stage: number; siege: boolean; tactic?: Tactic }
+
+/** Her saldırının başladığı yer. Hedef komşu değilse ya da istenen mancınık yoksa null döner ve maç değişmez. */
+export function startAttack(g: GameState, attackerId: string, regionId: string, catapult: boolean): AttackBase | null {
+  if (!canAttack(g, attackerId, regionId) || (catapult && !fireCatapult(g, attackerId, regionId))) return null;
+  return {
+    attackerId, regionId, stage: 1, siege: g.regions[regionId].hasFortress,
+    fromId: nearestOwnedNeighbor(g, attackerId, regionId) ?? regionId,
+  };
+}
+
+/** Biten bir sorunun izleyene gösterilecek hali. Doğru şık ve seçilen şık buradan dışarı çıkmaz. */
+export function watchStep({ question: q, phase }: DuelState, timeMs: number, verdict: WatchStep['verdict']): WatchStep {
+  return { question: { category: q.category, difficulty: q.difficulty, question: q.question, options: q.options }, phase, timeMs, verdict };
+}
 
 /** Yeni bir soru çeker ve düello aşamasını kurar (botun cevabı dahil). */
 export function openStage(g: GameState, base: AttackBase, qv?: number): DuelState {
@@ -25,22 +39,25 @@ export function openStage(g: GameState, base: AttackBase, qv?: number): DuelStat
     question, defenderId: def?.id ?? null,
     seconds: duelSeconds(g, (human ?? att).id), removed: [], used: [],
     botId: human ? bot?.id ?? null : null,
-    botResult: human && bot ? botReply(g, bot, question, phase === 'storm' && bot === att) : null,
+    botResult: human && bot ? botReply(g, bot, question, bot === att ? phase : null) : null,
     result: null,
   };
 }
 
 /** Yalnızca botlar: kuşatmanın kalan aşamaları tek seferde çözülür ve sıra ilerler. */
-export function resolveBotAttack(g: GameState, base: AttackBase, lang: Lang, qv?: number): { fx: FxEvent; gained: string | null } {
+export function resolveBotAttack(g: GameState, base: AttackBase, lang: Lang, qv?: number): { fx: FxEvent; gained: string | null; steps: WatchStep[] } {
+  const steps: WatchStep[] = [];
   const att = g.players.find((p) => p.id === base.attackerId)!;
   const owner = g.players.find((p) => p.id === g.regions[base.regionId].owner);
   for (let stage = base.stage; ; stage++) {
     const duel = openStage(g, { ...base, stage }, qv);
-    const a = botReply(g, att, duel.question, duel.phase === 'storm');
+    const a = botReply(g, att, duel.question, duel.phase);
     const d = owner ? botReply(g, owner, duel.question) : null;
-    const { fx, continues, gained } = applyResult(g, duel, computeResult(g, duel, a, d), lang);
+    const res = computeResult(g, duel, a, d);
+    const { fx, continues, gained } = applyResult(g, duel, res, lang);
+    steps.push(watchStep(duel, a.timeMs, a.passed ? 'retreat' : !a.correct ? 'wrong' : res.attackerWins ? 'right' : 'late'));
     if (continues) continue;
     advance(g);
-    return { fx, gained };
+    return { fx, gained, steps };
   }
 }

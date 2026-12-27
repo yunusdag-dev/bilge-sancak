@@ -1,0 +1,130 @@
+/**
+ * OYUN DENGESİ: bütün kotalar, bedeller, süreler ve olasılıklar yalnızca burada durur.
+ * Bir değeri değiştirince `npm run denge` ile bot maçlarını yeniden oynat ve sonucu karşılaştır.
+ * Arkadaş maçını etkileyen bir değer değişirse multiplayer/match.ts içindeki PROTO da artırılmalı:
+ * farklı kurallı iki telefon aynı odada oynayamaz.
+ * Diyarların altın ve jokerleri data/realms.ts, devletlerin üstünlükleri data/banners.ts içindedir.
+ */
+import type { Difficulty, GameLength, JokerKind, SiegePhase } from '../types';
+
+type ByLevel<T> = Record<Difficulty, T>;
+
+// ---------- maç ----------
+
+/** Kısa maç bir molaya sığsın, uzun maç haritanın çoğunu fethetmeye yetsin. */
+export const ROUNDS: Record<GameLength, number> = { short: 15, normal: 30, long: 50 };
+/** Bir kale parası: ilk turda "kale mi, saldırı mı" kararı gerçek bir seçim olsun. */
+export const START_GOLD = 200;
+/** Küçük: asıl kazanç sorudan gelsin, geride kalan yalnızca bölge sayısı yüzünden kopmasın. */
+export const INCOME_PER_REGION = 10;
+/** Büyük şehir iki bölge değerinde ek gelir verir; haritada uğruna savaşılacak yerler oluşsun. */
+export const CITY_INCOME = 20;
+/** Tamamlanan diyarın bölgesi başına ek puan. Bölge 10 puan; 7 ek, dağınık yayılma yerine diyar bitirmeyi ödüllendirir. */
+export const REALM_SCORE = 7;
+
+// ---------- soru ve ödül ----------
+
+/** İki satırlık soruyu ve dört şıkkı okumaya yeter, internette aramaya yetmez. */
+export const DUEL_SECONDS = 12;
+/** Arabistan ve Acem diyarının ek süresi; iki diyarı birden almak yarım soru süresi kazandırır. */
+export const EXTRA_TIME_PERK = 3;
+/** Zor soru kolayın 2,5 katı öder: riskli soruyu göze almak (ör. seçkin birlik) buna değsin. */
+export const REWARDS: ByLevel<number> = { easy: 100, medium: 150, hard: 250 };
+/** Hız en fazla yarım ödül ekler: acele eden değil, bilen kazansın. */
+export const SPEED_BONUS_MAX = 0.5;
+/** Gedik sorusu yarım öder: fetih iki soruya çıkınca altın iki katına çıkmasın. */
+export const PHASE_PAY: Record<SiegePhase, number> = { fort: 1, breach: 0.5, storm: 1 };
+/** Üst üste doğru sayısı -> altın çarpanı. 4'ten sonra artmaz: öndeki oyuncu iyice kopmasın. */
+export const STREAK_MULTIPLIER: [streak: number, multiplier: number][] = [[4, 1.5], [3, 1.3], [2, 1.15]];
+/** Sorunun kolay ve orta çıkma olasılığı (kalanı zor). Kale ve başkent bilerek belirgin biçimde zor. */
+export const QUESTION_MIX = {
+  strong: { easy: 0.15, medium: 0.5 },
+  breach: { easy: 0.5, medium: 0.38 },
+  storm: { easy: 0.35, medium: 0.45 },
+};
+
+// ---------- kuşatma ----------
+
+/** Başkent iki kez kırılmalı: oyuncu tek şanssız turda elenmesin, karşılık verecek bir turu olsun. */
+export const CAPITAL_SHIELDS = 2;
+/** Seçkin birlikle alınan yer bir kez fazladan dayanır; zor soruyu göze almanın karşılığı. */
+export const GARRISON_SHIELDS = 2;
+/** Ortalama bir soru ödülü kadar: bölgeyi almak genelde daha iyi, ama yağma da boş hamle değil. */
+export const RAID_GOLD = 150;
+
+// ---------- kale ----------
+
+/** İki-üç tur geliri. Ucuz olsa her tur kale dikilir, pahalı olsa kimse dikmezdi. */
+export const FORTRESS_COST = 200;
+export const FORTRESS_DISCOUNT = 50; // indirimli diyar başına
+export const FORTRESS_MIN = 50; // indirimler üst üste binse de kale bedavaya gelmez
+/**
+ * Aynı anda ayakta durabilecek kale sayısı: base + her perRegions bölgeye 1, en çok max.
+ * Sınırsızken her yer kaleye dönüp maçı kilitleyebiliyordu. 2 kale en baştan başkenti ve bir sınır
+ * bölgesini korur; 6 bölgede 1 artış büyüyen devleti yeni sınırıyla baş başa bırakmaz; 6 tavanı lideri dokunulmaz yapmaz.
+ * Yıkılan ya da kaybedilen kalenin hakkı geri gelir. Bölge kaybedince fazla kalan kale yıkılmaz, yalnızca yenisi dikilemez.
+ */
+export const FORT_QUOTA = { base: 2, perRegions: 6, max: 6 };
+
+// ---------- geri çekilme (soruyu pas geçme) ----------
+
+/**
+ * Saldıran, bilmediği soruda geri çekilebilir. Bedeli: tur biter ve bu hak eksilir.
+ * Kazancı: doğru cevap serisi ve daha önce açtığı gedik bozulmaz.
+ * Maç uzunluğuyla artar ama yaklaşık 15 turda 1'i geçmez: her zor soruda kaçış yolu olmasın.
+ */
+export const RETREATS: Record<GameLength, number> = { short: 1, normal: 2, long: 3 };
+
+// ---------- jokerler ----------
+
+export const JOKERS: JokerKind[] = ['fifty', 'time', 'swap', 'double', 'catapult'];
+/** Yeni oyuncu her jokeri ilk maçında tanısın. Mancınık kaleyi tek hamlede yıktığı için hediye edilmez. */
+export const START_JOKERS: Record<JokerKind, number> = { fifty: 2, time: 1, swap: 1, double: 1, catapult: 0 };
+/** Yaklaşık bir soru ödülü. Mancınık bir kaleden pahalı: kaleyi parayla yıkmak dikmekten ucuz olmamalı. */
+export const JOKER_PRICES: Record<JokerKind, number> = { fifty: 150, time: 120, swap: 150, double: 180, catapult: 350 };
+export const TIME_JOKER_SECONDS = 8;
+/** Diyar jokerleri bu kadar turda bir gelir; kısa maçta bile en az 4-5 hediye demek. */
+export const JOKER_EVERY = 3;
+
+// ---------- botlar ----------
+
+/** Botun soruyu bilme olasılığı: [bot seviyesi][soru zorluğu]. Zor bot bile her şeyi bilmez. */
+export const BOT_ACCURACY: ByLevel<ByLevel<number>> = {
+  easy: { easy: 0.8, medium: 0.6, hard: 0.38 },
+  medium: { easy: 0.93, medium: 0.74, hard: 0.52 },
+  hard: { easy: 0.97, medium: 0.87, hard: 0.72 },
+};
+/** Botun cevap süresi (saniye, en az–en çok). Aralık geniş: aynı bot her soruda aynı hızda olmasın. */
+export const BOT_ANSWER_SECONDS: ByLevel<[number, number]> = { easy: [5, 10], medium: [3.3, 7.8], hard: [2.3, 5.8] };
+/** Ek süre üstünlüğünün bota çevrimi: her saniye bilme şansını bu kadar artırır. */
+export const BOT_EXTRA_SECOND_ACCURACY = 0.015;
+/** Bot, bölgeyi alacağı son soruda bu kadar saniye kısalmış gibi oynar; oyuncunun savunma şansı düşmesin. */
+export const BOT_STORM_SECONDS = 4;
+/** Hamle seçmeden önceki bekleme (ms). Zor bot daha kararlı görünür. */
+export const BOT_DECIDE_MS: ByLevel<[number, number]> = { easy: [1700, 2800], medium: [1200, 2100], hard: [800, 1500] };
+/** Bu sayıdan fazla bot varsa beklemeler kısalır; altı kişilik maçta sıra gecikmesin. */
+export const BOT_DECIDE_FULL_SPEED = 3;
+/** Botun elinde tutmak istediği joker sayısı; fiyatı oyuncununkiyle aynı. */
+export const BOT_STOCK: ByLevel<{ swap: number; catapult: number }> = {
+  easy: { swap: 0, catapult: 0 }, medium: { swap: 1, catapult: 1 }, hard: { swap: 2, catapult: 1 },
+};
+/** Parası ve kotası varken kale dikme olasılığı. */
+export const BOT_BUILD_CHANCE: ByLevel<number> = { easy: 0.12, medium: 0.2, hard: 0.28 };
+/** Bilemeyeceği soruda, koruyacak serisi ya da gediği varsa geri çekilme olasılığı. Kolay bot bunu çoğu kez akıl etmez. */
+export const BOT_RETREAT_CHANCE: ByLevel<number> = { easy: 0.2, medium: 0.45, hard: 0.7 };
+
+// ---------- rakibin sırasını izleme ----------
+
+/**
+ * Rakibin cevap süresi ekranda bu oranla kısaltılarak oynar (gerçek süre sonucu belirler).
+ * Çok rakip varsa daha da kısalır ki sıra sana makul sürede gelsin; alt ve üst sınır gerilimi korur.
+ */
+export const WATCH = {
+  speed: 0.65,
+  fullRivals: 1.5, // bu kadar rakibe dek tam süre; fazlasında fullRivals / rakip sayısı kadar
+  minMs: 1200,
+  maxMs: 6000,
+  verdictMs: 1100, // "Doğru / Yanlış" yazısının ekranda kalması
+};
+/** Kendi düellomda cevabımdan sonra rakibin cevabını bekleme (ms): sonuç hiç bir zaman anında gelmez, ama uzamaz da. */
+export const DUEL_WAIT = { minMs: 800, maxMs: 2800 };

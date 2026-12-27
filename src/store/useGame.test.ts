@@ -14,11 +14,11 @@ const { REALMS } = await import('../data/realms');
 const { REALM_REGIONS } = await import('../data/regions');
 const { attackableRegions, canBuild, fortressCost, newGameState } = await import('../utils/engine');
 const { isPlayableDuel, isPlayableGame } = await import('../utils/save');
-const { FORTRESS_MIN, JOKERS } = await import('../utils/rules');
+const { FORTRESS_MIN, JOKERS } = await import('../config/gameBalance');
 const S = () => useGame.getState();
 const any = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 
-beforeEach(() => useGame.setState({ game: null, duel: null, screen: 'menu', fx: null, realmNotice: null }));
+beforeEach(() => useGame.setState({ game: null, duel: null, screen: 'menu', fx: null, realmNotice: null, watch: null }));
 
 describe('maç baştan sona', () => {
   it.each(BANNERS.map((b, i) => [b.id, (['1v1', '1v3', '1v5'] as const)[i % 3]] as const))('%s %s: rastgele oynanınca hiçbir kural bozulmaz ve maç biter', (bannerId, mode) => {
@@ -32,9 +32,11 @@ describe('maç baştan sona', () => {
       if (d) {
         if (!d.result) {
           if (Math.random() < 0.4) S().playJoker(any(['fifty', 'time', 'swap', 'double'] as const));
+          if (Math.random() < 0.1 && S().retreat()) continue;
           S().answerDuel(Math.random() < 0.7 ? S().duel!.question.correctIndex : any([null, 0, 1, 2, 3]), Math.random() * 12000);
         } else S().closeDuel(any(['assault', 'elite', 'raid'] as const));
-      } else if (g.players[g.currentPlayer].isBot) S().botAct();
+      } else if (S().watch) S().endWatch();
+      else if (g.players[g.currentPlayer].isBot) S().botAct();
       else {
         if (Math.random() < 0.3) S().buyJoker(any(JOKERS));
         const mine = Object.keys(g.regions).filter((id) => canBuild(S().game!, id));
@@ -87,6 +89,11 @@ it('önceki sürümün maçı silinmez; yalnızca yarım kalan soru düşer', as
   memory.set('bilge-sancak-save', JSON.stringify({ state: { lang: 'tr', game, duel: { attackerId: 'p0' } }, version: 4 }));
   await useGame.persist.rehydrate();
   expect(S().game?.players).toHaveLength(2);
+  // 5. sürümde geri çekilme hakkı yoktu; süren maçta herkes hakkını alır
+  const old = { ...game, players: game.players.map(({ retreats: _, ...p }) => p) };
+  memory.set('bilge-sancak-save', JSON.stringify({ state: { lang: 'tr', game: old, duel: null }, version: 5 }));
+  await useGame.persist.rehydrate();
+  expect(S().game?.players.map((p) => p.retreats)).toEqual([1, 1]);
   expect(S().duel).toBeNull();
 });
 
@@ -98,4 +105,23 @@ it('verilen cevap düelloda saklanır, süre dolması null olur', () => {
   expect(S().duel!.choice).toBe(2);
   S().answerDuel(1, 1200); // ikinci cevap sayılmaz
   expect(S().duel!.choice).toBe(2);
+});
+
+it('rakibin savaşı ekranda oynarken harita önceki halini, bitince yenisini gösterir', () => {
+  S().startGame({ mode: '1v1', bannerId: 'ottoman', botLevel: 'hard', length: 'short' });
+  S().pickCapital('istanbul');
+  for (let i = 0; i < 60 && !S().watch; i++) {
+    S().passTurn();
+    S().botAct();
+    if (S().duel) { S().answerDuel(null, 12000); while (S().duel) { S().closeDuel(); if (S().duel && !S().duel!.result) S().answerDuel(null, 12000); } }
+  }
+  const w = S().watch!;
+  expect(w.before.players[w.before.currentPlayer].id).toBe(w.attackerId); // sıra hâlâ rakipte görünür
+  expect(S().fx).toBeNull();
+  const frozen = S().game;
+  S().botAct(); // izlerken ikinci hamle yapılmaz
+  expect(S().game).toBe(frozen);
+  S().endWatch();
+  expect(S().watch).toBeNull();
+  expect(S().fx?.regionId).toBe(w.regionId);
 });

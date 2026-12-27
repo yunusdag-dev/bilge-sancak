@@ -12,8 +12,9 @@ import { outcomeKey, t } from './i18n';
 import { random, shuffle } from './rng';
 import {
   CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, GARRISON_SHIELDS, INCOME_PER_REGION,
-  JOKER_EVERY, RAID_GOLD, REALM_SCORE, REWARDS, ROUNDS, START_GOLD, PHASE_PAY, START_JOKERS, speedBonus, streakMultiplier,
-} from './rules';
+  JOKER_EVERY, PHASE_PAY, QUESTION_MIX, RAID_GOLD, REALM_SCORE, RETREATS, REWARDS, ROUNDS, START_GOLD, START_JOKERS,
+} from '../config/gameBalance';
+import { fortLimit, speedBonus, streakMultiplier } from './rules';
 
 let fxCounter = 1;
 export const mkFx = (kind: FxEvent['kind'], regionId: string, bannerId?: string, fromId?: string): FxEvent => ({
@@ -51,6 +52,15 @@ export const fortressCost = (g: GameState, pid: string) => Math.max(FORTRESS_MIN
   FORTRESS_COST - heldRealms(g, pid).filter((r) => r.cheapFort).length * FORTRESS_DISCOUNT
   - (perkOf(player(g, pid)!).fortDiscount ?? 0));
 
+export const fortCount = (g: GameState, pid: string) =>
+  Object.values(g.regions).filter((r) => r.owner === pid && r.hasFortress).length;
+export const fortQuota = (g: GameState, pid: string) => fortLimit(regionCount(g, pid));
+
+/** Kalenin en çok işe yarayacağı yer: başkent, büyük şehir ya da rakibe sınır. Kale başka yere de dikilebilir. */
+export const isStrategic = (g: GameState, pid: string, regionId: string): boolean =>
+  g.regions[regionId].isCapital || GREAT_CITIES.has(regionId)
+  || REGION_MAP[regionId].neighbors.some((n) => g.regions[n].owner && g.regions[n].owner !== pid);
+
 export const duelSeconds = (g: GameState, pid: string) =>
   DUEL_SECONDS + heldRealms(g, pid).filter((r) => r.extraTime).length * EXTRA_TIME_PERK
   + (perkOf(player(g, pid)!).seconds ?? 0);
@@ -61,13 +71,12 @@ export const scoreOf = (g: GameState, p: Player) => {
     + heldRealms(g, p.id).reduce((sum, r) => sum + REALM_REGIONS[r.id].length * REALM_SCORE, 0) + Math.floor(p.gold / 500);
 };
 
+/** Saldırının TEK doğrulaması: hedef bende değil ve toprağıma komşu. Oyuncu, bot ve arkadaş hep buradan geçer. */
+export const canAttack = (g: GameState, pid: string, regionId: string): boolean =>
+  !!g.regions[regionId] && g.regions[regionId].owner !== pid && REGION_MAP[regionId].neighbors.some((n) => g.regions[n].owner === pid);
+
 export function attackableRegions(g: GameState, pid: string): string[] {
-  const set = new Set<string>();
-  for (const [id, st] of Object.entries(g.regions)) {
-    if (st.owner !== pid) continue;
-    for (const n of REGION_MAP[id].neighbors) if (g.regions[n].owner !== pid) set.add(n);
-  }
-  return [...set];
+  return Object.keys(g.regions).filter((id) => canAttack(g, pid, id));
 }
 
 /** Math.hypot cihaza göre son basamakta oynayabilir; karekök her yerde aynıdır. */
@@ -94,8 +103,7 @@ export const answersNeeded = (g: GameState, pid: string, regionId: string) =>
 export function pickDifficulty(g: GameState, regionId: string, phase: SiegePhase, tactic?: Tactic): Difficulty {
   if (tactic === 'elite') return 'hard';
   const r = g.regions[regionId];
-  const w = r.isCapital || r.hasFortress ? { easy: 0.15, medium: 0.5 }
-    : phase === 'storm' ? { easy: 0.35, medium: 0.45 } : { easy: 0.5, medium: 0.38 };
+  const w = QUESTION_MIX[r.isCapital || r.hasFortress ? 'strong' : phase === 'storm' ? 'storm' : 'breach'];
   const x = random();
   return x < w.easy ? 'easy' : x < w.easy + w.medium ? 'medium' : 'hard';
 }
@@ -116,7 +124,7 @@ export function newMatchState(humans: string[], bots: number, botLevel: Difficul
     if (joker) jokers[joker] += 1;
     return {
       id, bannerId: banner, isBot, botLevel: isBot ? botLevel : undefined, gold: START_GOLD,
-      alive: true, capitalId: null, jokers, streak: 0, conquests: 0,
+      alive: true, capitalId: null, jokers, streak: 0, conquests: 0, retreats: RETREATS[length],
     };
   };
   const players = [
@@ -152,7 +160,7 @@ function finish(g: GameState) {
 export function advance(g: GameState) {
   if (g.phase === 'ended') return;
   const alive = g.players.filter((p) => p.alive);
-  if (alive.length <= 1 || alive.every((p) => p.isBot)) return finish(g);
+  if (alive.length <= 1 || (!g.simulated && alive.every((p) => p.isBot))) return finish(g);
   let idx = g.currentPlayer;
   do {
     idx = (idx + 1) % g.players.length;
@@ -172,7 +180,8 @@ export function advance(g: GameState) {
 export function canBuild(g: GameState, regionId: string): boolean {
   const p = g.players[g.currentPlayer];
   const r = g.regions[regionId];
-  return g.phase === 'play' && !!r && r.owner === p.id && !r.hasFortress && p.gold >= fortressCost(g, p.id);
+  return g.phase === 'play' && !!r && r.owner === p.id && !r.hasFortress && p.gold >= fortressCost(g, p.id)
+    && fortCount(g, p.id) < fortQuota(g, p.id);
 }
 
 export function build(g: GameState, regionId: string, lang: Lang): FxEvent {
@@ -224,7 +233,7 @@ export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, 
   award(duel.defenderId, def);
 
   const reg = g.regions[duel.regionId];
-  const outcome = !attackerWins ? (duel.defenderId ? 'repelled' : 'failed')
+  const outcome = att.passed ? 'retreated' : !attackerWins ? (duel.defenderId ? 'repelled' : 'failed')
     : duel.phase === 'fort' ? 'fortressBroken'
       : duel.phase === 'breach' ? 'breached'
       : reg.shields > 1 ? 'shieldDown'
@@ -245,6 +254,7 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
   for (const p of [att, def]) {
     if (!p) continue;
     const won = res.gold[p.id] ?? 0;
+    if (p === att && res.outcome === 'retreated') continue; // geri çekilen serisini korur
     p.gold += won;
     p.streak = won ? p.streak + 1 : 0;
   }
@@ -277,6 +287,10 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
         pushLog(g, t(lang, 'log_elim', { d: pName(lang, def) }));
       }
       break;
+    case 'retreated': // seri ve açık gedik olduğu gibi kalır
+      att.retreats -= 1;
+      fx = mkFx('repel', duel.regionId, def?.bannerId ?? att.bannerId, duel.fromId);
+      break;
     default:
       // Yeni açılan gedik bir sonraki saldırıya kalır; eski gedikten yapılan saldırı da püskürtülürse kapanır
       if (duel.phase === 'storm' && duel.stage === 1) reg.breach = null;
@@ -286,7 +300,7 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
   const names = { a: pName(lang, att), r: rName(lang, duel.regionId) };
   pushLog(g, res.attackerWins
     ? t(lang, 'log_attackWin', { ...names, o: t(lang, outcomeKey(res.outcome)) })
-    : t(lang, 'log_attackFail', names));
+    : t(lang, res.outcome === 'retreated' ? 'log_retreat' : 'log_attackFail', names));
 
   const gained = heldRealms(g, att.id).find((r) => !before.has(r.id)) ?? null;
   if (gained) pushLog(g, t(lang, 'log_realm', { a: pName(lang, att), m: REALM_MAP[gained.id].name[lang] }));

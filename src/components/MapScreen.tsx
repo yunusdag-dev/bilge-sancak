@@ -12,14 +12,16 @@ import { GameMap } from './GameMap';
 import { TopBar } from './TopBar';
 import { RegionActionPanel } from './RegionActionPanel';
 import { DuelModal } from './DuelModal';
+import { RivalWatch } from './RivalWatch';
 import { perkText } from './Council';
 import { t } from '../utils/i18n';
 
 /** Harita ekranı: gerçekçi harita + taktik sefer önizlemesi + Orta Çağ sesleri + düello. */
 export function MapScreen() {
-  const { game, lang, duel, fx, botAct, clearFx, realmNotice, clearRealmNotice, goMenu, myId, online, link } = useBoard();
+  const { game, lang, duel, watch, fx, botAct, endWatch, clearFx, realmNotice, clearRealmNotice, goMenu, myId, online, link } = useBoard();
   const [focus, setFocus] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [hurry, setHurry] = useState(false); // "Hızlı geç": sıra bana gelene dek rakiplerin soruları oynatılmaz
 
   // Geri tuşu: düelloda kaçış yok; önce seçim kalkar, sonra menüye dönülür (maç kayıtlı)
   useBack(true, () => {
@@ -37,18 +39,25 @@ export function MapScreen() {
 
   // Seçili saldırılabilir hedef için canlı sefer önizleme oku
   const previewRoute = useMemo(() => {
+    if (watch && game) {
+      const rival = game.players.find((p) => p.id === watch.attackerId);
+      return rival && watch.fromId !== watch.regionId ? { fromId: watch.fromId, toId: watch.regionId, color: getBanner(rival.bannerId).accent } : null;
+    }
     if (!game || !myTurn || !selected || !attackable.includes(selected)) return null;
     const fromId = nearestOwnedNeighbor(game, myId, selected);
     if (!fromId) return null;
     return { fromId, toId: selected, color: getBanner(me!.bannerId).accent };
-  }, [game, myTurn, selected, attackable]);
+  }, [game, myTurn, selected, attackable, watch?.id, watch?.regionId]);
+
+  useEffect(() => { if (myTurn || duel) setHurry(false); }, [myTurn, !!duel]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (hurry && watch && watch.id > 0) endWatch(); }, [hurry, watch?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const cur = game?.players[game.currentPlayer];
   useEffect(() => {
-    if (!game || game.phase !== 'play' || duel || !cur?.isBot) return;
+    if (!game || game.phase !== 'play' || duel || watch || !cur?.isBot) return;
     const id = setTimeout(botAct, thinkDelay(cur.botLevel ?? 'medium', game.players.filter((p) => p.alive && p.isBot).length));
     return () => clearTimeout(id);
-  }, [game?.currentPlayer, game?.round, game?.phase, !!duel]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [game?.currentPlayer, game?.round, game?.phase, !!duel, !!watch]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Orta Çağ ses efektleri ve konfeti (Saldırı vs Savunma ayrı sesler)
   useEffect(() => {
@@ -147,6 +156,7 @@ export function MapScreen() {
             </motion.div>
           )}
         </AnimatePresence>
+        {watch && !duel && !(hurry && watch.id > 0) && <RivalWatch key={`${watch.id}-${watch.steps[0].question.question}`} watch={watch} onSkip={() => setHurry(true)} />}
       </div>
       <RegionActionPanel selectedId={selected} attackable={attackable} onDone={() => setSelected(null)} />
       {duel && <DuelModal />}

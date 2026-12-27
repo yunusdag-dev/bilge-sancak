@@ -15,7 +15,7 @@ export function isPlayableGame(g: unknown): g is GameState {
   return g.players.length >= 2 && num(g.round) && num(g.maxRounds)
     && ['pickCapital', 'play', 'ended'].includes(g.phase as string)
     && num(g.currentPlayer) && !!g.players[g.currentPlayer as number]
-    && g.players.every((p, i) => isObj(p) && p.id === `p${i}` && p.isBot === (i > 0) && num(p.gold) && isObj(p.jokers)
+    && g.players.every((p, i) => isObj(p) && p.id === `p${i}` && p.isBot === (i > 0) && num(p.gold) && num(p.retreats) && isObj(p.jokers)
       && BANNERS.some((b) => b.id === p.bannerId))
     && ids.every((id) => {
       const r = regions[id];

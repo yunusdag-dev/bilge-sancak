@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 import { Bomb, Castle, Coins, Crown, Hammer, Swords, SkipForward, Shield, ArrowRight } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
-import { answersNeeded, fortressCost, nearestOwnedNeighbor, realmProgress } from '../utils/engine';
+import { answersNeeded, canBuild as mayBuild, fortCount, fortQuota, fortressCost, isStrategic, nearestOwnedNeighbor, realmProgress } from '../utils/engine';
 import { GREAT_CITIES, REALM_MAP } from '../data/realms';
 import { perkText } from './Council';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
+import { FORT_QUOTA } from '../config/gameBalance';
 import { sfx } from '../utils/sound';
 import { t } from '../utils/i18n';
 
@@ -32,7 +33,9 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
   const isMine = st?.owner === me.id;
   const canAttack = !!selectedId && myTurn && attackable.includes(selectedId);
   const cost = fortressCost(game, me.id);
-  const canBuild = isMine && myTurn && !st!.hasFortress && me.gold >= cost;
+  const canBuild = isMine && myTurn && mayBuild(game, selectedId!);
+  const forts = { n: fortCount(game, me.id), m: fortQuota(game, me.id) };
+  const fortFull = forts.n >= forts.m;
   const realm = region ? REALM_MAP[region.realm] : null;
   const progress = realm ? realmProgress(game, me.id, realm.id) : null;
   const attackFrom = canAttack && selectedId ? nearestOwnedNeighbor(game, me.id, selectedId) : null;
@@ -92,7 +95,7 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
         {!picking && isMine && (
           <button className={`${btn} bg-amber-500 text-black`} disabled={!canBuild}
             onClick={() => { sfx.build(); if (buildFortress(selectedId!)) onDone(); }}>
-            <Hammer size={18} /> {st!.hasFortress ? t(lang, 'fortressBuilt') : <>{t(lang, 'buildFortress')} · <Coins size={14} />{cost}</>}
+            <Hammer size={18} /> {st!.hasFortress ? t(lang, 'fortressBuilt') : <>{t(lang, 'buildFortress')} {forts.n}/{forts.m} · <Coins size={14} />{cost}</>}
           </button>
         )}
         {!picking && myTurn && (
@@ -101,7 +104,13 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
           </button>
         )}
       </div>
-      {isMine && myTurn && !st!.hasFortress && me.gold < cost && (
+      {isMine && myTurn && !st!.hasFortress && fortFull && (
+        <div className="mt-1.5 text-center text-xs text-amber-200">{t(lang, 'fortFull', { ...forts, k: FORT_QUOTA.perRegions, x: FORT_QUOTA.max })}</div>
+      )}
+      {canBuild && isStrategic(game, me.id, selectedId!) && (
+        <div className="mt-1.5 text-center text-xs text-amber-200">{t(lang, 'fortStrategic')}</div>
+      )}
+      {isMine && myTurn && !st!.hasFortress && !fortFull && me.gold < cost && (
         <div className="mt-1.5 text-center text-[11px] text-red-300">{t(lang, 'notEnoughGold')} ({me.gold}/{cost})</div>
       )}
       {selectedId && myTurn && !isMine && !canAttack && (

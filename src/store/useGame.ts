@@ -1,14 +1,13 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type {
-  AnswerResult, Difficulty, DuelJoker, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Tactic,
+  AnswerResult, Difficulty, DuelJoker, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, PendingWatch, Tactic,
 } from '../types';
-import { openStage, resolveBotAttack } from '../utils/turn';
+import { openStage, resolveBotAttack, startAttack } from '../utils/turn';
 import {
-  advance, applyResult, attackableRegions, build, canBuild, computeResult, duelSeconds, fireCatapult, mkFx,
-  nearestOwnedNeighbor, newGameState, pName, pushLog, setCapital, raid, spendJoker,
+  advance, applyResult, build, canBuild, computeResult, duelSeconds, mkFx, newGameState, pName, pushLog, setCapital, raid, spendJoker,
 } from '../utils/engine';
-import { JOKER_PRICES, TIME_JOKER_SECONDS } from '../utils/rules';
+import { JOKER_PRICES, RETREATS, ROUNDS, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
 import { getBanner } from '../data/banners';
 import { t } from '../utils/i18n';
@@ -31,6 +30,7 @@ interface Store {
   duel: DuelState | null;
   fx: FxEvent | null;
   realmNotice: { playerId: string; realmId: string } | null; // yeni tamamlanan diyar
+  watch: PendingWatch | null; // rakibin saldırısı ekranda oynuyor
 
   setLang: (l: Lang) => void;
   toggleSound: () => void;
@@ -50,6 +50,8 @@ interface Store {
   buyJoker: (kind: JokerKind) => boolean;
   rewardJoker: (kind: DuelJoker) => void; // ödüllü reklam izlenince
   answerDuel: (choice: number | null, timeMs: number) => void;
+  retreat: () => boolean; // saldırırken soruyu pas geç
+  endWatch: () => void;
   closeDuel: (tactic?: Tactic) => void; // tactic yalnızca gedik açan oyuncu için
   botAct: () => void;
   clearFx: () => void;
@@ -79,6 +81,7 @@ export const useGame = create<Store>()(
         duel: null,
         fx: null,
         realmNotice: null,
+        watch: null,
 
         setLang: (lang) => {
           set({ lang });
@@ -111,14 +114,14 @@ export const useGame = create<Store>()(
           music.setTrack(musicTrack);
           set({ musicTrack });
         },
-        goMenu: () => set({ screen: 'menu', fx: null }),
+        goMenu: () => set({ screen: 'menu', fx: null, watch: null }),
         openLobby: () => set({ screen: 'lobby' }),
         startGame: ({ mode, bannerId, botLevel, length }) => {
           get().setMusicTrack(getBanner(bannerId).track); // sefer, seçilen devletin ezgisiyle başlar
-          set({ game: newGameState(mode, bannerId, botLevel, length), screen: 'game', duel: null, fx: null, realmNotice: null });
+          set({ game: newGameState(mode, bannerId, botLevel, length), screen: 'game', duel: null, fx: null, realmNotice: null, watch: null });
         },
         resumeGame: () => {
-          if (get().game && get().game!.phase !== 'ended') set({ screen: 'game', fx: null });
+          if (get().game && get().game!.phase !== 'ended') set({ screen: 'game', fx: null, watch: null });
         },
 
         pickCapital: (regionId) => {
@@ -154,13 +157,8 @@ export const useGame = create<Store>()(
           if (!cur || cur.phase !== 'play' || get().duel) return false;
           const g = structuredClone(cur);
           const att = g.players[g.currentPlayer];
-          if (!attackableRegions(g, att.id).includes(regionId)) return false;
-          if (catapult && !fireCatapult(g, att.id, regionId)) return false;
-
-          const base = {
-            attackerId: att.id, regionId, stage: 1, siege: g.regions[regionId].hasFortress,
-            fromId: nearestOwnedNeighbor(g, att.id, regionId) ?? regionId,
-          };
+          const base = startAttack(g, att.id, regionId, catapult);
+          if (!base) return false;
           const owner = g.players.find((p) => p.id === g.regions[regionId].owner);
           if (!att.isBot || (owner && !owner.isBot)) {
             const duel = openStage(g, base);
@@ -168,8 +166,12 @@ export const useGame = create<Store>()(
             return true;
           }
 
-          const { fx, gained } = resolveBotAttack(g, base, get().lang);
-          set({ game: g, fx, ...(gained ? { realmNotice: { playerId: att.id, realmId: gained } } : {}) });
+          // Botun savaşı hemen hesaplanır ve kaydedilir; ekranda sorusu ve düşünme süresi oynarken harita eski halinde bekler
+          const { fx, gained, steps } = resolveBotAttack(g, base, get().lang);
+          set({
+            game: g, fx: null,
+            watch: { id: fx.id, attackerId: att.id, regionId, fromId: base.fromId, steps, before: cur, fx, realm: gained ? { playerId: att.id, realmId: gained } : null },
+          });
           return true;
         },
 
@@ -225,6 +227,19 @@ export const useGame = create<Store>()(
           set({ duel: { ...duel, choice, result: computeResult(game, duel, att, def) } });
         },
 
+        retreat: () => {
+          const { duel, game } = get();
+          const att = game?.players.find((p) => p.id === duel?.attackerId);
+          if (!duel || !game || duel.result || !att || att.isBot || att.retreats <= 0) return false;
+          set({ duel: { ...duel, choice: null, result: computeResult(game, duel, { correct: false, timeMs: 0, choice: null, passed: true }, duel.botResult) } });
+          return true;
+        },
+
+        endWatch: () => {
+          const { watch } = get();
+          if (watch) set({ watch: null, fx: watch.fx, ...(watch.realm ? { realmNotice: watch.realm } : {}) });
+        },
+
         closeDuel: (tactic = 'assault') => {
           const { duel, game, lang } = get();
           if (!duel?.result || !game) return;
@@ -243,7 +258,7 @@ export const useGame = create<Store>()(
 
         botAct: () => {
           const g = get().game;
-          if (!g || g.phase !== 'play' || get().duel) return;
+          if (!g || g.phase !== 'play' || get().duel || get().watch) return;
           const bot = g.players[g.currentPlayer];
           if (!bot.isBot) return;
           mutate((s) => botShop(s, s.players[s.currentPlayer]));
@@ -260,11 +275,18 @@ export const useGame = create<Store>()(
     },
     {
       name: 'bilge-sancak-save',
-      version: 5,
+      version: 6,
       // Devletler ve müzik listesi değişti: eski maç açılamaz, dil ve ses ayarları korunur.
       // 5: fetih iki aşamalı oldu; maç sürer, yarım kalan soru yeni kurallarla baştan sorulur.
-      migrate: (old, v) => (v >= 4 ? { ...(old as Partial<Store>), duel: null }
-        : { ...(old as Partial<Store>), game: null, duel: null, musicTrack: 0 }) as Store,
+      // 6: geri çekilme hakkı geldi; süren maçta herkes maçın uzunluğuna göre hakkını tam alır.
+      migrate: (old, v) => {
+        const s = old as Partial<Store>;
+        if (v < 4) return { ...s, game: null, duel: null, musicTrack: 0 } as Store;
+        const len = (['short', 'normal', 'long'] as const).find((l) => ROUNDS[l] === s.game?.maxRounds) ?? 'normal';
+        const game = s.game && Array.isArray(s.game.players)
+          ? { ...s.game, players: s.game.players.map((p) => ({ ...p, retreats: p.retreats ?? RETREATS[len] })) } : null;
+        return { ...s, game, duel: null } as Store;
+      },
       merge: (saved, fresh) => {
         const s = { ...fresh, ...(saved as Partial<Store>) };
         const game = isPlayableGame(s.game) ? s.game : null;
