@@ -11,7 +11,9 @@
       "3",
       "5"
     ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: FIFA World Cup"
   },
   {
     "id": "sports-e-003",
@@ -25,7 +27,9 @@
       "Kriket",
       "Ragbi"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Wimbledon Championships"
   },
   {
     "id": "sports-m-001",
@@ -39,7 +43,9 @@
       "Üçüncü",
       "Dördüncü"
     ],
-    "correctIndex": 2
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: 2002 FIFA World Cup"
   },
   {
     "id": "sports-m-003",
@@ -53,7 +59,9 @@
       "Michel Platini",
       "Lionel Messi"
     ],
-    "correctIndex": 3
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Ballon d'Or"
   },
   {
     "id": "sports-m-004",
@@ -67,7 +75,9 @@
       "5",
       "6"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Grand Slam (tennis)"
   },
   {
     "id": "sports-h-001",
@@ -81,7 +91,9 @@
       "Brezilya",
       "İtalya"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: 1966 FIFA World Cup"
   },
   {
     "id": "sports-e-004",
@@ -96,7 +108,9 @@
       "Puan hükmü"
     ],
     "correctIndex": 2,
-    "explanation": "Hakem yere düşen boksöre ona kadar sayar."
+    "explanation": "Hakem yere düşen boksöre ona kadar sayar.",
+    "region": "dunya",
+    "source": "Wikipedia: Knockout"
   },
   {
     "id": "sports-m-005",
@@ -111,7 +125,9 @@
       "Hamit Kaplan"
     ],
     "correctIndex": 0,
-    "explanation": "Yaşar Erkan Berlin'de Türkiye'nin ilk Olimpiyat şampiyonu olmuştur."
+    "explanation": "Yaşar Erkan Berlin'de Türkiye'nin ilk Olimpiyat şampiyonu olmuştur.",
+    "region": "anadolu",
+    "source": "Wikipedia: Yaşar Erkan"
   },
   {
     "id": "sports-h-002",
@@ -126,7 +142,9 @@
       "7"
     ],
     "correctIndex": 2,
-    "explanation": "Dekatlon iki güne yayılır."
+    "explanation": "Dekatlon iki güne yayılır.",
+    "region": "dunya",
+    "source": "Wikipedia: Decathlon"
   },
   {
     "id": "sports-e-005",
@@ -141,7 +159,9 @@
       "Greko-romen"
     ],
     "correctIndex": 0,
-    "explanation": "Kırkpınar yağlı güreşleri Edirne'de yapılır."
+    "explanation": "Kırkpınar yağlı güreşleri Edirne'de yapılır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Oil wrestling"
   },
   {
     "id": "sports-m-006",
@@ -156,7 +176,9 @@
       "Biatlon"
     ],
     "correctIndex": 1,
-    "explanation": "Curlingde oyuncular buzu süpürerek taşın yolunu etkiler."
+    "explanation": "Curlingde oyuncular buzu süpürerek taşın yolunu etkiler.",
+    "region": "dunya",
+    "source": "Wikipedia: Curling"
   },
   {
     "id": "sports-h-003",
@@ -171,7 +193,9 @@
       "1905"
     ],
     "correctIndex": 1,
-    "explanation": "İlk turnuvada yalnızca tek erkekler oynanmıştır."
+    "explanation": "İlk turnuvada yalnızca tek erkekler oynanmıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: 1877 Wimbledon Championship"
   },
   {
     "id": "sports-e-006",
@@ -186,7 +210,9 @@
       "Roma"
     ],
     "correctIndex": 1,
-    "explanation": "Oyunların canlandırılmasına Pierre de Coubertin öncülük etmiştir."
+    "explanation": "Oyunların canlandırılmasına Pierre de Coubertin öncülük etmiştir.",
+    "region": "anadolu",
+    "source": "Wikipedia: 1896 Summer Olympics"
   },
   {
     "id": "sports-m-007",
@@ -201,7 +227,9 @@
       "Yol bisikleti"
     ],
     "correctIndex": 3,
-    "explanation": "Genel klasman lideri sarı mayo giyer."
+    "explanation": "Genel klasman lideri sarı mayo giyer.",
+    "region": "avrupa",
+    "source": "Wikipedia: Tour de France"
   },
   {
     "id": "sports-e-007",
@@ -216,7 +244,9 @@
       "50"
     ],
     "correctIndex": 2,
-    "explanation": "Tam mesafe 42,195 kilometredir."
+    "explanation": "Tam mesafe 42,195 kilometredir.",
+    "region": "dunya",
+    "source": "Wikipedia: Marathon"
   },
   {
     "id": "sports-m-008",
@@ -231,7 +261,9 @@
       "Flöre"
     ],
     "correctIndex": 3,
-    "explanation": "Diğer iki silah epe ve kılıçtır."
+    "explanation": "Diğer iki silah epe ve kılıçtır.",
+    "region": "dunya",
+    "source": "Wikipedia: Fencing"
   },
   {
     "id": "sports-e-008",
@@ -246,7 +278,9 @@
       "2"
     ],
     "correctIndex": 2,
-    "explanation": "Bu dört yıllık döneme \"olimpiyat\" adı verilir."
+    "explanation": "Bu dört yıllık döneme \"olimpiyat\" adı verilir.",
+    "region": "dunya",
+    "source": "Wikipedia: Summer Olympic Games"
   },
   {
     "id": "sports-e-009",
@@ -261,7 +295,9 @@
       "At"
     ],
     "correctIndex": 3,
-    "explanation": "At diğer taşların üzerinden atlayabilen taştır."
+    "explanation": "At diğer taşların üzerinden atlayabilen taştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Knight (chess)"
   },
   {
     "id": "sports-m-009",
@@ -276,7 +312,9 @@
       "Nurcan Taylan"
     ],
     "correctIndex": 1,
-    "explanation": "Süleymanoğlu 1988, 1992 ve 1996'da Olimpiyat altını kazanmıştır."
+    "explanation": "Süleymanoğlu 1988, 1992 ve 1996'da Olimpiyat altını kazanmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Naim Süleymanoğlu"
   },
   {
     "id": "sports-e-010",
@@ -291,7 +329,9 @@
       "9"
     ],
     "correctIndex": 1,
-    "explanation": "Kaleci bu on bir oyuncudan biridir."
+    "explanation": "Kaleci bu on bir oyuncudan biridir.",
+    "region": "dunya",
+    "source": "Wikipedia: Association football"
   },
   {
     "id": "sports-m-010",
@@ -306,7 +346,9 @@
       "Brezilya"
     ],
     "correctIndex": 1,
-    "explanation": "Ev sahibi Uruguay şampiyon olmuştur."
+    "explanation": "Ev sahibi Uruguay şampiyon olmuştur.",
+    "region": "dunya",
+    "source": "Wikipedia: 1930 FIFA World Cup"
   },
   {
     "id": "sports-h-004",
@@ -321,7 +363,9 @@
       "Güreş"
     ],
     "correctIndex": 0,
-    "explanation": "Klasik programda eskrim, yüzme, binicilik, atış ve koşu vardır."
+    "explanation": "Klasik programda eskrim, yüzme, binicilik, atış ve koşu vardır.",
+    "region": "dunya",
+    "source": "Wikipedia: Modern pentathlon"
   },
   {
     "id": "sports-h-005",
@@ -336,7 +380,9 @@
       "İrlanda"
     ],
     "correctIndex": 2,
-    "explanation": "Naismith oyunu 1891'de ABD'nin Springfield kentinde geliştirmiştir."
+    "explanation": "Naismith oyunu 1891'de ABD'nin Springfield kentinde geliştirmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: James Naismith"
   },
   {
     "id": "sports-e-011",
@@ -351,7 +397,9 @@
       "Avustralya Açık"
     ],
     "correctIndex": 0,
-    "explanation": "Wimbledon en eski tenis turnuvasıdır."
+    "explanation": "Wimbledon en eski tenis turnuvasıdır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Wimbledon Championships"
   },
   {
     "id": "sports-e-012",
@@ -366,7 +414,9 @@
       "Strike"
     ],
     "correctIndex": 3,
-    "explanation": "Standart bowlingde on lobut vardır."
+    "explanation": "Standart bowlingde on lobut vardır.",
+    "region": "dunya",
+    "source": "Wikipedia: Strike (bowling)"
   },
   {
     "id": "sports-h-006",
@@ -381,7 +431,9 @@
       "Walter Camp"
     ],
     "correctIndex": 0,
-    "explanation": "Morgan oyuna başlangıçta \"mintonette\" adını vermiştir."
+    "explanation": "Morgan oyuna başlangıçta \"mintonette\" adını vermiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: William G. Morgan"
   },
   {
     "id": "sports-e-013",
@@ -396,7 +448,9 @@
       "6"
     ],
     "correctIndex": 3,
-    "explanation": "Oyuncular servis hakkı kazandıkça saat yönünde döner."
+    "explanation": "Oyuncular servis hakkı kazandıkça saat yönünde döner.",
+    "region": "dunya",
+    "source": "Wikipedia: Volleyball"
   },
   {
     "id": "sports-e-014",
@@ -411,7 +465,9 @@
       "Delik"
     ],
     "correctIndex": 3,
-    "explanation": "Standart bir golf turu 18 delikten oluşur."
+    "explanation": "Standart bir golf turu 18 delikten oluşur.",
+    "region": "dunya",
+    "source": "Wikipedia: Golf"
   },
   {
     "id": "sports-m-011",
@@ -426,7 +482,9 @@
       "Lozan"
     ],
     "correctIndex": 0,
-    "explanation": "Ateş güneş ışığı ve içbükey aynayla yakılır."
+    "explanation": "Ateş güneş ışığı ve içbükey aynayla yakılır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Olympic flame"
   },
   {
     "id": "sports-e-015",
@@ -441,7 +499,9 @@
       "1"
     ],
     "correctIndex": 0,
-    "explanation": "Çizginin içinden atılan basketler iki sayı, serbest atışlar bir sayıdır."
+    "explanation": "Çizginin içinden atılan basketler iki sayı, serbest atışlar bir sayıdır.",
+    "region": "dunya",
+    "source": "Wikipedia: Three-point field goal"
   },
   {
     "id": "sports-m-012",
@@ -456,7 +516,9 @@
       "Japonya"
     ],
     "correctIndex": 3,
-    "explanation": "Sumoda Şinto kökenli ritüeller uygulanır."
+    "explanation": "Sumoda Şinto kökenli ritüeller uygulanır.",
+    "region": "dunya",
+    "source": "Wikipedia: Sumo"
   },
   {
     "id": "sports-e-016",
@@ -471,7 +533,9 @@
       "4"
     ],
     "correctIndex": 1,
-    "explanation": "Halkalar beş kıtanın birliğini simgeler."
+    "explanation": "Halkalar beş kıtanın birliğini simgeler.",
+    "region": "dunya",
+    "source": "Wikipedia: Olympic symbols"
   },
   {
     "id": "sports-m-013",
@@ -486,6 +550,321 @@
       "Carl Lewis"
     ],
     "correctIndex": 1,
-    "explanation": "Owens sprint ve uzun atlamada tarihe geçmiştir."
+    "explanation": "Owens sprint ve uzun atlamada tarihe geçmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Jesse Owens"
+  },
+  {
+    "id": "sports-e-017",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Basketbolda bir takım sahada kaç oyuncuyla oynar?",
+    "options": [
+      "6",
+      "7",
+      "5",
+      "11"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Basketball",
+    "v": 2
+  },
+  {
+    "id": "sports-e-018",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "2022 FIFA Dünya Kupası'na hangi ülke ev sahipliği yaptı?",
+    "options": [
+      "Rusya",
+      "Katar",
+      "Brezilya",
+      "Birleşik Arap Emirlikleri"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arap dünyasında düzenlenen ilk Dünya Kupası'dır.",
+    "region": "dunya",
+    "source": "Wikipedia: 2022 FIFA World Cup",
+    "v": 2
+  },
+  {
+    "id": "sports-m-014",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2005 UEFA Şampiyonlar Ligi finalini İstanbul'da kazanan takım hangisidir?",
+    "options": [
+      "Liverpool",
+      "Milan",
+      "Barcelona",
+      "Chelsea"
+    ],
+    "correctIndex": 0,
+    "explanation": "Liverpool, 3-0 geriden gelip penaltılarla kazandı.",
+    "region": "avrupa",
+    "source": "Wikipedia: 2005 UEFA Champions League final",
+    "v": 2
+  },
+  {
+    "id": "sports-m-015",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2002 FIFA Dünya Kupası'na birlikte ev sahipliği yapan iki ülke hangileridir?",
+    "options": [
+      "Çin ve Japonya",
+      "İspanya ve Portekiz",
+      "Güney Kore ve Japonya",
+      "Belçika ve Hollanda"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: 2002 FIFA World Cup",
+    "v": 2
+  },
+  {
+    "id": "sports-h-007",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1992 Avrupa Futbol Şampiyonası'nı hangi ülke kazandı?",
+    "options": [
+      "Almanya",
+      "Hollanda",
+      "İsveç",
+      "Danimarka"
+    ],
+    "correctIndex": 3,
+    "explanation": "Danimarka turnuvaya Yugoslavya'nın yerine katılmıştı.",
+    "region": "avrupa",
+    "source": "Wikipedia: UEFA Euro 1992",
+    "v": 2
+  },
+  {
+    "id": "sports-e-019",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "2025 yılına kadar FIFA Dünya Kupası'nı en çok kazanan ülke hangisidir?",
+    "options": [
+      "Almanya",
+      "İtalya",
+      "Brezilya",
+      "Arjantin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Brezilya kupayı beş kez kazandı.",
+    "region": "dunya",
+    "source": "Wikipedia: FIFA World Cup",
+    "v": 2
+  },
+  {
+    "id": "sports-e-020",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "2000 yılında UEFA Kupası'nı kazanan Türk takımı hangisidir?",
+    "options": [
+      "Fenerbahçe",
+      "Galatasaray",
+      "Beşiktaş",
+      "Trabzonspor"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Wikipedia: 2000 UEFA Cup final",
+    "v": 2
+  },
+  {
+    "id": "sports-e-021",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "100 metrede dünya rekorunu kıran Usain Bolt hangi ülkenin sporcusudur?",
+    "options": [
+      "ABD",
+      "Kenya",
+      "Bahamalar",
+      "Jamaika"
+    ],
+    "correctIndex": 3,
+    "explanation": "Rekoru 2009'da 9,58 saniyeyle kırdı.",
+    "region": "dunya",
+    "source": "Wikipedia: Usain Bolt",
+    "v": 2
+  },
+  {
+    "id": "sports-m-016",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Muhammed Ali\" adını almadan önce ünlü boksörün adı neydi?",
+    "options": [
+      "Cassius Clay",
+      "Joe Frazier",
+      "George Foreman",
+      "Sonny Liston"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Muhammad Ali",
+    "v": 2
+  },
+  {
+    "id": "sports-m-017",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1976 Montreal Olimpiyatları'nda jimnastikte ilk tam puanı (10) alan sporcu kimdir?",
+    "options": [
+      "Olga Korbut",
+      "Simone Biles",
+      "Nadia Comăneci",
+      "Larisa Latinina"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Nadia Comăneci",
+    "v": 2
+  },
+  {
+    "id": "sports-h-008",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1968 Meksika Olimpiyatları'nda uzun atlamada 8,90 metreyle rekor kıran atlet kimdir?",
+    "options": [
+      "Carl Lewis",
+      "Mike Powell",
+      "Bob Beamon",
+      "Jesse Owens"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rekor 1991'e kadar kırılamadı.",
+    "region": "dunya",
+    "source": "Wikipedia: Bob Beamon",
+    "v": 2
+  },
+  {
+    "id": "sports-e-022",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Futbolda bir oyuncunun aynı maçta üç gol atmasına ne denir?",
+    "options": [
+      "Hat-trick",
+      "Röveşata",
+      "Asist",
+      "Duble"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Hat-trick",
+    "v": 2
+  },
+  {
+    "id": "sports-e-023",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tekvando hangi ülkede doğmuş bir dövüş sporudur?",
+    "options": [
+      "Japonya",
+      "Çin",
+      "Kore",
+      "Tayland"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Taekwondo",
+    "v": 2
+  },
+  {
+    "id": "sports-m-018",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yaz Olimpiyatları'na ev sahipliği yapan ilk Asya şehri hangisidir?",
+    "options": [
+      "Tokyo",
+      "Pekin",
+      "Seul",
+      "Yeni Delhi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Oyunlar 1964'te düzenlendi.",
+    "region": "dunya",
+    "source": "Wikipedia: 1964 Summer Olympics",
+    "v": 2
+  },
+  {
+    "id": "sports-m-019",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2025 yılına kadar Şampiyon Kulüpler Kupası ve Şampiyonlar Ligi'ni toplamda en çok kazanan kulüp hangisidir?",
+    "options": [
+      "Milan",
+      "Real Madrid",
+      "Bayern Münih",
+      "Barcelona"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: UEFA Champions League",
+    "v": 2
+  },
+  {
+    "id": "sports-e-024",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Filenin Sultanları\" lakabı hangi spordaki millî takımımıza aittir?",
+    "options": [
+      "Basketbol",
+      "Hentbol",
+      "Voleybol",
+      "Tenis"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: Turkey women's national volleyball team",
+    "v": 2
+  },
+  {
+    "id": "sports-e-025",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Michael Jordan hangi sporun efsanelerindendir?",
+    "options": [
+      "Beyzbol",
+      "Basketbol",
+      "Boks",
+      "Amerikan futbolu"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Michael Jordan",
+    "v": 2
+  },
+  {
+    "id": "sports-m-020",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fransa Açık (Roland Garros) tenis turnuvası hangi zeminde oynanır?",
+    "options": [
+      "Çim",
+      "Toprak",
+      "Sert zemin",
+      "Halı"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: French Open",
+    "v": 2
   }
 ]

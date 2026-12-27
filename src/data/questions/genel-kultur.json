@@ -11,7 +11,9 @@
       "11",
       "13"
     ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Month"
   },
   {
     "id": "general-e-002",
@@ -25,7 +27,9 @@
       "7",
       "8"
     ],
-    "correctIndex": 2
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Rainbow"
   },
   {
     "id": "general-e-004",
@@ -39,7 +43,9 @@
       "Kale",
       "Vezir"
     ],
-    "correctIndex": 3
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Queen (chess)"
   },
   {
     "id": "general-m-001",
@@ -53,7 +59,9 @@
       "19 Mayıs",
       "1 Mayıs"
     ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: International Women's Day"
   },
   {
     "id": "general-m-003",
@@ -67,7 +75,9 @@
       "Mandarin Çincesi",
       "Hintçe"
     ],
-    "correctIndex": 2
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: List of languages by number of native speakers"
   },
   {
     "id": "general-m-004",
@@ -81,7 +91,9 @@
       "270",
       "360"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Triangle"
   },
   {
     "id": "general-h-001",
@@ -95,7 +107,9 @@
       "Vatikan",
       "Katar"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Flag of Nepal"
   },
   {
     "id": "general-e-005",
@@ -110,7 +124,9 @@
       "Kaymak"
     ],
     "correctIndex": 0,
-    "explanation": "Ayran yoğurda su ve tuz eklenerek hazırlanır."
+    "explanation": "Ayran yoğurda su ve tuz eklenerek hazırlanır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Ayran"
   },
   {
     "id": "general-m-005",
@@ -125,7 +141,9 @@
       "Tarafsızlık"
     ],
     "correctIndex": 1,
-    "explanation": "Kanunilik ilkesi keyfî cezalandırmayı önler."
+    "explanation": "Kanunilik ilkesi keyfî cezalandırmayı önler.",
+    "region": "dunya",
+    "source": "Wikipedia: Nulla poena sine lege"
   },
   {
     "id": "general-h-002",
@@ -140,7 +158,9 @@
       "Kombu yosunu"
     ],
     "correctIndex": 3,
-    "explanation": "Dashi genellikle kombu ve kurutulmuş palamut pullarıyla hazırlanır."
+    "explanation": "Dashi genellikle kombu ve kurutulmuş palamut pullarıyla hazırlanır.",
+    "region": "dunya",
+    "source": "Wikipedia: Dashi"
   },
   {
     "id": "general-m-006",
@@ -155,7 +175,9 @@
       "Deve"
     ],
     "correctIndex": 0,
-    "explanation": "Mozzarella di bufala Campania bölgesinin ürünüdür."
+    "explanation": "Mozzarella di bufala Campania bölgesinin ürünüdür.",
+    "region": "avrupa",
+    "source": "Wikipedia: Buffalo mozzarella"
   },
   {
     "id": "general-e-006",
@@ -170,7 +192,9 @@
       "Nohut"
     ],
     "correctIndex": 3,
-    "explanation": "Humus tahin ve limonla hazırlanır."
+    "explanation": "Humus tahin ve limonla hazırlanır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Hummus"
   },
   {
     "id": "general-e-007",
@@ -185,7 +209,9 @@
       "Kron"
     ],
     "correctIndex": 1,
-    "explanation": "Sterlin hâlen kullanılan en eski para birimlerindendir."
+    "explanation": "Sterlin hâlen kullanılan en eski para birimlerindendir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Pound sterling"
   },
   {
     "id": "general-m-007",
@@ -200,7 +226,9 @@
       "Strazburg"
     ],
     "correctIndex": 1,
-    "explanation": "Divan Birleşmiş Milletler'in başlıca yargı organıdır."
+    "explanation": "Divan Birleşmiş Milletler'in başlıca yargı organıdır.",
+    "region": "avrupa",
+    "source": "Wikipedia: International Court of Justice"
   },
   {
     "id": "general-m-008",
@@ -215,7 +243,9 @@
       "Ayçiçeği"
     ],
     "correctIndex": 0,
-    "explanation": "Tahin pekmezle birlikte sık tüketilir."
+    "explanation": "Tahin pekmezle birlikte sık tüketilir.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Tahini"
   },
   {
     "id": "general-h-003",
@@ -230,7 +260,9 @@
       "Say yasası"
     ],
     "correctIndex": 1,
-    "explanation": "İnsanlar değerli parayı saklayıp değersizini harcama eğilimindedir."
+    "explanation": "İnsanlar değerli parayı saklayıp değersizini harcama eğilimindedir.",
+    "region": "dunya",
+    "source": "Wikipedia: Gresham's law"
   },
   {
     "id": "general-e-008",
@@ -245,7 +277,9 @@
       "Won"
     ],
     "correctIndex": 2,
-    "explanation": "Yen 19. yüzyılda Meiji döneminde kabul edilmiştir."
+    "explanation": "Yen 19. yüzyılda Meiji döneminde kabul edilmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Japanese yen"
   },
   {
     "id": "general-m-009",
@@ -260,7 +294,9 @@
       "İtalya"
     ],
     "correctIndex": 2,
-    "explanation": "Paella Valensiya bölgesiyle özdeşleşmiştir."
+    "explanation": "Paella Valensiya bölgesiyle özdeşleşmiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Paella"
   },
   {
     "id": "general-m-010",
@@ -275,7 +311,9 @@
       "Monopol"
     ],
     "correctIndex": 3,
-    "explanation": "Monopolde satıcı fiyat üzerinde büyük güce sahiptir."
+    "explanation": "Monopolde satıcı fiyat üzerinde büyük güce sahiptir.",
+    "region": "dunya",
+    "source": "Wikipedia: Monopoly"
   },
   {
     "id": "general-h-004",
@@ -290,7 +328,9 @@
       "Engel katsayısı"
     ],
     "correctIndex": 0,
-    "explanation": "Katsayı 1'e yaklaştıkça eşitsizlik artar."
+    "explanation": "Katsayı 1'e yaklaştıkça eşitsizlik artar.",
+    "region": "dunya",
+    "source": "Wikipedia: Gini coefficient"
   },
   {
     "id": "general-m-011",
@@ -305,7 +345,9 @@
       "Gümrük denetimi yapmak"
     ],
     "correctIndex": 2,
-    "explanation": "Merkez bankaları genellikle fiyat istikrarını hedefler."
+    "explanation": "Merkez bankaları genellikle fiyat istikrarını hedefler.",
+    "region": "dunya",
+    "source": "Wikipedia: Central bank"
   },
   {
     "id": "general-e-009",
@@ -320,7 +362,9 @@
       "Anayasa"
     ],
     "correctIndex": 3,
-    "explanation": "Diğer hukuk kuralları anayasaya aykırı olamaz."
+    "explanation": "Diğer hukuk kuralları anayasaya aykırı olamaz.",
+    "region": "dunya",
+    "source": "Wikipedia: Constitution"
   },
   {
     "id": "general-e-010",
@@ -335,7 +379,9 @@
       "Tayland"
     ],
     "correctIndex": 1,
-    "explanation": "Kimchi çoğunlukla Çin lahanasından yapılır."
+    "explanation": "Kimchi çoğunlukla Çin lahanasından yapılır.",
+    "region": "dunya",
+    "source": "Wikipedia: Kimchi"
   },
   {
     "id": "general-e-011",
@@ -350,7 +396,9 @@
       "Enflasyon"
     ],
     "correctIndex": 3,
-    "explanation": "Enflasyon paranın satın alma gücünü düşürür."
+    "explanation": "Enflasyon paranın satın alma gücünü düşürür.",
+    "region": "dunya",
+    "source": "Wikipedia: Inflation"
   },
   {
     "id": "general-h-005",
@@ -365,7 +413,9 @@
       "Coulis"
     ],
     "correctIndex": 1,
-    "explanation": "Roux beşamel gibi sosların temelidir."
+    "explanation": "Roux beşamel gibi sosların temelidir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Roux"
   },
   {
     "id": "general-m-012",
@@ -380,7 +430,9 @@
       "Thomas Hobbes"
     ],
     "correctIndex": 0,
-    "explanation": "Düşünür bunu \"Kanunların Ruhu\" adlı eserinde işlemiştir."
+    "explanation": "Düşünür bunu \"Kanunların Ruhu\" adlı eserinde işlemiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Separation of powers"
   },
   {
     "id": "general-m-013",
@@ -395,7 +447,9 @@
       "Ahde vefa"
     ],
     "correctIndex": 2,
-    "explanation": "Bu ilke adil yargılanma hakkının temel unsurudur."
+    "explanation": "Bu ilke adil yargılanma hakkının temel unsurudur.",
+    "region": "dunya",
+    "source": "Wikipedia: Presumption of innocence"
   },
   {
     "id": "general-e-012",
@@ -410,7 +464,9 @@
       "Milano"
     ],
     "correctIndex": 1,
-    "explanation": "Napoli pizza ustalığı UNESCO kültürel miras listesindedir."
+    "explanation": "Napoli pizza ustalığı UNESCO kültürel miras listesindedir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Pizza Margherita"
   },
   {
     "id": "general-m-014",
@@ -425,7 +481,9 @@
       "Kamu net borç stoku"
     ],
     "correctIndex": 2,
-    "explanation": "GSYH bir ekonominin büyüklüğünü ölçmede kullanılır."
+    "explanation": "GSYH bir ekonominin büyüklüğünü ölçmede kullanılır.",
+    "region": "dunya",
+    "source": "Wikipedia: Gross domestic product"
   },
   {
     "id": "general-h-006",
@@ -440,7 +498,9 @@
       "Laffer eğrisi"
     ],
     "correctIndex": 3,
-    "explanation": "Eğriye göre çok yüksek oranlar geliri azaltabilir."
+    "explanation": "Eğriye göre çok yüksek oranlar geliri azaltabilir.",
+    "region": "dunya",
+    "source": "Wikipedia: Laffer curve"
   },
   {
     "id": "general-m-015",
@@ -455,7 +515,9 @@
       "Dış ticaret fazlası"
     ],
     "correctIndex": 2,
-    "explanation": "Açık çoğunlukla borçlanmayla finanse edilir."
+    "explanation": "Açık çoğunlukla borçlanmayla finanse edilir.",
+    "region": "dunya",
+    "source": "Wikipedia: Government budget balance"
   },
   {
     "id": "general-e-013",
@@ -470,7 +532,9 @@
       "Yufka"
     ],
     "correctIndex": 3,
-    "explanation": "Gaziantep baklavası coğrafi işaretlidir."
+    "explanation": "Gaziantep baklavası coğrafi işaretlidir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Baklava"
   },
   {
     "id": "general-m-016",
@@ -485,7 +549,9 @@
       "Geriye yürümezlik"
     ],
     "correctIndex": 3,
-    "explanation": "İlke hukuk güvenliğini korur."
+    "explanation": "İlke hukuk güvenliğini korur.",
+    "region": "dunya",
+    "source": "Wikipedia: Ex post facto law"
   },
   {
     "id": "general-e-014",
@@ -500,7 +566,9 @@
       "Udon"
     ],
     "correctIndex": 0,
-    "explanation": "Suşide temel unsur sirkeyle tatlandırılmış pirinçtir."
+    "explanation": "Suşide temel unsur sirkeyle tatlandırılmış pirinçtir.",
+    "region": "dunya",
+    "source": "Wikipedia: Sushi"
   },
   {
     "id": "general-m-017",
@@ -515,7 +583,9 @@
       "John Maynard Keynes"
     ],
     "correctIndex": 0,
-    "explanation": "1776 tarihli eser klasik iktisadın temelidir."
+    "explanation": "1776 tarihli eser klasik iktisadın temelidir.",
+    "region": "dunya",
+    "source": "Wikipedia: The Wealth of Nations"
   },
   {
     "id": "general-m-018",
@@ -530,7 +600,9 @@
       "Ernst Solvay"
     ],
     "correctIndex": 2,
-    "explanation": "Nobel dinamitin mucidi olan İsveçli bir kimyagerdi."
+    "explanation": "Nobel dinamitin mucidi olan İsveçli bir kimyagerdi.",
+    "region": "kuzey",
+    "source": "Wikipedia: Nobel Prize"
   },
   {
     "id": "general-m-019",
@@ -545,7 +617,9 @@
       "New York"
     ],
     "correctIndex": 1,
-    "explanation": "Örgüt 1948'de kurulmuştur."
+    "explanation": "Örgüt 1948'de kurulmuştur.",
+    "region": "avrupa",
+    "source": "Wikipedia: World Health Organization"
   },
   {
     "id": "general-e-015",
@@ -560,7 +634,9 @@
       "Cumhuriyet savcısı"
     ],
     "correctIndex": 3,
-    "explanation": "Savcı kamu adına soruşturma yürütür ve iddiada bulunur."
+    "explanation": "Savcı kamu adına soruşturma yürütür ve iddiada bulunur.",
+    "region": "dunya",
+    "source": "Wikipedia: Prosecutor"
   },
   {
     "id": "general-h-007",
@@ -575,7 +651,9 @@
       "Sonraki yasa öncekini kaldırır"
     ],
     "correctIndex": 0,
-    "explanation": "İlke uluslararası antlaşmalar hukukunun da temelidir."
+    "explanation": "İlke uluslararası antlaşmalar hukukunun da temelidir.",
+    "region": "dunya",
+    "source": "Wikipedia: Pacta sunt servanda"
   },
   {
     "id": "general-m-020",
@@ -590,7 +668,9 @@
       "Marjinal fayda"
     ],
     "correctIndex": 0,
-    "explanation": "Kavram kıt kaynaklar arasında seçim yapmayı açıklar."
+    "explanation": "Kavram kıt kaynaklar arasında seçim yapmayı açıklar.",
+    "region": "dunya",
+    "source": "Wikipedia: Opportunity cost"
   },
   {
     "id": "general-e-016",
@@ -605,7 +685,9 @@
       "Kredi"
     ],
     "correctIndex": 0,
-    "explanation": "Takas para ekonomisinden önceki temel alışveriş biçimidir."
+    "explanation": "Takas para ekonomisinden önceki temel alışveriş biçimidir.",
+    "region": "dunya",
+    "source": "Wikipedia: Barter"
   },
   {
     "id": "general-e-017",
@@ -620,7 +702,9 @@
       "Nohut"
     ],
     "correctIndex": 2,
-    "explanation": "Guacamole Meksika mutfağına aittir."
+    "explanation": "Guacamole Meksika mutfağına aittir.",
+    "region": "dunya",
+    "source": "Wikipedia: Guacamole"
   },
   {
     "id": "general-h-008",
@@ -635,7 +719,9 @@
       "Veblen malı"
     ],
     "correctIndex": 2,
-    "explanation": "Giffen mallarında gelir etkisi ikame etkisinden güçlüdür."
+    "explanation": "Giffen mallarında gelir etkisi ikame etkisinden güçlüdür.",
+    "region": "dunya",
+    "source": "Wikipedia: Giffen good"
   },
   {
     "id": "general-m-021",
@@ -650,7 +736,9 @@
       "Sabitler"
     ],
     "correctIndex": 1,
-    "explanation": "Talep artışı denge fiyatını yukarı çeker."
+    "explanation": "Talep artışı denge fiyatını yukarı çeker.",
+    "region": "dunya",
+    "source": "Wikipedia: Supply and demand"
   },
   {
     "id": "general-h-009",
@@ -665,7 +753,9 @@
       "İsveç"
     ],
     "correctIndex": 3,
-    "explanation": "İsveç parlamento ombudsmanlığını 1809'da kurmuştur."
+    "explanation": "İsveç parlamento ombudsmanlığını 1809'da kurmuştur.",
+    "region": "kuzey",
+    "source": "Wikipedia: Ombudsman"
   },
   {
     "id": "general-m-022",
@@ -680,6 +770,233 @@
       "Gövde özü"
     ],
     "correctIndex": 1,
-    "explanation": "Elle toplandığı için safran çok pahalı bir baharattır."
+    "explanation": "Elle toplandığı için safran çok pahalı bir baharattır.",
+    "region": "dunya",
+    "source": "Wikipedia: Saffron"
+  },
+  {
+    "id": "general-e-018",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Birleşmiş Milletler'in çocuklar için çalışan kuruluşu hangisidir?",
+    "options": [
+      "UNICEF",
+      "UNESCO",
+      "FAO",
+      "NATO"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: UNICEF",
+    "v": 2
+  },
+  {
+    "id": "general-e-019",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Romen rakamlarında \"C\" harfi hangi sayıyı gösterir?",
+    "options": [
+      "100",
+      "50",
+      "500",
+      "1000"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"Centum\" Latincede yüz demektir.",
+    "region": "dunya",
+    "source": "Wikipedia: Roman numerals",
+    "v": 2
+  },
+  {
+    "id": "general-m-023",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "UNESCO'nun merkezi hangi şehirdedir?",
+    "options": [
+      "Cenevre",
+      "Paris",
+      "New York",
+      "Viyana"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: UNESCO",
+    "v": 2
+  },
+  {
+    "id": "general-e-020",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kanada bayrağında hangi ağacın yaprağı yer alır?",
+    "options": [
+      "Meşe",
+      "Akçaağaç",
+      "Çınar",
+      "Zeytin"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Flag of Canada",
+    "v": 2
+  },
+  {
+    "id": "general-e-021",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kâğıdı keserek değil katlayarak şekil verme sanatının adı nedir?",
+    "options": [
+      "Origami",
+      "İkebana",
+      "Kaligrafi",
+      "Mozaik"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Origami",
+    "v": 2
+  },
+  {
+    "id": "general-m-024",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kör alfabesi hangi Fransız'ın adıyla anılır?",
+    "options": [
+      "Louis Pasteur",
+      "Louis Braille",
+      "Samuel Morse",
+      "Blaise Pascal"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sistemini 1824'te, 15 yaşındayken geliştirdi.",
+    "region": "avrupa",
+    "source": "Wikipedia: Braille",
+    "v": 2
+  },
+  {
+    "id": "general-h-010",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "INTERPOL'ün merkezi hangi şehirdedir?",
+    "options": [
+      "Lyon",
+      "Paris",
+      "Brüksel",
+      "Lahey"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Interpol",
+    "v": 2
+  },
+  {
+    "id": "general-e-022",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir satranç tahtasında kaç kare vardır?",
+    "options": [
+      "36",
+      "81",
+      "64",
+      "100"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Chessboard",
+    "v": 2
+  },
+  {
+    "id": "general-e-023",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Avrupa Birliği bayrağında kaç yıldız vardır?",
+    "options": [
+      "12",
+      "15",
+      "27",
+      "28"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yıldız sayısı üye ülke sayısını göstermez.",
+    "region": "avrupa",
+    "source": "Wikipedia: Flag of Europe",
+    "v": 2
+  },
+  {
+    "id": "general-m-025",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kızılhaç'ın kurulmasına öncülük eden İsviçreli kimdir?",
+    "options": [
+      "Florence Nightingale",
+      "Alfred Nobel",
+      "Albert Schweitzer",
+      "Henry Dunant"
+    ],
+    "correctIndex": 3,
+    "explanation": "1901'de ilk Nobel Barış Ödülü'nü paylaştı.",
+    "region": "avrupa",
+    "source": "Wikipedia: Henry Dunant",
+    "v": 2
+  },
+  {
+    "id": "general-e-024",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir yüzyıl kaç yıldır?",
+    "options": [
+      "10",
+      "50",
+      "1000",
+      "100"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Century",
+    "v": 2
+  },
+  {
+    "id": "general-e-025",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir saatte kaç saniye vardır?",
+    "options": [
+      "600",
+      "1440",
+      "6000",
+      "3600"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Hour",
+    "v": 2
+  },
+  {
+    "id": "general-m-026",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "OPEC hangi ürünü ihraç eden ülkelerin örgütüdür?",
+    "options": [
+      "Petrol",
+      "Kahve",
+      "Buğday",
+      "Altın"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: OPEC",
+    "v": 2
   }
 ]

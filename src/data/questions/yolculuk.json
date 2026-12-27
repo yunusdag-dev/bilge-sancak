@@ -13,7 +13,9 @@
         "Urartu"
       ],
       "correctIndex": 0,
-      "explanation": "Kanunlar, Babil kralı Hammurabi döneminde taş bir sütuna yazılmıştır."
+      "explanation": "Kanunlar, Babil kralı Hammurabi döneminde taş bir sütuna yazılmıştır.",
+      "region": "ortadogu",
+      "source": "Wikipedia: Code of Hammurabi"
     },
     {
       "id": "yol-ortadogu-e-002",
@@ -28,7 +30,9 @@
         "Alfabe"
       ],
       "correctIndex": 3,
-      "explanation": "Fenike alfabesi, Yunan ve Latin alfabelerinin atasıdır."
+      "explanation": "Fenike alfabesi, Yunan ve Latin alfabelerinin atasıdır.",
+      "region": "ortadogu",
+      "source": "Wikipedia: Phoenician alphabet"
     },
     {
       "id": "yol-ortadogu-m-001",
@@ -43,7 +47,9 @@
         "Hammurabi Steli"
       ],
       "correctIndex": 2,
-      "explanation": "Aynı metin taşta üç ayrı yazıyla yer alır."
+      "explanation": "Aynı metin taşta üç ayrı yazıyla yer alır.",
+      "region": "ortadogu",
+      "source": "Wikipedia: Rosetta Stone"
     },
     {
       "id": "yol-ortadogu-m-002",
@@ -58,7 +64,9 @@
         "Enderun"
       ],
       "correctIndex": 1,
-      "explanation": "Adı \"Hikmet Evi\" anlamına gelir."
+      "explanation": "Adı \"Hikmet Evi\" anlamına gelir.",
+      "region": "ortadogu",
+      "source": "Wikipedia: House of Wisdom"
     },
     {
       "id": "yol-ortadogu-m-003",
@@ -73,7 +81,9 @@
         "Ögeday Han"
       ],
       "correctIndex": 1,
-      "explanation": "Hülagû, Cengiz Han'ın torunudur ve İlhanlı Devleti'ni kurmuştur."
+      "explanation": "Hülagû, Cengiz Han'ın torunudur ve İlhanlı Devleti'ni kurmuştur.",
+      "region": "ortadogu",
+      "source": "Wikipedia: Siege of Baghdad"
     },
     {
       "id": "yol-ortadogu-h-001",
@@ -88,7 +98,9 @@
         "Otlukbeli"
       ],
       "correctIndex": 0,
-      "explanation": "Ridaniye ise ertesi yıl, 1517'de kazanılmıştır."
+      "explanation": "Ridaniye ise ertesi yıl, 1517'de kazanılmıştır.",
+      "region": "ortadogu",
+      "source": "Wikipedia: Battle of Marj Dabiq"
     },
     {
       "id": "yol-ortadogu-h-002",
@@ -103,7 +115,9 @@
         "Şam"
       ],
       "correctIndex": 3,
-      "explanation": "Bağdat, sonraki Abbasi Devleti döneminde kurulmuştur."
+      "explanation": "Bağdat, sonraki Abbasi Devleti döneminde kurulmuştur.",
+      "region": "ortadogu",
+      "source": "Wikipedia: Umayyad Caliphate"
     },
     {
       "id": "yol-ortadogu-h-003",
@@ -118,7 +132,9 @@
         "1956"
       ],
       "correctIndex": 2,
-      "explanation": "Kanal, Avrupa ile Asya arasındaki deniz yolunu Afrika'yı dolaşmadan kısaltır."
+      "explanation": "Kanal, Avrupa ile Asya arasındaki deniz yolunu Afrika'yı dolaşmadan kısaltır.",
+      "region": "ortadogu",
+      "source": "Wikipedia: Suez Canal"
     },
     {
       "id": "yol-ortadogu-e-003",
@@ -132,7 +148,9 @@
         "Akdeniz - Kızıldeniz",
         "Akdeniz - Karadeniz"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "region": "ortadogu",
+      "source": "Wikipedia: Suez Canal"
     },
     {
       "id": "yol-ortadogu-e-004",
@@ -146,7 +164,9 @@
         "Musul",
         "Şam"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "region": "ortadogu",
+      "source": "Wikipedia: Baghdad"
     },
     {
       "id": "yol-ortadogu-e-005",
@@ -160,7 +180,9 @@
         "Halep",
         "Kudüs"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "region": "ortadogu",
+      "source": "Wikipedia: Beirut"
     },
     {
       "id": "yol-ortadogu-e-006",
@@ -175,7 +197,9 @@
         "Akdeniz"
       ],
       "correctIndex": 3,
-      "explanation": "Nil, Mısır'ın kuzeyinde büyük bir delta oluşturur."
+      "explanation": "Nil, Mısır'ın kuzeyinde büyük bir delta oluşturur.",
+      "region": "ortadogu",
+      "source": "Wikipedia: Nile"
     },
     {
       "id": "yol-ortadogu-m-004",
@@ -189,7 +213,9 @@
         "Maskat",
         "Amman"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "region": "ortadogu",
+      "source": "Wikipedia: Amman"
     },
     {
       "id": "yol-ortadogu-m-005",
@@ -203,7 +229,9 @@
         "Maskat",
         "Salale"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "region": "ortadogu",
+      "source": "Wikipedia: Muscat"
     },
     {
       "id": "yol-ortadogu-m-006",
@@ -218,7 +246,9 @@
         "Taklamakan"
       ],
       "correctIndex": 1,
-      "explanation": "Adı \"boş çeyrek\" anlamına gelir."
+      "explanation": "Adı \"boş çeyrek\" anlamına gelir.",
+      "region": "ortadogu",
+      "source": "Wikipedia: Rub' al Khali"
     },
     {
       "id": "yol-ortadogu-h-004",
@@ -233,7 +263,9 @@
         "Nasır Gölü"
       ],
       "correctIndex": 0,
-      "explanation": "Tana Gölü Etiyopya'dadır."
+      "explanation": "Tana Gölü Etiyopya'dadır.",
+      "region": "ortadogu",
+      "source": "Wikipedia: Blue Nile"
     },
     {
       "id": "yol-ortadogu-m-007",
@@ -247,7 +279,9 @@
         "Dirhem",
         "Lira"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "region": "ortadogu",
+      "source": "Wikipedia: Saudi riyal"
     },
     {
       "id": "yol-ortadogu-h-005",
@@ -261,7 +295,9 @@
         "Rupi",
         "Dirhem"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "region": "ortadogu",
+      "source": "Wikipedia: United Arab Emirates dirham"
     }
   ],
   "horasan": [
@@ -278,7 +314,9 @@
         "Vietnam"
       ],
       "correctIndex": 2,
-      "explanation": "Yol, Çin'i Orta Asya üzerinden Akdeniz'e bağlardı."
+      "explanation": "Yol, Çin'i Orta Asya üzerinden Akdeniz'e bağlardı.",
+      "region": "horasan",
+      "source": "Wikipedia: Silk Road"
     },
     {
       "id": "yol-horasan-e-002",
@@ -292,7 +330,9 @@
         "Uzun Hasan",
         "Şah Abbas"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "region": "horasan",
+      "source": "Wikipedia: Ismail I"
     },
     {
       "id": "yol-horasan-m-001",
@@ -306,7 +346,9 @@
         "Şehname",
         "Gülistan"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "region": "horasan",
+      "source": "Wikipedia: Siyasatnama"
     },
     {
       "id": "yol-horasan-m-002",
@@ -320,7 +362,9 @@
         "Tuğrul Bey",
         "Melikşah"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "region": "horasan",
+      "source": "Wikipedia: Hassan-i Sabbah"
     },
     {
       "id": "yol-horasan-m-003",
@@ -334,7 +378,9 @@
         "Kâbil",
         "Semerkant"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "region": "horasan",
+      "source": "Wikipedia: Timurid Empire"
     },
     {
       "id": "yol-horasan-m-004",
@@ -348,7 +394,9 @@
         "Büyük Kiros",
         "Kserkses"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "region": "horasan",
+      "source": "Wikipedia: Cyrus the Great"
     },
     {
       "id": "yol-horasan-h-001",
@@ -362,7 +410,9 @@
         "Hindistan",
         "Rusya"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "region": "horasan",
+      "source": "Wikipedia: Mahmud of Ghazni"
     },
     {
       "id": "yol-horasan-h-002",
@@ -377,7 +427,9 @@
         "Meşhed"
       ],
       "correctIndex": 1,
-      "explanation": "Şehirdeki büyük Nakş-ı Cihan Meydanı da onun döneminden kalmadır."
+      "explanation": "Şehirdeki büyük Nakş-ı Cihan Meydanı da onun döneminden kalmadır.",
+      "region": "horasan",
+      "source": "Wikipedia: Abbas the Great"
     },
     {
       "id": "yol-horasan-e-003",
@@ -391,7 +443,9 @@
         "Tebriz",
         "Şiraz"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "region": "horasan",
+      "source": "Wikipedia: Tehran"
     },
     {
       "id": "yol-horasan-e-004",
@@ -405,7 +459,9 @@
         "Tiflis",
         "Bakü"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "region": "horasan",
+      "source": "Wikipedia: Baku"
     },
     {
       "id": "yol-horasan-e-005",
@@ -419,7 +475,9 @@
         "Bişkek",
         "Taşkent"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "region": "horasan",
+      "source": "Wikipedia: Tashkent"
     },
     {
       "id": "yol-horasan-m-005",
@@ -433,7 +491,9 @@
         "Tiflis",
         "Kutaisi"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "region": "horasan",
+      "source": "Wikipedia: Tbilisi"
     },
     {
       "id": "yol-horasan-m-006",
@@ -447,7 +507,9 @@
         "Astana",
         "Taşkent"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "region": "horasan",
+      "source": "Wikipedia: Ashgabat"
     },
     {
       "id": "yol-horasan-h-003",
@@ -462,7 +524,9 @@
         "Kazbek"
       ],
       "correctIndex": 0,
-      "explanation": "Demavend sönmüş sayılan bir yanardağdır."
+      "explanation": "Demavend sönmüş sayılan bir yanardağdır.",
+      "region": "horasan",
+      "source": "Wikipedia: Mount Damavand"
     },
     {
       "id": "yol-horasan-h-004",
@@ -476,7 +540,9 @@
         "İrtiş",
         "İli"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "region": "horasan",
+      "source": "Wikipedia: Amu Darya"
     },
     {
       "id": "yol-horasan-e-006",
@@ -490,7 +556,9 @@
         "21 Haziran",
         "21 Mart"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "region": "horasan",
+      "source": "Wikipedia: Nowruz"
     },
     {
       "id": "yol-horasan-e-007",
@@ -504,7 +572,9 @@
         "Ömer Hayyam",
         "Nedim"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "region": "horasan",
+      "source": "Wikipedia: Omar Khayyam"
     },
     {
       "id": "yol-horasan-e-008",
@@ -518,7 +588,9 @@
         "Yunanistan",
         "Mısır"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "region": "horasan",
+      "source": "Wikipedia: Persepolis"
     },
     {
       "id": "yol-horasan-m-007",
@@ -532,7 +604,9 @@
         "Kahire",
         "Herat"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "region": "horasan",
+      "source": "Wikipedia: Registan"
     },
     {
       "id": "yol-horasan-h-005",
@@ -546,7 +620,9 @@
         "Firdevsi",
         "Attar"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "region": "horasan",
+      "source": "Wikipedia: Saadi Shirazi"
     }
   ],
   "kuzey": [
@@ -562,7 +638,9 @@
         "İberya",
         "İskandinavya"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "region": "kuzey",
+      "source": "Wikipedia: Vikings"
     },
     {
       "id": "yol-kuzey-m-001",
@@ -576,7 +654,9 @@
         "Batu Han",
         "Timur"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "region": "kuzey",
+      "source": "Wikipedia: Golden Horde"
     },
     {
       "id": "yol-kuzey-m-002",
@@ -590,7 +670,9 @@
         "II. Nikolay",
         "I. Aleksandr"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "region": "kuzey",
+      "source": "Wikipedia: Nicholas II"
     },
     {
       "id": "yol-kuzey-h-001",
@@ -605,7 +687,9 @@
         "II. Nikolay"
       ],
       "correctIndex": 1,
-      "explanation": "\"Korkunç İvan\" adıyla da bilinir; 1547'de taç giymiştir."
+      "explanation": "\"Korkunç İvan\" adıyla da bilinir; 1547'de taç giymiştir.",
+      "region": "kuzey",
+      "source": "Wikipedia: Ivan the Terrible"
     },
     {
       "id": "yol-kuzey-h-002",
@@ -619,7 +703,9 @@
         "Mohaç",
         "Varna"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "region": "kuzey",
+      "source": "Wikipedia: Battle of Grunwald"
     },
     {
       "id": "yol-kuzey-m-003",
@@ -633,7 +719,9 @@
         "Preveze",
         "Prut"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "region": "kuzey",
+      "source": "Wikipedia: Pruth River Campaign"
     },
     {
       "id": "yol-kuzey-e-002",
@@ -647,7 +735,9 @@
         "Tallinn",
         "Helsinki"
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "region": "kuzey",
+      "source": "Wikipedia: Helsinki"
     },
     {
       "id": "yol-kuzey-e-003",
@@ -661,7 +751,9 @@
         "Varşova",
         "Vilnius"
       ],
-      "correctIndex": 2
+      "correctIndex": 2,
+      "region": "kuzey",
+      "source": "Wikipedia: Warsaw"
     },
     {
       "id": "yol-kuzey-e-004",
@@ -675,7 +767,9 @@
         "Göteborg",
         "Oslo"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "region": "kuzey",
+      "source": "Wikipedia: Stockholm"
     },
     {
       "id": "yol-kuzey-m-004",
@@ -689,7 +783,9 @@
         "Baltık Denizi",
         "Beyaz Deniz"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "region": "kuzey",
+      "source": "Wikipedia: Volga"
     },
     {
       "id": "yol-kuzey-m-005",
@@ -703,7 +799,9 @@
         "Baltık Denizi",
         "Ege Denizi"
       ],
-      "correctIndex": 0
+      "correctIndex": 0,
+      "region": "kuzey",
+      "source": "Wikipedia: Crimea"
     }
   ]
 }

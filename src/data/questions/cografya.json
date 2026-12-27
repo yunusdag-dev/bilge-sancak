@@ -11,7 +11,9 @@
       "Bursa",
       "Ankara"
     ],
-    "correctIndex": 3
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Wikipedia: Ankara"
   },
   {
     "id": "geography-e-002",
@@ -25,7 +27,9 @@
       "Ren",
       "Sen"
     ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "region": "kuzey",
+    "source": "Wikipedia: Volga"
   },
   {
     "id": "geography-m-002",
@@ -39,7 +43,9 @@
       "Ege - Akdeniz",
       "Akdeniz - Karadeniz"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Wikipedia: Dardanelles"
   },
   {
     "id": "geography-m-003",
@@ -53,7 +59,9 @@
       "Helsinki",
       "Kopenhag"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "kuzey",
+    "source": "Wikipedia: Reykjavík"
   },
   {
     "id": "geography-h-001",
@@ -67,7 +75,9 @@
       "Budapeşte",
       "Belgrad"
     ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "region": "kuzey",
+    "source": "Wikipedia: Dnieper"
   },
   {
     "id": "geography-h-002",
@@ -81,7 +91,9 @@
       "Matterhorn",
       "Olimpos"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "horasan",
+    "source": "Wikipedia: Mount Elbrus"
   },
   {
     "id": "geography-e-003",
@@ -96,7 +108,9 @@
       "Kalahari"
     ],
     "correctIndex": 2,
-    "explanation": "Sahra Kuzey Afrika'nın büyük bölümünü kaplar."
+    "explanation": "Sahra Kuzey Afrika'nın büyük bölümünü kaplar.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Sahara"
   },
   {
     "id": "geography-m-004",
@@ -111,7 +125,9 @@
       "Christchurch"
     ],
     "correctIndex": 0,
-    "explanation": "Wellington, Kuzey Adası'nın güney ucundadır."
+    "explanation": "Wellington, Kuzey Adası'nın güney ucundadır.",
+    "region": "dunya",
+    "source": "Wikipedia: Wellington"
   },
   {
     "id": "geography-e-004",
@@ -126,7 +142,9 @@
       "Melbourne"
     ],
     "correctIndex": 2,
-    "explanation": "Canberra, Sidney ile Melbourne arasındaki rekabete çözüm olarak kurulmuştur."
+    "explanation": "Canberra, Sidney ile Melbourne arasındaki rekabete çözüm olarak kurulmuştur.",
+    "region": "dunya",
+    "source": "Wikipedia: Canberra"
   },
   {
     "id": "geography-m-005",
@@ -141,7 +159,9 @@
       "Somali"
     ],
     "correctIndex": 3,
-    "explanation": "Somali, Hint Okyanusu'na uzun bir kıyıya sahiptir."
+    "explanation": "Somali, Hint Okyanusu'na uzun bir kıyıya sahiptir.",
+    "region": "dunya",
+    "source": "Wikipedia: Somalia"
   },
   {
     "id": "geography-e-005",
@@ -156,7 +176,9 @@
       "Brezilya"
     ],
     "correctIndex": 2,
-    "explanation": "Rusya, Avrupa ve Asya boyunca on bir saat dilimine yayılır."
+    "explanation": "Rusya, Avrupa ve Asya boyunca on bir saat dilimine yayılır.",
+    "region": "kuzey",
+    "source": "Wikipedia: Russia"
   },
   {
     "id": "geography-m-006",
@@ -171,7 +193,9 @@
       "Kore Boğazı"
     ],
     "correctIndex": 1,
-    "explanation": "Körfez petrolünün önemli bölümü Hürmüz'den taşınır."
+    "explanation": "Körfez petrolünün önemli bölümü Hürmüz'den taşınır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Strait of Hormuz"
   },
   {
     "id": "geography-h-003",
@@ -186,7 +210,9 @@
       "Dekkan Platosu"
     ],
     "correctIndex": 2,
-    "explanation": "Mekong Tibet'ten doğup Güney Çin Denizi'ne dökülür."
+    "explanation": "Mekong Tibet'ten doğup Güney Çin Denizi'ne dökülür.",
+    "region": "dunya",
+    "source": "Wikipedia: Mekong"
   },
   {
     "id": "geography-e-006",
@@ -201,7 +227,9 @@
       "Santiago"
     ],
     "correctIndex": 0,
-    "explanation": "Buenos Aires, Río de la Plata kıyısındadır."
+    "explanation": "Buenos Aires, Río de la Plata kıyısındadır.",
+    "region": "dunya",
+    "source": "Wikipedia: Buenos Aires"
   },
   {
     "id": "geography-m-007",
@@ -216,7 +244,9 @@
       "Buzulların göl yatağını kapatması"
     ],
     "correctIndex": 0,
-    "explanation": "Amuderya ve Siriderya suları pamuk tarımına yönlendirilmiştir."
+    "explanation": "Amuderya ve Siriderya suları pamuk tarımına yönlendirilmiştir.",
+    "region": "horasan",
+    "source": "Wikipedia: Aral Sea"
   },
   {
     "id": "geography-h-004",
@@ -231,7 +261,9 @@
       "Afganistan"
     ],
     "correctIndex": 1,
-    "explanation": "Tacikistan topraklarının büyük kısmı dağlıktır."
+    "explanation": "Tacikistan topraklarının büyük kısmı dağlıktır.",
+    "region": "horasan",
+    "source": "Wikipedia: Tajikistan"
   },
   {
     "id": "geography-m-008",
@@ -246,7 +278,9 @@
       "Arjantin"
     ],
     "correctIndex": 0,
-    "explanation": "Atacama dünyanın en kurak bölgelerinden biridir."
+    "explanation": "Atacama dünyanın en kurak bölgelerinden biridir.",
+    "region": "dunya",
+    "source": "Wikipedia: Atacama Desert"
   },
   {
     "id": "geography-e-007",
@@ -261,7 +295,9 @@
       "İspanyolca"
     ],
     "correctIndex": 1,
-    "explanation": "Brezilya eski bir Portekiz sömürgesidir."
+    "explanation": "Brezilya eski bir Portekiz sömürgesidir.",
+    "region": "dunya",
+    "source": "Wikipedia: Brazil"
   },
   {
     "id": "geography-e-008",
@@ -276,7 +312,9 @@
       "Kyoto"
     ],
     "correctIndex": 1,
-    "explanation": "Tokyo'nun eski adı Edo'dur."
+    "explanation": "Tokyo'nun eski adı Edo'dur.",
+    "region": "dunya",
+    "source": "Wikipedia: Tokyo"
   },
   {
     "id": "geography-h-005",
@@ -291,7 +329,9 @@
       "Issık Göl"
     ],
     "correctIndex": 3,
-    "explanation": "Issık Göl tuzlu yapısı ve derinliği sayesinde kışın donmaz."
+    "explanation": "Issık Göl tuzlu yapısı ve derinliği sayesinde kışın donmaz.",
+    "region": "horasan",
+    "source": "Vikipedi: Issık Göl"
   },
   {
     "id": "geography-e-009",
@@ -306,7 +346,9 @@
       "Eğirdir Gölü"
     ],
     "correctIndex": 1,
-    "explanation": "Van Gölü sodalı suya sahip kapalı bir havza gölüdür."
+    "explanation": "Van Gölü sodalı suya sahip kapalı bir havza gölüdür.",
+    "region": "anadolu",
+    "source": "Wikipedia: Lake Van"
   },
   {
     "id": "geography-m-009",
@@ -321,7 +363,9 @@
       "Akdeniz ve Kızıldeniz"
     ],
     "correctIndex": 2,
-    "explanation": "Kanal 1914'te açılarak gemileri Güney Amerika'yı dolaşmaktan kurtarmıştır."
+    "explanation": "Kanal 1914'te açılarak gemileri Güney Amerika'yı dolaşmaktan kurtarmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Panama Canal"
   },
   {
     "id": "geography-m-010",
@@ -336,7 +380,9 @@
       "Marakeş"
     ],
     "correctIndex": 0,
-    "explanation": "Rabat, Atlas Okyanusu kıyısındadır."
+    "explanation": "Rabat, Atlas Okyanusu kıyısındadır.",
+    "region": "dunya",
+    "source": "Wikipedia: Rabat"
   },
   {
     "id": "geography-m-011",
@@ -351,7 +397,9 @@
       "Tonga Çukuru"
     ],
     "correctIndex": 0,
-    "explanation": "Mariana Çukuru'nun derinliği yaklaşık 11 kilometredir."
+    "explanation": "Mariana Çukuru'nun derinliği yaklaşık 11 kilometredir.",
+    "region": "dunya",
+    "source": "Wikipedia: Mariana Trench"
   },
   {
     "id": "geography-h-006",
@@ -366,7 +414,9 @@
       "Moroni"
     ],
     "correctIndex": 2,
-    "explanation": "Antananarivo adanın iç kesimindeki yüksek platodadır."
+    "explanation": "Antananarivo adanın iç kesimindeki yüksek platodadır.",
+    "region": "dunya",
+    "source": "Wikipedia: Antananarivo"
   },
   {
     "id": "geography-m-012",
@@ -381,7 +431,9 @@
       "Haliç"
     ],
     "correctIndex": 2,
-    "explanation": "Fiyortlar buzul vadilerinin deniz suyuyla dolmasıyla oluşur."
+    "explanation": "Fiyortlar buzul vadilerinin deniz suyuyla dolmasıyla oluşur.",
+    "region": "kuzey",
+    "source": "Wikipedia: Fjord"
   },
   {
     "id": "geography-e-010",
@@ -396,7 +448,9 @@
       "İstanbul Boğazı"
     ],
     "correctIndex": 3,
-    "explanation": "İstanbul Boğazı Karadeniz'i Marmara'ya bağlar."
+    "explanation": "İstanbul Boğazı Karadeniz'i Marmara'ya bağlar.",
+    "region": "anadolu",
+    "source": "Wikipedia: Bosporus"
   },
   {
     "id": "geography-e-011",
@@ -411,7 +465,9 @@
       "Everest"
     ],
     "correctIndex": 3,
-    "explanation": "Everest Himalayalar'da, Nepal-Çin sınırında yer alır."
+    "explanation": "Everest Himalayalar'da, Nepal-Çin sınırında yer alır.",
+    "region": "dunya",
+    "source": "Wikipedia: Mount Everest"
   },
   {
     "id": "geography-e-012",
@@ -426,7 +482,9 @@
       "Ağrı Dağı"
     ],
     "correctIndex": 3,
-    "explanation": "Ağrı Dağı 5.000 metreyi aşan yüksekliğiyle Doğu Anadolu'dadır."
+    "explanation": "Ağrı Dağı 5.000 metreyi aşan yüksekliğiyle Doğu Anadolu'dadır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Mount Ararat"
   },
   {
     "id": "geography-m-013",
@@ -441,7 +499,9 @@
       "Titicaca"
     ],
     "correctIndex": 3,
-    "explanation": "Titicaca yaklaşık 3.800 metre yükseklikte yer alır."
+    "explanation": "Titicaca yaklaşık 3.800 metre yükseklikte yer alır.",
+    "region": "dunya",
+    "source": "Wikipedia: Lake Titicaca"
   },
   {
     "id": "geography-h-007",
@@ -456,7 +516,9 @@
       "Ekvator üzerinde bulunmak"
     ],
     "correctIndex": 1,
-    "explanation": "Bu iki ülkenin tüm komşuları da okyanuslara kıyısı olmayan ülkelerdir."
+    "explanation": "Bu iki ülkenin tüm komşuları da okyanuslara kıyısı olmayan ülkelerdir.",
+    "region": "dunya",
+    "source": "Wikipedia: Landlocked country"
   },
   {
     "id": "geography-m-014",
@@ -471,7 +533,9 @@
       "Cenevre"
     ],
     "correctIndex": 2,
-    "explanation": "İsviçre'de federal hükümet ve parlamento Bern'dedir."
+    "explanation": "İsviçre'de federal hükümet ve parlamento Bern'dedir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Bern"
   },
   {
     "id": "geography-h-008",
@@ -486,7 +550,9 @@
       "Luanda ve Libreville"
     ],
     "correctIndex": 1,
-    "explanation": "İki başkent dünyada birbirine en yakın başkent çiftlerindendir."
+    "explanation": "İki başkent dünyada birbirine en yakın başkent çiftlerindendir.",
+    "region": "dunya",
+    "source": "Wikipedia: Kinshasa"
   },
   {
     "id": "geography-e-013",
@@ -501,7 +567,9 @@
       "Filipinler"
     ],
     "correctIndex": 1,
-    "explanation": "Resif, Queensland kıyısı boyunca uzanan dev bir mercan sistemidir."
+    "explanation": "Resif, Queensland kıyısı boyunca uzanan dev bir mercan sistemidir.",
+    "region": "dunya",
+    "source": "Wikipedia: Great Barrier Reef"
   },
   {
     "id": "geography-h-009",
@@ -516,7 +584,9 @@
       "Mozambik"
     ],
     "correctIndex": 0,
-    "explanation": "Lesotho tamamen başka bir ülkenin içinde kalan devletlerdendir."
+    "explanation": "Lesotho tamamen başka bir ülkenin içinde kalan devletlerdendir.",
+    "region": "dunya",
+    "source": "Wikipedia: Lesotho"
   },
   {
     "id": "geography-m-015",
@@ -531,7 +601,9 @@
       "Chelsea"
     ],
     "correctIndex": 2,
-    "explanation": "Greenwich Gözlemevi 1884'te uluslararası referans kabul edilmiştir."
+    "explanation": "Greenwich Gözlemevi 1884'te uluslararası referans kabul edilmiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Prime meridian (Greenwich)"
   },
   {
     "id": "geography-e-014",
@@ -546,7 +618,9 @@
       "Yeni Gine"
     ],
     "correctIndex": 1,
-    "explanation": "Grönland Danimarka Krallığı'na bağlı özerk bir adadır."
+    "explanation": "Grönland Danimarka Krallığı'na bağlı özerk bir adadır.",
+    "region": "dunya",
+    "source": "Wikipedia: Greenland"
   },
   {
     "id": "geography-m-016",
@@ -561,7 +635,9 @@
       "Hue"
     ],
     "correctIndex": 2,
-    "explanation": "Hanoi ülkenin kuzeyinde, Kızıl Nehir kıyısındadır."
+    "explanation": "Hanoi ülkenin kuzeyinde, Kızıl Nehir kıyısındadır.",
+    "region": "dunya",
+    "source": "Wikipedia: Hanoi"
   },
   {
     "id": "geography-e-015",
@@ -576,7 +652,9 @@
       "Aksaray"
     ],
     "correctIndex": 2,
-    "explanation": "Göreme ve çevresindeki oluşumlar volkanik tüfün aşınmasıyla ortaya çıkmıştır."
+    "explanation": "Göreme ve çevresindeki oluşumlar volkanik tüfün aşınmasıyla ortaya çıkmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Nevşehir Province"
   },
   {
     "id": "geography-m-017",
@@ -591,7 +669,9 @@
       "Peru"
     ],
     "correctIndex": 0,
-    "explanation": "Bolivya kıyı topraklarını 19. yüzyıldaki Pasifik Savaşı'nda kaybetmiştir."
+    "explanation": "Bolivya kıyı topraklarını 19. yüzyıldaki Pasifik Savaşı'nda kaybetmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Bolivia"
   },
   {
     "id": "geography-e-016",
@@ -606,7 +686,9 @@
       "Asvan"
     ],
     "correctIndex": 1,
-    "explanation": "Kahire, Nil deltasının güney ucunda yer alır."
+    "explanation": "Kahire, Nil deltasının güney ucunda yer alır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Cairo"
   },
   {
     "id": "geography-h-010",
@@ -621,7 +703,9 @@
       "Thimphu"
     ],
     "correctIndex": 3,
-    "explanation": "Thimphu, Himalayalar'da bir vadide kuruludur."
+    "explanation": "Thimphu, Himalayalar'da bir vadide kuruludur.",
+    "region": "dunya",
+    "source": "Wikipedia: Thimphu"
   },
   {
     "id": "geography-m-018",
@@ -636,7 +720,9 @@
       "Rize"
     ],
     "correctIndex": 0,
-    "explanation": "Sarp, Hopa ilçesi yakınında Karadeniz kıyısındadır."
+    "explanation": "Sarp, Hopa ilçesi yakınında Karadeniz kıyısındadır.",
+    "region": "horasan",
+    "source": "Vikipedi: Sarp Sınır Kapısı"
   },
   {
     "id": "geography-e-017",
@@ -651,7 +737,9 @@
       "Yunanistan"
     ],
     "correctIndex": 1,
-    "explanation": "İtalyan Yarımadası Akdeniz'e çizme biçiminde uzanır."
+    "explanation": "İtalyan Yarımadası Akdeniz'e çizme biçiminde uzanır.",
+    "region": "avrupa",
+    "source": "Vikipedi: İtalya"
   },
   {
     "id": "geography-e-018",
@@ -666,7 +754,9 @@
       "Sakarya"
     ],
     "correctIndex": 2,
-    "explanation": "Kızılırmak Sivas'tan doğar ve Bafra'da denize dökülür."
+    "explanation": "Kızılırmak Sivas'tan doğar ve Bafra'da denize dökülür.",
+    "region": "anadolu",
+    "source": "Wikipedia: Kızılırmak River"
   },
   {
     "id": "geography-m-019",
@@ -681,7 +771,9 @@
       "Malakka Boğazı"
     ],
     "correctIndex": 3,
-    "explanation": "Malakka, Doğu Asya ticaretinin en kritik geçitlerindendir."
+    "explanation": "Malakka, Doğu Asya ticaretinin en kritik geçitlerindendir.",
+    "region": "dunya",
+    "source": "Wikipedia: Strait of Malacca"
   },
   {
     "id": "geography-m-020",
@@ -696,7 +788,9 @@
       "Adriyatik Denizi"
     ],
     "correctIndex": 0,
-    "explanation": "Tuna, Romanya-Ukrayna sınırında geniş bir delta oluşturur."
+    "explanation": "Tuna, Romanya-Ukrayna sınırında geniş bir delta oluşturur.",
+    "region": "anadolu",
+    "source": "Wikipedia: Danube"
   },
   {
     "id": "geography-e-019",
@@ -711,7 +805,9 @@
       "Afrika"
     ],
     "correctIndex": 0,
-    "explanation": "Antarktika'nın büyük bölümü kalın bir buz tabakasıyla kaplıdır."
+    "explanation": "Antarktika'nın büyük bölümü kalın bir buz tabakasıyla kaplıdır.",
+    "region": "dunya",
+    "source": "Wikipedia: South Pole"
   },
   {
     "id": "geography-h-011",
@@ -726,7 +822,9 @@
       "Surinam"
     ],
     "correctIndex": 1,
-    "explanation": "Angel, dünyanın kesintisiz düşüşü en yüksek şelalelerinden biridir."
+    "explanation": "Angel, dünyanın kesintisiz düşüşü en yüksek şelalelerinden biridir.",
+    "region": "dunya",
+    "source": "Wikipedia: Angel Falls"
   },
   {
     "id": "geography-e-020",
@@ -741,7 +839,9 @@
       "Aydın"
     ],
     "correctIndex": 2,
-    "explanation": "Muğla kıyıları iki denizin buluştuğu bölgededir."
+    "explanation": "Muğla kıyıları iki denizin buluştuğu bölgededir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Muğla Province"
   },
   {
     "id": "geography-e-021",
@@ -756,7 +856,9 @@
       "Severn"
     ],
     "correctIndex": 2,
-    "explanation": "Thames Nehri Kuzey Denizi'ne dökülür."
+    "explanation": "Thames Nehri Kuzey Denizi'ne dökülür.",
+    "region": "avrupa",
+    "source": "Wikipedia: River Thames"
   },
   {
     "id": "geography-m-021",
@@ -771,7 +873,9 @@
       "Uganda"
     ],
     "correctIndex": 1,
-    "explanation": "Kilimanjaro Afrika'nın en yüksek dağıdır."
+    "explanation": "Kilimanjaro Afrika'nın en yüksek dağıdır.",
+    "region": "dunya",
+    "source": "Wikipedia: Mount Kilimanjaro"
   },
   {
     "id": "geography-m-022",
@@ -786,7 +890,9 @@
       "Michigan"
     ],
     "correctIndex": 0,
-    "explanation": "Superior Gölü dünyanın yüzölçümü en büyük tatlı su göllerinden biridir."
+    "explanation": "Superior Gölü dünyanın yüzölçümü en büyük tatlı su göllerinden biridir.",
+    "region": "dunya",
+    "source": "Wikipedia: Lake Superior"
   },
   {
     "id": "geography-e-022",
@@ -801,7 +907,9 @@
       "Ottawa"
     ],
     "correctIndex": 3,
-    "explanation": "Ottawa, Ontario eyaletindedir."
+    "explanation": "Ottawa, Ontario eyaletindedir.",
+    "region": "dunya",
+    "source": "Wikipedia: Ottawa"
   },
   {
     "id": "geography-m-023",
@@ -816,7 +924,9 @@
       "Hürmüz"
     ],
     "correctIndex": 2,
-    "explanation": "Boğaz, Yemen ile Cibuti arasındadır."
+    "explanation": "Boğaz, Yemen ile Cibuti arasındadır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Bab-el-Mandeb"
   },
   {
     "id": "geography-h-012",
@@ -831,7 +941,9 @@
       "Lut Gölü"
     ],
     "correctIndex": 3,
-    "explanation": "Lut Gölü kıyıları deniz seviyesinin 400 metreden fazla altındadır."
+    "explanation": "Lut Gölü kıyıları deniz seviyesinin 400 metreden fazla altındadır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Dead Sea"
   },
   {
     "id": "geography-e-023",
@@ -846,7 +958,9 @@
       "Cebelitarık"
     ],
     "correctIndex": 3,
-    "explanation": "Cebelitarık Boğazı İspanya ile Fas'ı ayırır."
+    "explanation": "Cebelitarık Boğazı İspanya ile Fas'ı ayırır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Strait of Gibraltar"
   },
   {
     "id": "geography-m-024",
@@ -861,7 +975,9 @@
       "Kongo"
     ],
     "correctIndex": 2,
-    "explanation": "Şelale Zambiya ile Zimbabve sınırında yer alır."
+    "explanation": "Şelale Zambiya ile Zimbabve sınırında yer alır.",
+    "region": "dunya",
+    "source": "Wikipedia: Victoria Falls"
   },
   {
     "id": "geography-m-025",
@@ -876,7 +992,9 @@
       "Asya ve Afrika"
     ],
     "correctIndex": 1,
-    "explanation": "Ural hattı kuzeyden güneye uzanan doğal bir sınır kabul edilir."
+    "explanation": "Ural hattı kuzeyden güneye uzanan doğal bir sınır kabul edilir.",
+    "region": "kuzey",
+    "source": "Wikipedia: Ural Mountains"
   },
   {
     "id": "geography-e-024",
@@ -891,7 +1009,9 @@
       "Alpler"
     ],
     "correctIndex": 1,
-    "explanation": "Pireneler Biskay Körfezi'nden Akdeniz'e uzanır."
+    "explanation": "Pireneler Biskay Körfezi'nden Akdeniz'e uzanır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Pyrenees"
   },
   {
     "id": "geography-m-026",
@@ -906,7 +1026,9 @@
       "Şattülarap"
     ],
     "correctIndex": 3,
-    "explanation": "Şattülarap Basra Körfezi'ne dökülür."
+    "explanation": "Şattülarap Basra Körfezi'ne dökülür.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Shatt al-Arab"
   },
   {
     "id": "geography-e-025",
@@ -921,7 +1043,9 @@
       "Hint Okyanusu"
     ],
     "correctIndex": 1,
-    "explanation": "Büyük Okyanus da denilen Pasifik, tüm karaların toplamından geniştir."
+    "explanation": "Büyük Okyanus da denilen Pasifik, tüm karaların toplamından geniştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Pacific Ocean"
   },
   {
     "id": "geography-e-026",
@@ -936,7 +1060,9 @@
       "Yarım küreler"
     ],
     "correctIndex": 3,
-    "explanation": "Ekvator Dünya'yı Kuzey ve Güney Yarım Küre olarak ikiye böler."
+    "explanation": "Ekvator Dünya'yı Kuzey ve Güney Yarım Küre olarak ikiye böler.",
+    "region": "dunya",
+    "source": "Wikipedia: Equator"
   },
   {
     "id": "geography-h-013",
@@ -951,7 +1077,9 @@
       "Wallace Hattı"
     ],
     "correctIndex": 3,
-    "explanation": "Hat, Asya ve Avustralya faunalarını ayırır."
+    "explanation": "Hat, Asya ve Avustralya faunalarını ayırır.",
+    "region": "dunya",
+    "source": "Wikipedia: Wallace Line"
   },
   {
     "id": "geography-m-027",
@@ -966,7 +1094,9 @@
       "İzlanda"
     ],
     "correctIndex": 3,
-    "explanation": "İzlanda Orta Atlantik Sırtı üzerinde volkanik bir adadır."
+    "explanation": "İzlanda Orta Atlantik Sırtı üzerinde volkanik bir adadır.",
+    "region": "kuzey",
+    "source": "Wikipedia: Iceland"
   },
   {
     "id": "geography-h-014",
@@ -981,7 +1111,9 @@
       "James Cook"
     ],
     "correctIndex": 2,
-    "explanation": "Bering, Rus donanması hizmetindeki Danimarkalı bir denizciydi."
+    "explanation": "Bering, Rus donanması hizmetindeki Danimarkalı bir denizciydi.",
+    "region": "kuzey",
+    "source": "Wikipedia: Bering Strait"
   },
   {
     "id": "geography-e-027",
@@ -996,7 +1128,9 @@
       "Bangalore"
     ],
     "correctIndex": 2,
-    "explanation": "Yeni Delhi, İngiliz yönetimi döneminde planlanan bir başkenttir."
+    "explanation": "Yeni Delhi, İngiliz yönetimi döneminde planlanan bir başkenttir.",
+    "region": "dunya",
+    "source": "Wikipedia: New Delhi"
   },
   {
     "id": "geography-h-015",
@@ -1011,7 +1145,9 @@
       "Gagavuzya"
     ],
     "correctIndex": 0,
-    "explanation": "Nahçıvan'ın Türkiye ile de kısa bir sınırı vardır."
+    "explanation": "Nahçıvan'ın Türkiye ile de kısa bir sınırı vardır.",
+    "region": "horasan",
+    "source": "Wikipedia: Nakhchivan Autonomous Republic"
   },
   {
     "id": "geography-e-028",
@@ -1026,7 +1162,9 @@
       "Seine"
     ],
     "correctIndex": 3,
-    "explanation": "Seine Nehri Manş Denizi'ne dökülür."
+    "explanation": "Seine Nehri Manş Denizi'ne dökülür.",
+    "region": "avrupa",
+    "source": "Wikipedia: Seine"
   },
   {
     "id": "geography-e-029",
@@ -1041,7 +1179,9 @@
       "Antarktika"
     ],
     "correctIndex": 1,
-    "explanation": "Asya, Dünya kara alanının yaklaşık yüzde otuzunu oluşturur."
+    "explanation": "Asya, Dünya kara alanının yaklaşık yüzde otuzunu oluşturur.",
+    "region": "dunya",
+    "source": "Wikipedia: Asia"
   },
   {
     "id": "geography-m-028",
@@ -1056,7 +1196,9 @@
       "Tanganika Gölü"
     ],
     "correctIndex": 0,
-    "explanation": "Sibirya'daki Baykal'ın derinliği 1.600 metreyi aşar."
+    "explanation": "Sibirya'daki Baykal'ın derinliği 1.600 metreyi aşar.",
+    "region": "kuzey",
+    "source": "Wikipedia: Lake Baikal"
   },
   {
     "id": "geography-m-029",
@@ -1071,7 +1213,9 @@
       "Aral Gölü"
     ],
     "correctIndex": 2,
-    "explanation": "Hazar dünyanın en büyük kapalı su kütlesidir."
+    "explanation": "Hazar dünyanın en büyük kapalı su kütlesidir.",
+    "region": "horasan",
+    "source": "Wikipedia: Caspian Sea"
   },
   {
     "id": "geography-m-030",
@@ -1086,6 +1230,558 @@
       "San Marino"
     ],
     "correctIndex": 1,
-    "explanation": "Vatikan'ın yüzölçümü yarım kilometrekare kadardır."
+    "explanation": "Vatikan'ın yüzölçümü yarım kilometrekare kadardır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Vatican City"
+  },
+  {
+    "id": "geography-e-030",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Almanya'nın başkenti neresidir?",
+    "options": [
+      "Münih",
+      "Hamburg",
+      "Berlin",
+      "Frankfurt"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Berlin",
+    "v": 2
+  },
+  {
+    "id": "geography-e-031",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kanalları ve gondollarıyla ünlü İtalyan şehri hangisidir?",
+    "options": [
+      "Floransa",
+      "Venedik",
+      "Milano",
+      "Torino"
+    ],
+    "correctIndex": 1,
+    "explanation": "Şehir yüzden fazla küçük ada üzerine kuruludur.",
+    "region": "avrupa",
+    "source": "Wikipedia: Venice",
+    "v": 2
+  },
+  {
+    "id": "geography-e-032",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Norveç'in başkenti neresidir?",
+    "options": [
+      "Bergen",
+      "Stockholm",
+      "Kopenhag",
+      "Oslo"
+    ],
+    "correctIndex": 3,
+    "region": "kuzey",
+    "source": "Wikipedia: Oslo",
+    "v": 2
+  },
+  {
+    "id": "geography-e-033",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Beyaz travertenleriyle ünlü Pamukkale hangi ilimizdedir?",
+    "options": [
+      "Aydın",
+      "Burdur",
+      "Denizli",
+      "Afyonkarahisar"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yanında Hierapolis antik kenti bulunur.",
+    "region": "anadolu",
+    "source": "Wikipedia: Pamukkale",
+    "v": 2
+  },
+  {
+    "id": "geography-m-031",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Letonya'nın başkenti neresidir?",
+    "options": [
+      "Tallinn",
+      "Vilnius",
+      "Minsk",
+      "Riga"
+    ],
+    "correctIndex": 3,
+    "region": "kuzey",
+    "source": "Wikipedia: Riga",
+    "v": 2
+  },
+  {
+    "id": "geography-m-032",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mavi Nil ile Beyaz Nil hangi şehirde birleşir?",
+    "options": [
+      "Kahire",
+      "Asvan",
+      "Addis Ababa",
+      "Hartum"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hartum, Sudan'ın başkentidir.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Khartoum",
+    "v": 2
+  },
+  {
+    "id": "geography-m-033",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Etna Yanardağı hangi adadadır?",
+    "options": [
+      "Sardinya",
+      "Sicilya",
+      "Korsika",
+      "Girit"
+    ],
+    "correctIndex": 1,
+    "explanation": "Avrupa'nın en etkin yanardağlarındandır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Mount Etna",
+    "v": 2
+  },
+  {
+    "id": "geography-h-016",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Polonya ile Litvanya arasında kalan, Rusya'nın ana topraklarından ayrı bölgesi hangisidir?",
+    "options": [
+      "Karelya",
+      "Murmansk",
+      "Pskov",
+      "Kaliningrad"
+    ],
+    "correctIndex": 3,
+    "explanation": "Şehrin eski adı Königsberg'dir.",
+    "region": "kuzey",
+    "source": "Wikipedia: Kaliningrad Oblast",
+    "v": 2
+  },
+  {
+    "id": "geography-e-034",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İspanya'nın başkenti neresidir?",
+    "options": [
+      "Barselona",
+      "Sevilla",
+      "Madrid",
+      "Valensiya"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Madrid",
+    "v": 2
+  },
+  {
+    "id": "geography-e-035",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Fuji Dağı hangi ülkededir?",
+    "options": [
+      "Çin",
+      "Japonya",
+      "Endonezya",
+      "Filipinler"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Mount Fuji",
+    "v": 2
+  },
+  {
+    "id": "geography-e-036",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Macaristan'ın başkenti neresidir?",
+    "options": [
+      "Bükreş",
+      "Prag",
+      "Bratislava",
+      "Budapeşte"
+    ],
+    "correctIndex": 3,
+    "explanation": "Buda ve Peşte'nin 1873'te birleşmesiyle oluştu.",
+    "region": "avrupa",
+    "source": "Wikipedia: Budapest",
+    "v": 2
+  },
+  {
+    "id": "geography-e-037",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kayalıklara kurulu Sümela Manastırı hangi ilimizdedir?",
+    "options": [
+      "Rize",
+      "Artvin",
+      "Giresun",
+      "Trabzon"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Wikipedia: Sumela Monastery",
+    "v": 2
+  },
+  {
+    "id": "geography-m-034",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Estonya'nın başkenti neresidir?",
+    "options": [
+      "Riga",
+      "Vilnius",
+      "Helsinki",
+      "Tallinn"
+    ],
+    "correctIndex": 3,
+    "region": "kuzey",
+    "source": "Wikipedia: Tallinn",
+    "v": 2
+  },
+  {
+    "id": "geography-m-035",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Neolitik Çağ yerleşimi Çatalhöyük hangi ilimizdedir?",
+    "options": [
+      "Kayseri",
+      "Aksaray",
+      "Konya",
+      "Karaman"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: Çatalhöyük",
+    "v": 2
+  },
+  {
+    "id": "geography-m-036",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kırgızistan'ın başkenti neresidir?",
+    "options": [
+      "Bişkek",
+      "Almatı",
+      "Duşanbe",
+      "Taşkent"
+    ],
+    "correctIndex": 0,
+    "region": "horasan",
+    "source": "Wikipedia: Bishkek",
+    "v": 2
+  },
+  {
+    "id": "geography-h-017",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Yüzölçümü bakımından Avrupa'nın en büyük gölü hangisidir?",
+    "options": [
+      "Onega",
+      "Vänern",
+      "Balaton",
+      "Ladoga"
+    ],
+    "correctIndex": 3,
+    "region": "kuzey",
+    "source": "Wikipedia: Lake Ladoga",
+    "v": 2
+  },
+  {
+    "id": "geography-e-038",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yunanistan'ın başkenti neresidir?",
+    "options": [
+      "Atina",
+      "Selanik",
+      "Sofya",
+      "Lefkoşa"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Athens",
+    "v": 2
+  },
+  {
+    "id": "geography-e-039",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "828 metrelik Burj Khalifa gökdeleni hangi şehirdedir?",
+    "options": [
+      "Doha",
+      "Riyad",
+      "Dubai",
+      "Kuveyt"
+    ],
+    "correctIndex": 2,
+    "region": "ortadogu",
+    "source": "Wikipedia: Burj Khalifa",
+    "v": 2
+  },
+  {
+    "id": "geography-e-040",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Amazon yağmur ormanlarının en büyük bölümü hangi ülkededir?",
+    "options": [
+      "Peru",
+      "Brezilya",
+      "Kolombiya",
+      "Venezuela"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Amazon rainforest",
+    "v": 2
+  },
+  {
+    "id": "geography-e-041",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Balıklıgöl hangi ilimizdedir?",
+    "options": [
+      "Gaziantep",
+      "Mardin",
+      "Diyarbakır",
+      "Şanlıurfa"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Wikipedia: Balıklıgöl",
+    "v": 2
+  },
+  {
+    "id": "geography-m-037",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Moğolistan'ın başkenti neresidir?",
+    "options": [
+      "Astana",
+      "Ulan Ude",
+      "Ulan Batur",
+      "Karakurum"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Ulaanbaatar",
+    "v": 2
+  },
+  {
+    "id": "geography-m-038",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Afganistan'ın başkenti neresidir?",
+    "options": [
+      "Herat",
+      "Kâbil",
+      "Kandehar",
+      "İslamabad"
+    ],
+    "correctIndex": 1,
+    "region": "horasan",
+    "source": "Wikipedia: Kabul",
+    "v": 2
+  },
+  {
+    "id": "geography-m-039",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hırvatistan'ın başkenti neresidir?",
+    "options": [
+      "Split",
+      "Ljubljana",
+      "Belgrad",
+      "Zagreb"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Zagreb",
+    "v": 2
+  },
+  {
+    "id": "geography-h-018",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Karakum Çölü'nün büyük bölümü hangi ülkededir?",
+    "options": [
+      "Kazakistan",
+      "Türkmenistan",
+      "Afganistan",
+      "İran"
+    ],
+    "correctIndex": 1,
+    "region": "horasan",
+    "source": "Wikipedia: Karakum Desert",
+    "v": 2
+  },
+  {
+    "id": "geography-e-042",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Portekiz'in başkenti neresidir?",
+    "options": [
+      "Lizbon",
+      "Porto",
+      "Madrid",
+      "Braga"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Lisbon",
+    "v": 2
+  },
+  {
+    "id": "geography-e-043",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Danimarka'nın başkenti neresidir?",
+    "options": [
+      "Kopenhag",
+      "Oslo",
+      "Aarhus",
+      "Malmö"
+    ],
+    "correctIndex": 0,
+    "region": "kuzey",
+    "source": "Wikipedia: Copenhagen",
+    "v": 2
+  },
+  {
+    "id": "geography-e-044",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çin'in başkenti neresidir?",
+    "options": [
+      "Şanghay",
+      "Hong Kong",
+      "Pekin",
+      "Guangzhou"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Beijing",
+    "v": 2
+  },
+  {
+    "id": "geography-e-045",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Suriye'nin başkenti neresidir?",
+    "options": [
+      "Halep",
+      "Şam",
+      "Humus",
+      "Lazkiye"
+    ],
+    "correctIndex": 1,
+    "region": "ortadogu",
+    "source": "Wikipedia: Damascus",
+    "v": 2
+  },
+  {
+    "id": "geography-m-040",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Litvanya'nın başkenti neresidir?",
+    "options": [
+      "Kaunas",
+      "Vilnius",
+      "Riga",
+      "Varşova"
+    ],
+    "correctIndex": 1,
+    "region": "kuzey",
+    "source": "Wikipedia: Vilnius",
+    "v": 2
+  },
+  {
+    "id": "geography-m-041",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Katar'ın başkenti neresidir?",
+    "options": [
+      "Manama",
+      "Abu Dabi",
+      "Maskat",
+      "Doha"
+    ],
+    "correctIndex": 3,
+    "region": "ortadogu",
+    "source": "Wikipedia: Doha",
+    "v": 2
+  },
+  {
+    "id": "geography-m-042",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mozart'ın doğduğu Avusturya şehri hangisidir?",
+    "options": [
+      "Viyana",
+      "Graz",
+      "Salzburg",
+      "Innsbruck"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Salzburg",
+    "v": 2
+  },
+  {
+    "id": "geography-h-019",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Burkina Faso'nun başkenti neresidir?",
+    "options": [
+      "Bamako",
+      "Niamey",
+      "Ouagadougou",
+      "Accra"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Ouagadougou",
+    "v": 2
   }
 ]

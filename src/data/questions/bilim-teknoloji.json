@@ -11,7 +11,9 @@
       "Azot",
       "Hidrojen"
     ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Photosynthesis"
   },
   {
     "id": "science-m-003",
@@ -25,7 +27,9 @@
       "Plazma",
       "Alyuvarlar"
     ],
-    "correctIndex": 3
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Red blood cell"
   },
   {
     "id": "science-h-001",
@@ -39,7 +43,9 @@
       "Kepler",
       "Tycho Brahe"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "kuzey",
+    "source": "Wikipedia: De revolutionibus orbium coelestium"
   },
   {
     "id": "science-h-002",
@@ -53,7 +59,9 @@
       "Karbon",
       "Uranyum"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Second"
   },
   {
     "id": "science-e-005",
@@ -68,7 +76,9 @@
       "Ag"
     ],
     "correctIndex": 1,
-    "explanation": "Au sembolü Latince \"aurum\" sözcüğünden gelir."
+    "explanation": "Au sembolü Latince \"aurum\" sözcüğünden gelir.",
+    "region": "dunya",
+    "source": "Wikipedia: Gold"
   },
   {
     "id": "science-e-006",
@@ -83,7 +93,9 @@
       "Merkür"
     ],
     "correctIndex": 0,
-    "explanation": "Mars yüzeyindeki demir oksit ona kızıl rengini verir."
+    "explanation": "Mars yüzeyindeki demir oksit ona kızıl rengini verir.",
+    "region": "dunya",
+    "source": "Wikipedia: Mars"
   },
   {
     "id": "science-m-004",
@@ -98,7 +110,9 @@
       "Dmitri Mendeleyev"
     ],
     "correctIndex": 3,
-    "explanation": "Mendeleyev tablosunu 1869'da yayımlamıştır."
+    "explanation": "Mendeleyev tablosunu 1869'da yayımlamıştır.",
+    "region": "kuzey",
+    "source": "Wikipedia: Dmitri Mendeleev"
   },
   {
     "id": "science-h-003",
@@ -113,7 +127,9 @@
       "Müon"
     ],
     "correctIndex": 0,
-    "explanation": "Pozitronun varlığı önce Dirac tarafından öngörülmüştür."
+    "explanation": "Pozitronun varlığı önce Dirac tarafından öngörülmüştür.",
+    "region": "dunya",
+    "source": "Wikipedia: Positron"
   },
   {
     "id": "science-h-004",
@@ -128,7 +144,9 @@
       "Aristarkos"
     ],
     "correctIndex": 0,
-    "explanation": "Eratosthenes İskenderiye ile Syene arasındaki açı farkından yararlanmıştır."
+    "explanation": "Eratosthenes İskenderiye ile Syene arasındaki açı farkından yararlanmıştır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Eratosthenes"
   },
   {
     "id": "science-m-005",
@@ -143,7 +161,9 @@
       "Karaciğer"
     ],
     "correctIndex": 1,
-    "explanation": "Kırmızı kemik iliği kan hücrelerinin ana kaynağıdır."
+    "explanation": "Kırmızı kemik iliği kan hücrelerinin ana kaynağıdır.",
+    "region": "dunya",
+    "source": "Wikipedia: Bone marrow"
   },
   {
     "id": "science-m-006",
@@ -158,7 +178,9 @@
       "Kimyasal yanma"
     ],
     "correctIndex": 0,
-    "explanation": "Güneş çekirdeğinde hidrojen helyuma dönüşür."
+    "explanation": "Güneş çekirdeğinde hidrojen helyuma dönüşür.",
+    "region": "dunya",
+    "source": "Wikipedia: Sun"
   },
   {
     "id": "science-e-007",
@@ -173,7 +195,9 @@
       "100"
     ],
     "correctIndex": 3,
-    "explanation": "Basınç düştükçe suyun kaynama noktası da düşer."
+    "explanation": "Basınç düştükçe suyun kaynama noktası da düşer.",
+    "region": "dunya",
+    "source": "Wikipedia: Boiling point"
   },
   {
     "id": "science-m-007",
@@ -188,7 +212,9 @@
       "Desibel"
     ],
     "correctIndex": 3,
-    "explanation": "Desibel logaritmik bir ölçektir."
+    "explanation": "Desibel logaritmik bir ölçektir.",
+    "region": "dunya",
+    "source": "Wikipedia: Decibel"
   },
   {
     "id": "science-m-008",
@@ -203,7 +229,9 @@
       "Watson ve Crick"
     ],
     "correctIndex": 3,
-    "explanation": "Modelde Rosalind Franklin'in X ışını verileri kritik rol oynamıştır."
+    "explanation": "Modelde Rosalind Franklin'in X ışını verileri kritik rol oynamıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: DNA"
   },
   {
     "id": "science-h-005",
@@ -218,7 +246,9 @@
       "Biruni"
     ],
     "correctIndex": 2,
-    "explanation": "\"Algoritma\" sözcüğü de Harezmi'nin adından türemiştir."
+    "explanation": "\"Algoritma\" sözcüğü de Harezmi'nin adından türemiştir.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Al-Jabr"
   },
   {
     "id": "science-e-008",
@@ -233,7 +263,9 @@
       "Kalp"
     ],
     "correctIndex": 3,
-    "explanation": "Kalp dört odacıklı kaslı bir organdır."
+    "explanation": "Kalp dört odacıklı kaslı bir organdır.",
+    "region": "dunya",
+    "source": "Wikipedia: Heart"
   },
   {
     "id": "science-e-009",
@@ -248,7 +280,9 @@
       "Karaciğer"
     ],
     "correctIndex": 0,
-    "explanation": "Deri vücudu dış etkenlerden koruyan geniş bir organdır."
+    "explanation": "Deri vücudu dış etkenlerden koruyan geniş bir organdır.",
+    "region": "dunya",
+    "source": "Wikipedia: Skin"
   },
   {
     "id": "science-e-010",
@@ -263,7 +297,9 @@
       "Neil Armstrong"
     ],
     "correctIndex": 3,
-    "explanation": "Armstrong 1969'da Apollo 11 göreviyle Ay'a inmiştir."
+    "explanation": "Armstrong 1969'da Apollo 11 göreviyle Ay'a inmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Neil Armstrong"
   },
   {
     "id": "science-m-009",
@@ -278,7 +314,9 @@
       "Joseph Lister"
     ],
     "correctIndex": 2,
-    "explanation": "Jenner 1796'da inek çiçeğinden yararlanmıştır."
+    "explanation": "Jenner 1796'da inek çiçeğinden yararlanmıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Edward Jenner"
   },
   {
     "id": "science-e-011",
@@ -293,7 +331,9 @@
       "Merkür"
     ],
     "correctIndex": 2,
-    "explanation": "Satürn'ün halkaları buz ve kaya parçalarından oluşur."
+    "explanation": "Satürn'ün halkaları buz ve kaya parçalarından oluşur.",
+    "region": "dunya",
+    "source": "Wikipedia: Saturn"
   },
   {
     "id": "science-h-006",
@@ -308,7 +348,9 @@
       "İbn Sina"
     ],
     "correctIndex": 3,
-    "explanation": "Eser yüzyıllarca Avrupa tıp okullarında okutulmuştur."
+    "explanation": "Eser yüzyıllarca Avrupa tıp okullarında okutulmuştur.",
+    "region": "horasan",
+    "source": "Wikipedia: The Canon of Medicine"
   },
   {
     "id": "science-e-012",
@@ -323,7 +365,9 @@
       "Zaman"
     ],
     "correctIndex": 1,
-    "explanation": "Bir ışık yılı ışığın boşlukta bir yılda aldığı yoldur."
+    "explanation": "Bir ışık yılı ışığın boşlukta bir yılda aldığı yoldur.",
+    "region": "dunya",
+    "source": "Wikipedia: Light-year"
   },
   {
     "id": "science-h-007",
@@ -338,7 +382,9 @@
       "Ali Kuşçu"
     ],
     "correctIndex": 1,
-    "explanation": "Uluğ Bey'in yıldız kataloğu dönemin en önemli eserlerindendir."
+    "explanation": "Uluğ Bey'in yıldız kataloğu dönemin en önemli eserlerindendir.",
+    "region": "horasan",
+    "source": "Wikipedia: Ulugh Beg"
   },
   {
     "id": "science-m-010",
@@ -353,7 +399,9 @@
       "İç kulak"
     ],
     "correctIndex": 3,
-    "explanation": "Yarım daire kanalları baş hareketlerini algılar."
+    "explanation": "Yarım daire kanalları baş hareketlerini algılar.",
+    "region": "dunya",
+    "source": "Wikipedia: Inner ear"
   },
   {
     "id": "science-m-011",
@@ -368,7 +416,9 @@
       "Carl Linnaeus"
     ],
     "correctIndex": 0,
-    "explanation": "Kitap 1859'da yayımlanmıştır."
+    "explanation": "Kitap 1859'da yayımlanmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: On the Origin of Species"
   },
   {
     "id": "science-e-013",
@@ -383,7 +433,9 @@
       "Terleme"
     ],
     "correctIndex": 1,
-    "explanation": "Fotosentez sırasında karbondioksit alınır ve oksijen açığa çıkar."
+    "explanation": "Fotosentez sırasında karbondioksit alınır ve oksijen açığa çıkar.",
+    "region": "dunya",
+    "source": "Wikipedia: Photosynthesis"
   },
   {
     "id": "science-m-012",
@@ -398,7 +450,9 @@
       "Charles Babbage"
     ],
     "correctIndex": 1,
-    "explanation": "Turing makinesi 1936'da tanımlanmıştır."
+    "explanation": "Turing makinesi 1936'da tanımlanmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Turing machine"
   },
   {
     "id": "science-m-013",
@@ -413,7 +467,9 @@
       "Nikolas Kopernik"
     ],
     "correctIndex": 2,
-    "explanation": "Bu gözlem her gök cisminin Dünya çevresinde dönmediğini göstermiştir."
+    "explanation": "Bu gözlem her gök cisminin Dünya çevresinde dönmediğini göstermiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Galilean moons"
   },
   {
     "id": "science-e-014",
@@ -428,7 +484,9 @@
       "O3"
     ],
     "correctIndex": 2,
-    "explanation": "Bir su molekülü iki hidrojen ve bir oksijen atomundan oluşur."
+    "explanation": "Bir su molekülü iki hidrojen ve bir oksijen atomundan oluşur.",
+    "region": "dunya",
+    "source": "Wikipedia: Water"
   },
   {
     "id": "science-e-015",
@@ -443,7 +501,9 @@
       "Uranüs"
     ],
     "correctIndex": 1,
-    "explanation": "Jüpiter'in kütlesi diğer tüm gezegenlerin toplamından fazladır."
+    "explanation": "Jüpiter'in kütlesi diğer tüm gezegenlerin toplamından fazladır.",
+    "region": "dunya",
+    "source": "Wikipedia: Jupiter"
   },
   {
     "id": "science-m-014",
@@ -458,7 +518,9 @@
       "Karaciğer"
     ],
     "correctIndex": 1,
-    "explanation": "İnsülin pankreasın beta hücrelerinden salgılanır."
+    "explanation": "İnsülin pankreasın beta hücrelerinden salgılanır.",
+    "region": "dunya",
+    "source": "Wikipedia: Insulin"
   },
   {
     "id": "science-m-015",
@@ -473,7 +535,9 @@
       "Marie Curie"
     ],
     "correctIndex": 3,
-    "explanation": "Curie 1903'te fizik, 1911'de kimya Nobel'i kazanmıştır."
+    "explanation": "Curie 1903'te fizik, 1911'de kimya Nobel'i kazanmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Marie Curie"
   },
   {
     "id": "science-m-016",
@@ -488,7 +552,9 @@
       "Tesla"
     ],
     "correctIndex": 2,
-    "explanation": "Bir newton, 1 kg kütleye 1 m/s² ivme kazandıran kuvvettir."
+    "explanation": "Bir newton, 1 kg kütleye 1 m/s² ivme kazandıran kuvvettir.",
+    "region": "dunya",
+    "source": "Wikipedia: Newton (unit)"
   },
   {
     "id": "science-e-016",
@@ -503,7 +569,9 @@
       "Alexander Graham Bell"
     ],
     "correctIndex": 3,
-    "explanation": "Bell'in patenti telefonun yaygınlaşmasının yolunu açmıştır."
+    "explanation": "Bell'in patenti telefonun yaygınlaşmasının yolunu açmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Alexander Graham Bell"
   },
   {
     "id": "science-e-017",
@@ -518,7 +586,9 @@
       "İris"
     ],
     "correctIndex": 3,
-    "explanation": "İris, göz bebeğinin büyüklüğünü ayarlayarak içeri giren ışığı denetler."
+    "explanation": "İris, göz bebeğinin büyüklüğünü ayarlayarak içeri giren ışığı denetler.",
+    "region": "dunya",
+    "source": "Wikipedia: Iris (anatomy)"
   },
   {
     "id": "science-h-008",
@@ -533,7 +603,9 @@
       "Max Planck"
     ],
     "correctIndex": 3,
-    "explanation": "Planck'ın 1900'deki varsayımı kuantum fiziğinin başlangıcı sayılır."
+    "explanation": "Planck'ın 1900'deki varsayımı kuantum fiziğinin başlangıcı sayılır.",
+    "region": "dunya",
+    "source": "Wikipedia: Max Planck"
   },
   {
     "id": "science-h-009",
@@ -548,7 +620,9 @@
       "Enceladus"
     ],
     "correctIndex": 1,
-    "explanation": "Titan yüzeyinde sıvı metan ve etan gölleri bulunur."
+    "explanation": "Titan yüzeyinde sıvı metan ve etan gölleri bulunur.",
+    "region": "dunya",
+    "source": "Wikipedia: Titan (moon)"
   },
   {
     "id": "science-e-018",
@@ -563,7 +637,9 @@
       "James Watt"
     ],
     "correctIndex": 2,
-    "explanation": "Edison 1879'da uzun ömürlü karbon filamanlı ampul geliştirmiştir."
+    "explanation": "Edison 1879'da uzun ömürlü karbon filamanlı ampul geliştirmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Thomas Edison"
   },
   {
     "id": "science-e-019",
@@ -578,7 +654,9 @@
       "Dünya"
     ],
     "correctIndex": 1,
-    "explanation": "Merkür Güneş çevresindeki turunu yaklaşık 88 günde tamamlar."
+    "explanation": "Merkür Güneş çevresindeki turunu yaklaşık 88 günde tamamlar.",
+    "region": "dunya",
+    "source": "Wikipedia: Mercury (planet)"
   },
   {
     "id": "science-m-017",
@@ -593,7 +671,9 @@
       "William Herschel"
     ],
     "correctIndex": 2,
-    "explanation": "Kepler yasaları Tycho Brahe'nin gözlem verilerine dayanır."
+    "explanation": "Kepler yasaları Tycho Brahe'nin gözlem verilerine dayanır.",
+    "region": "dunya",
+    "source": "Wikipedia: Kepler's laws of planetary motion"
   },
   {
     "id": "science-m-018",
@@ -608,7 +688,9 @@
       "Nötr"
     ],
     "correctIndex": 0,
-    "explanation": "25 derecede saf suyun pH değeri 7'dir."
+    "explanation": "25 derecede saf suyun pH değeri 7'dir.",
+    "region": "dunya",
+    "source": "Wikipedia: PH"
   },
   {
     "id": "science-h-010",
@@ -623,7 +705,9 @@
       "Robert Millikan"
     ],
     "correctIndex": 2,
-    "explanation": "Thomson katot ışınlarıyla yaptığı deneylerle elektronu tanımlamıştır."
+    "explanation": "Thomson katot ışınlarıyla yaptığı deneylerle elektronu tanımlamıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: J. J. Thomson"
   },
   {
     "id": "science-e-020",
@@ -638,7 +722,9 @@
       "Alan Turing"
     ],
     "correctIndex": 1,
-    "explanation": "Berners-Lee Web'i 1989'da CERN'de önermiştir."
+    "explanation": "Berners-Lee Web'i 1989'da CERN'de önermiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Tim Berners-Lee"
   },
   {
     "id": "science-e-021",
@@ -653,7 +739,9 @@
       "Johannes Kepler"
     ],
     "correctIndex": 2,
-    "explanation": "Newton evrensel çekim yasasını 1687'de yayımlamıştır."
+    "explanation": "Newton evrensel çekim yasasını 1687'de yayımlamıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Newton's law of universal gravitation"
   },
   {
     "id": "science-m-019",
@@ -668,7 +756,9 @@
       "16"
     ],
     "correctIndex": 1,
-    "explanation": "Bir bayt 256 farklı değeri temsil edebilir."
+    "explanation": "Bir bayt 256 farklı değeri temsil edebilir.",
+    "region": "dunya",
+    "source": "Wikipedia: Byte"
   },
   {
     "id": "science-h-011",
@@ -683,7 +773,9 @@
       "Maviye dönüş"
     ],
     "correctIndex": 2,
-    "explanation": "Uzak galaksilerin kırmızıya kayması evrenin genişlediğine işaret eder."
+    "explanation": "Uzak galaksilerin kırmızıya kayması evrenin genişlediğine işaret eder.",
+    "region": "dunya",
+    "source": "Wikipedia: Redshift"
   },
   {
     "id": "science-h-012",
@@ -698,7 +790,9 @@
       "Hedy Lamarr"
     ],
     "correctIndex": 2,
-    "explanation": "Lovelace 1843'te Bernoulli sayıları için bir algoritma yayımlamıştır."
+    "explanation": "Lovelace 1843'te Bernoulli sayıları için bir algoritma yayımlamıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Ada Lovelace"
   },
   {
     "id": "science-m-020",
@@ -713,7 +807,9 @@
       "Boşluk"
     ],
     "correctIndex": 3,
-    "explanation": "Ses mekanik bir dalga olduğu için maddesel ortama gerek duyar."
+    "explanation": "Ses mekanik bir dalga olduğu için maddesel ortama gerek duyar.",
+    "region": "dunya",
+    "source": "Wikipedia: Sound"
   },
   {
     "id": "science-e-022",
@@ -728,7 +824,9 @@
       "Altimetre"
     ],
     "correctIndex": 0,
-    "explanation": "Sismograf kayıtlarından depremin yeri ve büyüklüğü hesaplanır."
+    "explanation": "Sismograf kayıtlarından depremin yeri ve büyüklüğü hesaplanır.",
+    "region": "dunya",
+    "source": "Wikipedia: Seismometer"
   },
   {
     "id": "science-m-021",
@@ -743,7 +841,9 @@
       "−373"
     ],
     "correctIndex": 1,
-    "explanation": "Mutlak sıfır 0 Kelvin'e karşılık gelir."
+    "explanation": "Mutlak sıfır 0 Kelvin'e karşılık gelir.",
+    "region": "dunya",
+    "source": "Wikipedia: Absolute zero"
   },
   {
     "id": "science-m-022",
@@ -758,7 +858,9 @@
       "Lityum"
     ],
     "correctIndex": 1,
-    "explanation": "Hidrojen evrende en bol bulunan elementtir."
+    "explanation": "Hidrojen evrende en bol bulunan elementtir.",
+    "region": "dunya",
+    "source": "Wikipedia: Hydrogen"
   },
   {
     "id": "science-e-023",
@@ -773,7 +875,9 @@
       "Alan Shepard"
     ],
     "correctIndex": 2,
-    "explanation": "Gagarin 12 Nisan 1961'de Dünya yörüngesinde tur atmıştır."
+    "explanation": "Gagarin 12 Nisan 1961'de Dünya yörüngesinde tur atmıştır.",
+    "region": "kuzey",
+    "source": "Wikipedia: Yuri Gagarin"
   },
   {
     "id": "science-m-023",
@@ -788,7 +892,9 @@
       "Gregor Mendel"
     ],
     "correctIndex": 3,
-    "explanation": "Mendel'in çalışmaları ölümünden sonra yeniden keşfedilmiştir."
+    "explanation": "Mendel'in çalışmaları ölümünden sonra yeniden keşfedilmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Gregor Mendel"
   },
   {
     "id": "science-e-024",
@@ -803,7 +909,9 @@
       "Hemoglobin"
     ],
     "correctIndex": 3,
-    "explanation": "Hemoglobin demir içerir ve alyuvarlarda bulunur."
+    "explanation": "Hemoglobin demir içerir ve alyuvarlarda bulunur.",
+    "region": "dunya",
+    "source": "Wikipedia: Hemoglobin"
   },
   {
     "id": "science-e-025",
@@ -818,7 +926,9 @@
       "Watt"
     ],
     "correctIndex": 2,
-    "explanation": "Birim adını Alman fizikçi Georg Ohm'dan alır."
+    "explanation": "Birim adını Alman fizikçi Georg Ohm'dan alır.",
+    "region": "dunya",
+    "source": "Wikipedia: Ohm"
   },
   {
     "id": "science-h-013",
@@ -833,7 +943,9 @@
       "James Chadwick"
     ],
     "correctIndex": 3,
-    "explanation": "Chadwick bu keşfiyle 1935 Nobel Fizik Ödülü'nü almıştır."
+    "explanation": "Chadwick bu keşfiyle 1935 Nobel Fizik Ödülü'nü almıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: James Chadwick"
   },
   {
     "id": "science-h-014",
@@ -848,7 +960,9 @@
       "Sentrozom"
     ],
     "correctIndex": 2,
-    "explanation": "Ribozomlar mRNA'daki bilgiyi amino asit dizisine çevirir."
+    "explanation": "Ribozomlar mRNA'daki bilgiyi amino asit dizisine çevirir.",
+    "region": "dunya",
+    "source": "Wikipedia: Ribosome"
   },
   {
     "id": "science-m-024",
@@ -863,7 +977,9 @@
       "Yoğuşma"
     ],
     "correctIndex": 0,
-    "explanation": "Kuru buz süblimleşmenin tipik örneğidir."
+    "explanation": "Kuru buz süblimleşmenin tipik örneğidir.",
+    "region": "dunya",
+    "source": "Wikipedia: Sublimation (phase transition)"
   },
   {
     "id": "science-e-026",
@@ -878,7 +994,9 @@
       "Polen"
     ],
     "correctIndex": 1,
-    "explanation": "Arılar nektarı enzimlerle dönüştürüp suyunu azaltarak bal yapar."
+    "explanation": "Arılar nektarı enzimlerle dönüştürüp suyunu azaltarak bal yapar.",
+    "region": "dunya",
+    "source": "Wikipedia: Nectar"
   },
   {
     "id": "science-e-027",
@@ -893,7 +1011,9 @@
       "Louis Pasteur"
     ],
     "correctIndex": 1,
-    "explanation": "Fleming 1928'de bir küf mantarının bakteri üremesini engellediğini gözlemlemiştir."
+    "explanation": "Fleming 1928'de bir küf mantarının bakteri üremesini engellediğini gözlemlemiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Alexander Fleming"
   },
   {
     "id": "science-m-025",
@@ -908,7 +1028,9 @@
       "Fosfor"
     ],
     "correctIndex": 2,
-    "explanation": "Fe, Latince \"ferrum\" sözcüğünden gelir."
+    "explanation": "Fe, Latince \"ferrum\" sözcüğünden gelir.",
+    "region": "dunya",
+    "source": "Wikipedia: Iron"
   },
   {
     "id": "science-m-026",
@@ -923,7 +1045,9 @@
       "George Stephenson"
     ],
     "correctIndex": 1,
-    "explanation": "Watt'ın ayrı yoğuşturucusu yakıt tüketimini belirgin biçimde azaltmıştır."
+    "explanation": "Watt'ın ayrı yoğuşturucusu yakıt tüketimini belirgin biçimde azaltmıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: James Watt"
   },
   {
     "id": "science-h-015",
@@ -938,7 +1062,9 @@
       "El bileği"
     ],
     "correctIndex": 2,
-    "explanation": "Üzengi, ses titreşimlerini iç kulağa iletir."
+    "explanation": "Üzengi, ses titreşimlerini iç kulağa iletir.",
+    "region": "dunya",
+    "source": "Wikipedia: Stapes"
   },
   {
     "id": "science-m-027",
@@ -953,7 +1079,9 @@
       "Heinrich Hertz"
     ],
     "correctIndex": 2,
-    "explanation": "Röntgen 1901'de ilk Nobel Fizik Ödülü'nü almıştır."
+    "explanation": "Röntgen 1901'de ilk Nobel Fizik Ödülü'nü almıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Wilhelm Röntgen"
   },
   {
     "id": "science-h-016",
@@ -968,7 +1096,9 @@
       "Sputnik 1"
     ],
     "correctIndex": 3,
-    "explanation": "Sovyetler Birliği Sputnik 1'i 4 Ekim 1957'de fırlatmıştır."
+    "explanation": "Sovyetler Birliği Sputnik 1'i 4 Ekim 1957'de fırlatmıştır.",
+    "region": "kuzey",
+    "source": "Wikipedia: Sputnik 1"
   },
   {
     "id": "science-m-028",
@@ -983,7 +1113,9 @@
       "Ribozom"
     ],
     "correctIndex": 1,
-    "explanation": "Mitokondride oksijenli solunumla ATP üretilir."
+    "explanation": "Mitokondride oksijenli solunumla ATP üretilir.",
+    "region": "dunya",
+    "source": "Wikipedia: Mitochondrion"
   },
   {
     "id": "science-m-029",
@@ -998,7 +1130,9 @@
       "William Herschel"
     ],
     "correctIndex": 3,
-    "explanation": "Uranüs teleskopla keşfedilen ilk gezegendir."
+    "explanation": "Uranüs teleskopla keşfedilen ilk gezegendir.",
+    "region": "dunya",
+    "source": "Wikipedia: William Herschel"
   },
   {
     "id": "science-e-028",
@@ -1013,7 +1147,9 @@
       "Silisyum"
     ],
     "correctIndex": 1,
-    "explanation": "Grafit de aynı elementin farklı dizilişli bir biçimidir."
+    "explanation": "Grafit de aynı elementin farklı dizilişli bir biçimidir.",
+    "region": "dunya",
+    "source": "Wikipedia: Diamond"
   },
   {
     "id": "science-e-029",
@@ -1028,7 +1164,9 @@
       "Karbondioksit"
     ],
     "correctIndex": 0,
-    "explanation": "Kuru havanın yaklaşık yüzde 78'i azottur."
+    "explanation": "Kuru havanın yaklaşık yüzde 78'i azottur.",
+    "region": "dunya",
+    "source": "Wikipedia: Atmosphere of Earth"
   },
   {
     "id": "science-e-030",
@@ -1043,7 +1181,9 @@
       "Europa"
     ],
     "correctIndex": 2,
-    "explanation": "Ay'ın Dünya'ya hep aynı yüzü dönüktür."
+    "explanation": "Ay'ın Dünya'ya hep aynı yüzü dönüktür.",
+    "region": "dunya",
+    "source": "Wikipedia: Moon"
   },
   {
     "id": "science-e-031",
@@ -1058,6 +1198,217 @@
       "Niels Bohr"
     ],
     "correctIndex": 2,
-    "explanation": "Einstein özel göreliliği 1905'te, genel göreliliği 1915'te ortaya koymuştur."
+    "explanation": "Einstein özel göreliliği 1905'te, genel göreliliği 1915'te ortaya koymuştur.",
+    "region": "dunya",
+    "source": "Wikipedia: Albert Einstein"
+  },
+  {
+    "id": "science-e-032",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünyanın yaşayan en büyük hayvanı hangisidir?",
+    "options": [
+      "Afrika fili",
+      "Balina köpek balığı",
+      "Zürafa",
+      "Mavi balina"
+    ],
+    "correctIndex": 3,
+    "explanation": "Boyu 30 metreye yaklaşabilir.",
+    "region": "dunya",
+    "source": "Wikipedia: Blue whale",
+    "v": 2
+  },
+  {
+    "id": "science-m-030",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Artuklu sarayında çalışan, su saatleri ve otomatlarıyla tanınan mühendis kimdir?",
+    "options": [
+      "Biruni",
+      "Farabi",
+      "Ali Kuşçu",
+      "El-Cezerî"
+    ],
+    "correctIndex": 3,
+    "explanation": "\"Mekanik Araçların Bilgisi Kitabı\"nı 1206'da tamamladı.",
+    "region": "anadolu",
+    "source": "Wikipedia: Ismail al-Jazari",
+    "v": 2
+  },
+  {
+    "id": "science-h-017",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Görme ve ışık üzerine \"Kitâbü'l-Menâzır\"ı (Optik Kitabı) yazan bilgin kimdir?",
+    "options": [
+      "İbn Rüşd",
+      "İbn Heysem",
+      "Cabir bin Hayyan",
+      "El-Kindî"
+    ],
+    "correctIndex": 1,
+    "region": "ortadogu",
+    "source": "Wikipedia: Book of Optics",
+    "v": 2
+  },
+  {
+    "id": "science-m-031",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünya'dan yaklaşık 76 yılda bir görülen ünlü kuyruklu yıldız hangisidir?",
+    "options": [
+      "Hale-Bopp",
+      "Encke",
+      "Shoemaker-Levy 9",
+      "Halley"
+    ],
+    "correctIndex": 3,
+    "explanation": "En son 1986'da göründü, 2061'de yeniden beklenir.",
+    "region": "dunya",
+    "source": "Wikipedia: Halley's Comet",
+    "v": 2
+  },
+  {
+    "id": "science-e-033",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İnsan vücudunun en uzun kemiği hangisidir?",
+    "options": [
+      "Kaval kemiği",
+      "Uyluk kemiği",
+      "Pazı kemiği",
+      "Leğen kemiği"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Femur",
+    "v": 2
+  },
+  {
+    "id": "science-e-034",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Örümceklerin kaç bacağı vardır?",
+    "options": [
+      "6",
+      "10",
+      "12",
+      "8"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Spider",
+    "v": 2
+  },
+  {
+    "id": "science-m-032",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kanın pıhtılaşmasında başlıca görevi olan kan hücresi parçaları hangisidir?",
+    "options": [
+      "Alyuvarlar",
+      "Trombositler",
+      "Lenfositler",
+      "Nöronlar"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Platelet",
+    "v": 2
+  },
+  {
+    "id": "science-h-018",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "MÖ 585'teki Güneş tutulmasını önceden bildirdiği anlatılan Miletli düşünür kimdir?",
+    "options": [
+      "Herakleitos",
+      "Pisagor",
+      "Anaksagoras",
+      "Thales"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bilgi, tarihçi Herodot'un anlatısına dayanır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Thales of Miletus",
+    "v": 2
+  },
+  {
+    "id": "science-e-035",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yirmilik dişler dâhil yetişkin bir insanda normalde kaç diş bulunur?",
+    "options": [
+      "28",
+      "32",
+      "30",
+      "36"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Human tooth",
+    "v": 2
+  },
+  {
+    "id": "science-e-036",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tırtılın kelebeğe dönüşmesine ne ad verilir?",
+    "options": [
+      "Başkalaşım",
+      "Fotosentez",
+      "Mutasyon",
+      "Kış uykusu"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Metamorphosis",
+    "v": 2
+  },
+  {
+    "id": "science-m-033",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Güneş Sistemi'nin yüzeyi en sıcak gezegeni hangisidir?",
+    "options": [
+      "Venüs",
+      "Merkür",
+      "Mars",
+      "Jüpiter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yoğun karbondioksit atmosferi ısıyı tutar.",
+    "region": "dunya",
+    "source": "Wikipedia: Venus",
+    "v": 2
+  },
+  {
+    "id": "science-m-034",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "C vitamini eksikliğinin yol açtığı, eskiden denizcilerde sık görülen hastalık hangisidir?",
+    "options": [
+      "Raşitizm",
+      "Beriberi",
+      "İskorbüt",
+      "Pellagra"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Scurvy",
+    "v": 2
   }
 ]

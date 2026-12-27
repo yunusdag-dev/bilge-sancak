@@ -12,7 +12,9 @@
       "1453"
     ],
     "correctIndex": 0,
-    "explanation": "Alparslan 1071'de Bizans ordusunu yendi; Anadolu'nun kapıları Türklere açıldı."
+    "explanation": "Alparslan 1071'de Bizans ordusunu yendi; Anadolu'nun kapıları Türklere açıldı.",
+    "region": "anadolu",
+    "source": "Wikipedia: Battle of Manzikert"
   },
   {
     "id": "history-m-001",
@@ -26,7 +28,9 @@
       "X. Leo",
       "I. Gregorius"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Council of Clermont"
   },
   {
     "id": "history-m-002",
@@ -40,7 +44,9 @@
       "1346",
       "1415"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Magna Carta"
   },
   {
     "id": "history-m-004",
@@ -54,7 +60,9 @@
       "Barbaros Hayreddin Paşa",
       "Kılıç Ali Paşa"
     ],
-    "correctIndex": 2
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: Battle of Preveza"
   },
   {
     "id": "history-h-001",
@@ -68,7 +76,9 @@
       "II. Murad",
       "I. Mehmed"
     ],
-    "correctIndex": 0
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: Battle of Kosovo"
   },
   {
     "id": "history-h-002",
@@ -82,7 +92,9 @@
       "1648",
       "1713"
     ],
-    "correctIndex": 2
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Peace of Westphalia"
   },
   {
     "id": "history-m-005",
@@ -97,7 +109,9 @@
       "II. Aleksandr"
     ],
     "correctIndex": 2,
-    "explanation": "Petro 1703'te St. Petersburg'u kurmuştur."
+    "explanation": "Petro 1703'te St. Petersburg'u kurmuştur.",
+    "region": "kuzey",
+    "source": "Wikipedia: Peter the Great"
   },
   {
     "id": "history-h-003",
@@ -112,7 +126,9 @@
       "Koyunhisar"
     ],
     "correctIndex": 2,
-    "explanation": "1473 Otlukbeli Zaferi Doğu Anadolu'daki Akkoyunlu tehdidini kırmıştır."
+    "explanation": "1473 Otlukbeli Zaferi Doğu Anadolu'daki Akkoyunlu tehdidini kırmıştır.",
+    "region": "horasan",
+    "source": "Wikipedia: Battle of Otlukbeli"
   },
   {
     "id": "history-e-004",
@@ -127,7 +143,9 @@
       "Melikşah"
     ],
     "correctIndex": 1,
-    "explanation": "Alp Arslan 1071'de Bizans ordusunu yenerek Anadolu'nun kapılarını Türklere açmıştır."
+    "explanation": "Alp Arslan 1071'de Bizans ordusunu yenerek Anadolu'nun kapılarını Türklere açmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Battle of Manzikert"
   },
   {
     "id": "history-e-005",
@@ -142,7 +160,9 @@
       "1804"
     ],
     "correctIndex": 2,
-    "explanation": "1789'da Bastille'in basılması ihtilalin simgesi olmuştur."
+    "explanation": "1789'da Bastille'in basılması ihtilalin simgesi olmuştur.",
+    "region": "avrupa",
+    "source": "Wikipedia: French Revolution"
   },
   {
     "id": "history-h-004",
@@ -157,7 +177,9 @@
       "Berlin"
     ],
     "correctIndex": 1,
-    "explanation": "Viyana Kongresi 1814-1815'te güç dengesi sistemini kurmuştur."
+    "explanation": "Viyana Kongresi 1814-1815'te güç dengesi sistemini kurmuştur.",
+    "region": "avrupa",
+    "source": "Wikipedia: Congress of Vienna"
   },
   {
     "id": "history-e-006",
@@ -172,7 +194,9 @@
       "Ankara"
     ],
     "correctIndex": 3,
-    "explanation": "Meclis 23 Nisan 1920'de Ankara'da açılmıştır."
+    "explanation": "Meclis 23 Nisan 1920'de Ankara'da açılmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Grand National Assembly of Turkey"
   },
   {
     "id": "history-e-007",
@@ -187,7 +211,9 @@
       "Sümerler"
     ],
     "correctIndex": 3,
-    "explanation": "Sümerler MÖ 4. binyılın sonlarında çivi yazısını geliştirmiştir."
+    "explanation": "Sümerler MÖ 4. binyılın sonlarında çivi yazısını geliştirmiştir.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Cuneiform"
   },
   {
     "id": "history-m-006",
@@ -202,7 +228,9 @@
       "Turnadağ"
     ],
     "correctIndex": 0,
-    "explanation": "1514 Çaldıran Zaferi Doğu Anadolu'da Osmanlı üstünlüğünü sağlamıştır."
+    "explanation": "1514 Çaldıran Zaferi Doğu Anadolu'da Osmanlı üstünlüğünü sağlamıştır.",
+    "region": "horasan",
+    "source": "Wikipedia: Battle of Chaldiran"
   },
   {
     "id": "history-m-007",
@@ -217,7 +245,9 @@
       "I. İnönü Muharebesi"
     ],
     "correctIndex": 2,
-    "explanation": "Emir 1 Eylül 1922'de Büyük Taarruz'un ardından gelen takip sırasında verilmiştir."
+    "explanation": "Emir 1 Eylül 1922'de Büyük Taarruz'un ardından gelen takip sırasında verilmiştir.",
+    "region": "anadolu",
+    "source": "Vikipedi: Büyük Taarruz"
   },
   {
     "id": "history-m-008",
@@ -232,7 +262,9 @@
       "Heian Dönemi"
     ],
     "correctIndex": 1,
-    "explanation": "Meiji döneminde Japonya hızla sanayileşmiştir."
+    "explanation": "Meiji döneminde Japonya hızla sanayileşmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Meiji Restoration"
   },
   {
     "id": "history-e-008",
@@ -247,7 +279,9 @@
       "Lidyalılar"
     ],
     "correctIndex": 3,
-    "explanation": "Lidyalılar MÖ 7. yüzyılda elektrumdan sikke basmıştır."
+    "explanation": "Lidyalılar MÖ 7. yüzyılda elektrumdan sikke basmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Lydia"
   },
   {
     "id": "history-e-009",
@@ -262,7 +296,9 @@
       "1912"
     ],
     "correctIndex": 0,
-    "explanation": "Savaş 1914'te Avusturya-Macaristan'ın Sırbistan'a savaş ilanıyla başlamıştır."
+    "explanation": "Savaş 1914'te Avusturya-Macaristan'ın Sırbistan'a savaş ilanıyla başlamıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: World War I"
   },
   {
     "id": "history-h-005",
@@ -277,7 +313,9 @@
       "Ayn Calut"
     ],
     "correctIndex": 3,
-    "explanation": "Ayn Calut zaferi Moğolların Mısır yönünde ilerlemesini engellemiştir."
+    "explanation": "Ayn Calut zaferi Moğolların Mısır yönünde ilerlemesini engellemiştir.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Battle of Ain Jalut"
   },
   {
     "id": "history-m-009",
@@ -292,7 +330,9 @@
       "İngiltere ve Fransa"
     ],
     "correctIndex": 3,
-    "explanation": "Savaş 1337'de taht ve toprak anlaşmazlığıyla başlamıştır."
+    "explanation": "Savaş 1337'de taht ve toprak anlaşmazlığıyla başlamıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Hundred Years' War"
   },
   {
     "id": "history-e-010",
@@ -307,7 +347,9 @@
       "Sultan IV. Murad"
     ],
     "correctIndex": 2,
-    "explanation": "Kanuni 1520'den 1566'ya kadar yaklaşık 46 yıl hüküm sürmüştür."
+    "explanation": "Kanuni 1520'den 1566'ya kadar yaklaşık 46 yıl hüküm sürmüştür.",
+    "region": "anadolu",
+    "source": "Vikipedi: I. Süleyman"
   },
   {
     "id": "history-m-010",
@@ -322,7 +364,9 @@
       "Restorasyon"
     ],
     "correctIndex": 0,
-    "explanation": "Şanlı Devrim ile II. James tahtını kaybetmiştir."
+    "explanation": "Şanlı Devrim ile II. James tahtını kaybetmiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Glorious Revolution"
   },
   {
     "id": "history-m-011",
@@ -337,7 +381,9 @@
       "Thomas Jefferson"
     ],
     "correctIndex": 3,
-    "explanation": "Jefferson'ın kaleme aldığı metin 4 Temmuz 1776'da kabul edilmiştir."
+    "explanation": "Jefferson'ın kaleme aldığı metin 4 Temmuz 1776'da kabul edilmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: United States Declaration of Independence"
   },
   {
     "id": "history-h-006",
@@ -352,7 +398,9 @@
       "Kadisiye"
     ],
     "correctIndex": 0,
-    "explanation": "Karlukların Abbasileri desteklediği Talas Savaşı Türk-İslam ilişkilerinde dönüm noktasıdır."
+    "explanation": "Karlukların Abbasileri desteklediği Talas Savaşı Türk-İslam ilişkilerinde dönüm noktasıdır.",
+    "region": "horasan",
+    "source": "Wikipedia: Battle of Talas"
   },
   {
     "id": "history-e-011",
@@ -367,7 +415,9 @@
       "Kyoto"
     ],
     "correctIndex": 1,
-    "explanation": "Bomba 6 Ağustos 1945'te Hiroşima'ya atılmıştır."
+    "explanation": "Bomba 6 Ağustos 1945'te Hiroşima'ya atılmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Atomic bombings of Hiroshima and Nagasaki"
   },
   {
     "id": "history-m-012",
@@ -382,7 +432,9 @@
       "Mehmed Emin Âli Paşa"
     ],
     "correctIndex": 0,
-    "explanation": "Ferman 1839'da Gülhane Parkı'nda okunmuştur."
+    "explanation": "Ferman 1839'da Gülhane Parkı'nda okunmuştur.",
+    "region": "anadolu",
+    "source": "Wikipedia: Mustafa Reşid Pasha"
   },
   {
     "id": "history-m-013",
@@ -397,7 +449,9 @@
       "Timur"
     ],
     "correctIndex": 3,
-    "explanation": "Bu yenilgi Osmanlı'da yaklaşık 11 yıl süren Fetret Devri'ni başlatmıştır."
+    "explanation": "Bu yenilgi Osmanlı'da yaklaşık 11 yıl süren Fetret Devri'ni başlatmıştır.",
+    "region": "horasan",
+    "source": "Wikipedia: Battle of Ankara"
   },
   {
     "id": "history-e-012",
@@ -412,7 +466,9 @@
       "Asur uygarlığı"
     ],
     "correctIndex": 0,
-    "explanation": "Gize piramitleri Eski Krallık döneminde firavunlar için yapılmıştır."
+    "explanation": "Gize piramitleri Eski Krallık döneminde firavunlar için yapılmıştır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Giza pyramid complex"
   },
   {
     "id": "history-m-014",
@@ -427,7 +483,9 @@
       "Augsburg"
     ],
     "correctIndex": 1,
-    "explanation": "Vestfalya Barışı modern devletler sisteminin temeli sayılır."
+    "explanation": "Vestfalya Barışı modern devletler sisteminin temeli sayılır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Peace of Westphalia"
   },
   {
     "id": "history-e-013",
@@ -442,7 +500,9 @@
       "Almanya"
     ],
     "correctIndex": 0,
-    "explanation": "1215 tarihli Magna Carta kralın yetkilerine sınır getirmiştir."
+    "explanation": "1215 tarihli Magna Carta kralın yetkilerine sınır getirmiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Magna Carta"
   },
   {
     "id": "history-h-007",
@@ -457,7 +517,9 @@
       "Hattuşa"
     ],
     "correctIndex": 3,
-    "explanation": "Hattuşa, Çorum'un Boğazkale ilçesindedir ve UNESCO Dünya Mirası Listesi'ndedir."
+    "explanation": "Hattuşa, Çorum'un Boğazkale ilçesindedir ve UNESCO Dünya Mirası Listesi'ndedir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Hattusa"
   },
   {
     "id": "history-h-008",
@@ -472,7 +534,9 @@
       "Nika Ayaklanması"
     ],
     "correctIndex": 3,
-    "explanation": "532 Nika Ayaklanması'nda yanan kilisenin yerine Iustinianus yeni yapıyı inşa ettirmiştir."
+    "explanation": "532 Nika Ayaklanması'nda yanan kilisenin yerine Iustinianus yeni yapıyı inşa ettirmiştir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Nika riots"
   },
   {
     "id": "history-e-014",
@@ -487,7 +551,9 @@
       "I. Bayezid"
     ],
     "correctIndex": 1,
-    "explanation": "II. Mehmed 1453'te İstanbul'u alarak Fatih unvanını kazanmıştır."
+    "explanation": "II. Mehmed 1453'te İstanbul'u alarak Fatih unvanını kazanmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Fall of Constantinople"
   },
   {
     "id": "history-m-015",
@@ -502,7 +568,9 @@
       "James Buchanan"
     ],
     "correctIndex": 0,
-    "explanation": "Lincoln bildirgeyi 1863'te yürürlüğe koymuştur."
+    "explanation": "Lincoln bildirgeyi 1863'te yürürlüğe koymuştur.",
+    "region": "dunya",
+    "source": "Wikipedia: Emancipation Proclamation"
   },
   {
     "id": "history-e-015",
@@ -517,7 +585,9 @@
       "Julius Caesar"
     ],
     "correctIndex": 3,
-    "explanation": "Caesar MÖ 44 yılında senatörlerin düzenlediği suikastta öldürülmüştür."
+    "explanation": "Caesar MÖ 44 yılında senatörlerin düzenlediği suikastta öldürülmüştür.",
+    "region": "avrupa",
+    "source": "Wikipedia: Assassination of Julius Caesar"
   },
   {
     "id": "history-m-016",
@@ -532,7 +602,9 @@
       "Avrupa Hun Devleti"
     ],
     "correctIndex": 2,
-    "explanation": "Yazıtlar 8. yüzyılda Bilge Kağan döneminin mirasıdır."
+    "explanation": "Yazıtlar 8. yüzyılda Bilge Kağan döneminin mirasıdır.",
+    "region": "horasan",
+    "source": "Wikipedia: Orkhon inscriptions"
   },
   {
     "id": "history-m-017",
@@ -547,7 +619,9 @@
       "Niğbolu"
     ],
     "correctIndex": 0,
-    "explanation": "1048 Pasinler Savaşı Selçuklu zaferiyle sonuçlanmıştır."
+    "explanation": "1048 Pasinler Savaşı Selçuklu zaferiyle sonuçlanmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Battle of Kapetron"
   },
   {
     "id": "history-h-009",
@@ -562,7 +636,9 @@
       "Nadir Şah"
     ],
     "correctIndex": 1,
-    "explanation": "Babür bu zaferle Hindistan'da Babür İmparatorluğu'nu kurmuştur."
+    "explanation": "Babür bu zaferle Hindistan'da Babür İmparatorluğu'nu kurmuştur.",
+    "region": "horasan",
+    "source": "Wikipedia: First Battle of Panipat"
   },
   {
     "id": "history-e-016",
@@ -577,7 +653,9 @@
       "1922"
     ],
     "correctIndex": 1,
-    "explanation": "Cumhuriyet 29 Ekim 1923'te ilan edilmiştir."
+    "explanation": "Cumhuriyet 29 Ekim 1923'te ilan edilmiştir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Turkey"
   },
   {
     "id": "history-e-017",
@@ -592,7 +670,9 @@
       "Persler"
     ],
     "correctIndex": 0,
-    "explanation": "Kadeş Antlaşması II. Ramses ile Hitit kralı III. Hattuşili arasında imzalanmıştır."
+    "explanation": "Kadeş Antlaşması II. Ramses ile Hitit kralı III. Hattuşili arasında imzalanmıştır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Egyptian–Hittite peace treaty"
   },
   {
     "id": "history-m-018",
@@ -607,7 +687,9 @@
       "Preveze"
     ],
     "correctIndex": 3,
-    "explanation": "Barbaros Hayreddin Paşa komutasındaki bu zafer Akdeniz'de üstünlük sağlamıştır."
+    "explanation": "Barbaros Hayreddin Paşa komutasındaki bu zafer Akdeniz'de üstünlük sağlamıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Battle of Preveza"
   },
   {
     "id": "history-e-018",
@@ -622,7 +704,9 @@
       "Sasani İmparatorluğu"
     ],
     "correctIndex": 0,
-    "explanation": "Doğu Roma, başkenti Konstantinopolis olarak 1453'e kadar varlığını sürdürmüştür."
+    "explanation": "Doğu Roma, başkenti Konstantinopolis olarak 1453'e kadar varlığını sürdürmüştür.",
+    "region": "anadolu",
+    "source": "Wikipedia: Byzantine Empire"
   },
   {
     "id": "history-m-019",
@@ -637,7 +721,9 @@
       "Yassıçemen"
     ],
     "correctIndex": 2,
-    "explanation": "Kösedağ yenilgisi Anadolu'da Moğol hâkimiyetinin yolunu açmıştır."
+    "explanation": "Kösedağ yenilgisi Anadolu'da Moğol hâkimiyetinin yolunu açmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Battle of Köse Dağ"
   },
   {
     "id": "history-e-019",
@@ -652,7 +738,9 @@
       "1989"
     ],
     "correctIndex": 3,
-    "explanation": "Kasım 1989'da sınır kapılarının açılmasıyla duvar yıkılmaya başlamıştır."
+    "explanation": "Kasım 1989'da sınır kapılarının açılmasıyla duvar yıkılmaya başlamıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Berlin Wall"
   },
   {
     "id": "history-m-020",
@@ -667,7 +755,9 @@
       "İbrahim Müteferrika"
     ],
     "correctIndex": 3,
-    "explanation": "Müteferrika matbaasının ilk kitabı 1729'da basılan Vankulu Lügati'dir."
+    "explanation": "Müteferrika matbaasının ilk kitabı 1729'da basılan Vankulu Lügati'dir.",
+    "region": "anadolu",
+    "source": "Vikipedi: İbrahim Müteferrika"
   },
   {
     "id": "history-m-021",
@@ -682,7 +772,9 @@
       "Çimpe Kalesi"
     ],
     "correctIndex": 3,
-    "explanation": "Çimpe, Orhan Bey döneminde Bizans'a yapılan yardım karşılığında alınmıştır."
+    "explanation": "Çimpe, Orhan Bey döneminde Bizans'a yapılan yardım karşılığında alınmıştır.",
+    "region": "anadolu",
+    "source": "Vikipedi: Çimpe Kalesi"
   },
   {
     "id": "history-h-010",
@@ -697,7 +789,9 @@
       "Kars"
     ],
     "correctIndex": 0,
-    "explanation": "Tuşpa, Van Kalesi ve çevresinde kurulmuştur."
+    "explanation": "Tuşpa, Van Kalesi ve çevresinde kurulmuştur.",
+    "region": "anadolu",
+    "source": "Wikipedia: Tushpa"
   },
   {
     "id": "history-e-020",
@@ -712,7 +806,9 @@
       "Karahanlılar"
     ],
     "correctIndex": 2,
-    "explanation": "Göktürk Kağanlığı 552 yılında Bumin Kağan tarafından kurulmuştur."
+    "explanation": "Göktürk Kağanlığı 552 yılında Bumin Kağan tarafından kurulmuştur.",
+    "region": "horasan",
+    "source": "Wikipedia: First Turkic Khaganate"
   },
   {
     "id": "history-e-021",
@@ -727,7 +823,9 @@
       "İsmet İnönü"
     ],
     "correctIndex": 0,
-    "explanation": "Mustafa Kemal Anafartalar'daki başarısıyla geniş çapta tanınmıştır."
+    "explanation": "Mustafa Kemal Anafartalar'daki başarısıyla geniş çapta tanınmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Gallipoli campaign"
   },
   {
     "id": "history-m-022",
@@ -742,7 +840,9 @@
       "Sultan Baybars"
     ],
     "correctIndex": 0,
-    "explanation": "Selahaddin, Hıttin zaferinin ardından Kudüs'ü almıştır."
+    "explanation": "Selahaddin, Hıttin zaferinin ardından Kudüs'ü almıştır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Siege of Jerusalem (1187)"
   },
   {
     "id": "history-h-011",
@@ -757,7 +857,9 @@
       "Uruk"
     ],
     "correctIndex": 1,
-    "explanation": "Ninova kazılarında on binlerce tablet ve tablet parçası ortaya çıkarılmıştır."
+    "explanation": "Ninova kazılarında on binlerce tablet ve tablet parçası ortaya çıkarılmıştır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Library of Ashurbanipal"
   },
   {
     "id": "history-e-022",
@@ -772,7 +874,9 @@
       "Antik Yunan"
     ],
     "correctIndex": 3,
-    "explanation": "Oyunlar Olympia'da Zeus onuruna düzenlenirdi."
+    "explanation": "Oyunlar Olympia'da Zeus onuruna düzenlenirdi.",
+    "region": "anadolu",
+    "source": "Wikipedia: Ancient Olympic Games"
   },
   {
     "id": "history-e-023",
@@ -787,7 +891,9 @@
       "Moskova Antlaşması"
     ],
     "correctIndex": 1,
-    "explanation": "Lozan 24 Temmuz 1923'te imzalanmıştır."
+    "explanation": "Lozan 24 Temmuz 1923'te imzalanmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Treaty of Lausanne"
   },
   {
     "id": "history-m-023",
@@ -802,7 +908,9 @@
       "Theodosius"
     ],
     "correctIndex": 2,
-    "explanation": "313 tarihli ferman Constantinus ile Licinius'un uzlaşısının ürünüdür."
+    "explanation": "313 tarihli ferman Constantinus ile Licinius'un uzlaşısının ürünüdür.",
+    "region": "avrupa",
+    "source": "Wikipedia: Edict of Milan"
   },
   {
     "id": "history-h-012",
@@ -817,7 +925,9 @@
       "Nasuh Paşa"
     ],
     "correctIndex": 1,
-    "explanation": "Kasr-ı Şirin ile çizilen sınır bugünkü Türkiye-İran sınırının temelini oluşturur."
+    "explanation": "Kasr-ı Şirin ile çizilen sınır bugünkü Türkiye-İran sınırının temelini oluşturur.",
+    "region": "horasan",
+    "source": "Wikipedia: Treaty of Zuhab"
   },
   {
     "id": "history-m-024",
@@ -832,7 +942,9 @@
       "Belgrad"
     ],
     "correctIndex": 1,
-    "explanation": "1699 Karlofça Antlaşması ile Macaristan'ın büyük bölümü elden çıkmıştır."
+    "explanation": "1699 Karlofça Antlaşması ile Macaristan'ın büyük bölümü elden çıkmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Treaty of Karlowitz"
   },
   {
     "id": "history-e-024",
@@ -847,7 +959,9 @@
       "Sparta"
     ],
     "correctIndex": 2,
-    "explanation": "İskender MÖ 336'da Makedonya tahtına çıkmıştır."
+    "explanation": "İskender MÖ 336'da Makedonya tahtına çıkmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Alexander the Great"
   },
   {
     "id": "history-m-025",
@@ -862,7 +976,9 @@
       "Hernán Cortés"
     ],
     "correctIndex": 3,
-    "explanation": "Cortés 1521'de başkent Tenochtitlan'ı ele geçirmiştir."
+    "explanation": "Cortés 1521'de başkent Tenochtitlan'ı ele geçirmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Hernán Cortés"
   },
   {
     "id": "history-m-026",
@@ -877,7 +993,9 @@
       "Dandanakan"
     ],
     "correctIndex": 3,
-    "explanation": "Dandanakan'da Gazneliler yenilgiye uğratılmıştır."
+    "explanation": "Dandanakan'da Gazneliler yenilgiye uğratılmıştır.",
+    "region": "horasan",
+    "source": "Wikipedia: Battle of Dandanaqan"
   },
   {
     "id": "history-m-027",
@@ -892,7 +1010,9 @@
       "Nazilli Kongresi"
     ],
     "correctIndex": 2,
-    "explanation": "Sivas Kongresi ulusal cemiyetleri tek çatı altında birleştirmiştir."
+    "explanation": "Sivas Kongresi ulusal cemiyetleri tek çatı altında birleştirmiştir.",
+    "region": "anadolu",
+    "source": "Vikipedi: Sivas Kongresi"
   },
   {
     "id": "history-e-025",
@@ -907,7 +1027,9 @@
       "Hunlar"
     ],
     "correctIndex": 3,
-    "explanation": "Hunların 375 dolaylarında batıya ilerlemesi büyük göç dalgasını tetiklemiştir."
+    "explanation": "Hunların 375 dolaylarında batıya ilerlemesi büyük göç dalgasını tetiklemiştir.",
+    "region": "horasan",
+    "source": "Wikipedia: Migration Period"
   },
   {
     "id": "history-m-028",
@@ -922,7 +1044,9 @@
       "Quito"
     ],
     "correctIndex": 0,
-    "explanation": "And Dağları'ndaki Cuzco, İnka yönetiminin kalbiydi."
+    "explanation": "And Dağları'ndaki Cuzco, İnka yönetiminin kalbiydi.",
+    "region": "dunya",
+    "source": "Wikipedia: Cusco"
   },
   {
     "id": "history-h-013",
@@ -937,7 +1061,9 @@
       "Pargalı İbrahim Paşa"
     ],
     "correctIndex": 0,
-    "explanation": "Sokollu'nun yönetiminde donanma yaklaşık bir kış içinde yeniden inşa edilmiştir."
+    "explanation": "Sokollu'nun yönetiminde donanma yaklaşık bir kış içinde yeniden inşa edilmiştir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Sokollu Mehmed Pasha"
   },
   {
     "id": "history-h-014",
@@ -952,7 +1078,9 @@
       "Bilge Kül Kadir Han"
     ],
     "correctIndex": 1,
-    "explanation": "Satuk Buğra Han İslam'ı kabul ederek Abdülkerim adını almıştır."
+    "explanation": "Satuk Buğra Han İslam'ı kabul ederek Abdülkerim adını almıştır.",
+    "region": "horasan",
+    "source": "Vikipedi: Satuk Buğra Han"
   },
   {
     "id": "history-e-026",
@@ -967,7 +1095,9 @@
       "V. Mehmed Reşad"
     ],
     "correctIndex": 0,
-    "explanation": "Kanun-i Esasi 1876'da ilan edilmiş ve Birinci Meşrutiyet başlamıştır."
+    "explanation": "Kanun-i Esasi 1876'da ilan edilmiş ve Birinci Meşrutiyet başlamıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Constitution of the Ottoman Empire"
   },
   {
     "id": "history-e-027",
@@ -982,7 +1112,9 @@
       "Amerigo Vespucci"
     ],
     "correctIndex": 0,
-    "explanation": "Kolomb, İspanya tacı adına çıktığı seferde Karayipler'e ulaşmıştır."
+    "explanation": "Kolomb, İspanya tacı adına çıktığı seferde Karayipler'e ulaşmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Christopher Columbus"
   },
   {
     "id": "history-m-029",
@@ -997,7 +1129,9 @@
       "I. Abdülhamid"
     ],
     "correctIndex": 0,
-    "explanation": "1826'daki bu olay tarihe Vaka-i Hayriye olarak geçmiştir."
+    "explanation": "1826'daki bu olay tarihe Vaka-i Hayriye olarak geçmiştir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Auspicious Incident"
   },
   {
     "id": "history-m-030",
@@ -1012,7 +1146,9 @@
       "Segregasyon"
     ],
     "correctIndex": 2,
-    "explanation": "Apartheid rejimi 1990'ların başında sona erdirilmiştir."
+    "explanation": "Apartheid rejimi 1990'ların başında sona erdirilmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Apartheid"
   },
   {
     "id": "history-e-028",
@@ -1027,7 +1163,9 @@
       "Maximilien Robespierre"
     ],
     "correctIndex": 0,
-    "explanation": "Napolyon 1804'te Fransızların imparatoru olmuştur."
+    "explanation": "Napolyon 1804'te Fransızların imparatoru olmuştur.",
+    "region": "avrupa",
+    "source": "Wikipedia: Napoleon"
   },
   {
     "id": "history-m-031",
@@ -1042,7 +1180,9 @@
       "Galya Savaşları"
     ],
     "correctIndex": 0,
-    "explanation": "Üç Pön Savaşı sonunda Kartaca MÖ 146'da yıkılmıştır."
+    "explanation": "Üç Pön Savaşı sonunda Kartaca MÖ 146'da yıkılmıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Punic Wars"
   },
   {
     "id": "history-h-015",
@@ -1057,7 +1197,9 @@
       "Madras"
     ],
     "correctIndex": 1,
-    "explanation": "Kalikut'a varış Avrupa ile Asya arasında doğrudan deniz yolunu açmıştır."
+    "explanation": "Kalikut'a varış Avrupa ile Asya arasında doğrudan deniz yolunu açmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Vasco da Gama"
   },
   {
     "id": "history-e-029",
@@ -1072,7 +1214,9 @@
       "Kubilay Han"
     ],
     "correctIndex": 1,
-    "explanation": "Temuçin 1206'da Cengiz Han unvanını alarak imparatorluğu kurmuştur."
+    "explanation": "Temuçin 1206'da Cengiz Han unvanını alarak imparatorluğu kurmuştur.",
+    "region": "horasan",
+    "source": "Wikipedia: Genghis Khan"
   },
   {
     "id": "history-e-030",
@@ -1087,6 +1231,1490 @@
       "Savcı Bey"
     ],
     "correctIndex": 2,
-    "explanation": "Devlet adını kurucusu Osman Bey'den almıştır."
+    "explanation": "Devlet adını kurucusu Osman Bey'den almıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Osman I"
+  },
+  {
+    "id": "history-e-031",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı Devleti'nin Bursa'dan sonraki ve İstanbul'dan önceki başkenti hangi şehirdir?",
+    "options": [
+      "Edirne",
+      "İznik",
+      "Konya",
+      "Manisa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Edirne, 1453'te İstanbul alınana dek başkentti.",
+    "region": "anadolu",
+    "source": "Wikipedia: Edirne",
+    "v": 2
+  },
+  {
+    "id": "history-e-032",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Fransız İhtilali'nin simgesi sayılan, 14 Temmuz 1789'da basılan yer hangisidir?",
+    "options": [
+      "Versay Sarayı",
+      "Louvre",
+      "Bastille",
+      "Notre-Dame Katedrali"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bastille, hapishane olarak da kullanılan bir kaleydi.",
+    "region": "avrupa",
+    "source": "Wikipedia: Storming of the Bastille",
+    "v": 2
+  },
+  {
+    "id": "history-e-033",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Güneş Kral\" lakabıyla anılan Fransa kralı kimdir?",
+    "options": [
+      "XVI. Louis",
+      "XIV. Louis",
+      "I. François",
+      "IV. Henri"
+    ],
+    "correctIndex": 1,
+    "explanation": "72 yıl 110 gün tahtta kalmıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Louis XIV",
+    "v": 2
+  },
+  {
+    "id": "history-e-034",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Vezüv Yanardağı'nın MS 79'daki patlamasıyla küller altında kalan Roma kenti hangisidir?",
+    "options": [
+      "Kartaca",
+      "Sparta",
+      "Truva",
+      "Pompeii"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kent, küllerin altında yüzyıllarca korunmuştur.",
+    "region": "avrupa",
+    "source": "Wikipedia: Pompeii",
+    "v": 2
+  },
+  {
+    "id": "history-e-035",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Eski Mısır'da hükümdarlara verilen unvan hangisidir?",
+    "options": [
+      "Şah",
+      "Sezar",
+      "Kağan",
+      "Firavun"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unvan \"büyük ev\" anlamına gelen bir sözcükten gelir.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Pharaoh",
+    "v": 2
+  },
+  {
+    "id": "history-e-036",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Amerika Birleşik Devletleri'nin ilk başkanı kimdir?",
+    "options": [
+      "Abraham Lincoln",
+      "George Washington",
+      "Thomas Jefferson",
+      "Benjamin Franklin"
+    ],
+    "correctIndex": 1,
+    "explanation": "1789-1797 yılları arasında görev yaptı.",
+    "region": "dunya",
+    "source": "Wikipedia: George Washington",
+    "v": 2
+  },
+  {
+    "id": "history-e-037",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye Cumhuriyeti'nin ikinci cumhurbaşkanı kimdir?",
+    "options": [
+      "İsmet İnönü",
+      "Celâl Bayar",
+      "Cemal Gürsel",
+      "Fevzi Çakmak"
+    ],
+    "correctIndex": 0,
+    "explanation": "1938-1950 arasında cumhurbaşkanlığı yaptı.",
+    "region": "anadolu",
+    "source": "Wikipedia: İsmet İnönü",
+    "v": 2
+  },
+  {
+    "id": "history-m-032",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "IV. Haçlı Seferi'nde Haçlıların 1204'te ele geçirip yağmaladığı şehir hangisidir?",
+    "options": [
+      "Kudüs",
+      "Konstantinopolis",
+      "Antakya",
+      "İskenderiye"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ardından şehirde Latin İmparatorluğu kuruldu.",
+    "region": "anadolu",
+    "source": "Wikipedia: Fourth Crusade",
+    "v": 2
+  },
+  {
+    "id": "history-m-033",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1526 Mohaç Muharebesi'nde Osmanlı ordusu hangi krallığın ordusunu yenmiştir?",
+    "options": [
+      "Macaristan",
+      "Lehistan",
+      "Venedik",
+      "Fransa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Macar kralı II. Lajos savaş sırasında öldü.",
+    "region": "avrupa",
+    "source": "Wikipedia: Battle of Mohács",
+    "v": 2
+  },
+  {
+    "id": "history-m-034",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1683'teki II. Viyana Kuşatması'nı yöneten Osmanlı sadrazamı kimdir?",
+    "options": [
+      "Köprülü Mehmed Paşa",
+      "Sokollu Mehmed Paşa",
+      "Merzifonlu Kara Mustafa Paşa",
+      "Damat İbrahim Paşa"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Kara Mustafa Pasha",
+    "v": 2
+  },
+  {
+    "id": "history-m-035",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Lale Devri hangi Osmanlı padişahının dönemine rastlar?",
+    "options": [
+      "III. Selim",
+      "III. Ahmed",
+      "I. Mahmud",
+      "IV. Murad"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dönem 1718-1730 yıllarını kapsar.",
+    "region": "anadolu",
+    "source": "Wikipedia: Tulip period",
+    "v": 2
+  },
+  {
+    "id": "history-m-036",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Nizâm-ı Cedîd\" adlı yenilik hareketini başlatan Osmanlı padişahı kimdir?",
+    "options": [
+      "II. Mahmud",
+      "Abdülmecid",
+      "III. Ahmed",
+      "III. Selim"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Wikipedia: Nizam-i Djedid",
+    "v": 2
+  },
+  {
+    "id": "history-m-037",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kilisenin endüljans satışına karşı 1517'de \"95 Tez\"i yazan din adamı kimdir?",
+    "options": [
+      "Jean Calvin",
+      "Jan Hus",
+      "Martin Luther",
+      "Erasmus"
+    ],
+    "correctIndex": 2,
+    "explanation": "Metin, Reform hareketinin başlangıcı sayılır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Ninety-five Theses",
+    "v": 2
+  },
+  {
+    "id": "history-m-038",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Napolyon'un 1815'te kesin olarak yenildiği savaş hangisidir?",
+    "options": [
+      "Waterloo",
+      "Austerlitz",
+      "Trafalgar",
+      "Borodino"
+    ],
+    "correctIndex": 0,
+    "explanation": "Savaş, bugünkü Belçika topraklarında yapıldı.",
+    "region": "avrupa",
+    "source": "Wikipedia: Battle of Waterloo",
+    "v": 2
+  },
+  {
+    "id": "history-m-039",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osmanlı Devleti'nin 30 Ekim 1918'de imzaladığı ateşkes antlaşması hangisidir?",
+    "options": [
+      "Mondros",
+      "Mudanya",
+      "Sevr",
+      "Brest-Litovsk"
+    ],
+    "correctIndex": 0,
+    "explanation": "Antlaşma bir İngiliz zırhlısında imzalandı.",
+    "region": "anadolu",
+    "source": "Wikipedia: Armistice of Mudros",
+    "v": 2
+  },
+  {
+    "id": "history-m-040",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1783'te Kırım Hanlığı topraklarını Rusya'ya katan hükümdar kimdir?",
+    "options": [
+      "I. Petro",
+      "I. Aleksandr",
+      "II. Katerina",
+      "I. Nikolay"
+    ],
+    "correctIndex": 2,
+    "region": "kuzey",
+    "source": "Wikipedia: Annexation of the Crimean Khanate by the Russian Empire",
+    "v": 2
+  },
+  {
+    "id": "history-m-041",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Zerdüştlüğün kutsal metinleri hangi adla bilinir?",
+    "options": [
+      "Vedalar",
+      "Avesta",
+      "Tevrat",
+      "Upanişadlar"
+    ],
+    "correctIndex": 1,
+    "region": "horasan",
+    "source": "Wikipedia: Avesta",
+    "v": 2
+  },
+  {
+    "id": "history-h-016",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1176 Miryokefalon Savaşı'nda Bizans ordusunu yenen Selçuklu sultanı kimdir?",
+    "options": [
+      "I. Alâeddin Keykubad",
+      "I. Süleyman Şah",
+      "II. Kılıç Arslan",
+      "Alp Arslan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bizans ordusunun başında I. Manuil Komnenos vardı.",
+    "region": "anadolu",
+    "source": "Wikipedia: Battle of Myriokephalon",
+    "v": 2
+  },
+  {
+    "id": "history-h-017",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "988'de Hristiyanlığı kabul ederek Kiev Knezliği'nin resmî dini yapan hükümdar kimdir?",
+    "options": [
+      "I. Vladimir",
+      "Rurik",
+      "Bilge Yaroslav",
+      "Oleg"
+    ],
+    "correctIndex": 0,
+    "region": "kuzey",
+    "source": "Wikipedia: Vladimir the Great",
+    "v": 2
+  },
+  {
+    "id": "history-h-018",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1739'da Delhi'yi ele geçiren İran hükümdarı kimdir?",
+    "options": [
+      "Nadir Şah",
+      "I. Abbas",
+      "Şah İsmail",
+      "Ahmed Şah Dürrani"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tavus Kuşu Tahtı'nı ganimet olarak götürdü.",
+    "region": "horasan",
+    "source": "Wikipedia: Nader Shah",
+    "v": 2
+  },
+  {
+    "id": "history-h-019",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1494'te yeni keşfedilen toprakları İspanya ile Portekiz arasında bölüştüren antlaşma hangisidir?",
+    "options": [
+      "Utrecht",
+      "Zaragoza",
+      "Tordesillas",
+      "Cateau-Cambrésis"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Treaty of Tordesillas",
+    "v": 2
+  },
+  {
+    "id": "history-h-020",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Danimarka, Norveç ve İsveç'i 1397'de tek hükümdar altında birleştiren birlik hangisidir?",
+    "options": [
+      "Hansa Birliği",
+      "Kalmar Birliği",
+      "Lublin Birliği",
+      "Schmalkalden Birliği"
+    ],
+    "correctIndex": 1,
+    "region": "kuzey",
+    "source": "Wikipedia: Kalmar Union",
+    "v": 2
+  },
+  {
+    "id": "history-e-038",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "1326'da fethedilip Osmanlı Devleti'nin başkenti yapılan şehir hangisidir?",
+    "options": [
+      "Bursa",
+      "Ankara",
+      "İzmit",
+      "Bilecik"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: Bursa",
+    "v": 2
+  },
+  {
+    "id": "history-e-039",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Gladyatör dövüşleriyle tanınan antik uygarlık hangisidir?",
+    "options": [
+      "Mısır",
+      "Fenike",
+      "Roma",
+      "Hitit"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Gladiator",
+    "v": 2
+  },
+  {
+    "id": "history-e-040",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Samuray adı verilen savaşçı sınıfı hangi ülkeye aittir?",
+    "options": [
+      "Çin",
+      "Japonya",
+      "Kore",
+      "Moğolistan"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Samurai",
+    "v": 2
+  },
+  {
+    "id": "history-e-041",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Hindistan'ın bağımsızlığı için şiddetsiz direnişe öncülük eden lider kimdir?",
+    "options": [
+      "Cevahirlal Nehru",
+      "Tagore",
+      "Muhammed Ali Cinnah",
+      "Mahatma Gandhi"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Mahatma Gandhi",
+    "v": 2
+  },
+  {
+    "id": "history-e-042",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "1917 Ekim Devrimi'ne önderlik eden kişi kimdir?",
+    "options": [
+      "Stalin",
+      "Gorbaçov",
+      "Lenin",
+      "Rasputin"
+    ],
+    "correctIndex": 2,
+    "region": "kuzey",
+    "source": "Wikipedia: October Revolution",
+    "v": 2
+  },
+  {
+    "id": "history-e-043",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yüz Yıl Savaşları'nda Orléans'ın kurtarılmasında rol oynayan Fransız kahramanı kimdir?",
+    "options": [
+      "Jeanne d'Arc",
+      "Marie Antoinette",
+      "Eleanor",
+      "Catherine de Médicis"
+    ],
+    "correctIndex": 0,
+    "explanation": "1431'de Rouen'de idam edildi.",
+    "region": "avrupa",
+    "source": "Wikipedia: Joan of Arc",
+    "v": 2
+  },
+  {
+    "id": "history-e-044",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Seyahatname\" adlı eseriyle tanınan 17. yüzyıl Osmanlı gezgini kimdir?",
+    "options": [
+      "Evliya Çelebi",
+      "Kâtip Çelebi",
+      "Piri Reis",
+      "Naima"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: Evliya Çelebi",
+    "v": 2
+  },
+  {
+    "id": "history-m-042",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1396 Niğbolu Muharebesi'nde Haçlı ordusunu yenen Osmanlı padişahı kimdir?",
+    "options": [
+      "Yıldırım Bayezid",
+      "I. Murad",
+      "II. Murad",
+      "Çelebi Mehmed"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Battle of Nicopolis",
+    "v": 2
+  },
+  {
+    "id": "history-m-043",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1066 Hastings Muharebesi'ni kazanarak İngiltere tahtına çıkan Norman dükü kimdir?",
+    "options": [
+      "I. William",
+      "Harold Godwinson",
+      "Aslan Yürekli Richard",
+      "Büyük Knut"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Battle of Hastings",
+    "v": 2
+  },
+  {
+    "id": "history-m-044",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1492'de Katolik hükümdarlara teslim olan, İberya'daki son Müslüman devletin başkenti hangisidir?",
+    "options": [
+      "Kurtuba",
+      "Sevilla",
+      "Granada",
+      "Toledo"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Emirate of Granada",
+    "v": 2
+  },
+  {
+    "id": "history-m-045",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bizans'ın deniz savaşlarında kullandığı, bileşimi gizli tutulan yakıcı silah hangi adla bilinir?",
+    "options": [
+      "Kara barut",
+      "Grejuva",
+      "Humbara",
+      "Neft oku"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rum ateşi adıyla da anılır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Greek fire",
+    "v": 2
+  },
+  {
+    "id": "history-m-046",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "800 yılında Roma'da imparator olarak taç giyen Frank kralı kimdir?",
+    "options": [
+      "Clovis",
+      "Charles Martel",
+      "I. Otto",
+      "Şarlman"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Charlemagne",
+    "v": 2
+  },
+  {
+    "id": "history-m-047",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kubilay Han'ın sarayında bulunduğunu anlatan Venedikli gezgin kimdir?",
+    "options": [
+      "Amerigo Vespucci",
+      "Kristof Kolomb",
+      "Giovanni Caboto",
+      "Marco Polo"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Marco Polo",
+    "v": 2
+  },
+  {
+    "id": "history-m-048",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1324'teki hac yolculuğunda dağıttığı altınlarla ünlenen Mali hükümdarı kimdir?",
+    "options": [
+      "Sundiata Keita",
+      "Mansa Musa",
+      "Sonni Ali",
+      "Askia Muhammed"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Mansa Musa",
+    "v": 2
+  },
+  {
+    "id": "history-m-049",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Almanya'nın 1919'da imzaladığı ve I. Dünya Savaşı'nı onun için bitiren antlaşma hangisidir?",
+    "options": [
+      "Versay",
+      "Trianon",
+      "Sevr",
+      "Neuilly"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Treaty of Versailles",
+    "v": 2
+  },
+  {
+    "id": "history-m-050",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1709 Poltava Muharebesi'nde Rus ordusu hangi ülkenin ordusunu yenmiştir?",
+    "options": [
+      "Osmanlı",
+      "Prusya",
+      "İsveç",
+      "Danimarka"
+    ],
+    "correctIndex": 2,
+    "explanation": "İsveç kralı XII. Karl Osmanlı topraklarına sığındı.",
+    "region": "kuzey",
+    "source": "Wikipedia: Battle of Poltava",
+    "v": 2
+  },
+  {
+    "id": "history-m-051",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yönetici sınıfının Museviliği benimsediği kabul edilen Türk devleti hangisidir?",
+    "options": [
+      "Uygur Kağanlığı",
+      "Hazar Kağanlığı",
+      "Avar Kağanlığı",
+      "İtil Bulgarları"
+    ],
+    "correctIndex": 1,
+    "region": "kuzey",
+    "source": "Wikipedia: Khazars",
+    "v": 2
+  },
+  {
+    "id": "history-h-021",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1230 Yassıçemen Savaşı'nda Anadolu Selçuklularının yendiği hükümdar kimdir?",
+    "options": [
+      "Baycu Noyan",
+      "Sultan Sencer",
+      "Hülagû",
+      "Celaleddin Harezmşah"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Wikipedia: Battle of Yassıçemen",
+    "v": 2
+  },
+  {
+    "id": "history-h-022",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1291'de Akka'yı alarak Haçlıların Doğu Akdeniz'deki son büyük merkezine son veren Memlük sultanı kimdir?",
+    "options": [
+      "Baybars",
+      "Eşref Halil",
+      "Kutuz",
+      "Kansu Gavri"
+    ],
+    "correctIndex": 1,
+    "region": "ortadogu",
+    "source": "Wikipedia: Siege of Acre (1291)",
+    "v": 2
+  },
+  {
+    "id": "history-h-023",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1613'te tahta çıkan ilk Romanov çarı kimdir?",
+    "options": [
+      "Mihail Romanov",
+      "Boris Godunov",
+      "I. Aleksey",
+      "I. Fyodor"
+    ],
+    "correctIndex": 0,
+    "region": "kuzey",
+    "source": "Wikipedia: Michael of Russia",
+    "v": 2
+  },
+  {
+    "id": "history-h-024",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Samanoğulları Devleti'nin 9. yüzyıl sonundan itibaren başkenti olan şehir hangisidir?",
+    "options": [
+      "Gazne",
+      "Merv",
+      "Buhara",
+      "Nişabur"
+    ],
+    "correctIndex": 2,
+    "region": "horasan",
+    "source": "Wikipedia: Samanid Empire",
+    "v": 2
+  },
+  {
+    "id": "history-h-025",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1571 İnebahtı Deniz Savaşı'nda Haçlı donanmasına kim komuta etti?",
+    "options": [
+      "Andrea Doria",
+      "Don Juan de Austria",
+      "Alvise Mocenigo",
+      "II. Felipe"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Battle of Lepanto",
+    "v": 2
+  },
+  {
+    "id": "history-e-045",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Truva Savaşı efsanesinde Yunanlar şehre girmek için hangi hileyi kullanmıştır?",
+    "options": [
+      "Tahta at",
+      "Gizli tünel",
+      "Sahte barış mektubu",
+      "Kaçak gemi"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: Trojan Horse",
+    "v": 2
+  },
+  {
+    "id": "history-e-046",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "14. yüzyılda \"Kara Ölüm\" adıyla Avrupa'yı kasıp kavuran hastalık hangisidir?",
+    "options": [
+      "Kolera",
+      "Çiçek",
+      "Veba",
+      "Sıtma"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Black Death",
+    "v": 2
+  },
+  {
+    "id": "history-e-047",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Titanic gemisi 1912'de neye çarparak batmıştır?",
+    "options": [
+      "Kayalık",
+      "Buzdağı",
+      "Başka bir gemi",
+      "Deniz mayını"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Titanic",
+    "v": 2
+  },
+  {
+    "id": "history-e-048",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Toprak Askerler (Terrakotta Ordusu) hangi ülkededir?",
+    "options": [
+      "Japonya",
+      "Moğolistan",
+      "Vietnam",
+      "Çin"
+    ],
+    "correctIndex": 3,
+    "explanation": "İlk imparator Qin Shi Huang'ın mezarını koruması için yapılmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Terracotta Army",
+    "v": 2
+  },
+  {
+    "id": "history-e-049",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "VII. Kleopatra hangi ülkenin hükümdarıydı?",
+    "options": [
+      "Roma",
+      "Pers",
+      "Fenike",
+      "Mısır"
+    ],
+    "correctIndex": 3,
+    "region": "ortadogu",
+    "source": "Wikipedia: Cleopatra",
+    "v": 2
+  },
+  {
+    "id": "history-e-050",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İslamiyet'in ilk halifesi kimdir?",
+    "options": [
+      "Hz. Ömer",
+      "Hz. Ebubekir",
+      "Hz. Osman",
+      "Hz. Ali"
+    ],
+    "correctIndex": 1,
+    "explanation": "632-634 yılları arasında halifelik yaptı.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Abu Bakr",
+    "v": 2
+  },
+  {
+    "id": "history-m-052",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Selahaddin Eyyubi 1187 Hıttin Savaşı'nda hangi devletin ordusunu yenmiştir?",
+    "options": [
+      "Bizans İmparatorluğu",
+      "Kudüs Krallığı",
+      "Fâtımî Halifeliği",
+      "Latin İmparatorluğu"
+    ],
+    "correctIndex": 1,
+    "region": "ortadogu",
+    "source": "Wikipedia: Battle of Hattin",
+    "v": 2
+  },
+  {
+    "id": "history-m-053",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyanın Yedi Harikası'ndan günümüze ulaşan tek yapı hangisidir?",
+    "options": [
+      "Gize'deki Büyük Piramit",
+      "İskenderiye Feneri",
+      "Rodos Heykeli",
+      "Artemis Tapınağı"
+    ],
+    "correctIndex": 0,
+    "region": "ortadogu",
+    "source": "Wikipedia: Seven Wonders of the Ancient World",
+    "v": 2
+  },
+  {
+    "id": "history-m-054",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyanın Yedi Harikası'ndan biri olan Halikarnas Mozolesi hangi ilçemizdeydi?",
+    "options": [
+      "Selçuk",
+      "Bergama",
+      "Bodrum",
+      "Didim"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: Mausoleum at Halicarnassus",
+    "v": 2
+  },
+  {
+    "id": "history-m-055",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1870'lerde Truva'yı kazan Alman arkeoloji meraklısı kimdir?",
+    "options": [
+      "Carl Humann",
+      "Heinrich Schliemann",
+      "Howard Carter",
+      "Arthur Evans"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Wikipedia: Heinrich Schliemann",
+    "v": 2
+  },
+  {
+    "id": "history-m-056",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1588'de İngiltere'ye gönderilen \"Yenilmez Armada\" hangi ülkenin donanmasıydı?",
+    "options": [
+      "Fransa",
+      "Hollanda",
+      "Danimarka",
+      "İspanya"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Spanish Armada",
+    "v": 2
+  },
+  {
+    "id": "history-m-057",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1529'daki I. Viyana Kuşatması'nda Osmanlı ordusunun başında hangi padişah vardı?",
+    "options": [
+      "Yavuz Sultan Selim",
+      "II. Selim",
+      "Kanuni Sultan Süleyman",
+      "IV. Mehmed"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Siege of Vienna (1529)",
+    "v": 2
+  },
+  {
+    "id": "history-m-058",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "II. Dünya Savaşı'nın dönüm noktalarından Stalingrad'ın bugünkü adı nedir?",
+    "options": [
+      "Volgograd",
+      "St. Petersburg",
+      "Kaliningrad",
+      "Yekaterinburg"
+    ],
+    "correctIndex": 0,
+    "region": "kuzey",
+    "source": "Wikipedia: Volgograd",
+    "v": 2
+  },
+  {
+    "id": "history-m-059",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "ABD ile SSCB'yi nükleer savaşın eşiğine getiren Küba Füze Krizi hangi yıl yaşandı?",
+    "options": [
+      "1962",
+      "1953",
+      "1968",
+      "1979"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Cuban Missile Crisis",
+    "v": 2
+  },
+  {
+    "id": "history-h-026",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Fatih Sultan Mehmed'in 1461'de son verdiği Karadeniz kıyısındaki devlet hangisidir?",
+    "options": [
+      "Candaroğulları Beyliği",
+      "Trabzon Rum İmparatorluğu",
+      "Kırım Hanlığı",
+      "Epir Despotluğu"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Wikipedia: Empire of Trebizond",
+    "v": 2
+  },
+  {
+    "id": "history-h-027",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "636 Yermük Savaşı'nda Müslüman Arapların yendiği devlet hangisidir?",
+    "options": [
+      "Sasani İmparatorluğu",
+      "Vizigot Krallığı",
+      "Aksum Krallığı",
+      "Bizans İmparatorluğu"
+    ],
+    "correctIndex": 3,
+    "region": "ortadogu",
+    "source": "Wikipedia: Battle of the Yarmuk",
+    "v": 2
+  },
+  {
+    "id": "history-h-028",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "642 Nihavend Savaşı'nda Müslüman Arapların yendiği devlet hangisidir?",
+    "options": [
+      "Bizans İmparatorluğu",
+      "Göktürk Kağanlığı",
+      "Sasani İmparatorluğu",
+      "Part İmparatorluğu"
+    ],
+    "correctIndex": 2,
+    "region": "horasan",
+    "source": "Wikipedia: Battle of Nahavand",
+    "v": 2
+  },
+  {
+    "id": "history-h-029",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1141 Katvan Savaşı'nda Büyük Selçuklu sultanı Sencer'i yenen devlet hangisidir?",
+    "options": [
+      "Karahitaylar",
+      "Gazneliler",
+      "Harezmşahlar",
+      "Moğollar"
+    ],
+    "correctIndex": 0,
+    "region": "horasan",
+    "source": "Wikipedia: Battle of Qatwan",
+    "v": 2
+  },
+  {
+    "id": "history-h-030",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1240 Neva Savaşı'nı kazanan Novgorod prensi kimdir?",
+    "options": [
+      "Aleksandr Nevski",
+      "Dmitri Donskoy",
+      "Bilge Yaroslav",
+      "III. İvan"
+    ],
+    "correctIndex": 0,
+    "region": "kuzey",
+    "source": "Wikipedia: Battle of the Neva",
+    "v": 2
+  },
+  {
+    "id": "history-h-031",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1444 Varna Muharebesi'nde ölen Lehistan ve Macaristan kralı kimdir?",
+    "options": [
+      "Hunyadi Yanoş",
+      "II. Lajos",
+      "III. Władysław",
+      "Sigismund"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Battle of Varna",
+    "v": 2
+  },
+  {
+    "id": "history-e-051",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Mustafa Kemal 19 Mayıs 1919'da hangi şehre çıkmıştır?",
+    "options": [
+      "Samsun",
+      "Trabzon",
+      "Sinop",
+      "İzmir"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: Samsun",
+    "v": 2
+  },
+  {
+    "id": "history-e-052",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye Cumhuriyeti'nin ilk cumhurbaşkanı kimdir?",
+    "options": [
+      "İsmet İnönü",
+      "Celâl Bayar",
+      "Mustafa Kemal Atatürk",
+      "Fevzi Çakmak"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: Mustafa Kemal Atatürk",
+    "v": 2
+  },
+  {
+    "id": "history-e-053",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "New York'taki Özgürlük Heykeli'ni ABD'ye hediye eden ülke hangisidir?",
+    "options": [
+      "İngiltere",
+      "Fransa",
+      "İtalya",
+      "Hollanda"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Statue of Liberty",
+    "v": 2
+  },
+  {
+    "id": "history-e-054",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kâğıt yapımının ilk geliştirildiği ülke hangisidir?",
+    "options": [
+      "Mısır",
+      "Hindistan",
+      "Yunanistan",
+      "Çin"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Papermaking",
+    "v": 2
+  },
+  {
+    "id": "history-e-055",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "1986'da nükleer kazanın yaşandığı Çernobil bugün hangi ülkededir?",
+    "options": [
+      "Rusya",
+      "Belarus",
+      "Ukrayna",
+      "Litvanya"
+    ],
+    "correctIndex": 2,
+    "region": "kuzey",
+    "source": "Wikipedia: Chernobyl disaster",
+    "v": 2
+  },
+  {
+    "id": "history-m-060",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yavuz Sultan Selim'in 1517'de Kahire yakınında Memlükleri yendiği savaş hangisidir?",
+    "options": [
+      "Mercidabık",
+      "Çaldıran",
+      "Ridaniye",
+      "Otlukbeli"
+    ],
+    "correctIndex": 2,
+    "region": "ortadogu",
+    "source": "Wikipedia: Battle of Ridaniya",
+    "v": 2
+  },
+  {
+    "id": "history-m-061",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tutankhamun'un mezarını 1922'de bulan arkeolog kimdir?",
+    "options": [
+      "Howard Carter",
+      "Heinrich Schliemann",
+      "Flinders Petrie",
+      "Arthur Evans"
+    ],
+    "correctIndex": 0,
+    "region": "ortadogu",
+    "source": "Wikipedia: Howard Carter",
+    "v": 2
+  },
+  {
+    "id": "history-m-062",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "MÖ 490 Maraton Savaşı sırasında Pers tahtında hangi hükümdar vardı?",
+    "options": [
+      "I. Darius",
+      "Büyük Kiros",
+      "I. Kserkses",
+      "III. Darius"
+    ],
+    "correctIndex": 0,
+    "region": "horasan",
+    "source": "Wikipedia: Battle of Marathon",
+    "v": 2
+  },
+  {
+    "id": "history-m-063",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1219'da başlayan seferle Harezmşahlar Devleti'ni yıkan güç hangisidir?",
+    "options": [
+      "Selçuklular",
+      "Safeviler",
+      "Moğollar",
+      "Çinliler"
+    ],
+    "correctIndex": 2,
+    "region": "horasan",
+    "source": "Wikipedia: Mongol invasion of the Khwarazmian Empire",
+    "v": 2
+  },
+  {
+    "id": "history-m-064",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "325 yılında ilk ekümenik konsilin toplandığı Nikaia'nın bugünkü adı nedir?",
+    "options": [
+      "İzmit",
+      "İznik",
+      "Bergama",
+      "Selçuk"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Wikipedia: İznik",
+    "v": 2
+  },
+  {
+    "id": "history-m-065",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Rönesans döneminde Floransa'yı yöneten, sanatçıları koruyan banker ailesi hangisidir?",
+    "options": [
+      "Borgia",
+      "Sforza",
+      "Habsburg",
+      "Medici"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: House of Medici",
+    "v": 2
+  },
+  {
+    "id": "history-m-066",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1740-1780 arasında Habsburg topraklarını yöneten kadın hükümdar kimdir?",
+    "options": [
+      "Marie Antoinette",
+      "I. Elizabeth",
+      "II. Katerina",
+      "Maria Theresia"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Maria Theresa",
+    "v": 2
+  },
+  {
+    "id": "history-m-067",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Arşidük Franz Ferdinand 1914'te hangi şehirde suikasta uğramıştır?",
+    "options": [
+      "Belgrad",
+      "Saraybosna",
+      "Viyana",
+      "Zagreb"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Assassination of Archduke Franz Ferdinand",
+    "v": 2
+  },
+  {
+    "id": "history-m-068",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kazan Hanlığı'nı 1552'de ele geçiren Rus hükümdarı kimdir?",
+    "options": [
+      "IV. İvan",
+      "III. İvan",
+      "Boris Godunov",
+      "I. Petro"
+    ],
+    "correctIndex": 0,
+    "region": "kuzey",
+    "source": "Wikipedia: Siege of Kazan",
+    "v": 2
+  },
+  {
+    "id": "history-m-069",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Maya kenti Chichén Itzá bugün hangi ülkededir?",
+    "options": [
+      "Peru",
+      "Guatemala",
+      "Meksika",
+      "Kolombiya"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Chichen Itza",
+    "v": 2
+  },
+  {
+    "id": "history-h-032",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Abbasi halifesi Mu'tasım 836'da başkenti Bağdat'tan hangi şehre taşımıştır?",
+    "options": [
+      "Rakka",
+      "Basra",
+      "Kûfe",
+      "Samarra"
+    ],
+    "correctIndex": 3,
+    "region": "ortadogu",
+    "source": "Wikipedia: Samarra",
+    "v": 2
+  },
+  {
+    "id": "history-h-033",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Fâtımîlerin 969'da kurup sonradan başkent yaptığı şehir hangisidir?",
+    "options": [
+      "İskenderiye",
+      "Tunus",
+      "Dimyat",
+      "Kahire"
+    ],
+    "correctIndex": 3,
+    "region": "ortadogu",
+    "source": "Wikipedia: Cairo",
+    "v": 2
+  },
+  {
+    "id": "history-h-034",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1277'de Elbistan'da Moğolları yenen Memlük sultanı kimdir?",
+    "options": [
+      "Kutuz",
+      "Baybars",
+      "Kalavun",
+      "Kayıtbay"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Wikipedia: Battle of Elbistan",
+    "v": 2
+  },
+  {
+    "id": "history-h-035",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Şah İsmail'in 1510'da Merv yakınında yendiği Özbek hükümdarı kimdir?",
+    "options": [
+      "Şeybânî Han",
+      "Babür Şah",
+      "Uzun Hasan",
+      "Uluğ Bey"
+    ],
+    "correctIndex": 0,
+    "region": "horasan",
+    "source": "Wikipedia: Battle of Marv",
+    "v": 2
+  },
+  {
+    "id": "history-h-036",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "955 Lechfeld Savaşı'nda Macarları yenen Alman kralı kimdir?",
+    "options": [
+      "Şarlman",
+      "Friedrich Barbarossa",
+      "I. Otto",
+      "IV. Heinrich"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Battle of Lechfeld (955)",
+    "v": 2
+  },
+  {
+    "id": "history-h-037",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1356'da imparator seçimini düzenleyen \"Altın Bulla\"yı çıkaran hükümdar kimdir?",
+    "options": [
+      "V. Karl",
+      "IV. Karl",
+      "I. Maximilian",
+      "II. Friedrich"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Golden Bull of 1356",
+    "v": 2
+  },
+  {
+    "id": "history-h-038",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Lehistan'ın 1772'deki ilk paylaşımına Rusya ve Prusya ile katılan üçüncü devlet hangisidir?",
+    "options": [
+      "İsveç",
+      "Osmanlı",
+      "Fransa",
+      "Avusturya"
+    ],
+    "correctIndex": 3,
+    "region": "kuzey",
+    "source": "Wikipedia: First Partition of Poland",
+    "v": 2
   }
 ]

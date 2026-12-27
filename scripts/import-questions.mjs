@@ -12,6 +12,7 @@ const DIR = new URL('../src/data/questions/', import.meta.url);
 const [file, flag] = process.argv.slice(2);
 if (!file) { console.error('Kullanım: node scripts/import-questions.mjs <dosya.json> [--yaz]'); process.exit(1); }
 
+const REGIONS = ['ortadogu', 'horasan', 'anadolu', 'kuzey', 'avrupa', 'dunya'];
 const norm = (s) => String(s ?? '').toLocaleLowerCase('tr').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, ' ').trim();
 const CAT = [['history', /tarih|history/], ['geography', /cograf|geograph|ulke|baskent/], ['science', /bilim|tekno|science|fen/], ['sports', /spor|futbol|sport/], ['art', /sanat|kultur sanat|edebiyat|muzik|sinema|\bart/], ['general', /genel|general|kultur/]];
 const DIFF = [['easy', /kolay|easy|^1$/], ['medium', /orta|medium|normal|^2$/], ['hard', /zor|hard|^3$/]];
@@ -46,8 +47,13 @@ function parse(q) {
   if (!category) return { why: `kategori tanınmadı (${pick(q, 'category', 'kategori')})` };
   const difficulty = match(DIFF, pick(q, 'difficulty', 'zorluk', 'seviye', 'level'));
   if (!difficulty) return { why: `zorluk tanınmadı (${pick(q, 'difficulty', 'zorluk', 'seviye', 'level')})` };
+  // Her sorunun bölge etiketi ve denetlenebilir kaynağı olmak zorunda
+  const region = norm(pick(q, 'region', 'bolge', 'bölge'));
+  if (!REGIONS.includes(region)) return { why: `bölge tanınmadı (${region})` };
+  const source = String(pick(q, 'source', 'kaynak') ?? '').trim();
+  if (!source) return { why: 'kaynak yok' };
   const explanation = pick(q, 'explanation', 'aciklama', 'açıklama');
-  return { q: { category, difficulty, lang: 'tr', question, options, correctIndex, ...(explanation ? { explanation: String(explanation) } : {}) } };
+  return { q: { category, difficulty, lang: 'tr', question, options, correctIndex, ...(explanation ? { explanation: String(explanation) } : {}), region, source } };
 }
 
 const store = Object.fromEntries(Object.entries(FILES).map(([c, f]) => [c, JSON.parse(fs.readFileSync(new URL(`${f}.json`, DIR), 'utf8'))]));

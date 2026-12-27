@@ -11,6 +11,7 @@ export type SiegePhase = 'fort' | 'breach' | 'storm';
 /** Gedik açıldıktan sonra: hücum, seçkin birlik (zor soru, alınan yer korunaklı olur) veya yağmalayıp çekilme. */
 export type Tactic = 'assault' | 'elite' | 'raid';
 
+export type QuestionRegion = 'ortadogu' | 'horasan' | 'anadolu' | 'kuzey' | 'avrupa' | 'dunya';
 export interface Question {
   id: string;
   category: Category;
@@ -20,6 +21,8 @@ export interface Question {
   options: string[]; // 4 şık
   correctIndex: number;
   explanation?: string;
+  region?: QuestionRegion; // sorunun ait olduğu bölge; yolculuk bölümleri buna göre soru seçer
+  source?: string; // cevabın denetlendiği ansiklopedi maddesi
   v?: number; // pakete eklendiği sürüm (yoksa 1)
   x?: number; // emekliye ayrıldığı sürüm; eski sürümle oynanan maç için dosyada kalır
 }

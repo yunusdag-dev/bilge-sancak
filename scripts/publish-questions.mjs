@@ -29,5 +29,5 @@ const file = `sorular-${v}.json`;
 const body = JSON.stringify({ questions: all() });
 fs.writeFileSync(new URL(file, OUT), body);
 fs.writeFileSync(infoFile, JSON.stringify({ v, file, sha256: createHash('sha256').update(body).digest('hex') }) + '\n');
-if (info) fs.rmSync(new URL(info.file, OUT));
+// Eski paket dosyası silinmez: version.json'ı az önce okumuş bir telefon onu hâlâ indiriyor olabilir
 console.log(`Sürüm ${v}: ${all().length} soru (${fresh.length} yeni) -> docs/sorular/${file}`);

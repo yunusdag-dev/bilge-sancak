@@ -11,7 +11,9 @@
       "Herakleios",
       "Theodosius"
     ],
-    "correctIndex": 1
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Wikipedia: Hagia Sophia"
   },
   {
     "id": "art-m-002",
@@ -25,7 +27,9 @@
       "Edirne",
       "Konya"
     ],
-    "correctIndex": 2
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: Selimiye Mosque, Edirne"
   },
   {
     "id": "art-h-001",
@@ -39,7 +43,9 @@
       "6",
       "7"
     ],
-    "correctIndex": 2
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: Masnavi"
   },
   {
     "id": "art-h-002",
@@ -54,7 +60,9 @@
       "Erato"
     ],
     "correctIndex": 1,
-    "explanation": "Kleio genellikle elinde bir tomarla betimlenir."
+    "explanation": "Kleio genellikle elinde bir tomarla betimlenir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Clio"
   },
   {
     "id": "art-m-003",
@@ -69,7 +77,9 @@
       "Bindirme kubbe"
     ],
     "correctIndex": 2,
-    "explanation": "Sivri kemer daha yüksek ve aydınlık yapılara imkân vermiştir."
+    "explanation": "Sivri kemer daha yüksek ve aydınlık yapılara imkân vermiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Gothic architecture"
   },
   {
     "id": "art-e-001",
@@ -84,7 +94,9 @@
       "Saint-Exupéry"
     ],
     "correctIndex": 3,
-    "explanation": "Yazar aynı zamanda bir pilottu."
+    "explanation": "Yazar aynı zamanda bir pilottu.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Little Prince"
   },
   {
     "id": "art-m-004",
@@ -99,7 +111,9 @@
       "Albastı"
     ],
     "correctIndex": 0,
-    "explanation": "Umay'ın adı Orhun Yazıtları'nda da geçer."
+    "explanation": "Umay'ın adı Orhun Yazıtları'nda da geçer.",
+    "region": "horasan",
+    "source": "Wikipedia: Umay"
   },
   {
     "id": "art-m-005",
@@ -114,7 +128,9 @@
       "Malaga"
     ],
     "correctIndex": 1,
-    "explanation": "Saray Nasri hanedanının mirasıdır."
+    "explanation": "Saray Nasri hanedanının mirasıdır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Alhambra"
   },
   {
     "id": "art-e-002",
@@ -129,7 +145,9 @@
       "Paul Cézanne"
     ],
     "correctIndex": 0,
-    "explanation": "Van Gogh eseri 1889'da Saint-Rémy'de yapmıştır."
+    "explanation": "Van Gogh eseri 1889'da Saint-Rémy'de yapmıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Starry Night"
   },
   {
     "id": "art-h-003",
@@ -144,7 +162,9 @@
       "Utnapiştim"
     ],
     "correctIndex": 2,
-    "explanation": "Enkidu'nun ölümü Gılgamış'ı ölümsüzlük arayışına iter."
+    "explanation": "Enkidu'nun ölümü Gılgamış'ı ölümsüzlük arayışına iter.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Enkidu"
   },
   {
     "id": "art-m-006",
@@ -159,7 +179,9 @@
       "Halit Refiğ"
     ],
     "correctIndex": 2,
-    "explanation": "Film 1964'te ödül kazanmıştır."
+    "explanation": "Film 1964'te ödül kazanmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Dry Summer"
   },
   {
     "id": "art-e-003",
@@ -174,7 +196,9 @@
       "Sait Faik Abasıyanık"
     ],
     "correctIndex": 2,
-    "explanation": "Roman Raif Efendi ile Maria Puder'in öyküsünü anlatır."
+    "explanation": "Roman Raif Efendi ile Maria Puder'in öyküsünü anlatır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Madonna in a Fur Coat"
   },
   {
     "id": "art-e-004",
@@ -189,7 +213,9 @@
       "Reşat Nuri Güntekin"
     ],
     "correctIndex": 3,
-    "explanation": "Romanın kahramanı öğretmen Feride'dir."
+    "explanation": "Romanın kahramanı öğretmen Feride'dir.",
+    "region": "anadolu",
+    "source": "Vikipedi: Çalıkuşu (roman)"
   },
   {
     "id": "art-m-007",
@@ -204,7 +230,9 @@
       "Midgard"
     ],
     "correctIndex": 2,
-    "explanation": "Valhalla Odin'in Asgard'daki salonudur."
+    "explanation": "Valhalla Odin'in Asgard'daki salonudur.",
+    "region": "kuzey",
+    "source": "Wikipedia: Valhalla"
   },
   {
     "id": "art-e-005",
@@ -219,7 +247,9 @@
       "Brahms"
     ],
     "correctIndex": 2,
-    "explanation": "Beethoven bu eseri büyük ölçüde işitme yetisini kaybetmişken bestelemiştir."
+    "explanation": "Beethoven bu eseri büyük ölçüde işitme yetisini kaybetmişken bestelemiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Symphony No. 9 (Beethoven)"
   },
   {
     "id": "art-h-004",
@@ -234,7 +264,9 @@
       "Minyatür"
     ],
     "correctIndex": 3,
-    "explanation": "Minyatür Osmanlı saray nakkaşhanesinde gelişmiştir."
+    "explanation": "Minyatür Osmanlı saray nakkaşhanesinde gelişmiştir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Ottoman miniature"
   },
   {
     "id": "art-e-006",
@@ -249,7 +281,9 @@
       "Michelangelo"
     ],
     "correctIndex": 3,
-    "explanation": "Michelangelo tavanı 1508-1512 arasında resimlemiştir."
+    "explanation": "Michelangelo tavanı 1508-1512 arasında resimlemiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Sistine Chapel ceiling"
   },
   {
     "id": "art-m-008",
@@ -264,7 +298,9 @@
       "Fatma Aliye Topuz"
     ],
     "correctIndex": 1,
-    "explanation": "Romanın kahramanı Rabia'dır."
+    "explanation": "Romanın kahramanı Rabia'dır.",
+    "region": "anadolu",
+    "source": "Wikipedia: The Clown and His Daughter"
   },
   {
     "id": "art-e-007",
@@ -279,7 +315,9 @@
       "Cemal Reşit Rey"
     ],
     "correctIndex": 1,
-    "explanation": "Bugün kullanılan beste Üngör'e aittir."
+    "explanation": "Bugün kullanılan beste Üngör'e aittir.",
+    "region": "anadolu",
+    "source": "Wikipedia: İstiklal Marşı"
   },
   {
     "id": "art-m-009",
@@ -294,7 +332,9 @@
       "Nizami"
     ],
     "correctIndex": 1,
-    "explanation": "Firdevsi eseri yaklaşık 1010 yılında tamamlamıştır."
+    "explanation": "Firdevsi eseri yaklaşık 1010 yılında tamamlamıştır.",
+    "region": "horasan",
+    "source": "Wikipedia: Shahnameh"
   },
   {
     "id": "art-h-005",
@@ -309,7 +349,9 @@
       "Torquato Tasso"
     ],
     "correctIndex": 0,
-    "explanation": "Eserde on genç on gün boyunca öyküler anlatır."
+    "explanation": "Eserde on genç on gün boyunca öyküler anlatır.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Decameron"
   },
   {
     "id": "art-e-008",
@@ -324,7 +366,9 @@
       "Oscar Wilde"
     ],
     "correctIndex": 1,
-    "explanation": "Oyun Verona'da geçen trajik bir aşkı anlatır."
+    "explanation": "Oyun Verona'da geçen trajik bir aşkı anlatır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Romeo and Juliet"
   },
   {
     "id": "art-m-010",
@@ -339,7 +383,9 @@
       "Şehname"
     ],
     "correctIndex": 1,
-    "explanation": "Gılgamış'ın kökleri Sümer anlatılarına uzanır."
+    "explanation": "Gılgamış'ın kökleri Sümer anlatılarına uzanır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Epic of Gilgamesh"
   },
   {
     "id": "art-m-011",
@@ -354,7 +400,9 @@
       "Mozart"
     ],
     "correctIndex": 3,
-    "explanation": "Opera 1791'de Viyana'da sahnelenmiştir."
+    "explanation": "Opera 1791'de Viyana'da sahnelenmiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Magic Flute"
   },
   {
     "id": "art-m-012",
@@ -369,7 +417,9 @@
       "Max Ernst"
     ],
     "correctIndex": 1,
-    "explanation": "Eser gerçeküstücülüğün simgelerindendir."
+    "explanation": "Eser gerçeküstücülüğün simgelerindendir.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Persistence of Memory"
   },
   {
     "id": "art-h-006",
@@ -384,7 +434,9 @@
       "Edmund Spenser"
     ],
     "correctIndex": 1,
-    "explanation": "Eser hacıların yolda anlattığı öykülerden oluşur."
+    "explanation": "Eser hacıların yolda anlattığı öykülerden oluşur.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Canterbury Tales"
   },
   {
     "id": "art-m-013",
@@ -399,7 +451,9 @@
       "Meursault"
     ],
     "correctIndex": 1,
-    "explanation": "Eser Franz Kafka'nın en bilinen anlatısıdır."
+    "explanation": "Eser Franz Kafka'nın en bilinen anlatısıdır.",
+    "region": "dunya",
+    "source": "Wikipedia: The Metamorphosis"
   },
   {
     "id": "art-e-009",
@@ -414,7 +468,9 @@
       "Diyarbakır"
     ],
     "correctIndex": 0,
-    "explanation": "Heykeller Kommagene Kralı I. Antiochos'un anıt mezarına aittir."
+    "explanation": "Heykeller Kommagene Kralı I. Antiochos'un anıt mezarına aittir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Mount Nemrut"
   },
   {
     "id": "art-m-014",
@@ -429,7 +485,9 @@
       "Théophile Gautier"
     ],
     "correctIndex": 2,
-    "explanation": "Roman gerçekçiliğin dönüm noktalarından sayılır."
+    "explanation": "Roman gerçekçiliğin dönüm noktalarından sayılır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Madame Bovary"
   },
   {
     "id": "art-h-007",
@@ -444,7 +502,9 @@
       "Dalgıç Ahmed Çavuş"
     ],
     "correctIndex": 1,
-    "explanation": "Mehmed Ağa, Mimar Sinan'ın yetiştirdiği ustalardandır."
+    "explanation": "Mehmed Ağa, Mimar Sinan'ın yetiştirdiği ustalardandır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Blue Mosque, Istanbul"
   },
   {
     "id": "art-e-010",
@@ -459,7 +519,9 @@
       "Norveç"
     ],
     "correctIndex": 1,
-    "explanation": "Olayların merkezi Elsinore Şatosu'dur."
+    "explanation": "Olayların merkezi Elsinore Şatosu'dur.",
+    "region": "kuzey",
+    "source": "Wikipedia: Hamlet"
   },
   {
     "id": "art-m-015",
@@ -474,7 +536,9 @@
       "Sütun düzenleri"
     ],
     "correctIndex": 3,
-    "explanation": "Korint düzeni akantus yapraklı başlığıyla tanınır."
+    "explanation": "Korint düzeni akantus yapraklı başlığıyla tanınır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Classical order"
   },
   {
     "id": "art-h-008",
@@ -489,7 +553,9 @@
       "Sharaku"
     ],
     "correctIndex": 1,
-    "explanation": "Eser \"Fuji Dağı'nın Otuz Altı Görünümü\" serisindendir."
+    "explanation": "Eser \"Fuji Dağı'nın Otuz Altı Görünümü\" serisindendir.",
+    "region": "dunya",
+    "source": "Wikipedia: The Great Wave off Kanagawa"
   },
   {
     "id": "art-e-011",
@@ -504,7 +570,9 @@
       "J. K. Rowling"
     ],
     "correctIndex": 3,
-    "explanation": "Serinin ilk kitabı 1997'de yayımlanmıştır."
+    "explanation": "Serinin ilk kitabı 1997'de yayımlanmıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Harry Potter"
   },
   {
     "id": "art-e-012",
@@ -519,7 +587,9 @@
       "Londra"
     ],
     "correctIndex": 1,
-    "explanation": "Kule 1889 Paris Dünya Fuarı için inşa edilmiştir."
+    "explanation": "Kule 1889 Paris Dünya Fuarı için inşa edilmiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Eiffel Tower"
   },
   {
     "id": "art-e-013",
@@ -534,7 +604,9 @@
       "Stan Laurel"
     ],
     "correctIndex": 1,
-    "explanation": "Chaplin hem oyuncu hem yönetmendi."
+    "explanation": "Chaplin hem oyuncu hem yönetmendi.",
+    "region": "dunya",
+    "source": "Wikipedia: The Tramp"
   },
   {
     "id": "art-m-016",
@@ -549,7 +621,9 @@
       "Sisifos"
     ],
     "correctIndex": 2,
-    "explanation": "Zeus onu cezalandırmak için kayaya zincirlemiştir."
+    "explanation": "Zeus onu cezalandırmak için kayaya zincirlemiştir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Prometheus"
   },
   {
     "id": "art-m-017",
@@ -564,7 +638,9 @@
       "Gustav Klimt"
     ],
     "correctIndex": 3,
-    "explanation": "Eser Viyana'daki Belvedere'de sergilenir."
+    "explanation": "Eser Viyana'daki Belvedere'de sergilenir.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Kiss (Klimt)"
   },
   {
     "id": "art-e-014",
@@ -579,7 +655,9 @@
       "Thomas Hardy"
     ],
     "correctIndex": 0,
-    "explanation": "Roman yoksul bir yetimin Londra'daki yaşamını anlatır."
+    "explanation": "Roman yoksul bir yetimin Londra'daki yaşamını anlatır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Oliver Twist"
   },
   {
     "id": "art-h-009",
@@ -594,7 +672,9 @@
       "Arezzolu Guido"
     ],
     "correctIndex": 3,
-    "explanation": "Guido'nun yöntemi do-re-mi hecelerinin atasıdır."
+    "explanation": "Guido'nun yöntemi do-re-mi hecelerinin atasıdır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Guido of Arezzo"
   },
   {
     "id": "art-e-015",
@@ -609,7 +689,9 @@
       "Kolombiya"
     ],
     "correctIndex": 2,
-    "explanation": "Samba, Rio Karnavalı'nın simgesidir."
+    "explanation": "Samba, Rio Karnavalı'nın simgesidir.",
+    "region": "dunya",
+    "source": "Wikipedia: Samba"
   },
   {
     "id": "art-e-016",
@@ -624,7 +706,9 @@
       "Bangladeş"
     ],
     "correctIndex": 0,
-    "explanation": "Yapıyı Şah Cihan, eşi Mümtaz Mahal'in anısına yaptırmıştır."
+    "explanation": "Yapıyı Şah Cihan, eşi Mümtaz Mahal'in anısına yaptırmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Taj Mahal"
   },
   {
     "id": "art-m-018",
@@ -639,7 +723,9 @@
       "Tahiti Adası"
     ],
     "correctIndex": 1,
-    "explanation": "Heykeller Rapa Nui halkı tarafından yapılmıştır."
+    "explanation": "Heykeller Rapa Nui halkı tarafından yapılmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Moai"
   },
   {
     "id": "art-h-010",
@@ -654,7 +740,9 @@
       "Vsevolod Pudovkin"
     ],
     "correctIndex": 0,
-    "explanation": "Odessa merdivenleri sahnesi kurgu tarihinin klasiğidir."
+    "explanation": "Odessa merdivenleri sahnesi kurgu tarihinin klasiğidir.",
+    "region": "kuzey",
+    "source": "Wikipedia: Battleship Potemkin"
   },
   {
     "id": "art-e-017",
@@ -669,7 +757,9 @@
       "Hephaistos"
     ],
     "correctIndex": 0,
-    "explanation": "Poseidon'un simgesi üç çatallı yabadır."
+    "explanation": "Poseidon'un simgesi üç çatallı yabadır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Poseidon"
   },
   {
     "id": "art-m-019",
@@ -684,7 +774,9 @@
       "Ovidius"
     ],
     "correctIndex": 1,
-    "explanation": "İlyada Truva Savaşı'nın son yılından bir kesiti anlatır."
+    "explanation": "İlyada Truva Savaşı'nın son yılından bir kesiti anlatır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Homer"
   },
   {
     "id": "art-m-020",
@@ -699,7 +791,9 @@
       "Auguste Renoir"
     ],
     "correctIndex": 2,
-    "explanation": "\"İzlenim, Gün Doğumu\" adlı tablo akıma adını vermiştir."
+    "explanation": "\"İzlenim, Gün Doğumu\" adlı tablo akıma adını vermiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Impressionism"
   },
   {
     "id": "art-e-018",
@@ -714,7 +808,9 @@
       "Herakles"
     ],
     "correctIndex": 2,
-    "explanation": "\"Aşil topuğu\" deyimi zayıf nokta anlamında kullanılır."
+    "explanation": "\"Aşil topuğu\" deyimi zayıf nokta anlamında kullanılır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Achilles"
   },
   {
     "id": "art-m-021",
@@ -729,7 +825,9 @@
       "Sleipnir"
     ],
     "correctIndex": 0,
-    "explanation": "Yggdrasil genellikle dişbudak ağacı olarak betimlenir."
+    "explanation": "Yggdrasil genellikle dişbudak ağacı olarak betimlenir.",
+    "region": "kuzey",
+    "source": "Wikipedia: Yggdrasil"
   },
   {
     "id": "art-e-019",
@@ -744,7 +842,9 @@
       "Pan"
     ],
     "correctIndex": 1,
-    "explanation": "Hermes kanatlı sandaletleriyle betimlenir."
+    "explanation": "Hermes kanatlı sandaletleriyle betimlenir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Hermes"
   },
   {
     "id": "art-h-011",
@@ -759,7 +859,9 @@
       "Nedim"
     ],
     "correctIndex": 2,
-    "explanation": "Eser Divan edebiyatının son büyük mesnevilerindendir."
+    "explanation": "Eser Divan edebiyatının son büyük mesnevilerindendir.",
+    "region": "anadolu",
+    "source": "Vikipedi: Şeyh Galip"
   },
   {
     "id": "art-e-020",
@@ -774,7 +876,9 @@
       "Kemençe"
     ],
     "correctIndex": 2,
-    "explanation": "Veysel sazıyla halk ozanlığı geleneğinin simgesi olmuştur."
+    "explanation": "Veysel sazıyla halk ozanlığı geleneğinin simgesi olmuştur.",
+    "region": "anadolu",
+    "source": "Wikipedia: Âşık Veysel"
   },
   {
     "id": "art-m-022",
@@ -789,7 +893,9 @@
       "Francisco Goya"
     ],
     "correctIndex": 0,
-    "explanation": "Tablo 1937'deki Guernica bombardımanını konu alır."
+    "explanation": "Tablo 1937'deki Guernica bombardımanını konu alır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Guernica (Picasso)"
   },
   {
     "id": "art-h-012",
@@ -804,7 +910,9 @@
       "Marduk"
     ],
     "correctIndex": 3,
-    "explanation": "Marduk bu zaferle Babil panteonunun başına geçer."
+    "explanation": "Marduk bu zaferle Babil panteonunun başına geçer.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Enūma Eliš"
   },
   {
     "id": "art-e-021",
@@ -819,7 +927,9 @@
       "Agatha Christie"
     ],
     "correctIndex": 0,
-    "explanation": "Holmes ilk kez 1887'de \"Kızıl Dosya\"da görünmüştür."
+    "explanation": "Holmes ilk kez 1887'de \"Kızıl Dosya\"da görünmüştür.",
+    "region": "avrupa",
+    "source": "Wikipedia: Sherlock Holmes"
   },
   {
     "id": "art-e-022",
@@ -834,7 +944,9 @@
       "Balder"
     ],
     "correctIndex": 0,
-    "explanation": "Thor'un çekicinin adı Mjölnir'dir."
+    "explanation": "Thor'un çekicinin adı Mjölnir'dir.",
+    "region": "kuzey",
+    "source": "Wikipedia: Thor"
   },
   {
     "id": "art-m-023",
@@ -849,7 +961,9 @@
       "Ferahfeza Ayini"
     ],
     "correctIndex": 2,
-    "explanation": "Buhurizade Mustafa Itri 17. yüzyıl sonu bestekârlarındandır."
+    "explanation": "Buhurizade Mustafa Itri 17. yüzyıl sonu bestekârlarındandır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Buhurizade Mustafa Itri"
   },
   {
     "id": "art-e-023",
@@ -864,7 +978,9 @@
       "And yaylaları"
     ],
     "correctIndex": 2,
-    "explanation": "Tango Buenos Aires ve Montevideo çevresinde gelişmiştir."
+    "explanation": "Tango Buenos Aires ve Montevideo çevresinde gelişmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Tango"
   },
   {
     "id": "art-m-024",
@@ -879,7 +995,9 @@
       "Albert Camus"
     ],
     "correctIndex": 3,
-    "explanation": "Camus 1957 Nobel Edebiyat Ödülü'nü almıştır."
+    "explanation": "Camus 1957 Nobel Edebiyat Ödülü'nü almıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Stranger (Camus novel)"
   },
   {
     "id": "art-m-025",
@@ -894,7 +1012,9 @@
       "Ludovico Ariosto"
     ],
     "correctIndex": 0,
-    "explanation": "Eser Cehennem, Araf ve Cennet bölümlerinden oluşur."
+    "explanation": "Eser Cehennem, Araf ve Cennet bölümlerinden oluşur.",
+    "region": "avrupa",
+    "source": "Wikipedia: Divine Comedy"
   },
   {
     "id": "art-m-026",
@@ -909,7 +1029,9 @@
       "Çaykovski"
     ],
     "correctIndex": 3,
-    "explanation": "Çaykovski \"Fındıkkıran\"ın da bestecisidir."
+    "explanation": "Çaykovski \"Fındıkkıran\"ın da bestecisidir.",
+    "region": "kuzey",
+    "source": "Wikipedia: Swan Lake"
   },
   {
     "id": "art-h-013",
@@ -924,7 +1046,9 @@
       "Şeyhi"
     ],
     "correctIndex": 3,
-    "explanation": "Eser boynuz peşinde koşan bir eşeğin öyküsünü anlatır."
+    "explanation": "Eser boynuz peşinde koşan bir eşeğin öyküsünü anlatır.",
+    "region": "anadolu",
+    "source": "Vikipedi: Şeyhî"
   },
   {
     "id": "art-e-024",
@@ -939,7 +1063,9 @@
       "Irak"
     ],
     "correctIndex": 0,
-    "explanation": "Petra kayalara oyulmuş yapılarıyla Nebatilerin başkentiydi."
+    "explanation": "Petra kayalara oyulmuş yapılarıyla Nebatilerin başkentiydi.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Petra"
   },
   {
     "id": "art-m-027",
@@ -954,7 +1080,9 @@
       "Bilge Karasu"
     ],
     "correctIndex": 1,
-    "explanation": "Roman Türk edebiyatında modernist anlatının öncülerindendir."
+    "explanation": "Roman Türk edebiyatında modernist anlatının öncülerindendir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Tutunamayanlar"
   },
   {
     "id": "art-h-014",
@@ -969,7 +1097,9 @@
       "Rakugo"
     ],
     "correctIndex": 0,
-    "explanation": "Noh tiyatrosu 14. yüzyılda olgunlaşmıştır."
+    "explanation": "Noh tiyatrosu 14. yüzyılda olgunlaşmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Noh"
   },
   {
     "id": "art-m-028",
@@ -984,7 +1114,9 @@
       "Frans Hals"
     ],
     "correctIndex": 1,
-    "explanation": "Eser Amsterdam'daki Rijksmuseum'dadır."
+    "explanation": "Eser Amsterdam'daki Rijksmuseum'dadır.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Night Watch"
   },
   {
     "id": "art-e-025",
@@ -999,7 +1131,9 @@
       "Michelangelo"
     ],
     "correctIndex": 0,
-    "explanation": "Tablo Paris'teki Louvre Müzesi'nde sergilenir."
+    "explanation": "Tablo Paris'teki Louvre Müzesi'nde sergilenir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Mona Lisa"
   },
   {
     "id": "art-e-026",
@@ -1014,7 +1148,9 @@
       "Tolstoy"
     ],
     "correctIndex": 2,
-    "explanation": "Romanın kahramanı Raskolnikov'dur."
+    "explanation": "Romanın kahramanı Raskolnikov'dur.",
+    "region": "kuzey",
+    "source": "Wikipedia: Crime and Punishment"
   },
   {
     "id": "art-h-015",
@@ -1029,7 +1165,9 @@
       "Adolf Loos"
     ],
     "correctIndex": 2,
-    "explanation": "Okul 1919'da Weimar'da kurulmuştur."
+    "explanation": "Okul 1919'da Weimar'da kurulmuştur.",
+    "region": "avrupa",
+    "source": "Wikipedia: Bauhaus"
   },
   {
     "id": "art-m-029",
@@ -1044,7 +1182,9 @@
       "Recaizade Ekrem"
     ],
     "correctIndex": 2,
-    "explanation": "Eser 1872'de yayımlanmaya başlamıştır."
+    "explanation": "Eser 1872'de yayımlanmaya başlamıştır.",
+    "region": "anadolu",
+    "source": "Vikipedi: Taaşşuk-ı Talat ve Fitnat"
   },
   {
     "id": "art-h-016",
@@ -1059,7 +1199,9 @@
       "Oğuz Kağan"
     ],
     "correctIndex": 0,
-    "explanation": "Manas destanını anlatanlara \"manasçı\" denir."
+    "explanation": "Manas destanını anlatanlara \"manasçı\" denir.",
+    "region": "horasan",
+    "source": "Wikipedia: Epic of Manas"
   },
   {
     "id": "art-e-027",
@@ -1074,7 +1216,9 @@
       "Mimar Kemaleddin"
     ],
     "correctIndex": 2,
-    "explanation": "Sinan Selimiye'yi ustalık eseri olarak nitelemiştir."
+    "explanation": "Sinan Selimiye'yi ustalık eseri olarak nitelemiştir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Selimiye Mosque, Edirne"
   },
   {
     "id": "art-m-030",
@@ -1089,7 +1233,9 @@
       "Ishmael"
     ],
     "correctIndex": 1,
-    "explanation": "Roman Herman Melville'in eseridir."
+    "explanation": "Roman Herman Melville'in eseridir.",
+    "region": "dunya",
+    "source": "Wikipedia: Captain Ahab"
   },
   {
     "id": "art-e-028",
@@ -1104,7 +1250,9 @@
       "Venedik"
     ],
     "correctIndex": 2,
-    "explanation": "Eser Santa Maria delle Grazie Manastırı'ndadır."
+    "explanation": "Eser Santa Maria delle Grazie Manastırı'ndadır.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Last Supper (Leonardo)"
   },
   {
     "id": "art-h-017",
@@ -1119,7 +1267,9 @@
       "Hüseyin Cahit"
     ],
     "correctIndex": 2,
-    "explanation": "Roman Servet-i Fünun döneminde yayımlanmıştır."
+    "explanation": "Roman Servet-i Fünun döneminde yayımlanmıştır.",
+    "region": "anadolu",
+    "source": "Vikipedi: Mehmet Rauf"
   },
   {
     "id": "art-e-029",
@@ -1134,7 +1284,9 @@
       "Napoli"
     ],
     "correctIndex": 0,
-    "explanation": "Amfitiyatro MS 80 yılında açılmıştır."
+    "explanation": "Amfitiyatro MS 80 yılında açılmıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Colosseum"
   },
   {
     "id": "art-m-031",
@@ -1149,7 +1301,9 @@
       "Auguste Rodin"
     ],
     "correctIndex": 3,
-    "explanation": "Heykel başlangıçta \"Cehennem Kapısı\" için tasarlanmıştır."
+    "explanation": "Heykel başlangıçta \"Cehennem Kapısı\" için tasarlanmıştır.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Thinker"
   },
   {
     "id": "art-m-032",
@@ -1164,7 +1318,9 @@
       "Jorge Luis Borges"
     ],
     "correctIndex": 0,
-    "explanation": "Roman büyülü gerçekçiliğin başyapıtlarındandır."
+    "explanation": "Roman büyülü gerçekçiliğin başyapıtlarındandır.",
+    "region": "dunya",
+    "source": "Wikipedia: One Hundred Years of Solitude"
   },
   {
     "id": "art-e-030",
@@ -1179,7 +1335,9 @@
       "D'Artagnan"
     ],
     "correctIndex": 1,
-    "explanation": "Don Kişot, Cervantes'in şövalyelik hayaline kapılan kahramanıdır."
+    "explanation": "Don Kişot, Cervantes'in şövalyelik hayaline kapılan kahramanıdır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Don Quixote"
   },
   {
     "id": "art-h-018",
@@ -1194,7 +1352,9 @@
       "Béla Bartók"
     ],
     "correctIndex": 0,
-    "explanation": "1913 Paris prömiyeri büyük tepkilere yol açmıştır."
+    "explanation": "1913 Paris prömiyeri büyük tepkilere yol açmıştır.",
+    "region": "kuzey",
+    "source": "Wikipedia: The Rite of Spring"
   },
   {
     "id": "art-m-033",
@@ -1209,7 +1369,9 @@
       "Tiamat"
     ],
     "correctIndex": 0,
-    "explanation": "İştar'ın simgelerinden biri sekiz köşeli yıldızdır."
+    "explanation": "İştar'ın simgelerinden biri sekiz köşeli yıldızdır.",
+    "region": "ortadogu",
+    "source": "Wikipedia: Inanna"
   },
   {
     "id": "art-e-031",
@@ -1224,7 +1386,9 @@
       "Lev Tolstoy"
     ],
     "correctIndex": 3,
-    "explanation": "Roman Napolyon Savaşları dönemini anlatır."
+    "explanation": "Roman Napolyon Savaşları dönemini anlatır.",
+    "region": "kuzey",
+    "source": "Wikipedia: War and Peace"
   },
   {
     "id": "art-m-034",
@@ -1239,7 +1403,9 @@
       "Gaetano Donizetti"
     ],
     "correctIndex": 0,
-    "explanation": "Eser Antik Mısır'da geçen bir öyküyü anlatır."
+    "explanation": "Eser Antik Mısır'da geçen bir öyküyü anlatır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Aida"
   },
   {
     "id": "art-m-035",
@@ -1254,7 +1420,9 @@
       "Osman Hamdi Bey"
     ],
     "correctIndex": 3,
-    "explanation": "Osman Hamdi aynı zamanda Türk müzeciliğinin kurucularındandır."
+    "explanation": "Osman Hamdi aynı zamanda Türk müzeciliğinin kurucularındandır.",
+    "region": "anadolu",
+    "source": "Wikipedia: The Tortoise Trainer"
   },
   {
     "id": "art-e-032",
@@ -1269,7 +1437,9 @@
       "Hades"
     ],
     "correctIndex": 3,
-    "explanation": "Hades, Zeus ve Poseidon'un kardeşidir."
+    "explanation": "Hades, Zeus ve Poseidon'un kardeşidir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Hades"
   },
   {
     "id": "art-e-033",
@@ -1284,7 +1454,9 @@
       "Karagöz"
     ],
     "correctIndex": 3,
-    "explanation": "Karagöz ile Hacivat oyunun iki temel tipidir."
+    "explanation": "Karagöz ile Hacivat oyunun iki temel tipidir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Karagöz and Hacivat"
   },
   {
     "id": "art-h-019",
@@ -1299,7 +1471,9 @@
       "Brunelleschi"
     ],
     "correctIndex": 3,
-    "explanation": "Kubbe geleneksel tam iskele kurulmadan inşa edilmiştir."
+    "explanation": "Kubbe geleneksel tam iskele kurulmadan inşa edilmiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Filippo Brunelleschi"
   },
   {
     "id": "art-m-036",
@@ -1314,7 +1488,9 @@
       "Şeyh Galip"
     ],
     "correctIndex": 2,
-    "explanation": "Eser Araplara Türkçe öğretmek amacıyla yazılmıştır."
+    "explanation": "Eser Araplara Türkçe öğretmek amacıyla yazılmıştır.",
+    "region": "horasan",
+    "source": "Wikipedia: Dīwān Lughāt al-Turk"
   },
   {
     "id": "art-m-037",
@@ -1329,7 +1505,9 @@
       "Schiller"
     ],
     "correctIndex": 2,
-    "explanation": "Faust bilgi uğruna ruhunu ortaya koyan bir bilgini anlatır."
+    "explanation": "Faust bilgi uğruna ruhunu ortaya koyan bir bilgini anlatır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Goethe's Faust"
   },
   {
     "id": "art-m-038",
@@ -1344,7 +1522,9 @@
       "George Orwell"
     ],
     "correctIndex": 3,
-    "explanation": "Romandaki \"Büyük Birader\" gözetimin simgesi olmuştur."
+    "explanation": "Romandaki \"Büyük Birader\" gözetimin simgesi olmuştur.",
+    "region": "avrupa",
+    "source": "Wikipedia: Nineteen Eighty-Four"
   },
   {
     "id": "art-h-020",
@@ -1359,7 +1539,9 @@
       "Jan van Eyck"
     ],
     "correctIndex": 3,
-    "explanation": "1434 tarihli eser ayrıntılı ayna tasviriyle ünlüdür."
+    "explanation": "1434 tarihli eser ayrıntılı ayna tasviriyle ünlüdür.",
+    "region": "avrupa",
+    "source": "Wikipedia: Arnolfini Portrait"
   },
   {
     "id": "art-m-039",
@@ -1374,7 +1556,9 @@
       "Georges Bizet"
     ],
     "correctIndex": 1,
-    "explanation": "Eser tek bir temanın giderek büyüyen orkestrasyonuna dayanır."
+    "explanation": "Eser tek bir temanın giderek büyüyen orkestrasyonuna dayanır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Boléro"
   },
   {
     "id": "art-e-034",
@@ -1389,7 +1573,9 @@
       "Valensiya"
     ],
     "correctIndex": 0,
-    "explanation": "Yapı Antoni Gaudí'nin en ünlü eseridir."
+    "explanation": "Yapı Antoni Gaudí'nin en ünlü eseridir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Sagrada Família"
   },
   {
     "id": "art-e-035",
@@ -1404,7 +1590,9 @@
       "Artemis"
     ],
     "correctIndex": 0,
-    "explanation": "Tapınak MÖ 5. yüzyılda Akropolis'te yapılmıştır."
+    "explanation": "Tapınak MÖ 5. yüzyılda Akropolis'te yapılmıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Parthenon"
   },
   {
     "id": "art-m-040",
@@ -1419,7 +1607,9 @@
       "Tayland"
     ],
     "correctIndex": 1,
-    "explanation": "Yapı 12. yüzyılda Khmer İmparatorluğu döneminde inşa edilmiştir."
+    "explanation": "Yapı 12. yüzyılda Khmer İmparatorluğu döneminde inşa edilmiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Angkor Wat"
   },
   {
     "id": "art-e-036",
@@ -1434,7 +1624,9 @@
       "Phileas Fogg"
     ],
     "correctIndex": 3,
-    "explanation": "Karakter Jules Verne'in eserindendir."
+    "explanation": "Karakter Jules Verne'in eserindendir.",
+    "region": "dunya",
+    "source": "Wikipedia: Around the World in Eighty Days"
   },
   {
     "id": "art-m-041",
@@ -1449,7 +1641,9 @@
       "Batman"
     ],
     "correctIndex": 1,
-    "explanation": "Anıtsal yapıları günümüzden yaklaşık 11.000 yıl öncesine uzanır."
+    "explanation": "Anıtsal yapıları günümüzden yaklaşık 11.000 yıl öncesine uzanır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Göbekli Tepe"
   },
   {
     "id": "art-e-037",
@@ -1464,7 +1658,9 @@
       "Oliver Twist"
     ],
     "correctIndex": 0,
-    "explanation": "Karakteri İtalyan yazar Carlo Collodi yaratmıştır."
+    "explanation": "Karakteri İtalyan yazar Carlo Collodi yaratmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Pinocchio"
   },
   {
     "id": "art-h-021",
@@ -1479,7 +1675,9 @@
       "Muhammed İkbal"
     ],
     "correctIndex": 2,
-    "explanation": "Tagore \"Gitanjali\" adlı eseriyle tanınır."
+    "explanation": "Tagore \"Gitanjali\" adlı eseriyle tanınır.",
+    "region": "dunya",
+    "source": "Wikipedia: Rabindranath Tagore"
   },
   {
     "id": "art-e-038",
@@ -1494,7 +1692,9 @@
       "Akşehir"
     ],
     "correctIndex": 3,
-    "explanation": "Akşehir'de her yıl Hoca adına şenlik düzenlenir."
+    "explanation": "Akşehir'de her yıl Hoca adına şenlik düzenlenir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Nasreddin"
   },
   {
     "id": "art-e-039",
@@ -1509,7 +1709,9 @@
       "Gustav Klimt"
     ],
     "correctIndex": 0,
-    "explanation": "Eser dışavurumculuğun öncü örneklerindendir."
+    "explanation": "Eser dışavurumculuğun öncü örneklerindendir.",
+    "region": "kuzey",
+    "source": "Wikipedia: The Scream"
   },
   {
     "id": "art-m-042",
@@ -1524,7 +1726,9 @@
       "Oscar Niemeyer"
     ],
     "correctIndex": 2,
-    "explanation": "Danimarkalı Utzon'un yapısı 1973'te açılmıştır."
+    "explanation": "Danimarkalı Utzon'un yapısı 1973'te açılmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Sydney Opera House"
   },
   {
     "id": "art-e-040",
@@ -1539,7 +1743,9 @@
       "Honoré de Balzac"
     ],
     "correctIndex": 2,
-    "explanation": "Romanın kahramanı Jean Valjean'dır."
+    "explanation": "Romanın kahramanı Jean Valjean'dır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Les Misérables"
   },
   {
     "id": "art-m-043",
@@ -1554,7 +1760,9 @@
       "Akira Kurosawa"
     ],
     "correctIndex": 3,
-    "explanation": "1954 yapımı film pek çok uyarlamaya ilham vermiştir."
+    "explanation": "1954 yapımı film pek çok uyarlamaya ilham vermiştir.",
+    "region": "dunya",
+    "source": "Wikipedia: Seven Samurai"
   },
   {
     "id": "art-e-041",
@@ -1569,7 +1777,9 @@
       "Mey"
     ],
     "correctIndex": 0,
-    "explanation": "Ney kamıştan yapılır."
+    "explanation": "Ney kamıştan yapılır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Mevlevi Order"
   },
   {
     "id": "art-e-042",
@@ -1584,7 +1794,9 @@
       "Athena"
     ],
     "correctIndex": 0,
-    "explanation": "Roma mitolojisindeki karşılığı Venüs'tür."
+    "explanation": "Roma mitolojisindeki karşılığı Venüs'tür.",
+    "region": "anadolu",
+    "source": "Wikipedia: Aphrodite"
   },
   {
     "id": "art-e-043",
@@ -1599,7 +1811,9 @@
       "Arcangelo Corelli"
     ],
     "correctIndex": 0,
-    "explanation": "Her konçerto bir mevsimi betimler."
+    "explanation": "Her konçerto bir mevsimi betimler.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Four Seasons (Vivaldi)"
   },
   {
     "id": "art-m-044",
@@ -1614,7 +1828,9 @@
       "Kentauros"
     ],
     "correctIndex": 0,
-    "explanation": "Minotauros'u Theseus öldürmüştür."
+    "explanation": "Minotauros'u Theseus öldürmüştür.",
+    "region": "anadolu",
+    "source": "Wikipedia: Minotaur"
   },
   {
     "id": "art-e-044",
@@ -1629,7 +1845,9 @@
       "Maya"
     ],
     "correctIndex": 2,
-    "explanation": "Kent 15. yüzyılda And Dağları'nda kurulmuştur."
+    "explanation": "Kent 15. yüzyılda And Dağları'nda kurulmuştur.",
+    "region": "dunya",
+    "source": "Wikipedia: Machu Picchu"
   },
   {
     "id": "art-h-022",
@@ -1644,7 +1862,9 @@
       "Rhadamanthys"
     ],
     "correctIndex": 1,
-    "explanation": "Ölünün ağzına konan sikke Kharon'un ücreti sayılırdı."
+    "explanation": "Ölünün ağzına konan sikke Kharon'un ücreti sayılırdı.",
+    "region": "anadolu",
+    "source": "Wikipedia: Charon"
   },
   {
     "id": "art-h-023",
@@ -1659,7 +1879,9 @@
       "Beowulf"
     ],
     "correctIndex": 2,
-    "explanation": "Destanı 19. yüzyılda Elias Lönnrot derlemiştir."
+    "explanation": "Destanı 19. yüzyılda Elias Lönnrot derlemiştir.",
+    "region": "kuzey",
+    "source": "Wikipedia: Kalevala"
   },
   {
     "id": "art-m-045",
@@ -1674,7 +1896,9 @@
       "Grimm"
     ],
     "correctIndex": 1,
-    "explanation": "Lumière Kardeşler'in gösterimi sinemanın doğuşu kabul edilir."
+    "explanation": "Lumière Kardeşler'in gösterimi sinemanın doğuşu kabul edilir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Auguste and Louis Lumière"
   },
   {
     "id": "art-m-046",
@@ -1689,7 +1913,9 @@
       "Flaubert"
     ],
     "correctIndex": 0,
-    "explanation": "Roman \"İnsanlık Komedyası\" dizisi içinde yer alır."
+    "explanation": "Roman \"İnsanlık Komedyası\" dizisi içinde yer alır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Le Lys dans la vallée"
   },
   {
     "id": "art-m-047",
@@ -1704,7 +1930,9 @@
       "Sadi Şirazi"
     ],
     "correctIndex": 2,
-    "explanation": "Mevlâna eserini Farsça kaleme almıştır."
+    "explanation": "Mevlâna eserini Farsça kaleme almıştır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Masnavi"
   },
   {
     "id": "art-m-048",
@@ -1719,7 +1947,9 @@
       "Orson Welles"
     ],
     "correctIndex": 3,
-    "explanation": "Film 1941'de gösterime girmiş ve anlatım teknikleriyle çığır açmıştır."
+    "explanation": "Film 1941'de gösterime girmiş ve anlatım teknikleriyle çığır açmıştır.",
+    "region": "dunya",
+    "source": "Wikipedia: Citizen Kane"
   },
   {
     "id": "art-e-045",
@@ -1734,7 +1964,9 @@
       "Oğuzlar"
     ],
     "correctIndex": 3,
-    "explanation": "Hikâyeler sözlü gelenekten yazıya aktarılmıştır."
+    "explanation": "Hikâyeler sözlü gelenekten yazıya aktarılmıştır.",
+    "region": "horasan",
+    "source": "Wikipedia: Book of Dede Korkut"
   },
   {
     "id": "art-h-024",
@@ -1749,7 +1981,9 @@
       "Prado"
     ],
     "correctIndex": 2,
-    "explanation": "Heykel 1820'de Milos Adası'nda bulunmuştur."
+    "explanation": "Heykel 1820'de Milos Adası'nda bulunmuştur.",
+    "region": "avrupa",
+    "source": "Wikipedia: Venus de Milo"
   },
   {
     "id": "art-e-046",
@@ -1764,7 +1998,9 @@
       "Namık Kemal"
     ],
     "correctIndex": 0,
-    "explanation": "Marş 12 Mart 1921'de Meclis'te kabul edilmiştir."
+    "explanation": "Marş 12 Mart 1921'de Meclis'te kabul edilmiştir.",
+    "region": "anadolu",
+    "source": "Wikipedia: İstiklal Marşı"
   },
   {
     "id": "art-h-025",
@@ -1779,7 +2015,9 @@
       "At"
     ],
     "correctIndex": 0,
-    "explanation": "Bozkurt Türk anlatılarında kılavuzluk simgesidir."
+    "explanation": "Bozkurt Türk anlatılarında kılavuzluk simgesidir.",
+    "region": "horasan",
+    "source": "Vikipedi: Ergenekon Destanı"
   },
   {
     "id": "art-m-049",
@@ -1794,7 +2032,9 @@
       "Yusuf Has Hacib"
     ],
     "correctIndex": 3,
-    "explanation": "Eser 11. yüzyılda yazılmış bir siyasetnamedir."
+    "explanation": "Eser 11. yüzyılda yazılmış bir siyasetnamedir.",
+    "region": "horasan",
+    "source": "Wikipedia: Kutadgu Bilig"
   },
   {
     "id": "art-e-047",
@@ -1809,7 +2049,9 @@
       "Edirne"
     ],
     "correctIndex": 2,
-    "explanation": "Saray yaklaşık dört yüzyıl boyunca yönetim merkezi olmuştur."
+    "explanation": "Saray yaklaşık dört yüzyıl boyunca yönetim merkezi olmuştur.",
+    "region": "anadolu",
+    "source": "Wikipedia: Topkapı Palace"
   },
   {
     "id": "art-h-026",
@@ -1824,7 +2066,9 @@
       "Taoizm"
     ],
     "correctIndex": 0,
-    "explanation": "Cava Adası'ndaki yapı dünyanın en büyük Budist anıtlarındandır."
+    "explanation": "Cava Adası'ndaki yapı dünyanın en büyük Budist anıtlarındandır.",
+    "region": "dunya",
+    "source": "Wikipedia: Borobudur"
   },
   {
     "id": "art-e-048",
@@ -1839,7 +2083,9 @@
       "Hades"
     ],
     "correctIndex": 0,
-    "explanation": "Zeus gök ve yıldırım tanrısıdır."
+    "explanation": "Zeus gök ve yıldırım tanrısıdır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Zeus"
   },
   {
     "id": "art-e-049",
@@ -1854,7 +2100,9 @@
       "Fakir Baykurt"
     ],
     "correctIndex": 2,
-    "explanation": "Roman Çukurova'da bir eşkıyanın öyküsünü anlatır."
+    "explanation": "Roman Çukurova'da bir eşkıyanın öyküsünü anlatır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Memed, My Hawk"
   },
   {
     "id": "art-e-050",
@@ -1869,7 +2117,9 @@
       "Ebru"
     ],
     "correctIndex": 3,
-    "explanation": "Ebruda desen suyun yüzeyinden kâğıda aktarılır."
+    "explanation": "Ebruda desen suyun yüzeyinden kâğıda aktarılır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Paper marbling"
   },
   {
     "id": "art-h-027",
@@ -1884,7 +2134,9 @@
       "Vanaheim"
     ],
     "correctIndex": 0,
-    "explanation": "Ragnarök'ün ardından dünyanın yeniden doğacağına inanılır."
+    "explanation": "Ragnarök'ün ardından dünyanın yeniden doğacağına inanılır.",
+    "region": "kuzey",
+    "source": "Wikipedia: Ragnarök"
   },
   {
     "id": "art-m-050",
@@ -1899,7 +2151,9 @@
       "Yakup Kadri Karaosmanoğlu"
     ],
     "correctIndex": 0,
-    "explanation": "Romanın anlatıcısı Hayri İrdal'dır."
+    "explanation": "Romanın anlatıcısı Hayri İrdal'dır.",
+    "region": "anadolu",
+    "source": "Wikipedia: The Time Regulation Institute"
   },
   {
     "id": "art-e-051",
@@ -1914,7 +2168,9 @@
       "Aydın"
     ],
     "correctIndex": 1,
-    "explanation": "Efes, Selçuk ilçesindedir ve Dünya Mirası Listesi'ndedir."
+    "explanation": "Efes, Selçuk ilçesindedir ve Dünya Mirası Listesi'ndedir.",
+    "region": "anadolu",
+    "source": "Wikipedia: Ephesus"
   },
   {
     "id": "art-m-051",
@@ -1929,7 +2185,9 @@
       "Sivas"
     ],
     "correctIndex": 3,
-    "explanation": "Mengücekli dönemine ait yapı taş işçiliğiyle ünlüdür."
+    "explanation": "Mengücekli dönemine ait yapı taş işçiliğiyle ünlüdür.",
+    "region": "anadolu",
+    "source": "Wikipedia: Divriği Great Mosque and Hospital"
   },
   {
     "id": "art-h-028",
@@ -1944,7 +2202,9 @@
       "Bartolomé Murillo"
     ],
     "correctIndex": 0,
-    "explanation": "Ressam tabloda kendisini de çalışırken göstermiştir."
+    "explanation": "Ressam tabloda kendisini de çalışırken göstermiştir.",
+    "region": "avrupa",
+    "source": "Wikipedia: Las Meninas"
   },
   {
     "id": "art-e-052",
@@ -1959,7 +2219,9 @@
       "92"
     ],
     "correctIndex": 2,
-    "explanation": "Bunların 52'si beyaz, 36'sı siyahtır."
+    "explanation": "Bunların 52'si beyaz, 36'sı siyahtır.",
+    "region": "dunya",
+    "source": "Wikipedia: Piano"
   },
   {
     "id": "art-e-053",
@@ -1974,7 +2236,9 @@
       "Grifon"
     ],
     "correctIndex": 1,
-    "explanation": "Batı geleneğinde Phoenix adıyla bilinen bu kuş yeniden doğuşun simgesidir."
+    "explanation": "Batı geleneğinde Phoenix adıyla bilinen bu kuş yeniden doğuşun simgesidir.",
+    "region": "dunya",
+    "source": "Wikipedia: Phoenix (mythology)"
   },
   {
     "id": "art-m-052",
@@ -1989,7 +2253,9 @@
       "Floransa"
     ],
     "correctIndex": 3,
-    "explanation": "Heykelin aslı Accademia Galerisi'ndedir."
+    "explanation": "Heykelin aslı Accademia Galerisi'ndedir.",
+    "region": "avrupa",
+    "source": "Wikipedia: David (Michelangelo)"
   },
   {
     "id": "art-m-053",
@@ -2004,7 +2270,9 @@
       "Ahmet Adnan Saygun"
     ],
     "correctIndex": 3,
-    "explanation": "Saygun, Türk Beşleri arasında yer alır."
+    "explanation": "Saygun, Türk Beşleri arasında yer alır.",
+    "region": "anadolu",
+    "source": "Wikipedia: Ahmet Adnan Saygun"
   },
   {
     "id": "art-m-054",
@@ -2019,7 +2287,9 @@
       "Kayra Han"
     ],
     "correctIndex": 2,
-    "explanation": "Erlik kötülük ve ölümle ilişkilendirilir."
+    "explanation": "Erlik kötülük ve ölümle ilişkilendirilir.",
+    "region": "horasan",
+    "source": "Wikipedia: Erlik"
   },
   {
     "id": "art-m-055",
@@ -2034,6 +2304,127 @@
       "Mary Shelley"
     ],
     "correctIndex": 1,
-    "explanation": "Romanın kahramanı Elizabeth Bennet'tır."
+    "explanation": "Romanın kahramanı Elizabeth Bennet'tır.",
+    "region": "avrupa",
+    "source": "Wikipedia: Pride and Prejudice"
+  },
+  {
+    "id": "art-e-054",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Binbir Gece Masalları\"nda hükümdara her gece masal anlatan kahraman kimdir?",
+    "options": [
+      "Leyla",
+      "Zümrüdüanka",
+      "Belkıs",
+      "Şehrazat"
+    ],
+    "correctIndex": 3,
+    "region": "ortadogu",
+    "source": "Wikipedia: Scheherazade",
+    "v": 2
+  },
+  {
+    "id": "art-e-055",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İç içe geçen tahta bebekler olan matruşka hangi ülkeyle özdeşleşmiştir?",
+    "options": [
+      "Polonya",
+      "Finlandiya",
+      "Rusya",
+      "Macaristan"
+    ],
+    "correctIndex": 2,
+    "region": "kuzey",
+    "source": "Wikipedia: Matryoshka doll",
+    "v": 2
+  },
+  {
+    "id": "art-e-056",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Küçük Deniz Kızı\" masalının yazarı kimdir?",
+    "options": [
+      "Jacob Grimm",
+      "Charles Perrault",
+      "La Fontaine",
+      "Hans Christian Andersen"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: The Little Mermaid",
+    "v": 2
+  },
+  {
+    "id": "art-m-056",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Victor Hugo'nun \"Notre Dame'ın Kamburu\" romanındaki çan görevlisi kimdir?",
+    "options": [
+      "Jean Valjean",
+      "Claude Frollo",
+      "Quasimodo",
+      "D'Artagnan"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Quasimodo",
+    "v": 2
+  },
+  {
+    "id": "art-h-029",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Mantıku't-Tayr\" (Kuşların Diliyle) adlı eser kime aittir?",
+    "options": [
+      "Hâfız",
+      "Nizâmî",
+      "Molla Câmî",
+      "Feridüddin Attâr"
+    ],
+    "correctIndex": 3,
+    "region": "horasan",
+    "source": "Wikipedia: The Conference of the Birds",
+    "v": 2
+  },
+  {
+    "id": "art-e-057",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Pamuk Prenses masalında kaç cüce vardır?",
+    "options": [
+      "5",
+      "6",
+      "9",
+      "7"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Snow White",
+    "v": 2
+  },
+  {
+    "id": "art-h-030",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bergama Zeus Sunağı'nın kabartmaları bugün hangi şehrin müzesindedir?",
+    "options": [
+      "Berlin",
+      "Londra",
+      "Paris",
+      "Viyana"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: Pergamon Altar",
+    "v": 2
   }
 ]

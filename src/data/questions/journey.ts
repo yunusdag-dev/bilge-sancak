@@ -3,14 +3,14 @@
  * Etiketler ayrı tutulur; böylece ana paketin biçimi değişmez ve internetten güncellenen pakette de geçerli kalır.
  * Ek sorular ana pakete katılmaz: arkadaş maçında iki telefonun soru listesi birebir aynı kalmalı.
  */
-import type { Difficulty, Question } from '../../types';
+import type { Difficulty, Question, QuestionRegion } from '../../types';
 import type { Chapter } from '../journey';
 import { JOURNEY_LEVELS } from '../../config/gameBalance';
 import { random } from '../../utils/rng';
 import { difficultyOf, isValid, pickQuestion, questionsAt } from './index';
 import extra from './yolculuk.json';
 
-export type RegionTag = 'ortadogu' | 'horasan' | 'anadolu' | 'kuzey' | 'avrupa';
+export type RegionTag = Exclude<QuestionRegion, 'dunya'>;
 
 const C = { h: 'history', g: 'geography', n: 'general', s: 'science', p: 'sports', a: 'art' } as const;
 /** "h-e-003" -> "history-e-003" */
@@ -45,7 +45,7 @@ export const levelOf = (id: string) => extraLevel.get(id) ?? difficultyOf(id);
 const tagSets = Object.fromEntries(Object.entries(TAGS).map(([k, v]) => [k, new Set(v)])) as Record<RegionTag, Set<string>>;
 /** Bölümün kendi bölgesine ait, o bölümde açık kategorilerdeki sorular. */
 export const localQuestions = (tag: RegionTag, categories: readonly string[]) =>
-  [...questionsAt().filter((q) => tagSets[tag].has(q.id)), ...(EXTRA[tag] ?? [])].filter((q) => categories.includes(q.category));
+  [...questionsAt().filter((q) => q.region === tag || tagSets[tag].has(q.id)), ...(EXTRA[tag] ?? [])].filter((q) => categories.includes(q.category));
 
 /**
  * Bölümün sorusu: önce bölgeye özgü ve daha önce sorulmamış olanlar; o zorlukta kalmadıysa
