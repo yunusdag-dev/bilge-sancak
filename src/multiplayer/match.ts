@@ -218,8 +218,12 @@ function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
     }
     if (kind === 'swap') {
       const fresh = openStage(g, duel, m.cfg.qv);
+      // Yerine bot cevaplayan oyuncu bu arada döndüyse de bu soruyu bot cevaplar; yoksa karşı taraf cevapsız kalır
+      const away = g.players.find((x) => x.id !== id && (x.id === duel.attackerId || x.id === duel.defenderId));
+      const botResult = fresh.botResult ?? (duel.botResult && away
+        ? botReply(g, { ...away, botLevel: away.botLevel ?? 'medium' }, fresh.question, away.id === duel.attackerId ? duel.phase : null) : null);
       put({ ...next, seconds: duelSeconds(g, id), removed: [], used: next.used.filter((k) => k === 'swap' || k === 'double') },
-        { question: fresh.question, botResult: fresh.botResult });
+        { question: fresh.question, botResult });
     } else put(next);
     return nothing();
   }

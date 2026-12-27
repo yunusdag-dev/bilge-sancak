@@ -88,7 +88,7 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
         )}
         {!picking && canAttack && st!.hasFortress && me.jokers.catapult > 0 && (
           <button className={`${btn} bg-indigo-800 text-white`}
-            onClick={() => { sfx.crumble(); if (beginAttack(selectedId!, true)) onDone(); }}>
+            onClick={() => { sfx.catapult(); if (beginAttack(selectedId!, true)) onDone(); }}>
             <Bomb size={18} /> {t(lang, 'catapultBtn')} ×{me.jokers.catapult}
           </button>
         )}

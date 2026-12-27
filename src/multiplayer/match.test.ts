@@ -120,3 +120,18 @@ it('aynı sancağı seçenlere farklı sancak verilir', () => {
   expect(new Set(out).size).toBe(3);
   expect(out[0]).toBe('ottoman');
 });
+
+it('kopan oyuncu geri dönünce rakibi soruyu değiştirse de düello sonuçlanır', () => {
+  const m = createMatch(cfg(21));
+  applyMove(m, 0, ['c', 'istanbul'], 'tr');
+  applyMove(m, 1, ['c', 'paris'], 'tr');
+  const near = attackableRegions(m.game, 'p0')[0];
+  m.game.regions[near].owner = 'p1';
+  applyMove(m, 1, ['t'], 'tr'); // koptu, yerine bot geçti
+  expect(applyMove(m, 0, ['a', near, 0], 'tr')).not.toBeNull();
+  expect(m.duel!.botResult).not.toBeNull();
+  applyMove(m, 1, ['u'], 'tr'); // soru açıkken döndü
+  expect(applyMove(m, 0, ['j', 'swap'], 'tr')).not.toBeNull();
+  expect(m.duel!.botResult).not.toBeNull();
+  expect(applyMove(m, 0, ['q', 1, 2000], 'tr')).not.toBeNull();
+});

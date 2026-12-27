@@ -6,6 +6,7 @@ import { REALM_MAP } from '../data/realms';
 import { getBanner } from '../data/banners';
 import { thinkDelay } from '../utils/botAI';
 import { conquestConfetti, grandConfetti } from '../utils/effects';
+import { INTRO, FLIGHT, TRAVEL } from '../map3d/timing';
 import { sfx } from '../utils/sound';
 import { haptic, useBack } from '../utils/native';
 import { GameMap } from './GameMap';
@@ -52,6 +53,15 @@ export function MapScreen() {
   useEffect(() => { if (myTurn || duel) setHurry(false); }, [myTurn, !!duel]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (hurry && watch && watch.id > 0) endWatch(); }, [hurry, watch?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Birlik yürürken ya da gülle uçarken soru bekler; süre, soru penceresi açılınca başlar
+  const [seenFx, setSeenFx] = useState(fx?.id ?? 0);
+  const intro = !!fx && fx.id !== seenFx && fx.kind in INTRO && !!duel && !duel.result && !duel.waiting && duel.choice == null;
+  useEffect(() => {
+    if (!intro) return;
+    const id = setTimeout(() => setSeenFx(fx!.id), INTRO[fx!.kind]! * 1000);
+    return () => clearTimeout(id);
+  }, [intro, fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const cur = game?.players[game.currentPlayer];
   useEffect(() => {
     if (!game || game.phase !== 'play' || duel || watch || !cur?.isBot) return;
@@ -66,6 +76,7 @@ export function MapScreen() {
     const colors = fx.bannerId ? [getBanner(fx.bannerId).color, getBanner(fx.bannerId).accent, '#ffd24a'] : ['#ffd24a'];
     switch (fx.kind) {
       case 'attack':
+        sfx.march();
         if (!mine) sfx.attackCharge(); // Oyuncu saldırırken buton zaten attackCharge çalar
         break;
       case 'defend':
@@ -73,18 +84,18 @@ export function MapScreen() {
         sfx.defendBrace(); // Rakip sana saldırınca kale uyarı çanı + kalkan kilitleme!
         break;
       case 'breach':
-        haptic('heavy');
-        sfx.shieldBreak();
-        setTimeout(sfx.crumble, 200);
+        // Ses ve titreşim, haritada güllenin çarptığı anda
+        sfx.catapult();
+        setTimeout(() => { haptic('heavy'); sfx.wallBreak(); }, FLIGHT * 1000);
         break;
       case 'capture':
         sfx.conquer();
-        if (mine) { haptic('heavy'); conquestConfetti(colors); }
+        if (mine) { sfx.cheer(); haptic('heavy'); conquestConfetti(colors); }
         break;
       case 'capital':
-        sfx.crumble();
-        haptic('heavy');
-        setTimeout(sfx.fanfare, 320);
+        sfx.march();
+        setTimeout(() => { haptic('heavy'); sfx.wallBreak(); if (mine) sfx.cheer(); }, TRAVEL * 1000);
+        setTimeout(sfx.fanfare, TRAVEL * 1000 + 320);
         if (mine) grandConfetti(colors);
         break;
       case 'build':
@@ -96,7 +107,7 @@ export function MapScreen() {
         else sfx.sword();
         break;
     }
-    const id = setTimeout(clearFx, fx.kind === 'capital' ? 2200 : 1500);
+    const id = setTimeout(clearFx, fx.kind === 'capital' ? 2300 : 1700);
     return () => clearTimeout(id);
   }, [fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -159,7 +170,7 @@ export function MapScreen() {
         {watch && !duel && !(hurry && watch.id > 0) && <RivalWatch key={`${watch.id}-${watch.steps[0].question.question}`} watch={watch} onSkip={() => setHurry(true)} />}
       </div>
       <RegionActionPanel selectedId={selected} attackable={attackable} onDone={() => setSelected(null)} />
-      {duel && <DuelModal />}
+      {duel && !intro && <DuelModal />}
     </div>
   );
 }

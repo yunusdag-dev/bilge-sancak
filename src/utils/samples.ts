@@ -6,12 +6,16 @@
 export const SOUNDS = {
   click: ['interface1'],
   gold: ['coin', 'coin2'],
-  clash: ['metal-ringing', 'metal-small1', 'metal-small2'],
+  clash: ['metal-ringing', 'metal-small1', 'metal-small2', 'steel1', 'steel2'],
   unsheathe: ['sword-unsheathe', 'sword-unsheathe2'],
   swing: ['swing'],
   armor: ['chainmail1'],
   wood: ['wood-small'],
   magic: ['magic1'],
+  catapult: ['catapult'],
+  wall: ['wall-break'],
+  rubble: ['stones1', 'stones2'],
+  crowd: ['crowd'],
 } as const;
 
 export type SoundName = keyof typeof SOUNDS;

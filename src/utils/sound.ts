@@ -390,6 +390,30 @@ export const sfx = {
     warDrum(65, 0.32, 0.35);
   },
 
+  /** Birliğin yürüyüşü: adım davulu ve zırh */
+  march: () => {
+    sample('armor', 0, 0.35);
+    for (let i = 0; i < 5; i++) warDrum(i % 2 ? 120 : 95, i * 0.16, i % 2 ? 0.16 : 0.26);
+  },
+
+  /** Mancınığın kolu boşalır, gülle havayı yarar */
+  catapult: () => {
+    if (!sample('catapult', 0, 0.8)) warDrum(160, 0, 0.35);
+    sample('swing', 0.1, 0.5);
+    noiseBurst(0.4, 0.08, 0.12, 900, 300);
+  },
+
+  /** Gülle sura çarpar, taşlar dökülür */
+  wallBreak: () => {
+    if (!sample('wall', 0, 0.85)) return sfx.crumble();
+    warDrum(62, 0, 0.45);
+    sample('rubble', 0.28, 0.55);
+    sample('rubble', 0.62, 0.35);
+  },
+
+  /** Askerlerin zafer bağırışı */
+  cheer: () => { sample('crowd', 0, 0.5); },
+
   /** Kale Dikme: Örs üstünde çekiç darbeleri + taş yerleşme */
   build: () => {
     sample('wood', 0.05, 0.8);

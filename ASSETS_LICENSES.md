@@ -7,7 +7,9 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 
 | Varlık | Kaynak | Yazar | Lisans |
 |---|---|---|---|
-| Harita, kaleler, evler, ağaçlar, dağlar, dokular | `src/map3d` (kodla üretilir) | Bu proje | Dış varlık değil |
+| Harita, dokular, yedek basit binalar | `src/map3d` (kodla üretilir) | Bu proje | Dış varlık değil |
+| Kale, kule, ev, kilise, pazar, değirmen, yıkıntı, çadır, mancınık kulesi, ağaç, dağ, kaya (`public/models/harita.glb`) | [KayKit Medieval Hexagon Pack 1.0](https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0) (sürüm `84fa4e9`), `scripts/modeller.mjs` ile küçültüldü ve renklendirildi | Kay Lousberg | CC0 |
+| Cami, askerler, sancak, gemi | `src/map3d` (kodla üretilir) | Bu proje | Dış varlık değil |
 
 ## Harita verisi
 
@@ -30,7 +32,10 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 
 | Varlık | Kaynak | Yazar | Lisans |
 |---|---|---|---|
-| `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) | Kaynak sayfasında | CC0 |
+| `sfx/wall-break.wav` | [OpenGameArt, Cannon hit wall](https://opengameart.org/content/cannon-hit-wall) (kesildi) | Thimras | CC0 |
+| `sfx/crowd.wav` | [OpenGameArt, Crowd Shouting](https://opengameart.org/content/crowd-shoutingspeaking-ambience) (kesildi) | StarNinjas | CC0 |
+| `sfx/stones1`, `stones2`, `catapult`, `steel1`, `steel2` | [OpenGameArt, 80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) (kesildi) | rubberduck | CC0 |
+| Diğer `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) | Kaynak sayfasında | CC0 |
 | `music/*.mp3` | `scripts/music` (bu oyun için bestelendi; `folya` anonim La Folia teması) | Bu proje | Beste dış varlık değil |
 
 ## İstisnalar

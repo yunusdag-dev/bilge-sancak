@@ -1,21 +1,20 @@
 /** 3D haritanın durağan parçaları: deniz, topraklar, ağaçlar ve kaleler. Yalnızca veri değişince yeniden çizilir. */
-import { memo, useLayoutEffect, useMemo, useRef } from 'react';
+import { memo, useLayoutEffect } from 'react';
 import {
-  BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DataTexture, DoubleSide, InstancedMesh,
-  LinearFilter, LinearMipmapLinearFilter, MeshBasicMaterial, MeshLambertMaterial, Object3D, RepeatWrapping, RGBAFormat, ShaderMaterial, SRGBColorSpace,
+  BufferGeometry, Color, DataTexture, DoubleSide,
+  LinearFilter, LinearMipmapLinearFilter, MeshBasicMaterial, MeshLambertMaterial, RepeatWrapping, RGBAFormat, ShaderMaterial, SRGBColorSpace,
 } from 'three';
 import { useThree } from '@react-three/fiber';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { GameState } from '../types';
 import { inPlay } from '../utils/engine';
 import { MAP_BACKDROP, MAP_HEIGHT, MAP_LAKES, MAP_RIVERS, MAP_WIDTH, REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { GREAT_CITIES, REALM_MAP } from '../data/realms';
-import { LANDS, parsePath, ribbon, scatter, solid, toX, toZ, type Land } from './geometry';
+import { REALM_MAP } from '../data/realms';
+import { LANDS, parsePath, ribbon, solid, type Land } from './geometry';
+import { Models, SELECT_LIFT } from './Models';
 
 const DEPTH = 9;
 export const SEA = '#17404f';
-const SELECT_LIFT = 2.5;
 
 /** Parşömen dokusu: kodla üretilir, indirilen dosya yoktur. */
 function grain(): DataTexture {
@@ -99,120 +98,6 @@ const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selec
   );
 });
 
-const FOREST: Record<string, number> = { rus: 1, scandinavia: 1, germany: 0.8, lehistan: 0.8, britain: 0.6, france: 0.6, rumelia: 0.5, steppe: 0.15, anatolia: 0.3, caucasus: 0.4, italy: 0.3, iberia: 0.25 };
-const MOUNTAIN: Record<string, number> = { caucasus: 1, anatolia: 0.7, persia: 0.8, iberia: 0.5, scandinavia: 0.5, maghreb: 0.4, rumelia: 0.4, italy: 0.4, arabia: 0.2 };
-
-const temp = new Object3D();
-function place(mesh: InstancedMesh | null, spots: { x: number; y: number; s: number }[], lift = 0) {
-  if (!mesh) return;
-  spots.forEach((p, i) => {
-    temp.position.set(toX(p.x), lift * p.s, toZ(p.y));
-    temp.rotation.set(0, i * 1.7, 0);
-    temp.scale.setScalar(p.s);
-    temp.updateMatrix();
-    mesh.setMatrixAt(i, temp.matrix);
-  });
-  mesh.count = spots.length;
-  mesh.instanceMatrix.needsUpdate = true;
-  mesh.computeBoundingSphere();
-}
-
-/** Orman ve dağlar: iki çizim çağrısı. */
-const Nature = memo(function Nature() {
-  const trees = useRef<InstancedMesh>(null);
-  const peaks = useRef<InstancedMesh>(null);
-  const { tree, peak, t, p } = useMemo(() => {
-    const crown = new ConeGeometry(2.6, 7, 6).translate(0, 4.6, 0);
-    const trunk = new CylinderGeometry(0.5, 0.5, 1.4, 5).translate(0, 0.7, 0);
-    const spots = (table: Record<string, number>, per: number, max: number, gap: number) => LANDS.flatMap((l) => {
-      const r = REGION_MAP[l.id];
-      const n = Math.min(max, Math.round((l.area / per) * (table[r.realm] ?? 0)));
-      return scatter(l, [r.cx, r.cy], n, gap).map(([x, y], i) => ({ x, y, s: 0.75 + ((i * 37) % 10) / 18 }));
-    });
-    return {
-      tree: mergeGeometries([crown.toNonIndexed(), trunk.toNonIndexed()]),
-      peak: new ConeGeometry(8, 11, 5).translate(0, 5.4, 0).toNonIndexed(),
-      t: spots(FOREST, 420, 26, 4), p: spots(MOUNTAIN, 1700, 5, 9),
-    };
-  }, []);
-  useLayoutEffect(() => { peak.computeVertexNormals(); place(trees.current, t); place(peaks.current, p); }, [t, p, peak]);
-  return (
-    <>
-      <instancedMesh ref={trees} args={[tree, undefined, t.length]} castShadow><meshLambertMaterial color="#4f6b3a" /></instancedMesh>
-      <instancedMesh ref={peaks} args={[peak, undefined, p.length]} castShadow><meshLambertMaterial color="#8d7f6c" flatShading /></instancedMesh>
-    </>
-  );
-});
-
-/** Dört burçlu kale. Taş ve çatı ayrı: çatı sahibinin rengini alır. */
-function castleParts() {
-  const at = [[-7, -7], [7, -7], [-7, 7], [7, 7]];
-  const solidParts: BufferGeometry[] = [];
-  const roofs: BufferGeometry[] = [];
-  for (const [x, z] of at) {
-    solidParts.push(new CylinderGeometry(2.6, 2.9, 11, 8).translate(x, 5.5, z));
-    roofs.push(new ConeGeometry(3.5, 5, 8).translate(x, 13.4, z));
-  }
-  for (const s of [-7, 7]) {
-    solidParts.push(new BoxGeometry(12, 7, 1.8).translate(0, 3.5, s), new BoxGeometry(1.8, 7, 12).translate(s, 3.5, 0));
-  }
-  solidParts.push(new BoxGeometry(6.5, 13, 6.5).translate(0, 6.5, 0));
-  roofs.push(new ConeGeometry(5.6, 6, 4).rotateY(Math.PI / 4).translate(0, 16, 0));
-  return { stone: mergeGeometries(solidParts), roof: mergeGeometries(roofs) };
-}
-/** Büyük şehir: birkaç ev. */
-function townParts() {
-  const houses = [[-5, 2, 1], [3, -3, 1.2], [6, 4, 0.8], [-2, -5, 0.8]];
-  return {
-    stone: mergeGeometries(houses.map(([x, z, s]) => new BoxGeometry(5 * s, 4 * s, 4 * s).translate(x, 2 * s, z))),
-    roof: mergeGeometries(houses.map(([x, z, s]) => new ConeGeometry(4 * s, 3 * s, 4).rotateY(Math.PI / 4).translate(x, 5.5 * s, z))),
-  };
-}
-
-const MAX = LANDS.length;
-const tint = new Color();
-/** Kaleler, başkentler ve büyük şehirler. */
-const Buildings = memo(function Buildings({ game, selectedId }: { game: GameState; selectedId: string | null }) {
-  const refs = { cs: useRef<InstancedMesh>(null), cr: useRef<InstancedMesh>(null), ts: useRef<InstancedMesh>(null), tr: useRef<InstancedMesh>(null) };
-  const castle = useMemo(castleParts, []);
-  const town = useMemo(townParts, []);
-  useLayoutEffect(() => {
-    let c = 0;
-    let n = 0;
-    for (const { id } of LANDS) {
-      const s = game.regions[id];
-      const fort = s.hasFortress || s.isCapital;
-      if ((!fort && !GREAT_CITIES.has(id)) || !inPlay(game, id)) continue;
-      const r = REGION_MAP[id];
-      const [stone, roof, i] = fort ? [refs.cs.current!, refs.cr.current!, c++] : [refs.ts.current!, refs.tr.current!, n++];
-      temp.position.set(toX(r.cx), selectedId === id ? SELECT_LIFT : 0, toZ(r.cy) - 12);
-      temp.rotation.set(0, 0.35, 0);
-      temp.scale.setScalar(s.isCapital ? 1.7 : fort ? 1.15 : 1.1);
-      temp.updateMatrix();
-      const owner = game.players.find((p) => p.id === s.owner);
-      stone.setMatrixAt(i, temp.matrix);
-      roof.setMatrixAt(i, temp.matrix);
-      stone.setColorAt(i, tint.set(s.isCapital ? '#f0dfae' : '#c9bda6'));
-      roof.setColorAt(i, tint.set(owner ? getBanner(owner.bannerId).accent : '#a5532f'));
-    }
-    for (const [ref, count] of [[refs.cs, c], [refs.cr, c], [refs.ts, n], [refs.tr, n]] as const) {
-      const m = ref.current!;
-      m.count = count;
-      m.instanceMatrix.needsUpdate = true;
-      if (m.instanceColor) m.instanceColor.needsUpdate = true;
-      m.computeBoundingSphere();
-    }
-  });
-  return (
-    <>
-      <instancedMesh ref={refs.cs} args={[castle.stone, undefined, MAX]} castShadow receiveShadow><meshLambertMaterial /></instancedMesh>
-      <instancedMesh ref={refs.cr} args={[castle.roof, undefined, MAX]} castShadow><meshLambertMaterial /></instancedMesh>
-      <instancedMesh ref={refs.ts} args={[town.stone, undefined, MAX]} castShadow><meshLambertMaterial /></instancedMesh>
-      <instancedMesh ref={refs.tr} args={[town.roof, undefined, MAX]} castShadow><meshLambertMaterial /></instancedMesh>
-    </>
-  );
-});
-
 const seaMaterial = new MeshLambertMaterial({ color: SEA });
 const flat = (color: string) => new MeshBasicMaterial({ color, side: DoubleSide });
 const mats = { backdrop: fading('#4a4231'), lake: flat('#2b6478'), river: flat('#3a7f96'), wide: flat('#1c4b5c'), near: flat('#2a6377') };
@@ -245,8 +130,7 @@ export const Scene = memo(function Scene({ game, selectedId, highlight, shadows 
       ))}
       <mesh geometry={a.rivers} material={mats.river} position-y={0.8} />
       <mesh geometry={a.lakes} material={mats.lake} position-y={0.9} />
-      <Nature />
-      <Buildings game={game} selectedId={selectedId} />
+      <Models game={game} selectedId={selectedId} detail={shadows} />
     </>
   );
 });
