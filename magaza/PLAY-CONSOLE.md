@@ -77,11 +77,11 @@ Aktarımda şifreleniyor: **Evet**. Kullanıcı silme isteyebilir: **Evet**. Sil
 
 1. Uygulama oluştur: ad, Türkçe, Oyun, Ücretsiz.
 2. Yukarıdaki formları doldur.
-3. Test > Kapalı test: `bilge-sancak-0.9.0.aab` dosyasını yükle, Play App Signing'i kabul et.
+3. Test > Kapalı test: `bilge-sancak-0.9.1.aab` dosyasını yükle, Play App Signing'i kabul et.
 4. En az 12 test oyuncusunun e-postasını ekle, katılım bağlantısını gönder. 14 gün kesintisiz testte kalmalılar.
 5. 14 gün sonunda "Üretime erişim" için başvur.
 6. Yayınlanınca AdMob'da uygulamayı mağaza kaydına bağla.
 
-## Sürüm notu (0.9.0)
+## Sürüm notu (0.9.1)
 
 İlk sürüm: üç boyutlu harita, altı devlet, aynı anda açılan hamleler, bota karşı ve arkadaşla oyun, Fetih Yolculuğu, KPSS/TYT/AYT sınav modu, 1100'den fazla soru.

@@ -61,6 +61,14 @@ export function MainMenu() {
     my.set(e.clientY / window.innerHeight - 0.5);
   };
 
+  const flag = (b: (typeof BANNERS)[number], i: number) => (
+    <motion.div key={b.id} initial={{ y: -120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', delay: i * 0.1, damping: 9 }}>
+      <motion.div animate={{ rotate: [-2, 2, -2] }} transition={{ repeat: Infinity, duration: 3 + i * 0.4, ease: 'easeInOut' }} style={{ transformOrigin: 'top center' }}>
+        <BannerFlag bannerId={b.id} width={30} />
+      </motion.div>
+    </motion.div>
+  );
+
   return (
     <div className="sea relative h-full overflow-hidden" onPointerMove={onMove}>
       <motion.div className="pointer-events-none absolute -inset-10 opacity-40" style={{ x: farX, y: farY, backgroundImage: 'radial-gradient(circle, #8fd0e0 1.4px, transparent 1.8px)', backgroundSize: '50px 50px' }} />
@@ -78,20 +86,17 @@ export function MainMenu() {
       </div>
 
       <div className={`relative z-[1] flex h-full flex-col items-center justify-center-safe gap-5 overflow-y-auto px-5 pb-10 ${setup ? 'pt-[calc(max(env(safe-area-inset-top),0.75rem)+3.5rem)]' : 'pt-10'}`}>
-        {/* sancak sırası (hazırlık ekranında sancaklar zaten listelenir) */}
-        {!setup && <div className="flex items-end gap-2">
-          {BANNERS.map((b, i) => (
-            <motion.div key={b.id} initial={{ y: -120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', delay: i * 0.1, damping: 9 }}>
-              <motion.div animate={{ rotate: [-2, 2, -2] }} transition={{ repeat: Infinity, duration: 3 + i * 0.4, ease: 'easeInOut' }} style={{ transformOrigin: 'top center' }}>
-                <BannerFlag bannerId={b.id} width={46} />
-              </motion.div>
-            </motion.div>
-          ))}
+        {/* arma ve sancaklar (hazırlık ekranında sancaklar zaten listelenir) */}
+        {!setup && <div className="flex items-center justify-center gap-1.5">
+          {BANNERS.slice(0, 3).map((b, i) => flag(b, i))}
+          <motion.img src="/logo.webp" alt="" width={300} height={440} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
+            className="h-36 w-auto shrink-0 [@media(max-height:700px)]:h-28 drop-shadow-[0_6px_12px_rgba(0,0,0,.6)]" />
+          {BANNERS.slice(3).map((b, i) => flag(b, i + 3))}
         </div>}
 
         {!setup && <div className="text-center">
           <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
-            className="font-display bg-gradient-to-b from-yellow-200 to-amber-500 bg-clip-text text-5xl font-extrabold tracking-wider text-transparent drop-shadow-[0_3px_0_rgba(0,0,0,.6)]">
+            className="font-display bg-gradient-to-b from-yellow-200 to-amber-500 bg-clip-text text-5xl font-extrabold tracking-wider text-transparent [@media(max-height:700px)]:text-4xl drop-shadow-[0_3px_0_rgba(0,0,0,.6)]">
             {t(lang, 'title')}
           </motion.h1>
           <p className="mt-1 text-sm text-amber-100/80">{t(lang, 'tagline')}</p>
