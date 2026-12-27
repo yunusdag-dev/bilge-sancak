@@ -3,12 +3,15 @@ import { ArrowLeft, Lock, Play, RotateCcw, Star, Swords } from 'lucide-react';
 import { keptGame, useGame } from '../store/useGame';
 import { BANNERS, getBanner } from '../data/banners';
 import { CHAPTERS } from '../data/journey';
+import { EXAMS } from '../data/questions/exam';
 import { JOURNEY_LEVELS } from '../config/gameBalance';
+import type { Exam } from '../types';
 import { isUnlocked } from '../utils/journey';
-import { CATEGORY_NAMES, DIFFICULTY_NAMES, t } from '../utils/i18n';
+import { CATEGORY_NAMES, DIFFICULTY_NAMES, EXAM_NAMES, t } from '../utils/i18n';
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
 import { BannerFlag } from './Banner';
+import { Seg } from './Seg';
 
 export function Stars({ n, size = 16, label }: { n: number; size?: number; label: string }) {
   return (
@@ -21,7 +24,7 @@ export function Stars({ n, size = 16, label }: { n: number; size?: number; label
 /** Fetih Yolculuğu: sırayla açılan bölümler. */
 export function JourneyScreen() {
   const s = useGame();
-  const { lang, journey, goMenu, setJourneyBanner, startChapter, resumeGame } = s;
+  const { lang, journey, goMenu, setJourneyBanner, setJourneyExam, startChapter, resumeGame } = s;
   useBack(true, goMenu);
   const kept = keptGame(s, 'journey');
   // Sıradaki bölüm: yarım kalan, yoksa açık olup henüz geçilmeyen
@@ -37,6 +40,15 @@ export function JourneyScreen() {
         <h1 className="font-display min-w-0 flex-1 text-xl font-extrabold text-amber-200">{t(lang, 'journey')}</h1>
         <span className="flex items-center gap-1 text-sm font-bold text-amber-200"><Star size={15} fill="currentColor" /> {total}/{CHAPTERS.length * 3}</span>
       </header>
+
+      {/* Listeyle kaymaz: hangi soruların geleceği bölüme girmeden hep görünür */}
+      <div className="px-4 pb-3">
+        <div className="parchment mx-auto max-w-md rounded-xl border-2 border-amber-900 px-3 pb-2.5 pt-2">
+          <Seg label={t(lang, 'questionKind')} value={journey.exam ?? 'general'} onChange={(v) => setJourneyExam(v === 'general' ? null : v as Exam)}
+            items={[['general', t(lang, 'kindGeneral')], ...EXAMS.map((e) => [e, EXAM_NAMES[e]])]} />
+          <p role="status" className="mt-1.5 text-xs font-semibold opacity-80">{journey.exam ? <>{t(lang, `exam_${journey.exam}`)}. {t(lang, 'examNote')}</> : t(lang, 'journeyGeneral')}</p>
+        </div>
+      </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-[max(env(safe-area-inset-bottom),1.25rem)]">
         <div className="mx-auto max-w-md">
@@ -70,7 +82,7 @@ export function JourneyScreen() {
                       <p className="mt-0.5 text-sm">{c.story[lang]}</p>
                       <p className="mt-1.5 text-xs font-semibold opacity-80">
                         {t(lang, 'chapterInfo', { n: level.bots, d: DIFFICULTY_NAMES[level.botLevel][lang], r: level.rounds })}
-                        {fresh.length > 0 && ` · ${t(lang, 'chapterNew', { c: fresh.map((k) => CATEGORY_NAMES[k][lang]).join(', ') })}`}
+                        {!journey.exam && fresh.length > 0 && ` · ${t(lang, 'chapterNew', { c: fresh.map((k) => CATEGORY_NAMES[k][lang]).join(', ') })}`}
                       </p>
                       <div className="mt-2.5 flex gap-2">
                         {paused && (
@@ -83,6 +95,9 @@ export function JourneyScreen() {
                           {paused || stars ? <RotateCcw size={15} /> : <Swords size={15} />} {t(lang, paused ? 'restart' : stars ? 'replay' : 'start')}
                         </button>
                       </div>
+                      {paused && (paused.exam ?? null) !== journey.exam && (
+                        <p className="mt-1.5 text-xs opacity-80">{t(lang, 'pausedKind', { k: paused.exam ? EXAM_NAMES[paused.exam] : t(lang, 'kindGeneral') })}</p>
+                      )}
                       {paused && paused.players[0].bannerId !== journey.bannerId && (
                         <p className="mt-1.5 text-xs opacity-80">{t(lang, 'pausedAs', { a: getBanner(paused.players[0].bannerId).name[lang] })}</p>
                       )}

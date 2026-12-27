@@ -16,7 +16,7 @@ export function KindPicker({ value, onChange }: { value: Exam | null; onChange: 
       {value && (
         <div>
           <Seg label={t(lang, 'whichExam')} value={value} onChange={(v) => { setPick(v as Exam); onChange(v as Exam); }} items={EXAMS.map((e) => [e, EXAM_NAMES[e]])} />
-          <p className="mt-1 text-xs font-semibold opacity-80">{t(lang, `exam_${value}`)}</p>
+          <p className="mt-1 text-xs font-semibold opacity-80">{t(lang, `exam_${value}`)}. {t(lang, 'examNote')}</p>
         </div>
       )}
     </>

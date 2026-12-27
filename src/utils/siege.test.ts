@@ -6,7 +6,7 @@ import { questionsAt, difficultyOf } from '../data/questions';
 import { REGIONS, REGION_MAP, SEA_ROUTES } from '../data/regions';
 import { CAPITAL_GAP, CAPITAL_SIEGE } from '../config/gameBalance';
 import { chooseBotAction, chooseBotCapital } from './botAI';
-import { advance, applyResult, attackBlock, attackCost, attackableRegions, canSettle, computeResult, newGameState, setCapital, siegeRing } from './engine';
+import { applyResult, attackBlock, attackCost, attackableRegions, canSettle, computeResult, endRound, newGameState, setCapital, siegeRing } from './engine';
 import { hash32, withRng } from './rng';
 import { openStage, startAttack } from './turn';
 
@@ -82,16 +82,14 @@ describe('başkente giden yol', () => {
     const duel = openStage(g, startAttack(g, 'p0', 'paris', false)!);
     expect(applyResult(g, duel, computeResult(g, duel, right, wrong), 'tr').continues).toBe(false);
     expect(g.players[1].alive).toBe(false);
-    const nextTurn = () => { do advance(g); while (g.currentPlayer !== 0); };
-    nextTurn();
+    endRound(g);
     expect(attackableRegions(g, 'p0')).toEqual([]);
     expect(attackBlock(g, 'p0', 'andalusia')).toBe('rest');
-    nextTurn();
+    endRound(g);
     expect(attackableRegions(g, 'p0')).toContain('andalusia');
   });
   it('dinlenen bot saldırmaz, parası varsa kale diker', () => {
     Object.assign(g.players[1], { gold: 1000, restUntil: g.round });
-    g.currentPlayer = 1;
     expect(chooseBotAction(g, g.players[1]).type).toBe('build');
     g.players[1].gold = 0;
     expect(chooseBotAction(g, g.players[1]).type).toBe('pass');

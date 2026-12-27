@@ -17,10 +17,16 @@ import { DuelModal } from './DuelModal';
 import { RivalWatch } from './RivalWatch';
 import { perkText } from './Council';
 import { t } from '../utils/i18n';
+import { ORDER_SECONDS } from '../config/gameBalance';
+import { RevealCard } from './RevealCard';
+
+/** Bu görüntü haritada kaç saniye tek başına oynasın? Kendi fethim sonuna dek, rakibinki sancak dikilene dek. */
+const holdOf = (fx: FxEvent, mine: boolean) =>
+  (fx.kind === 'attack' || fx.kind === 'defend' || fx.kind === 'march' ? 0 : plantAt(fx) < 0 ? 0.9 : mine ? lifeOf(fx.kind) - 0.1 : plantAt(fx) + 0.8);
 
 /** Harita ekranı: gerçekçi harita + taktik sefer önizlemesi + Orta Çağ sesleri + düello. */
 export function MapScreen() {
-  const { game, lang, duel, watch, fx, botAct, endWatch, clearFx, realmNotice, clearRealmNotice, goMenu, myId, online, link } = useBoard();
+  const { game, lang, duel, watch: seen, scene, planning, late, order, fx, nextScene, clearFx, realmNotice, clearRealmNotice, goMenu, myId, online, link } = useBoard();
   const [focus, setFocus] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [hurry, setHurry] = useState(false); // "Hızlı geç": sıra bana gelene dek rakiplerin soruları oynatılmaz
@@ -33,7 +39,34 @@ export function MapScreen() {
   });
 
   const me = game?.players.find((p) => p.id === myId);
-  const myTurn = !!game && game.phase === 'play' && game.players[game.currentPlayer].id === myId && !duel;
+  const myTurn = planning;
+
+  // Önceki olayın görüntüsü bitmeden sıradaki sahne başlamaz
+  const [played, setPlayed] = useState(0);
+  const hold = fx ? holdOf(fx, fx.bannerId === me?.bannerId) : 0;
+  const busy = !!fx && hold > 0 && played !== fx.id && !hurry;
+  useEffect(() => {
+    if (!fx || !hold) return;
+    const id = setTimeout(() => setPlayed(fx.id), hold * 1000);
+    return () => clearTimeout(id);
+  }, [fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const watch = busy ? null : seen;
+  useEffect(() => { if (!busy && (scene?.kind === 'open' || scene?.kind === 'fx')) nextScene(); }, [busy, scene?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Arkadaşım hazırsa onu sonsuza dek bekletmem: süre dolunca o tur pas geçilir. Uygulama arkadayken saymaz.
+  const [clock, setClock] = useState<number | null>(null);
+  useEffect(() => {
+    if (!late) return setClock(null);
+    let left = ORDER_SECONDS;
+    setClock(left);
+    const id = setInterval(() => {
+      if (document.hidden) return;
+      left = Math.max(0, left - 1);
+      setClock(left);
+      if (!left) order({ type: 'pass' });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [late]); // eslint-disable-line react-hooks/exhaustive-deps
   const attackable = useMemo(
     () => (game && myTurn ? attackableRegions(game, myId) : []),
     [game, myTurn, myId],
@@ -63,20 +96,21 @@ export function MapScreen() {
   }, [march]); // eslint-disable-line react-hooks/exhaustive-deps
   const shownFx = march && (!fx || fx.kind === 'attack') ? march.fx : fx;
 
-  // Seçili saldırılabilir hedef için canlı sefer önizleme oku
-  const previewRoute = useMemo(() => {
-    if (watch && game) {
-      const rival = game.players.find((p) => p.id === watch.attackerId);
-      return rival && watch.fromId !== watch.regionId ? { fromId: watch.fromId, toId: watch.regionId, color: getBanner(rival.bannerId).accent } : null;
-    }
-    if (!game || !myTurn || !selected || !attackable.includes(selected)) return null;
-    const fromId = nearestOwnedNeighbor(game, myId, selected);
-    if (!fromId) return null;
-    return { fromId, toId: selected, color: '#ffd24a' };
-  }, [game, myTurn, selected, attackable, watch?.id, watch?.regionId]);
+  // Seçtiğim hedefin, izlenen seferin ya da açılan bütün emirlerin okları
+  const [opened, setOpened] = useState(0);
+  const routes = useMemo(() => {
+    if (!game) return [];
+    const line = (id: string, fromId: string | undefined, toId: string) => {
+      const bannerId = game.players.find((p) => p.id === id)?.bannerId;
+      return bannerId && fromId && fromId !== toId ? [{ fromId, toId, color: id === myId ? '#ffd24a' : getBanner(bannerId).accent }] : [];
+    };
+    if (scene?.kind === 'reveal') return opened === scene.id ? scene.orders!.flatMap((o) => (o.order.type === 'attack' ? line(o.id, o.fromId, o.order.regionId) : [])) : [];
+    if (watch) return line(watch.attackerId, watch.fromId, watch.regionId);
+    return myTurn && selected && attackable.includes(selected) ? line(myId, nearestOwnedNeighbor(game, myId, selected) ?? undefined, selected) : [];
+  }, [game, myTurn, selected, attackable, watch?.id, watch?.regionId, scene?.id, opened]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if (myTurn || duel) setHurry(false); }, [myTurn, !!duel]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (hurry && watch && watch.id > 0) endWatch(); }, [hurry, watch?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (hurry && watch && watch.id > 0) nextScene(); }, [hurry, watch?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Birlik yürürken ya da gülle uçarken soru bekler; süre, soru penceresi açılınca başlar
   const [seenFx, setSeenFx] = useState(fx?.id ?? 0);
@@ -86,15 +120,6 @@ export function MapScreen() {
     const id = setTimeout(() => setSeenFx(fx!.id), INTRO[fx!.kind]! * 1000);
     return () => clearTimeout(id);
   }, [intro, fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const cur = game?.players[game.currentPlayer];
-  // Kendi fethimin sancağı dikilirken sıradaki rakip bekler
-  const celebrating = !!fx && plantAt(fx) >= 0 && fx.bannerId === me?.bannerId;
-  useEffect(() => {
-    if (!game || game.phase !== 'play' || duel || watch || celebrating || !cur?.isBot) return;
-    const id = setTimeout(botAct, thinkDelay(cur.botLevel ?? 'medium', game.players.filter((p) => p.alive && p.isBot).length));
-    return () => clearTimeout(id);
-  }, [game?.currentPlayer, game?.round, game?.phase, !!duel, !!watch, celebrating]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Orta Çağ ses efektleri ve konfeti (Saldırı vs Savunma ayrı sesler)
   useEffect(() => {
@@ -177,7 +202,7 @@ export function MapScreen() {
           selectedId={selected}
           highlight={attackable}
           dimmed={dimmed}
-          previewRoute={previewRoute}
+          routes={routes}
           fx={shownFx}
           follow={!hurry}
           myTurn={myTurn}
@@ -203,9 +228,13 @@ export function MapScreen() {
             </motion.div>
           )}
         </AnimatePresence>
-        {watch && !duel && !(hurry && watch.id > 0) && <RivalWatch key={`${watch.id}-${watch.steps[0].question.question}`} watch={watch} arrivesAt={march?.arrivesAt ?? 0} onSkip={() => setHurry(true)} />}
+        {scene?.kind === 'reveal' && (
+          <RevealCard key={scene.id} game={game} orders={scene.orders!} lang={lang} myId={myId} onOpen={() => setOpened(scene.id)} onDone={nextScene}
+            thinkMs={online ? 0 : thinkDelay(game.players.find((p) => p.isBot)?.botLevel ?? 'medium')} />
+        )}
+        {watch && !duel && !(hurry && watch.id > 0) && <RivalWatch key={`${watch.id}-${watch.steps[0]?.question.question ?? watch.regionId}`} watch={watch} arrivesAt={march?.arrivesAt ?? 0} onSkip={() => setHurry(true)} />}
       </div>
-      <RegionActionPanel selectedId={selected} attackable={attackable} onDone={() => setSelected(null)} />
+      <RegionActionPanel selectedId={selected} attackable={attackable} clock={clock} onDone={() => setSelected(null)} />
       {duel && !intro && <DuelModal />}
     </div>
   );

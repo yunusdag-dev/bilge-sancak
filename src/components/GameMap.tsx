@@ -43,7 +43,7 @@ export function GameMap(props: MapProps) {
       <Suspense fallback={<div className="sea h-full w-full" />}>
         <Map3DCanvas {...props} follow={follow} perf={perf} onFail={() => setFailed(true)} />
       </Suspense>
-      {mode === 'new' && (
+      {mode === 'new' && (props.myTurn || props.game.phase === 'pickCapital') && (
         <div role="dialog" aria-label={t(props.lang, 'map3dAsk')} className="parchment absolute inset-x-3 bottom-14 mx-auto max-w-sm rounded-xl border-2 border-amber-900 p-3 text-center shadow-2xl">
           <p className="mb-2 text-sm font-bold">{t(props.lang, 'map3dAsk')}</p>
           <div className="flex gap-2 text-sm font-bold">

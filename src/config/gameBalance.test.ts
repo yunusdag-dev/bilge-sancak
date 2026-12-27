@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type { AnswerResult, DuelState, GameState } from '../types';
 import { REGIONS, REGION_MAP } from '../data/regions';
 import { applyMove, createMatch, digest, replay, type Match, type Move } from '../multiplayer/match';
-import { duelFor } from '../multiplayer/board';
+import { forViewer, viewDuel } from '../utils/round';
 import { botReply, duelWait, watchDelay } from '../utils/botAI';
 import { applyResult, attackableRegions, build, canAttack, canBuild, computeResult, fortCount, fortQuota, newGameState, setCapital } from '../utils/engine';
 import { fortLimit } from '../utils/rules';
@@ -55,12 +55,12 @@ describe('kale kotası', () => {
   it('kota dolunca yenisi dikilmez; kale yıkılınca hak geri gelir', () => {
     g.players[0].gold = 9999;
     const mine = Object.keys(g.regions).filter((id) => g.regions[id].owner === 'p0');
-    for (let i = 0; canBuild(g, mine[i]); i++) { build(g, mine[i], 'tr'); g.currentPlayer = 0; }
+    for (let i = 0; canBuild(g, 'p0', mine[i]); i++) build(g, 'p0', mine[i], 'tr');
     expect(fortCount(g, 'p0')).toBe(fortQuota(g, 'p0'));
     const free = mine.find((id) => !g.regions[id].hasFortress)!;
-    expect(canBuild(g, free)).toBe(false);
+    expect(canBuild(g, 'p0', free)).toBe(false);
     g.regions[mine[0]].hasFortress = false;
-    expect(canBuild(g, free)).toBe(true);
+    expect(canBuild(g, 'p0', free)).toBe(true);
   });
 });
 
@@ -137,15 +137,16 @@ describe('arkadaş maçı', () => {
     const m = start(seed);
     m.game.regions.aegean.owner = 'p1';
     expect(applyMove(m, 0, ['a', 'aegean', 0], 'tr')).not.toBeNull();
+    expect(applyMove(m, 1, ['p'], 'tr')).not.toBeNull();
     return m;
   };
 
   it('rakibin seçtiği şık ne hamlede ne maç durumunda bulunur', () => {
     const m = clash(21);
-    const step = (applyMove(m, 1, ['q', 0, 4000], 'tr'), applyMove(m, 0, ['q', 1, 5000], 'tr')!);
-    expect(Object.values(step.finished!.sides!).map((s) => s.answer!.choice)).toEqual([null, null]);
+    const finished = (applyMove(m, 1, ['q', 0, 4000], 'tr'), applyMove(m, 0, ['q', 1, 5000], 'tr')!)[0].duel!;
+    expect(Object.values(finished.sides!).map((s) => s.answer!.choice)).toEqual([null, null]);
     expect(m.log.filter((e) => e[1] === 'q').map((e) => e[2])).toEqual([0, 1]); // yalnızca yanlış / doğru
-    const seen = duelFor(m, step.finished, 'p0', 2)!;
+    const seen = viewDuel(finished, 'p0', 2)!;
     expect(seen.choice).toBe(seen.question.correctIndex);
     expect(seen.botResult).toMatchObject({ correct: false, choice: null });
   });
@@ -153,10 +154,11 @@ describe('arkadaş maçı', () => {
     const m = start(22);
     const to = attackableRegions(m.game, 'p0').find((id) => !m.game.regions[id].owner)!;
     applyMove(m, 0, ['a', to, 0], 'tr');
-    const { watch, before } = applyMove(m, 0, ['q', 0, 900], 'tr')!;
-    expect(watch!.steps[0]).toMatchObject({ verdict: 'wrong' });
-    expect(JSON.stringify(watch)).not.toMatch(/correctIndex|explanation|choice/);
-    expect(before!.currentPlayer).toBe(0);
+    applyMove(m, 1, ['p'], 'tr');
+    const [seen] = forViewer(applyMove(m, 0, ['q', 0, 900], 'tr')!, 'p1', m.game);
+    expect(seen).toMatchObject({ kind: 'watch', watch: { steps: [{ verdict: 'wrong' }] } });
+    expect(seen.duel).toBeUndefined();
+    expect(JSON.stringify(seen.watch)).not.toMatch(/correctIndex|explanation|choice/);
   });
   it('geri çekilme ile savunanın cevabı hangi sırada gelirse gelsin sonuç aynı', () => {
     const [a, b] = [clash(23), clash(23)];
@@ -165,7 +167,7 @@ describe('arkadaş maçı', () => {
     for (const [s, x] of [...mv].reverse()) expect(applyMove(b, s, x, 'en')).not.toBeNull();
     expect(digest(a)).toBe(digest(b));
     expect(a.game.players[0].retreats).toBe(RETREATS.normal - 1);
-    expect(a.game.currentPlayer).toBe(1);
+    expect(a.game.round).toBe(2);
   });
   it('savunan geri çekilemez; hakkı biten de çekilemez', () => {
     const m = clash(24);

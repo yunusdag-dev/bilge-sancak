@@ -13,18 +13,19 @@ import { t } from '../utils/i18n';
 interface Props {
   selectedId: string | null;
   attackable: string[];
+  clock: number | null; // arkadaşım hazır: emrimi vermem için kalan saniye
   onDone: () => void;
 }
 
 const btn = 'flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold shadow-lg transition active:scale-95 disabled:opacity-40 disabled:active:scale-100';
 
-/** Alt panel: seçili bölgeye göre Başkent Yap / Saldır (rota bilgili) / Kale Dik / Pas Geç. */
-export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
-  const { game, lang, pickCapital, beginAttack, buildFortress, passTurn, myId } = useBoard();
+/** Alt panel: seçili bölgeye göre Başkent Yap ya da bu turun emri (saldırı, kale, pas). Emir verilince değişmez. */
+export function RegionActionPanel({ selectedId, attackable, clock, onDone }: Props) {
+  const { game, lang, pickCapital, order, planning, scene, duel, myId } = useBoard();
   if (!game || game.phase === 'ended') return null;
 
   const me = game.players.find((p) => p.id === myId)!;
-  const myTurn = game.phase === 'play' && game.players[game.currentPlayer].id === myId;
+  const myTurn = planning;
   const picking = game.phase === 'pickCapital' && game.players[game.currentPlayer].id === myId;
   const region = selectedId ? REGION_MAP[selectedId] : null;
   const st = selectedId ? game.regions[selectedId] : null;
@@ -33,7 +34,7 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
   const isMine = st?.owner === me.id;
   const canAttack = !!selectedId && myTurn && attackable.includes(selectedId);
   const cost = fortressCost(game, me.id);
-  const canBuild = isMine && myTurn && mayBuild(game, selectedId!);
+  const canBuild = isMine && myTurn && mayBuild(game, me.id, selectedId!);
   const forts = { n: fortCount(game, me.id), m: fortQuota(game, me.id) };
   const fortFull = forts.n >= forts.m;
   const realm = region ? REALM_MAP[region.realm] : null;
@@ -42,6 +43,8 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
   const price = canAttack ? attackCost(game, me.id, selectedId!) : 0;
   const settles = picking && !!selectedId && canSettle(game, me.id, selectedId);
   const attackFrom = canAttack && selectedId ? nearestOwnedNeighbor(game, me.id, selectedId) : null;
+
+  const waiting = !me.alive ? t(lang, 'spectate') : scene || duel ? t(lang, 'playing') : t(lang, game.battles ? 'waitOthers' : 'orderWait');
 
   return (
     <div className="z-10 border-t-2 border-amber-700/70 bg-gradient-to-t from-[#1b1410] to-[#2a1d14] px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2.5">
@@ -72,7 +75,7 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
         </motion.div>
       ) : (
         <div className="mb-2.5 text-center text-xs text-amber-200/70">
-          {picking ? t(lang, 'pickCapital') : game.phase === 'pickCapital' ? t(lang, 'botTurn', { name: getBanner(game.players[game.currentPlayer].bannerId).name[lang] }) : myTurn ? t(lang, 'tapRegion') : t(lang, 'botTurn', { name: getBanner(game.players[game.currentPlayer].bannerId).name[lang] })}
+          {picking ? t(lang, 'pickCapital') : game.phase === 'pickCapital' ? t(lang, 'botTurn', { name: getBanner(game.players[game.currentPlayer].bannerId).name[lang] }) : myTurn ? t(lang, 'orderHint') : waiting}
         </div>
       )}
 
@@ -85,24 +88,24 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
         )}
         {!picking && canAttack && (
           <button className={`${btn} bg-gradient-to-b from-red-700 to-red-900 text-white border border-red-400/40`}
-            onClick={() => { sfx.attackCharge(); if (beginAttack(selectedId!)) onDone(); }}>
-            <Swords size={18} /> {t(lang, price ? 'siege' : 'attack')}{price > 0 && <> · <Coins size={14} />{price}</>}
+            onClick={() => { sfx.attackCharge(); if (order({ type: 'attack', regionId: selectedId! })) onDone(); }}>
+            <Swords size={18} /> {t(lang, price ? 'orderSiege' : 'orderAttack')}{price > 0 && <> · <Coins size={14} />{price}</>}
           </button>
         )}
         {!picking && canAttack && st!.hasFortress && me.jokers.catapult > 0 && (
           <button className={`${btn} bg-indigo-800 text-white`}
-            onClick={() => { sfx.catapult(); if (beginAttack(selectedId!, true)) onDone(); }}>
+            onClick={() => { sfx.catapult(); if (order({ type: 'attack', regionId: selectedId!, catapult: true })) onDone(); }}>
             <Bomb size={18} /> {t(lang, 'catapultBtn')} ×{me.jokers.catapult}
           </button>
         )}
-        {!picking && isMine && (
+        {isMine && myTurn && (
           <button className={`${btn} bg-amber-500 text-black`} disabled={!canBuild}
-            onClick={() => { sfx.build(); if (buildFortress(selectedId!)) onDone(); }}>
+            onClick={() => { sfx.build(); if (order({ type: 'build', regionId: selectedId! })) onDone(); }}>
             <Hammer size={18} /> {st!.hasFortress ? t(lang, 'fortressBuilt') : <>{t(lang, 'buildFortress')} {forts.n}/{forts.m} · <Coins size={14} />{cost}</>}
           </button>
         )}
         {!picking && myTurn && (
-          <button className={`${btn} max-w-[7rem] bg-stone-700 text-amber-100`} onClick={() => { sfx.click(); passTurn(); onDone(); }}>
+          <button className={`${btn} max-w-[7rem] bg-stone-700 text-amber-100`} onClick={() => { sfx.click(); if (order({ type: 'pass' })) onDone(); }}>
             <SkipForward size={16} /> {t(lang, 'pass')}
           </button>
         )}
@@ -122,6 +125,8 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
             : block === 'gold' ? t(lang, 'siegeGold', { n: CAPITAL_SIEGE.cost, m: me.gold }) : t(lang, block === 'rest' ? 'armyRests' : 'cantReach')}
         </div>
       )}
+      {selectedId && !myTurn && !picking && !scene && game.phase === 'play' && <div role="status" className="text-center text-xs font-semibold text-amber-200">{waiting}</div>}
+      {clock !== null && myTurn && <div role="status" className="mt-1.5 text-center text-xs font-extrabold text-red-300">{t(lang, 'orderClock', { n: clock })}</div>}
       {!selectedId && myTurn && resting(game, me) && <div className="text-center text-xs text-amber-200">{t(lang, 'armyRests')}</div>}
       {picking && st?.owner === null && !settles && <div className="mt-1.5 text-center text-xs text-amber-200">{t(lang, 'capitalClose', { n: CAPITAL_GAP })}</div>}
       {canAttack && (

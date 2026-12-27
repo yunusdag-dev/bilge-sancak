@@ -153,3 +153,95 @@ it('ev sahibi çıkınca yeni ev sahibinin seçimi geçer; genel seçilirse maç
   for (const x of [b, c]) expect(x.getState().match!.game.exam).toBeUndefined();
   b.getState().leave(); c.getState().leave();
 });
+
+/** İki kişilik maçı başlatıp başkentleri seçtirir. */
+async function begin(names = ['Ali', 'Can']) {
+  const all: Awaited<ReturnType<typeof client>>[] = [];
+  for (const _ of names) all.push(await client()); // sırayla: her biri kendi modül kopyasıyla
+  await all[0].getState().create(me(names[0]), false);
+  for (const [i, x] of all.slice(1).entries()) await x.getState().join(me(names[i + 1]), all[0].getState().room!.code);
+  all[0].setState({ setup: { length: 'short', bots: 0, exam: null } });
+  await wait(200);
+  await all[0].getState().start();
+  await wait(3000);
+  for (const x of all) {
+    expect(Object.keys(x.getState().match!.game.regions).some((id) => x.getState().act(['c', id]))).toBe(true);
+    await wait(50);
+  }
+  for (const x of all) x.setState({ scenes: [], fx: null });
+  return all;
+}
+
+it('iki telefon aynı anda emir verince hamleler yolda kesişse de emirler ikisinde de birlikte açılır', async () => {
+  const [a, b] = await begin();
+  expect(a.getState().act(['p'])).toBe(true);
+  expect(a.getState().scenes).toEqual([]); // rakibi bekliyor
+  expect(b.getState().act(['p'])).toBe(true); // a'nınki henüz ulaşmadı
+  await wait(20);
+  for (const x of [a, b]) {
+    expect(x.getState().scenes.map((s) => s.kind)).toEqual(['reveal']);
+    expect(x.getState().match!.game.round).toBe(2);
+  }
+  a.getState().leave(); b.getState().leave();
+});
+
+it.each([2, 3])('%i telefon baştan sona rastgele oynar: hepsi aynı maçı aynı kazananla bitirir', async (n) => {
+  const { mayAct, randomMove } = await import('./testkit');
+  const { digest } = await import('./match');
+  const all = await begin(['Ali', 'Can', 'Ece'].slice(0, n));
+  for (let i = 0; all.some((x) => x.getState().match!.game.phase !== 'ended'); i++) {
+    expect(i).toBeLessThan(6000);
+    for (const [seat, x] of all.entries()) {
+      const m = x.getState().match!;
+      if (mayAct(m, seat) && Math.random() < 0.7) x.getState().act(randomMove(m, seat));
+      if (Math.random() < 0.5) while (x.getState().scenes.length) x.getState().nextScene();
+    }
+    if (Math.random() < 0.5) await wait(30);
+  }
+  await wait(5000);
+  const [first] = all.map((x) => x.getState().match!);
+  for (const x of all) expect(digest(x.getState().match!)).toBe(digest(first));
+  expect(new Set(all.map((x) => x.getState().room!.status))).toEqual(new Set(['done']));
+  for (const x of all) x.getState().leave();
+}, 30_000);
+
+it('kaybolan hamle ve kopan bağlantı: listeler birleşir, kimsenin emri silinmez', async () => {
+  const [a, b] = await begin();
+  const { digest } = await import('./match');
+  // b'nin hattı kopukken a emrini verir; paket kaybolur
+  const lost = [...h.hub.values()].find((s) => s.size === 2)!;
+  const ears = [...lost].map((c) => c.onmessage);
+  for (const c of lost) c.onmessage = null;
+  expect(a.getState().act(['p'])).toBe(true);
+  expect(b.getState().act(['p'])).toBe(true);
+  await wait(20);
+  [...lost].forEach((c, i) => { c.onmessage = ears[i]; });
+  expect(a.getState().match!.game.round).toBe(1);
+  await wait(40_000); // yaşam sinyali farkı yakalar
+  for (const x of [a, b]) expect(x.getState().match!.game.round).toBe(2);
+  expect(digest(a.getState().match!)).toBe(digest(b.getState().match!));
+  a.getState().leave(); b.getState().leave();
+});
+
+it('ben kendi sorumdayken biten başka savaşlar araya girmez, sorum bitince oynar', async () => {
+  const { attackableRegions } = await import('../utils/engine');
+  const [a, b, c] = await begin(['Ali', 'Can', 'Ece']);
+  const free = (x: typeof a, id: string) => attackableRegions(x.getState().match!.game, id);
+  const targets: string[] = [];
+  for (const [i, x] of [a, b, c].entries()) {
+    const to = free(x, `p${i}`).find((r) => !targets.includes(r))!;
+    targets.push(to);
+    expect(x.getState().act(['a', to, 0])).toBe(true);
+  }
+  await wait(30);
+  for (const x of [a, b, c]) while (x.getState().scenes.length) x.getState().nextScene();
+  expect(a.getState().match!.duels).toHaveLength(3);
+  b.getState().answer(null, 100);
+  await wait(30);
+  expect(a.getState().scenes).toEqual([]);
+  expect(a.getState().aside.map((s) => s.kind)).toEqual(['watch']);
+  a.getState().answer(null, 100);
+  expect(a.getState().scenes.map((s) => s.kind)).toEqual(['result', 'watch']);
+  expect(a.getState().aside).toEqual([]);
+  for (const x of [a, b, c]) x.getState().leave();
+});

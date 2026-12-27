@@ -5,7 +5,7 @@
  * Kurul'un 18/02/2026 tarihli 2026/347 sayılı ilke kararı: aydınlatma ile rıza ayrı metin ve ayrı beyan olmalı.
  */
 export const NOTICE_V = 3; // 2: açık odalar, sıralama ve haftalık ödül; 3: kullanıcı adı ve arkadaşlar
-export const NOTICE_DATE = '27.12.2026';
+export const NOTICE_DATE = '28.12.2026';
 
 export type LegalLang = 'tr' | 'en';
 export interface Controller { name: string; email: string }

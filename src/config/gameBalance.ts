@@ -33,7 +33,7 @@ export const REWARDS: ByLevel<number> = { easy: 100, medium: 150, hard: 250 };
 /** Hız en fazla yarım ödül ekler: acele eden değil, bilen kazansın. */
 export const SPEED_BONUS_MAX = 0.5;
 /** Gedik sorusu yarım öder: fetih iki soruya çıkınca altın iki katına çıkmasın. */
-export const PHASE_PAY: Record<SiegePhase, number> = { fort: 1, breach: 0.5, keep: 1, storm: 1 };
+export const PHASE_PAY: Record<SiegePhase, number> = { fort: 1, breach: 0.5, keep: 1, storm: 1, contest: 0.5 };
 /** Üst üste doğru sayısı -> altın çarpanı. 4'ten sonra artmaz: öndeki oyuncu iyice kopmasın. */
 export const STREAK_MULTIPLIER: [streak: number, multiplier: number][] = [[4, 1.5], [3, 1.3], [2, 1.15]];
 /** Sorunun kolay ve orta çıkma olasılığı (kalanı zor). Kale belirgin biçimde zor; başkentte her adım bir öncekinden zor. */
@@ -41,6 +41,7 @@ export const QUESTION_MIX = {
   strong: { easy: 0.15, medium: 0.5 },
   breach: { easy: 0.5, medium: 0.38 },
   storm: { easy: 0.35, medium: 0.45 },
+  contest: { easy: 0.4, medium: 0.42 },
   capital: { breach: { easy: 0.3, medium: 0.55 }, keep: { easy: 0.1, medium: 0.6 }, storm: { easy: 0, medium: 0.45 } },
 };
 /**
@@ -54,6 +55,22 @@ export const BOT_GUARD_HARDER: ByLevel<number> = { easy: -0.1, medium: 0.1, hard
  * Botların öndekine topluca saldırması da denendi: savunan her doğruda altın kazandığı için öndekine yaradı, kullanılmadı.
  */
 export const FRONT_RUNNER = { fromRound: 5, lead: 1.1, harder: 0.35 };
+
+// ---------- eş zamanlı tur ----------
+
+/**
+ * Aynı yere saldıranlar (ve varsa sahibi) aynı soruları cevaplar. Çok bilen kazanır; eşitlikte toplam süresi kısa olan.
+ * Boş bölgeyi kazanan doğrudan alır. Sahipli bölgede kazananın her doğrusu bir kuşatma adımıdır: başkent yarışla ucuza düşmez.
+ */
+export const CONTEST = { questions: 3 };
+/** Yarışta süre sonucu belirler. Bot, soruyu okuyan bir insan kadar sürede cevaplar (saniye, en az–en çok). */
+export const BOT_CONTEST_SECONDS: ByLevel<[number, number]> = { easy: [6, 11], medium: [5, 10], hard: [4, 8.5] };
+/** Arkadaşın emrini verdiyse seni bu kadar saniye bekler; süre dolarsa o turu pas geçersin. */
+export const ORDER_SECONDS = 60;
+/** Arkadaş maçında sonuç ekranı bu kadar saniye sonra kendiliğinden kapanır; herkes o savaşın bitmesini bekliyor. */
+export const RESULT_SECONDS = 30;
+/** Emirlerin açıldığı kartın ekranda kalması (ms): başlangıç + oyuncu başına, en çok max. */
+export const REVEAL = { baseMs: 1300, perPlayerMs: 350, maxMs: 3000 };
 
 // ---------- kuşatma ----------
 

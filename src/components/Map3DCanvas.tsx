@@ -55,7 +55,7 @@ const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels }:
   );
 });
 
-export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed, previewRoute, fx, focusId, myBannerId, follow, myTurn, onSelect, perf: chosenPerf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
+export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed, routes, fx, focusId, myBannerId, follow, myTurn, onSelect, perf: chosenPerf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
   // Kamera oyuncunun savaşlarını hep izler; rakibin seferini ve sonucunu ise ayar açıksa
   const mine = !!fx && (fx.bannerId === myBannerId || fx.kind === 'defend');
   const trail = useRef('');
@@ -132,7 +132,7 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed,
         {!rescue.down && <Canvas resize={{ debounce: 0 }} key={`${perf ? 'p' : 'k'}${rescue.round}`} flat frameloop="demand" dpr={perf ? 1 : [1, 1.5]} shadows={perf ? false : 'percentage'} gl={gl}
           camera={{ fov: FOV, near: 20, far: 9000, position: [0, 900, 600] }}>
           <Scene game={game} selectedId={selectedId} highlight={highlight} dimmed={dimmed} shadows={!perf} theme={theme} />
-          {previewRoute && <Route fromId={previewRoute.fromId} toId={previewRoute.toId} color={previewRoute.color} />}
+          {routes.map((r) => <Route key={`${r.fromId}>${r.toId}`} {...r} />)}
           {fx && <Battle key={fx.id} fx={fx} perf={perf} />}
           <Rig focusId={focusId} fx={followed} rival={rival} rest={!!myTurn} theme={theme} api={api} labels={labels} priority={priority} />
           {!perf && (

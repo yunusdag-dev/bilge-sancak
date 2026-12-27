@@ -50,7 +50,7 @@ if (process.send) {
     return [name, {
       'maç': o.mac, 'ort. tur': (o.tur / o.mac).toFixed(1), 'erken biten': pct(o.erkenBiten, o.mac), 'elenen/maç': (o.elenen / o.mac).toFixed(2),
       'kale/oyuncu': (o.kale / o.oyuncu).toFixed(2), 'en çok kale': o.enCokKale, 'kota dolu': pct(o.kotaDolu, o.hamle), 'stratejik': pct(o.stratejikKale, o.kale),
-      'çekilme/soru': pct(o.cekilme, o.soru), 'çekilme/oyuncu': ((o.cekilme ?? 0) / o.oyuncu).toFixed(2), 'mancınık/saldırı': pct(o.mancinik, o.saldiri), 'boş pas': pct(o.bosPas, o.hamle),
+      'çekilme/soru': pct(o.cekilme, o.soru), 'çekilme/oyuncu': ((o.cekilme ?? 0) / o.oyuncu).toFixed(2), 'mancınık/saldırı': pct(o.mancinik, o.saldiri), 'boş pas': pct(o.bosPas, o.hamle), 'yarış/maç': ((o.yaris ?? 0) / o.mac).toFixed(2), 'savunan yarışı alır': pct(o.yarisSavunan, o.yaris),
       '1./2. puan': (o.fark / o.mac).toFixed(2), 'incelenen kazanır': pct(o.kahraman, o.mac),
     }];
   })));

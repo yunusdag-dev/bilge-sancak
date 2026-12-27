@@ -9,6 +9,7 @@ import { watchDelay } from '../utils/botAI';
 import { DIFFICULTY_NAMES, t, topicName } from '../utils/i18n';
 import type { Watch } from '../types';
 import { BannerBadge } from './Banner';
+import { RaceRows } from './RaceRows';
 
 const VERDICT = {
   right: { style: 'bg-red-800 text-white', icon: Check },
@@ -19,11 +20,12 @@ const VERDICT = {
 
 /** Rakibin sırası: önce ordusu yürür (kart küçük kalır, harita görünür), sonra sorusu görünür, düşünür, sonra yalnızca bilip bilmediği söylenir. Doğru şık bu bileşene hiç gelmez. */
 export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrivesAt: number; onSkip: () => void }) {
-  const { game, lang, endWatch, myId } = useBoard();
+  const { game, lang, nextScene: endWatch, myId } = useBoard();
   const [i, setI] = useState(0);
   const [told, setTold] = useState(false);
   const [walking, setWalking] = useState(() => arrivesAt > performance.now());
   const step = watch.steps[i];
+  const { contest } = watch;
   const rivals = game?.players.filter((p) => p.alive && p.id !== myId).length ?? 1;
 
   useEffect(() => {
@@ -33,6 +35,11 @@ export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrives
   }, [walking, arrivesAt]);
 
   useEffect(() => {
+    if (contest) {
+      if (walking || contest.winnerId === undefined) return; // yarış sürüyor
+      const id = setTimeout(told ? endWatch : () => setTold(true), told ? WATCH.verdictMs * 2 : watch.steps.length ? 0 : WATCH.minMs);
+      return () => clearTimeout(id);
+    }
     if (walking || !step?.verdict) return; // canlı rakip hâlâ düşünüyor
     if (!told) {
       const id = setTimeout(() => setTold(true), step.timeMs ? Math.max(WATCH.minMs, watchDelay(step.timeMs, rivals) - (i === 0 && arrivesAt ? WATCH.marchCreditMs : 0)) : 0);
@@ -47,20 +54,20 @@ export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrives
   }, [i, told, walking, step?.verdict]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const rival = game?.players.find((p) => p.id === watch.attackerId);
-  if (!rival || !step) return null;
+  if (!rival || !game || !(step || contest)) return null;
   const name = getBanner(rival.bannerId).short[lang];
-  const q = step.question;
-  const verdict = told && step.verdict ? step.verdict : null;
+  const verdict = told && step?.verdict ? step.verdict : null;
+  const title = t(lang, 'watchTitle', { a: contest ? t(lang, 'raceTitle') : name, r: REGION_MAP[watch.regionId].name[lang] });
   const Icon = verdict && VERDICT[verdict].icon;
 
   return (
-    <motion.section aria-label={t(lang, 'watchTitle', { a: name, r: REGION_MAP[watch.regionId].name[lang] })}
+    <motion.section aria-label={title}
       initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
       className="parchment absolute inset-x-2 bottom-2 z-10 mx-auto max-w-lg rounded-2xl border-2 border-amber-900 p-3 shadow-2xl">
       <div className={`flex items-center gap-2 ${walking ? '' : 'mb-1.5'}`}>
-        <BannerBadge bannerId={rival.bannerId} size={26} />
+        {contest ? <span className="flex -space-x-2">{contest.ids.map((id) => <BannerBadge key={id} bannerId={game.players.find((p) => p.id === id)!.bannerId} size={26} />)}</span> : <BannerBadge bannerId={rival.bannerId} size={26} />}
         <span className="min-w-0 flex-1 text-sm font-extrabold leading-tight">
-          <span className="block truncate">{t(lang, 'watchTitle', { a: name, r: REGION_MAP[watch.regionId].name[lang] })}</span>
+          <span className="block truncate">{title}</span>
           {walking && <span className="flex items-center gap-1 text-xs font-bold text-amber-900"><Footprints size={13} className="animate-pulse" /> {t(lang, 'watchMarch')}</span>}
         </span>
         {watch.id > 0 && (
@@ -69,13 +76,19 @@ export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrives
           </button>
         )}
       </div>
-      {!walking && <>
+      {!walking && contest && (told || contest.winnerId === undefined ? <>
+        <RaceRows game={game} contest={contest} myId={myId} lang={lang} />
+        <p role="status" className="mt-1.5 text-center text-sm font-extrabold">
+          {contest.winnerId === undefined ? t(lang, 'raceLive', { n: contest.ids.length }) : contest.winnerId ? t(lang, 'raceLost', { a: getBanner(game.players.find((p) => p.id === contest.winnerId)!.bannerId).name[lang] }) : t(lang, 'raceNone')}
+        </p>
+      </> : <p className="py-2 text-center text-sm font-bold">{t(lang, 'raceLive', { n: contest.ids.length })}</p>)}
+      {!walking && step && <>
       <div className="mb-1 text-xs font-bold text-amber-900">
-        {t(lang, `step_${step.phase}`)} · {topicName(lang, q)} · {DIFFICULTY_NAMES[q.difficulty][lang]}
+        {t(lang, `step_${step.phase}`)} · {topicName(lang, step.question)} · {DIFFICULTY_NAMES[step.question.difficulty][lang]}
       </div>
-      <p className="text-[15px] font-bold leading-snug">{q.question}</p>
+      <p className="text-[15px] font-bold leading-snug">{step.question.question}</p>
       <ul className="mt-2 grid grid-cols-2 gap-1.5 text-xs font-semibold">
-        {q.options.map((o, k) => <li key={k} className="rounded-lg border border-amber-900/30 bg-amber-50/60 px-2 py-1.5"><b>{'ABCD'[k]}</b> {o}</li>)}
+        {step.question.options.map((o, k) => <li key={k} className="rounded-lg border border-amber-900/30 bg-amber-50/60 px-2 py-1.5"><b>{'ABCD'[k]}</b> {o}</li>)}
       </ul>
       <div role="status" className={`mt-2 flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-2 text-center text-sm font-extrabold ${verdict ? VERDICT[verdict].style : 'bg-black/8'}`}>
         {verdict && Icon ? <><Icon size={16} className="shrink-0" /> {t(lang, `watch_${verdict}`)}</> : (

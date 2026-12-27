@@ -27,7 +27,7 @@ export type Packet =
   | ['u'] // oda listesi değişti
   | ['g'] // maç başladı
   | ['k', Exam | null] // lobide: ev sahibinin seçtiği soru türü (null: genel)
-  | ['i']; // buradayım
+  | ['i', n?: number, sum?: number]; // yaşam sinyali; maçta hamle sayısı ve maçın özeti
 
 export interface RoomLink {
   send(packet: Packet): void;

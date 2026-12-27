@@ -3,7 +3,7 @@
  * Verilen GameState kopyasını değiştirir; kopyayı almak çağıranın işidir.
  */
 import type {
-  AnswerResult, Difficulty, DuelResult, DuelState, Exam, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player, Question, SiegePhase, StatePerk, Tactic,
+  AnswerResult, Difficulty, DuelOutcome, DuelResult, DuelState, Exam, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player, Question, SiegePhase, StatePerk, Tactic,
 } from '../types';
 import { BANNERS, getBanner } from '../data/banners';
 import { CHAPTER_MAP } from '../data/journey';
@@ -138,11 +138,12 @@ export const answersNeeded = (g: GameState, pid: string, regionId: string) => {
 export function pickDifficulty(g: GameState, attackerId: string, regionId: string, phase: SiegePhase, tactic?: Tactic): Difficulty {
   if (tactic === 'elite') return 'hard';
   const r = g.regions[regionId];
-  const w = phase === 'fort' ? QUESTION_MIX.strong : r.isCapital ? QUESTION_MIX.capital[phase] : QUESTION_MIX[phase === 'breach' ? 'breach' : 'storm'];
+  const w = phase === 'contest' ? QUESTION_MIX.contest : phase === 'fort' ? QUESTION_MIX.strong : r.isCapital ? QUESTION_MIX.capital[phase] : QUESTION_MIX[phase === 'breach' ? 'breach' : 'storm'];
   const x = random();
   const owner = player(g, r.owner);
   const guard = owner?.isBot && !player(g, attackerId)!.isBot ? BOT_GUARD_HARDER[owner.botLevel ?? 'medium'] : 0;
-  const easy = w.easy - (g.chapter ? JOURNEY_LEVELS[g.chapter].harder : guard + (frontRunner(g)?.id === attackerId ? FRONT_RUNNER.harder : 0));
+  // Yarışta soru ortaktır: kimin önde olduğu ya da kimin savunduğu zorluğu değiştirmez
+  const easy = w.easy - (g.chapter ? JOURNEY_LEVELS[g.chapter].harder : phase === 'contest' ? 0 : guard + (frontRunner(g)?.id === attackerId ? FRONT_RUNNER.harder : 0));
   return x < easy ? 'easy' : x < easy + w.medium ? 'medium' : 'hard';
 }
 
@@ -174,7 +175,7 @@ export function newMatchState(humans: string[], bots: number, botLevel: Difficul
   );
   return {
     mode: `1v${players.length - 1}` as GameMode, players, regions, currentPlayer: 0, round: 1, maxRounds: ROUNDS[length],
-    phase: 'pickCapital', winnerId: null, usedQuestionIds: [], log: [],
+    orders: {}, phase: 'pickCapital', winnerId: null, usedQuestionIds: [], log: [],
   };
 }
 
@@ -211,43 +212,51 @@ export function setCapital(g: GameState, pid: string, regionId: string, lang: La
 
 function finish(g: GameState) {
   g.phase = 'ended';
+  g.orders = {};
+  for (const k of ['battles', 'done', 'taken', 'front'] as const) delete g[k];
   const alive = g.players.filter((p) => p.alive);
   g.winnerId = [...alive].sort((a, b) => scoreOf(g, b) - scoreOf(g, a))[0]?.id ?? null;
 }
 
-export function advance(g: GameState) {
-  if (g.phase === 'ended') return;
+/** Tek devlet kaldıysa ya da hiçbir insan ayakta değilse maç biter. */
+export function endIfDecided(g: GameState): boolean {
+  if (g.phase === 'ended') return true;
   const alive = g.players.filter((p) => p.alive);
-  if (alive.length <= 1 || (!g.simulated && alive.every((p) => p.isBot))) return finish(g);
-  let idx = g.currentPlayer;
-  do {
-    idx = (idx + 1) % g.players.length;
-    if (idx === 0) g.round++;
-  } while (!g.players[idx].alive);
-  if (g.round > g.maxRounds) return finish(g);
-  g.currentPlayer = idx;
-  const p = g.players[idx];
-  p.gold += incomeOf(g, p.id);
-  if (g.round % JOKER_EVERY === 0) {
-    for (const r of heldRealms(g, p.id)) if (r.joker) p.jokers[r.joker] += 1;
-  }
-  const { joker, jokerEvery } = perkOf(p);
-  if (joker && jokerEvery && g.round % jokerEvery === 0) p.jokers[joker] += 1;
+  if (alive.length > 1 && (g.simulated || !alive.every((p) => p.isBot))) return false;
+  finish(g);
+  return true;
 }
 
-export function canBuild(g: GameState, regionId: string): boolean {
-  const p = g.players[g.currentPlayer];
+/** Tur biter: herkes gelirini ve jokerini aynı anda alır, yeni emirler beklenir. */
+export function endRound(g: GameState) {
+  if (endIfDecided(g)) return;
+  g.orders = {};
+  for (const k of ['battles', 'done', 'taken', 'front'] as const) delete g[k];
+  g.round++;
+  if (g.round > g.maxRounds) return finish(g);
+  for (const p of g.players) {
+    if (!p.alive) continue;
+    p.gold += incomeOf(g, p.id);
+    if (g.round % JOKER_EVERY === 0) {
+      for (const r of heldRealms(g, p.id)) if (r.joker) p.jokers[r.joker] += 1;
+    }
+    const { joker, jokerEvery } = perkOf(p);
+    if (joker && jokerEvery && g.round % jokerEvery === 0) p.jokers[joker] += 1;
+  }
+}
+
+export function canBuild(g: GameState, pid: string, regionId: string): boolean {
+  const p = player(g, pid)!;
   const r = g.regions[regionId];
   return g.phase === 'play' && !!r && r.owner === p.id && !r.hasFortress && p.gold >= fortressCost(g, p.id)
     && fortCount(g, p.id) < fortQuota(g, p.id);
 }
 
-export function build(g: GameState, regionId: string, lang: Lang): FxEvent {
-  const p = g.players[g.currentPlayer];
+export function build(g: GameState, pid: string, regionId: string, lang: Lang): FxEvent {
+  const p = player(g, pid)!;
   p.gold -= fortressCost(g, p.id);
   Object.assign(g.regions[regionId], { hasFortress: true, breach: null }); // kale dikmek gediği de kapatır
   pushLog(g, t(lang, 'log_build', { a: pName(lang, p), r: rName(lang, regionId) }));
-  advance(g);
   return mkFx('build', regionId, p.bannerId);
 }
 
@@ -265,8 +274,9 @@ export function fireCatapult(g: GameState, pid: string, regionId: string): boole
   return true;
 }
 
-/** Arayı açmış oyuncu; saldırı soruları ona zorlaşır. Yoksa null. */
+/** Arayı açmış oyuncu; saldırı soruları ona zorlaşır. Yoksa null. Emirler açılınca o tur için sabitlenir. */
 export function frontRunner(g: GameState): Player | null {
+  if (g.front !== undefined) return player(g, g.front);
   const [first, second] = g.players.filter((p) => p.alive).map((p) => ({ p, v: scoreOf(g, p) })).sort((a, b) => b.v - a.v);
   return g.round >= FRONT_RUNNER.fromRound && second && first.v >= second.v * FRONT_RUNNER.lead ? first.p : null;
 }
@@ -289,34 +299,49 @@ export function markReport(g: Pick<GameState, 'exam' | 'report'>, q: Question, c
   g.report = { ...g.report, [q.subject]: [asked + 1, right + (correct ? 1 : 0)] };
 }
 
-export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, def: AnswerResult | null): DuelResult {
+/** Bir sorudan kazanılan altın; bilemeyen 0 alır. Doğrudan ödenmez (payAnswers). */
+export function rewardFor(g: GameState, duel: DuelState, p: Player, r: AnswerResult): { gold: number; bonus: number } {
+  if (!r.correct) return { gold: 0, bonus: 0 };
   const q = duel.question;
+  const own = duel.sides?.[p.id] ?? duel; // süre ve jokerler kişiye özeldir
+  const mult = streakMultiplier(p.streak + 1);
+  const perk = perkOf(p);
+  const expert = q.category === expertCategory(perk, g.exam) ? 1 + perk.categoryBonus : 1;
+  const base = Math.round(((REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, own.seconds)) * PHASE_PAY[duel.phase] * expert) / 5) * 5;
+  const total = Math.round((base * mult) / 5) * 5;
+  return { gold: total * (!p.isBot && own.used.includes('double') ? 2 : 1), bonus: !p.isBot && mult > 1 ? total - base : 0 };
+}
+
+/** Kazanılan altını öder, serileri günceller. */
+export function payAnswers(g: GameState, gold: Record<string, number>, ids: string[]) {
+  for (const id of ids) {
+    const p = player(g, id);
+    if (!p) continue;
+    const won = gold[id] ?? 0;
+    p.gold += won;
+    p.streak = won ? p.streak + 1 : 0;
+  }
+}
+
+/** Saldıran bu adımı kazanırsa bölgeye ne olur? */
+export function stepOutcome(g: GameState, phase: SiegePhase, regionId: string): DuelOutcome {
+  const reg = g.regions[regionId];
+  return phase === 'fort' ? 'fortressBroken' : phase === 'breach' ? 'breached' : reg.shields > 1 ? 'shieldDown' : reg.isCapital && reg.owner ? 'capitalFell' : 'captured';
+}
+
+export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, def: AnswerResult | null): DuelResult {
+  const attacker = player(g, duel.attackerId)!;
   const defender = player(g, duel.defenderId);
-  const attackerWins = att.correct && (!defender || !def?.correct || !outpaced(player(g, duel.attackerId)!, defender, att.timeMs, def.timeMs));
+  const attackerWins = att.correct && (!defender || !def?.correct || !outpaced(attacker, defender, att.timeMs, def.timeMs));
   const gold: Record<string, number> = {};
   const bonus: Record<string, number> = {};
-
-  const award = (pid: string | null, r: AnswerResult | null) => {
-    const p = player(g, pid);
-    if (!p || !r?.correct) return;
-    const own = duel.sides?.[p.id] ?? duel; // iki insanlı düelloda süre ve jokerler kişiye özeldir
-    const mult = streakMultiplier(p.streak + 1);
-    const perk = perkOf(p);
-    const expert = q.category === expertCategory(perk, g.exam) ? 1 + perk.categoryBonus : 1;
-    const base = Math.round(((REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, own.seconds)) * PHASE_PAY[duel.phase] * expert) / 5) * 5;
-    const total = Math.round((base * mult) / 5) * 5;
-    if (!p.isBot && mult > 1) bonus[p.id] = total - base;
-    gold[p.id] = total * (!p.isBot && own.used.includes('double') ? 2 : 1);
-  };
-  award(duel.attackerId, att);
-  award(duel.defenderId, def);
-
-  const reg = g.regions[duel.regionId];
-  const outcome = att.passed ? 'retreated' : !attackerWins ? (duel.defenderId ? 'repelled' : 'failed')
-    : duel.phase === 'fort' ? 'fortressBroken'
-      : duel.phase === 'breach' ? 'breached'
-      : reg.shields > 1 ? 'shieldDown'
-        : reg.isCapital && duel.defenderId ? 'capitalFell' : 'captured';
+  for (const [p, r] of [[attacker, att], [defender, def]] as const) {
+    if (!p || !r?.correct) continue;
+    const won = rewardFor(g, duel, p, r);
+    gold[p.id] = won.gold;
+    if (won.bonus) bonus[p.id] = won.bonus;
+  }
+  const outcome = att.passed ? 'retreated' : attackerWins ? stepOutcome(g, duel.phase, duel.regionId) : duel.defenderId ? 'repelled' : 'failed';
   return { outcome, attackerWins, gold, bonus };
 }
 
@@ -328,36 +353,45 @@ export const vassalsIn = (g: GameState, p: Player) =>
   CHAPTER_MAP[g.chapter ?? '']?.seats ? 0 : vassalCount(perkOf(p), g.players.length);
 
 /** Devletin "gönüllü katılım" üstünlüğü: yeni alınan bölgeye komşu, tamamlanmaya en yakın diyardaki boş bölge de katılır. */
-function joinVassal(g: GameState, p: Player, regionId: string): string | null {
-  if (p.conquests > vassalsIn(g, p)) return null;
+export function joinVassal(g: GameState, p: Player, regionId: string, lang: Lang): string | null {
+  if (p.conquests > vassalsIn(g, p) || g.regions[regionId].owner !== p.id) return null;
   const left = (id: string) => { const { owned, total } = realmProgress(g, p.id, REGION_MAP[id].realm); return total - owned; };
   const free = REGION_MAP[regionId].neighbors.filter((n) => !g.regions[n].owner);
   const pick = free.sort((a, b) => left(a) - left(b) || (a < b ? -1 : 1))[0];
   if (!pick) return null;
   Object.assign(g.regions[pick], { owner: p.id, shields: 1, hasFortress: false, breach: null });
+  pushLog(g, t(lang, 'log_vassal', { a: pName(lang, p), r: rName(lang, regionId), v: rName(lang, pick) }));
   return pick;
 }
 
-/**
- * Sonucu haritaya işler. `continues` true ise kale ya da iç kale yıkılmış veya gedik açılmıştır ve saldıran aynı
- * hamlede bir soru daha çözer; false ise sırayı ilerletmek (advance) çağırana kalır.
- */
+/** Bir kuşatma adımının haritaya işlenmesi için gerekenler. */
+export type Strike = Pick<DuelState, 'attackerId' | 'defenderId' | 'regionId' | 'fromId' | 'phase' | 'stage' | 'tactic'>;
+
+/** Sorunun sonucunu işler: altın, seri ve bölge. `continues` true ise saldıran aynı savaşta bir soru daha çözer. */
 export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang: Lang) {
+  // geri çekilen serisini korur
+  payAnswers(g, res.gold, [...(res.outcome === 'retreated' ? [] : [duel.attackerId]), ...(duel.defenderId ? [duel.defenderId] : [])]);
+  return applyOutcome(g, duel, res.outcome, lang);
+}
+
+/** Yeni tamamlanan diyar varsa id'si ve günlük satırı. `before`: önceden elinde olanlar. */
+export function realmGained(g: GameState, p: Player, before: Set<string>, lang: Lang): string | null {
+  const gained = heldRealms(g, p.id).find((r) => !before.has(r.id)) ?? null;
+  if (gained) pushLog(g, t(lang, 'log_realm', { a: pName(lang, p), m: REALM_MAP[gained.id].name[lang] }));
+  return gained?.id ?? null;
+}
+export const realmIds = (g: GameState, pid: string) => new Set(heldRealms(g, pid).map((r) => r.id));
+
+/** Kuşatma adımının sonucunu haritaya işler; para ve seriye dokunmaz. */
+export function applyOutcome(g: GameState, duel: Strike, outcome: DuelOutcome, lang: Lang) {
   const reg = g.regions[duel.regionId];
   const att = player(g, duel.attackerId)!;
   const def = player(g, duel.defenderId);
-  const before = new Set(heldRealms(g, att.id).map((r) => r.id));
-
-  for (const p of [att, def]) {
-    if (!p) continue;
-    const won = res.gold[p.id] ?? 0;
-    if (p === att && res.outcome === 'retreated') continue; // geri çekilen serisini korur
-    p.gold += won;
-    p.streak = won ? p.streak + 1 : 0;
-  }
+  const before = realmIds(g, att.id);
+  const won = !['repelled', 'failed', 'retreated', 'contest'].includes(outcome);
 
   let fx: FxEvent;
-  switch (res.outcome) {
+  switch (outcome) {
     case 'fortressBroken':
       reg.hasFortress = false;
       fx = mkFx('breach', duel.regionId, att.bannerId, duel.fromId);
@@ -375,8 +409,8 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
     case 'capitalFell':
       Object.assign(reg, { owner: att.id, shields: duel.tactic === 'elite' ? GARRISON_SHIELDS : 1, hasFortress: false, isCapital: false, breach: null });
       att.conquests += 1;
-      fx = mkFx(res.outcome === 'capitalFell' ? 'capital' : 'capture', duel.regionId, att.bannerId, duel.fromId);
-      if (res.outcome === 'capitalFell' && def) {
+      fx = mkFx(outcome === 'capitalFell' ? 'capital' : 'capture', duel.regionId, att.bannerId, duel.fromId);
+      if (outcome === 'capitalFell' && def) {
         def.alive = false;
         att.restUntil = g.round + CAPITAL_SIEGE.restTurns;
         const loot = Math.min(CAPITAL_LOOT.max, Math.floor((def.gold * CAPITAL_LOOT.share) / 5) * 5);
@@ -399,22 +433,15 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
       fx = mkFx('repel', duel.regionId, def?.bannerId ?? att.bannerId, duel.fromId);
   }
 
-  const vassal = res.outcome === 'captured' ? joinVassal(g, att, duel.regionId) : null;
-
   const names = { a: pName(lang, att), r: rName(lang, duel.regionId) };
-  pushLog(g, res.attackerWins
-    ? t(lang, 'log_attackWin', { ...names, o: t(lang, res.outcome === 'shieldDown' && reg.isCapital ? 'log_keepDown' : outcomeKey(res.outcome)) })
-    : t(lang, res.outcome === 'retreated' ? 'log_retreat' : 'log_attackFail', names));
+  pushLog(g, won
+    ? t(lang, 'log_attackWin', { ...names, o: t(lang, outcome === 'shieldDown' && reg.isCapital ? 'log_keepDown' : outcomeKey(outcome)) })
+    : t(lang, outcome === 'retreated' ? 'log_retreat' : 'log_attackFail', names));
 
-  if (vassal) pushLog(g, t(lang, 'log_vassal', { a: pName(lang, att), r: rName(lang, duel.regionId), v: rName(lang, vassal) }));
-
-  const gained = heldRealms(g, att.id).find((r) => !before.has(r.id)) ?? null;
-  if (gained) pushLog(g, t(lang, 'log_realm', { a: pName(lang, att), m: REALM_MAP[gained.id].name[lang] }));
-
-  return { fx, continues: res.outcome === 'fortressBroken' || res.outcome === 'breached' || (res.outcome === 'shieldDown' && reg.isCapital), gained: gained?.id ?? null };
+  return { fx, continues: outcome === 'fortressBroken' || outcome === 'breached' || (outcome === 'shieldDown' && reg.isCapital), gained: realmGained(g, att, before, lang) };
 }
 
-/** Gedikten girip ganimeti alarak çekilme: bölge el değiştirmez, gedik kapanır. Sırayı çağıran ilerletir. */
+/** Gedikten girip ganimeti alarak çekilme: bölge el değiştirmez, gedik kapanır. */
 export function raid(g: GameState, duel: Pick<DuelState, 'attackerId' | 'regionId' | 'fromId'>, lang: Lang): FxEvent {
   const att = player(g, duel.attackerId)!;
   const owner = player(g, g.regions[duel.regionId].owner);

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Coins, Flame, Home, ScrollText } from 'lucide-react';
+import { CircleCheck, Coins, Flame, Home, ScrollText } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
 import { incomeOf, inPlay, regionCount } from '../utils/engine';
 import { Council } from './Council';
@@ -12,10 +12,9 @@ import { sfx } from '../utils/sound';
 import { t } from '../utils/i18n';
 
 export function TopBar() {
-  const { game, lang, goMenu, myId } = useBoard();
+  const { game, lang, goMenu, myId, planning, ready } = useBoard();
   const [council, setCouncil] = useState(false);
   if (!game) return null;
-  const turnP = game.players[game.currentPlayer];
   const totalRegions = REGIONS.filter((r) => inPlay(game, r.id)).length;
   const me = game.players.find((p) => p.id === myId)!;
 
@@ -52,7 +51,8 @@ export function TopBar() {
       <div className={game.players.length > 4 ? 'grid grid-cols-3 gap-1' : 'flex gap-1.5'}>
         {game.players.map((p) => {
           const b = getBanner(p.bannerId);
-          const active = game.phase === 'play' && turnP.id === p.id;
+          const active = planning && p.id === myId;
+          const done = ready.has(p.id) || (p.isBot && p.alive && ready.size > 0); // botlar kimseyi bekletmez
           return (
             <div
               key={p.id}
@@ -63,7 +63,7 @@ export function TopBar() {
               <div className="min-w-0 flex-1 leading-tight">
                 <div className="flex justify-between gap-1 text-[11px] font-bold text-amber-50">
                   <span className={game.players.length === 4 && p.id !== myId ? 'hidden truncate sm:inline' : 'truncate'}>{p.id === myId ? t(lang, 'you') : b.short[lang]}</span>
-                  <span className="shrink-0">⛨{regionCount(game, p.id)}</span>
+                  <span className="flex shrink-0 items-center gap-0.5">{done && <CircleCheck size={12} aria-label={t(lang, 'ready')} className="text-emerald-300" />}⛨{regionCount(game, p.id)}</span>
                 </div>
                 <div className="text-[11px]">
                   <span className="flex items-center gap-0.5 text-yellow-300"><Coins size={11} />{p.gold}<span className="text-[10px] text-emerald-300">+{incomeOf(game, p.id)}</span></span>

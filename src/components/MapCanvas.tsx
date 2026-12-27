@@ -16,7 +16,7 @@ export interface MapProps {
   selectedId: string | null;
   highlight: string[];
   dimmed?: Set<string> | null; // sıra bendeyken saldıramayacağım yabancı bölgeler
-  previewRoute?: { fromId: string; toId: string; color: string } | null;
+  routes: { fromId: string; toId: string; color: string }[]; // seçili hedefe giden ya da açılan emirlerin okları
   fx: FxEvent | null;
   follow?: boolean; // rakibin seferi kamerayla izlensin mi
   myTurn?: boolean;
@@ -186,16 +186,13 @@ function arcPath(ax: number, ay: number, bx: number, by: number) {
 }
 
 /** Haritanın tüm katmanları. Kaydırma ve yakınlaştırma bunu yeniden çalıştırmaz, yalnızca dıştaki <g> taşınır. */
-const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, dimmed, previewRoute, fx, mark }: Omit<MapProps, 'focusId' | 'onSelect'> & { mark: number }) {
+const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, dimmed, routes, fx, mark }: Omit<MapProps, 'focusId' | 'onSelect'> & { mark: number }) {
   const hl = new Set(highlight);
   const from = fx?.fromId ? REGION_MAP[fx.fromId] : null;
   const to = fx?.regionId ? REGION_MAP[fx.regionId] : null;
   const fxBanner = fx?.bannerId ? getBanner(fx.bannerId) : null;
   const labels = useMemo(() => visibleLabels(lang, mark, selectedId, game.chapter), [lang, mark, selectedId, game.chapter]);
 
-  const prevFrom = previewRoute ? REGION_MAP[previewRoute.fromId] : null;
-  const prevTo = previewRoute ? REGION_MAP[previewRoute.toId] : null;
-  const prevArc = prevFrom && prevTo ? arcPath(prevFrom.cx, prevFrom.cy, prevTo.cx, prevTo.cy) : null;
   const fxArc = from && to ? arcPath(from.cx, from.cy, to.cx, to.cy) : null;
   const camping = fx?.kind === 'march'; // rakibin birliği sorusu bitene dek hedefte bekler
 
@@ -279,13 +276,16 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, d
       </g>
 
       {/* Taktik Saldırı Önizleme Rotası (seçili düşman/tarafsız bölgeye doğru akan kesikli ok) */}
-      {prevArc && previewRoute && (
-        <g pointerEvents="none">
-          <path d={prevArc.d} fill="none" stroke="#00000080" strokeWidth="5.5" strokeLinecap="round" />
+      {routes.map((r) => {
+        const [a, b] = [REGION_MAP[r.fromId], REGION_MAP[r.toId]];
+        const arc = arcPath(a.cx, a.cy, b.cx, b.cy);
+        return (
+        <g key={`${r.fromId}>${r.toId}`} pointerEvents="none">
+          <path d={arc.d} fill="none" stroke="#00000080" strokeWidth="5.5" strokeLinecap="round" />
           <path
-            d={prevArc.d}
+            d={arc.d}
             fill="none"
-            stroke={previewRoute.color}
+            stroke={r.color}
             strokeWidth="3"
             strokeDasharray="8 6"
             strokeLinecap="round"
@@ -293,7 +293,8 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, d
             className="march"
           />
         </g>
-      )}
+        );
+      })}
 
       {/* Aktif Saldırı / Savunma Sefer Animasyonu */}
       {fxArc && from && to && fxBanner && (
@@ -355,7 +356,7 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, d
   );
 });
 
-export function MapCanvas({ game, lang, selectedId, highlight, dimmed, previewRoute, fx, focusId, onSelect }: MapProps) {
+export function MapCanvas({ game, lang, selectedId, highlight, dimmed, routes, fx, focusId, onSelect }: MapProps) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 360, h: 560 });
   const [view, setView] = useState<View>({ k: 0.5, x: 0, y: 0 });
@@ -510,7 +511,7 @@ export function MapCanvas({ game, lang, selectedId, highlight, dimmed, previewRo
           </marker>
         </defs>
 
-        <MapLayers game={game} lang={lang} selectedId={selectedId} highlight={highlight} dimmed={dimmed} previewRoute={previewRoute} fx={fx} mark={mark} />
+        <MapLayers game={game} lang={lang} selectedId={selectedId} highlight={highlight} dimmed={dimmed} routes={routes} fx={fx} mark={mark} />
       </svg>
       </div>
 

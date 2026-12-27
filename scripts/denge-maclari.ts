@@ -1,12 +1,13 @@
 /** Bot-bot maçları: oyunun gerçek kural ve bot kodunu oynatır, denge sayılarını toplar. scripts/denge.mjs çalıştırır. */
 import { BANNERS } from '../src/data/banners';
 import type { Difficulty, GameLength, GameMode, GameState } from '../src/types';
-import { botReply, botShop, chooseBotAction, chooseBotCapital, watchDelay } from '../src/utils/botAI';
-import { advance, applyResult, build, canAttack, computeResult, canBuild, fortCount, fortQuota, isStrategic, newGameState, pushLog, regionCount, scoreOf, setCapital } from '../src/utils/engine';
-import { BOT_DECIDE_FULL_SPEED, BOT_DECIDE_MS, WATCH } from '../src/config/gameBalance';
+import { botReply, chooseBotCapital, watchDelay } from '../src/utils/botAI';
+import { applyResult, canBuild, computeResult, fortCount, fortQuota, isStrategic, newGameState, regionCount, scoreOf, setCapital } from '../src/utils/engine';
+import { BOT_DECIDE_MS, WATCH } from '../src/config/gameBalance';
 import { newChapterGame, starsOf } from '../src/utils/journey';
 import { hash32, withRng } from '../src/utils/rng';
-import { openStage, resolveBotAttack, startAttack } from '../src/utils/turn';
+import { run as playRound, type Ctx } from '../src/utils/round';
+import { openStage, startAttack } from '../src/utils/turn';
 
 /** Aynı bölgeye, kaleli ve kalesizken aynı koşulda tek hamlelik saldırılar: kalenin net savunma etkisi. */
 export function fortTest(n: number, level: Difficulty) {
@@ -42,44 +43,40 @@ export function run({ n, mode, length, level, from = 0, style = 'normal', chapte
     if (!chapter) for (const p of g.players) setCapital(g, p.id, chooseBotCapital(g, p), 'tr');
     g.phase = 'play';
     let guard = 0;
+    const table = { game: g, duels: [] };
     while (g.phase === 'play') {
-      if (++guard > 3000) throw new Error('maç bitmiyor');
-      const p = g.players[g.currentPlayer];
-      botShop(g, p);
-      add('hamle');
-      let act = chooseBotAction(g, p);
-      if (style === 'kaleci' && p === hero) {
-        const spot = Object.keys(g.regions).filter((id) => canBuild(g, id)).sort((a, b) => +isStrategic(g, p.id, b) - +isStrategic(g, p.id, a))[0];
-        if (spot) act = { type: 'build', regionId: spot };
-      }
-      if (fortCount(g, p.id) >= fortQuota(g, p.id)) add('kotaDolu');
-      if (act.type === 'build') {
-        if (!canBuild(g, act.regionId)) throw new Error('kural dışı kale');
-        add('kale');
-        if (isStrategic(g, p.id, act.regionId)) add('stratejikKale');
-        build(g, act.regionId, 'tr');
-      } else if (act.type === 'attack') {
-        if (!canAttack(g, p.id, act.regionId)) throw new Error('komşu olmayan saldırı');
-        const r = g.regions[act.regionId];
-        const kind = r.owner === null ? 'tarafsiz' : r.isCapital ? 'baskent' : r.hasFortress ? 'kaleli' : 'kalesiz';
-        const fresh = r.breach !== p.id && !act.catapult && r.shields === 1; // aynı koşulda karşılaştırmak için
-        const base = startAttack(g, p.id, act.regionId, act.catapult)!;
-        const had = p.retreats;
-        const { steps } = resolveBotAttack(g, base, 'tr');
+      if (++guard > 200) throw new Error('maç bitmiyor');
+      const c: Ctx = { lang: 'tr', scenes: [], quiet: true };
+      const spot = style === 'kaleci' && hero.alive && Object.keys(g.regions).filter((id) => canBuild(g, hero.id, id)).sort((a, b) => +isStrategic(g, hero.id, b) - +isStrategic(g, hero.id, a))[0];
+      if (spot) g.orders[hero.id] = { type: 'build', regionId: spot };
+      for (const p of g.players) if (p.alive && fortCount(g, p.id) >= fortQuota(g, p.id)) add('kotaDolu');
+      const had = g.players.reduce((n, p) => n + p.retreats, 0);
+      const was = structuredClone(g.regions);
+      playRound(table, c);
+      add('cekilme', had - g.players.reduce((n, p) => n + p.retreats, 0));
+      const [open, ...rest] = c.scenes;
+      const targets = open.orders!.flatMap((o) => (o.order.type === 'attack' ? [o.order.regionId] : []));
+      for (const { id, order } of open.orders!) {
+        add('hamle');
+        if (order.type === 'build') { add('kale'); if (isStrategic(g, id, order.regionId)) add('stratejikKale'); }
+        if (order.type === 'pass') add('bosPas');
+        if (order.type !== 'attack') continue;
         add('saldiri');
-        if (act.catapult) add('mancinik');
-        add('soru', steps.length);
-        add('cekilme', had - p.retreats);
-        add('izlemeMs', steps.reduce((sum, s) => sum + watchDelay(s.timeMs, g.players.length - 1) + WATCH.verdictMs, 0));
-        if (fresh) { add(`${kind}Deneme`); if (g.regions[act.regionId].owner === p.id) add(`${kind}Alinan`); }
-      } else {
-        add('bosPas');
-        pushLog(g, 'pas');
-        advance(g);
+        if (order.catapult) add('mancinik');
+        const r = was[order.regionId];
+        if (targets.filter((x) => x === order.regionId).length > 1) { add('yarisan'); continue; }
+        if (r.breach === id || order.catapult || r.shields > 1) continue; // aynı koşulda karşılaştırmak için
+        const kind = r.owner === null ? 'tarafsiz' : r.isCapital ? 'baskent' : r.hasFortress ? 'kaleli' : 'kalesiz';
+        add(`${kind}Deneme`);
+        if (g.regions[order.regionId].owner === id) add(`${kind}Alinan`);
       }
-      add('kararMs', ((BOT_DECIDE_MS[level][0] + BOT_DECIDE_MS[level][1]) / 2) * Math.min(1, BOT_DECIDE_FULL_SPEED / (g.players.length - 1)));
-      const most = Math.max(...g.players.map((x) => fortCount(g, x.id)));
-      o.enCokKale = Math.max(o.enCokKale ?? 0, most);
+      for (const { watch } of rest) if (watch) {
+        if (watch.contest) { add('yaris'); if (watch.contest.winnerId) add('yarisKazanan'); if (watch.contest.winnerId === was[watch.regionId].owner) add('yarisSavunan'); add('izlemeMs', WATCH.minMs + WATCH.verdictMs * 2); }
+        add('soru', watch.steps.length);
+        add('izlemeMs', watch.steps.reduce((sum, x) => sum + watchDelay(x.timeMs, g.players.length - 1) + WATCH.verdictMs, 0));
+      }
+      add('kararMs', (BOT_DECIDE_MS[level][0] + BOT_DECIDE_MS[level][1]) / 2);
+      o.enCokKale = Math.max(o.enCokKale ?? 0, ...g.players.map((x) => fortCount(g, x.id)));
     }
     add('mac');
     add('tur', Math.min(g.round, g.maxRounds));

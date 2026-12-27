@@ -3,17 +3,19 @@
  * tamamen ayrıdır; bota karşı maç bu dosyaya hiç uğramaz.
  */
 import { create } from 'zustand';
-import type { DuelState, Exam, FxEvent, GameLength, Lang, PendingWatch, Tactic } from '../types';
+import type { Exam, FxEvent, GameLength, Lang, Scene, Tactic } from '../types';
 import { backend } from '../services';
 import { RoomError, type Packet, type RoomFailure, type RoomLink, type MatchPoints, type RoomView, type Profile } from '../services/types';
 import { OPEN_ROOM } from '../config/gameBalance';
 import { bankVersion } from '../data/questions';
 import { BANNERS } from '../data/banners';
 import { useGame } from '../store/useGame';
-import { applyMove, createMatch, digest, PROTO, replay, stepBot, type Entry, type Match, type MatchConfig, type Move, type Step } from './match';
+import { duelOf, forViewer, nextScene } from '../utils/round';
+import { applyMove, createMatch, digest, mergeLogs, PROTO, replay, type Entry, type Match, type MatchConfig, type Move } from './match';
 
 const SAVED = 'bilge-sancak-oda';
 const PING_MS = 15_000;
+const GAP_MS = 1500; // eksik görünen hamle yolda olabilir; tam listeyi istemeden önce bu kadar beklenir
 const AWAY_MS = 60_000;
 const IDLE_MS = 5 * 60_000;
 const LOBBY_IDLE_MS = 15 * 60_000; // davet gönderip arkadaşını beklerken oda kapanmasın
@@ -36,9 +38,9 @@ interface NetStore {
   room: RoomView | null;
   seat: number;
   match: Match | null;
-  shown: DuelState | null; // biten düellonun sonucu, oyuncu "Devam" diyene dek
+  scenes: Scene[]; // hesaplanmış ama ekranda henüz oynamamış olaylar, sırayla
+  aside: Scene[]; // ben kendi sorumdayken biten başka savaşlar; benimki bitince oynar
   myChoice: number | null; // işaretlediğim şık; yalnızca bu telefonda durur
-  watch: PendingWatch | null; // başkasının sorusu ekranda oynuyor
   fx: FxEvent | null;
   realmNotice: { playerId: string; realmId: string } | null;
   link: 'open' | 'lost';
@@ -59,8 +61,7 @@ interface NetStore {
   suspend(): void; // ana menüye dön; maç kayıtlı kalır
   act(mv: Move): boolean;
   answer(choice: number | null, timeMs: number): void;
-  endWatch(): void;
-  stepBot(): void;
+  nextScene(): void;
   closeDuel(tactic?: Tactic): void;
   clearFx(): void;
   clearRealmNotice(): void;
@@ -73,8 +74,9 @@ let sentAt = 0;
 let movedAt = 0;
 let touchedAt = 0;
 let lastTick = 0;
-let watchId = 1;
 let autoTimer: ReturnType<typeof setTimeout> | null = null;
+let early: [seat: number, n: number, mv: Move][] = []; // erken gelen hamleler: önce başkasınınki gelmeli
+let gapTimer: ReturnType<typeof setTimeout> | null = null;
 let pledge: Exam | null = null; // ev sahibi: bu maça bildireceğim sınav
 let generation = 0; // ayrıldıktan sonra geç gelen cevaplar yok sayılır
 
@@ -121,19 +123,28 @@ export const useNet = create<NetStore>()((set, get) => {
     autoTimer = setTimeout(() => void get().start(), Math.max(500, wait));
   };
 
-  /** Maç durumunu ekrana yansıtır; sonuçlanan düello benimse gösterilir. */
-  const publish = (match: Match, step: Step | null) => {
+  /** Maç durumunu ekrana yansıtır. scenes null: maç listeden yeniden kuruldu, ara olaylar oynatılmaz. */
+  const publish = (match: Match, scenes: Scene[] | null) => {
     const me = `p${get().seat}`;
-    const finished = step?.finished?.sides?.[me] ? step.finished : null;
-    // Katılmadığım savaş önce ekranda oynar; harita ve ses sonuç açıklanınca güncellenir
-    const watch = step?.watch && step.before && !finished
-      ? { ...step.watch, id: watchId++, before: step.before, fx: step.fx, realm: step.realm } : null;
-    set({
-      match: { ...match }, watch,
-      ...(finished ? { shown: finished } : {}),
-      ...(!watch && step?.fx ? { fx: step.fx } : {}),
-      ...(!watch && step?.realm ? { realmNotice: step.realm } : {}),
-    });
+    let queue: Scene[] = [];
+    let aside: Scene[] = [];
+    if (scenes) {
+      const fresh = forViewer(scenes, me, match.game);
+      const mine = (x: Scene) => x.kind === 'result' || x.kind === 'open';
+      ({ aside } = get());
+      if (duelOf(match, me) && !fresh.some(mine)) {
+        aside = [...aside, ...fresh]; // başka bir savaş bitti; benim sorumu bölmesin
+        queue = get().scenes;
+      } else {
+        const at = fresh.map((x) => x.kind).lastIndexOf('result') + 1;
+        const free = !duelOf(match, me); // kendi savaşım bitti: beklettiklerim şimdi oynar
+        const rest = fresh.slice(at);
+        const before = rest[0]?.before ?? match.game;
+        queue = [...get().scenes, ...fresh.slice(0, at), ...(free ? aside.map((x) => ({ ...x, before })) : []), ...rest];
+        if (free) aside = [];
+      }
+    }
+    set({ match: { ...match }, scenes: queue, aside });
     persist();
     if (match.game.phase === 'ended') {
       const winner = Number(match.game.winnerId?.slice(1) ?? 0);
@@ -156,23 +167,60 @@ export const useNet = create<NetStore>()((set, get) => {
 
   const count = (m: Match, seat: number) => m.log.reduce((n, e) => n + (e[0] === seat ? 1 : 0), 0);
 
-  /** Karşı taraftan gelen tam liste: daha uzunsa benimsenir, kısaysa benimki yollanır. */
+  /** Karşı taraftan gelen tam liste benimkiyle birleştirilir; onda eksik varsa birleşik liste geri yollanır. */
   const adopt = (from: number, log: Entry[]) => {
-    const { match } = get();
+    const { match, seat } = get();
     if (!match || !Array.isArray(log)) return;
-    if (log.length < match.log.length) return send(['l', match.log]);
-    const next = replay(match.cfg, log, lang());
+    const next = mergeLogs(match, seat, from, log, lang());
     if (!next) return;
-    // Eşit uzunlukta ayrışma olursa 0. koltuğun (ev sahibi) listesi esas alınır
-    if (log.length === match.log.length && (from !== 0 || digest(next) === digest(match))) return;
-    set({ shown: null });
-    publish(next, null);
+    if (next.log.length > match.log.length || digest(next) !== digest(match)) { movedAt = Date.now(); publish(next, null); }
+    if (next.log.length > log.length || (from > seat && digest(replay(next.cfg, log, lang())!) !== digest(next))) send(['l', next.log]);
+    drain();
+    comeBack();
+  };
+
+  /** Ben buradayken yerime bot geçtiyse (kısa kopma, arkaya alınan uygulama) yerimi geri alırım. */
+  const comeBack = () => {
+    const { match, seat, link } = get();
+    if (link === 'open' && match && match.game.phase !== 'ended' && match.game.players[seat].isBot) get().act(['u']);
+  };
+
+  /** Bekleyen hamlelerden artık uygulanabilenleri uygular. Kalan varsa bir şey kaçırılmış olabilir: tam liste istenir. */
+  const drain = () => {
+    for (let moved = true; moved;) {
+      moved = false;
+      for (const x of early) {
+        const { match } = get();
+        if (!match) return;
+        const [from, n, mv] = x;
+        const have = count(match, from);
+        const step = n === have ? applyMove(match, from, mv, lang()) : null;
+        if (!step && n >= have) continue;
+        early = early.filter((y) => y !== x); // uygulandı ya da zaten vardı
+        moved = true;
+        if (step) { movedAt = Date.now(); publish(match, step); }
+        break;
+      }
+    }
+    if (!early.length || gapTimer) return;
+    const gen = generation;
+    gapTimer = setTimeout(() => {
+      gapTimer = null;
+      if (gen !== generation || !early.length) return;
+      early = [];
+      send(['r']);
+    }, GAP_MS);
   };
 
   const receive = (from: number, p: Packet) => {
     heard[from] = Date.now();
     const { match, room } = get();
-    if (p[0] === 'i') return;
+    if (p[0] === 'i') {
+      // Yaşam sinyali maçın özetini de taşır: ayrışan ya da geride kalan telefon kendini düzeltir
+      const [, n, sum] = p;
+      if (match && n !== undefined && (n > match.log.length || (n === match.log.length && from < get().seat && sum !== digest(match)))) send(['r']);
+      return;
+    }
     if (p[0] === 'u' || p[0] === 'g') {
       if (!match && room) void refresh(room.id);
       if (p[0] === 'u') tellKind();
@@ -189,12 +237,8 @@ export const useNet = create<NetStore>()((set, get) => {
     if (p[0] === 'l') return adopt(from, p[1]);
     if (!match) return;
     const [, n, ...mv] = p;
-    const have = count(match, from);
-    if (n < have) return; // yinelenen
-    const step = n === have ? applyMove(match, from, mv as Move, lang()) : null;
-    if (!step) return send(['r']); // bir şey kaçırılmış
-    movedAt = Date.now();
-    publish(match, step);
+    early.push([from, n, mv as Move]);
+    drain();
   };
 
   /** Lobide oda listesini tazeler; maç başladıysa kurar. */
@@ -218,7 +262,7 @@ export const useNet = create<NetStore>()((set, get) => {
         pledge = hosting() ? get().setup.exam : null;
         movedAt = Date.now();
         heard = Object.fromEntries(room.players.map((p) => [p.seat, Date.now()]));
-        set({ match, shown: null, watch: null, fx: null, realmNotice: null, earned: null });
+        set({ match, scenes: [], aside: [], fx: null, realmNotice: null, earned: null });
         persist();
         if (moved) await reconnect(room);
         declare();
@@ -231,7 +275,9 @@ export const useNet = create<NetStore>()((set, get) => {
     generation++;
     if (timer) clearInterval(timer);
     if (autoTimer) clearTimeout(autoTimer);
-    timer = autoTimer = null;
+    if (gapTimer) clearTimeout(gapTimer);
+    timer = autoTimer = gapTimer = null;
+    early = [];
     conn?.close();
     conn = null;
   };
@@ -239,7 +285,7 @@ export const useNet = create<NetStore>()((set, get) => {
   const fail = (error: NetError) => {
     stop();
     forget();
-    set({ room: null, match: null, shown: null, watch: null, busy: false, startsAt: null, error });
+    set({ room: null, match: null, scenes: [], aside: [], busy: false, startsAt: null, error });
   };
 
   /** 5 saniyede bir: yaşam sinyali, kopan oyuncu, boşta kalan oda. */
@@ -254,7 +300,7 @@ export const useNet = create<NetStore>()((set, get) => {
       if (match) send(['r']);
       return;
     }
-    if (now - sentAt > PING_MS) send(['i']);
+    if (now - sentAt > PING_MS) send(match ? ['i', match.log.length, digest(match)] : ['i']);
     if (now - movedAt > (match ? IDLE_MS : LOBBY_IDLE_MS) && match?.game.phase !== 'ended') return fail('idle');
     if (!match) return void refresh(room.id);
     if (match.game.phase === 'ended') return;
@@ -308,7 +354,7 @@ export const useNet = create<NetStore>()((set, get) => {
   /** Oda kurma ve katılma ortak akışı. */
   const enter = async (profile: Profile, get_: () => Promise<RoomView>) => {
     if (get().busy) return;
-    set({ busy: true, error: null, match: null, shown: null, watch: null, hostExam: null });
+    set({ busy: true, error: null, match: null, scenes: [], aside: [], hostExam: null });
     try {
       await backend().rooms.setProfile(profile);
       let room = await get_();
@@ -327,7 +373,7 @@ export const useNet = create<NetStore>()((set, get) => {
   };
 
   return {
-    room: null, seat: 0, match: null, shown: null, myChoice: null, watch: null, fx: null, realmNotice: null, link: 'lost', busy: false, error: null,
+    room: null, seat: 0, match: null, scenes: [], aside: [], myChoice: null, fx: null, realmNotice: null, link: 'lost', busy: false, error: null,
     startsAt: null, setup: { length: 'normal', bots: 1, exam: null }, hostExam: null, earned: null,
 
     create: (profile, open) => enter(profile, () => {
@@ -380,13 +426,10 @@ export const useNet = create<NetStore>()((set, get) => {
         const room = await backend().rooms.join(saved.code, { proto: PROTO, qv: saved.cfg.qv });
         const match = replay(saved.cfg, saved.log, lang());
         if (room.id !== saved.roomId || !match) return fail('notFound');
-        set({ match, shown: null, watch: null, fx: null, realmNotice: null });
+        set({ match, scenes: [], aside: [], fx: null, realmNotice: null });
         await open(room);
         // Yokken yerime bot geçtiyse geri al (karşıdaki liste gelince de yinelenir)
-        setTimeout(() => {
-          const m = get().match;
-          if (m && m.game.players[saved.seat].isBot) get().act(['u']);
-        }, 2000);
+        setTimeout(comeBack, 2000);
       } catch (e) {
         const reason = e instanceof RoomError ? e.reason : 'offline';
         if (reason === 'notFound') return fail('notFound');
@@ -399,11 +442,11 @@ export const useNet = create<NetStore>()((set, get) => {
       send(['u']);
       stop();
       forget();
-      set({ room: null, match: null, shown: null, watch: null, fx: null, realmNotice: null, busy: false, startsAt: null, earned: null, error: null });
+      set({ room: null, match: null, scenes: [], aside: [], fx: null, realmNotice: null, busy: false, startsAt: null, earned: null, error: null });
     },
     suspend() {
       stop();
-      set({ room: null, match: null, shown: null, watch: null, fx: null, realmNotice: null, busy: false, startsAt: null, earned: null, error: null });
+      set({ room: null, match: null, scenes: [], aside: [], fx: null, realmNotice: null, busy: false, startsAt: null, earned: null, error: null });
     },
     act(mv) {
       if (mv[0] === 'c') declare();
@@ -418,27 +461,19 @@ export const useNet = create<NetStore>()((set, get) => {
       return true;
     },
     answer(choice, timeMs) {
-      const q = get().match?.duel?.question;
+      const { match, seat } = get();
+      const q = match && duelOf(match, `p${seat}`)?.question;
       if (!q) return;
       const kept = get().myChoice;
       set({ myChoice: choice });
       if (!get().act(['q', choice === q.correctIndex ? 1 : 0, Math.round(timeMs)])) set({ myChoice: kept });
     },
-    endWatch() {
-      const { watch } = get();
-      if (watch) set({ watch: null, ...(watch.fx ? { fx: watch.fx } : {}), ...(watch.realm ? { realmNotice: watch.realm } : {}) });
-    },
-    stepBot() {
-      const { match } = get();
-      if (!match || get().watch) return;
-      const step = stepBot(match, lang());
-      if (step) publish(match, step);
-    },
+    nextScene: () => set(nextScene(get())),
     closeDuel(tactic = 'assault') {
       const { match, seat } = get();
       // Gediği ben açtıysam karar hamle olarak gider; bağlantı yoksa ekran açık kalır, tekrar denenir
-      if (match?.pending?.attackerId === `p${seat}` && !get().act(['x', tactic])) return;
-      set({ shown: null });
+      if (match && duelOf(match, `p${seat}`)?.result && !get().act(['x', tactic])) return;
+      if (get().scenes[0]?.kind === 'result') set(nextScene(get()));
     },
     clearFx: () => set({ fx: null }),
     clearRealmNotice: () => set({ realmNotice: null }),

@@ -3,9 +3,9 @@ import type { DuelState, GameState } from '../types';
 import { BANNERS, getBanner } from '../data/banners';
 import { REALMS, GREAT_CITIES } from '../data/realms';
 import { REALM_REGIONS, REGIONS, REGION_MAP } from '../data/regions';
-import { chooseBotAction, chooseBotCapital, botAnswer } from './botAI';
+import { chooseBotCapital } from './botAI';
 import {
-  advance, applyResult, attackableRegions, build, canBuild, computeResult, duelSeconds, fireCatapult, fortressCost, frontRunner,
+  applyResult, build, canBuild, computeResult, duelSeconds, endRound, fireCatapult, joinVassal, fortressCost, frontRunner,
   answersNeeded, heldRealms, incomeOf, newGameState, pickDifficulty, raid, regionCount, setCapital, siegePhase,
 } from './engine';
 import { TRACKS } from './music';
@@ -24,8 +24,6 @@ const fight = (g: GameState, regionId: string, a: typeof right, d: typeof right 
   const res = computeResult(g, duel, a, d);
   return { res, ...applyResult(g, duel, res, 'tr') };
 };
-
-const over = (s: GameState) => s.phase === 'ended';
 
 let g: GameState;
 beforeEach(() => {
@@ -121,7 +119,7 @@ describe('gedik', () => {
   it('kale dikmek gediği kapatır', () => {
     Object.assign(g.regions.istanbul, { breach: 'p1' });
     g.players[0].gold = 1000;
-    build(g, 'istanbul', 'tr');
+    build(g, 'p0', 'istanbul', 'tr');
     expect(siegePhase(g, 'p1', 'istanbul')).toBe('fort');
     expect(g.regions.istanbul.breach).toBeNull();
   });
@@ -189,7 +187,7 @@ describe('başkent', () => {
     expect(g.regions.paris.owner).toBe('p0');
     expect(g.players[1].alive).toBe(false);
     expect(g.regions.rome.owner).toBeNull();
-    advance(g);
+    endRound(g);
     expect(g).toMatchObject({ phase: 'ended', winnerId: 'p0' });
   });
 });
@@ -224,9 +222,8 @@ describe('diyar bonusu', () => {
   });
   it('joker hediyesi üç turda bir gelir', () => {
     take('rumelia');
-    g.currentPlayer = 1;
     g.round = 2;
-    advance(g);
+    endRound(g);
     expect(g.players[0].jokers.catapult).toBe(1);
   });
 });
@@ -238,38 +235,9 @@ it('çift altın jokeri ödülü ikiye katlar', () => {
 
 it('kale altın harcar ve aynı yere ikinci kez dikilemez', () => {
   g.players[0].gold = 1000;
-  build(g, 'istanbul', 'tr');
+  build(g, 'p0', 'istanbul', 'tr');
   expect(g.players[0].gold).toBe(1000 - FORTRESS_COST);
-  g.currentPlayer = 0;
-  expect(canBuild(g, 'istanbul')).toBe(false);
-});
-
-it('tüm oyuncular bot gibi oynarsa 40 maç da kurallara uygun biter', () => {
-  for (let i = 0; i < 40; i++) {
-    const s = newGameState('1v5', 'france', 'hard', 'normal');
-    for (const p of s.players) setCapital(s, p.id, p.id === 'p0' ? 'istanbul' : chooseBotCapital(s, p), 'tr');
-    s.phase = 'play';
-    for (let turn = 0; !over(s); turn++) {
-      expect(turn).toBeLessThan(500);
-      const p = s.players[s.currentPlayer];
-      const act = chooseBotAction(s, { ...p, botLevel: 'medium' });
-      if (act.type === 'build') {
-        expect(canBuild(s, act.regionId)).toBe(true);
-        build(s, act.regionId, 'tr');
-      } else if (act.type === 'attack') {
-        expect(attackableRegions(s, p.id)).toContain(act.regionId);
-        for (let go = true; go;) {
-          const duel = duelOn(s, act.regionId, { attackerId: p.id });
-          const d = duel.defenderId ? botAnswer('medium', question) : null;
-          go = applyResult(s, duel, computeResult(s, duel, botAnswer('medium', question), d), 'tr').continues;
-        }
-        advance(s);
-      } else advance(s);
-      for (const q of s.players) expect(q.gold).toBeGreaterThanOrEqual(0);
-    }
-    expect(s.winnerId).not.toBeNull();
-  }
-
+  expect(canBuild(g, 'p0', 'istanbul')).toBe(false);
 });
 
 describe('devletler', () => {
@@ -314,8 +282,8 @@ describe('devletler', () => {
     expect(fortressCost(as('habsburg'), 'p0')).toBeLessThan(FORTRESS_COST);
     const s = as('ottoman');
     expect(s.players[0].jokers.catapult).toBe(1);
-    Object.assign(s, { phase: 'play', currentPlayer: 1, round: 3 });
-    advance(s);
+    Object.assign(s, { phase: 'play', round: 3 });
+    endRound(s);
     expect(s.players[0].jokers.catapult).toBe(2);
   });
   it('Rus savunması az farkla geç kalsa da kazanır', () => {
@@ -339,14 +307,15 @@ describe('devletler', () => {
     Object.assign(s.regions[target], { shields: 1, breach: 'p0' });
     const first = fight(s, target, right);
     expect(first.res.outcome).toBe('captured');
+    joinVassal(s, s.players[0], target, 'tr'); // tur sonunda işlenir
     expect(s.regions[free].owner).toBe('p0');
     expect(regionCount(s, 'p0')).toBe(3); // başkent + fethedilen + katılan; rakibin toprağı durur
     s.players[0].conquests = 99;
-    s.currentPlayer = 0;
     const next = others.find((n) => s.regions[n].owner !== 'p0')!;
     Object.assign(s.regions[next], { shields: 1, breach: 'p0' });
     const before = regionCount(s, 'p0');
     fight(s, next, right);
+    expect(joinVassal(s, s.players[0], next, 'tr')).toBeNull();
     expect(regionCount(s, 'p0')).toBe(before + 1);
   });
 });

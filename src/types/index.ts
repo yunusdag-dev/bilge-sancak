@@ -10,7 +10,7 @@ export type GameLength = 'short' | 'normal' | 'long';
 export type JokerKind = 'fifty' | 'time' | 'swap' | 'double' | 'catapult';
 export type DuelJoker = Exclude<JokerKind, 'catapult'>;
 /** Kuşatmanın aşaması: önce varsa kale, sonra surda gedik, en son bölge. */
-export type SiegePhase = 'fort' | 'breach' | 'keep' | 'storm'; // keep: yalnızca başkentte, gedik ile son hücum arasındaki iç kale
+export type SiegePhase = 'fort' | 'breach' | 'keep' | 'storm' | 'contest'; // keep: yalnızca başkentte, gedik ile son hücum arasındaki iç kale; contest: aynı yere saldıranların yarışı
 /** Gedik açıldıktan sonra: hücum, seçkin birlik (zor soru, alınan yer korunaklı olur) veya yağmalayıp çekilme. */
 export type Tactic = 'assault' | 'elite' | 'raid';
 
@@ -95,6 +95,22 @@ export interface Player {
   restUntil?: number; // başkent alan ordu bu turun sonuna dek saldıramaz
 }
 
+/** Bir turun gizli emri. Herkes verince emirler aynı anda açılır (utils/round.ts). */
+export type Order =
+  | { type: 'attack'; regionId: string; catapult?: boolean }
+  | { type: 'build'; regionId: string }
+  | { type: 'pass' };
+
+/** Açılan emirlerden doğan savaş. Zarı kendine aittir: iki savaş hangi sırayla ilerlerse ilerlesin sonuç değişmez. */
+export interface Battle {
+  regionId: string;
+  attackers: { id: string; fromId: string }[]; // birden fazlaysa üç soruluk yarış
+  capital: boolean; // başkent kuşatmaları turun sonunda çözülür
+  seed: number;
+  rng: { s: number };
+  used: string[]; // sorulanlar; savaş bitince maçın listesine katılır
+}
+
 export type GamePhase = 'pickCapital' | 'play' | 'ended';
 
 export interface GameState {
@@ -104,7 +120,12 @@ export interface GameState {
   report?: Partial<Record<Subject, [asked: number, correct: number]>>; // sınav modunda oyuncunun ders karnesi
   players: Player[];
   regions: Record<string, RegionState>;
-  currentPlayer: number;
+  currentPlayer: number; // yalnızca başkent seçilirken sıra vardır
+  orders: Record<string, Order>; // bu tur emrini veren insanlar
+  battles?: Battle[]; // emirler açıldı, bekleyen savaşlar; yoksa emir bekleniyor
+  done?: Battle[]; // az önce biten savaşlar; soruları listeye katılınca boşalır
+  taken?: { id: string; regionId: string }[]; // bu turun fetihleri
+  front?: string | null; // emirler açılırken önde olan oyuncu; tur boyunca değişmez
   round: number;
   maxRounds: number;
   phase: GamePhase;
@@ -124,6 +145,7 @@ export type DuelOutcome =
   | 'shieldDown'
   | 'repelled'
   | 'retreated'
+  | 'contest'
   | 'failed';
 
 export interface AnswerResult {
@@ -165,8 +187,20 @@ export interface DuelState {
   choice?: number | null; // oyuncunun işaretlediği şık; null = süre doldu
   botId: string | null;
   result: DuelResult | null;
-  sides?: Record<string, DuelSide>; // yalnızca arkadaş maçında
+  sides?: Record<string, DuelSide>; // düellodaki her insanın süresi, jokerleri ve cevabı
+  battle?: Battle;
+  contest?: Contest;
   waiting?: boolean; // cevap verildi, rakip bekleniyor
+}
+
+/** Aynı yere saldıranların yarışı: çok bilen, eşitlikte toplam süresi kısa olan kazanır. */
+export interface Contest {
+  ids: string[]; // yarışanlar; bölgenin sahibi varsa o da
+  total: number;
+  score: Record<string, { correct: number; ms: number }>;
+  bots: Record<string, AnswerResult>; // bu sorudaki bot cevapları
+  winnerId?: string | null; // yarış bitince; null: kimse alamadı
+  outcome?: DuelOutcome; // kazanan saldıransa bölgeye ne oldu
 }
 
 /** Rakibin sorusu benim ekranımda. Doğru şık, açıklama ve rakibin seçimi bilerek yok. */
@@ -183,13 +217,26 @@ export interface Watch {
   regionId: string;
   fromId: string;
   steps: WatchStep[];
+  contest?: Contest; // aynı yere saldıranların biten yarışı
 }
 
-/** Hamle hesaplandı ama ekranda oynuyor: bitene dek harita önceki haliyle (before) kalır. */
-export interface PendingWatch extends Watch {
+/** Açılan bir emir; ekrandaki listede ve haritadaki oklarda. */
+export interface Revealed { id: string; order: Order; fromId?: string }
+
+/**
+ * Hamleler hemen hesaplanır, ekranda sırayla oynar. Sahne bitene dek harita önceki haliyle (before) kalır.
+ * reveal: emirler açıldı · open: savaş başlıyor · result: sorunun sonucu · watch: başkasının savaşı · fx: yalnızca görüntü
+ */
+export interface Scene {
+  id: number;
+  kind: 'reveal' | 'open' | 'result' | 'watch' | 'fx';
   before: GameState;
   fx: FxEvent | null;
   realm: { playerId: string; realmId: string } | null;
+  orders?: Revealed[];
+  battle?: Battle;
+  duel?: DuelState;
+  watch?: Watch;
 }
 
 /** march: rakibin birliği hedefe yürür ve sorusu bitene dek önünde bekler. */

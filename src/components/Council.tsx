@@ -39,7 +39,7 @@ export function statePerks(lang: Lang, { perk }: Banner, joins: number, exam?: E
 
 /** Divan: diyar bonuslarının ilerlemesi ve joker pazarı. */
 export function Council({ onClose }: { onClose: () => void }) {
-  const { game, lang, duel, buyJoker, myId, online } = useBoard();
+  const { game, lang, planning, buyJoker, myId, online } = useBoard();
   const rewardJoker = useGame((s) => s.rewardJoker);
   const chest = useGame((s) => s.chest);
   const takeFromChest = useGame((s) => s.takeFromChest);
@@ -49,13 +49,13 @@ export function Council({ onClose }: { onClose: () => void }) {
   if (!game) return null;
   const me = game.players.find((p) => p.id === myId)!;
   const state = getBanner(me.bannerId);
-  const canBuy = game.phase === 'play' && game.players[game.currentPlayer].id === myId && !duel;
+  const canBuy = planning;
   const rows = REALMS.filter((r) => inPlay(game, REALM_REGIONS[r.id][0])).map((r) => ({ r, ...realmProgress(game, me.id, r.id) }))
     .sort((a, b) => b.owned / b.total - a.owned / a.total);
 
   // Ücretsiz joker yalnızca bota karşı maçta: arkadaş maçında iki taraf eşit kalsın
   const chestLeft = CHEST_PER_MATCH - (game.chestJokers ?? 0);
-  const chestOpen = !online && game.phase === 'play' && chestLeft > 0;
+  const chestOpen = !online && planning && chestLeft > 0;
   const adsLeft = REWARDED_PER_MATCH - (game.adJokers ?? 0);
   const adOffer = ads.ready && !online && game.phase === 'play' && adsLeft > 0 && navigator.onLine;
 

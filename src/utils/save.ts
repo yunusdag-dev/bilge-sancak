@@ -18,7 +18,7 @@ export function isPlayableGame(g: unknown): g is GameState {
   const players = new Set(g.players.map((p) => (isObj(p) ? p.id : null)));
   return g.players.length >= 2 && num(g.round) && num(g.maxRounds)
     && ['pickCapital', 'play', 'ended'].includes(g.phase as string)
-    && num(g.currentPlayer) && !!g.players[g.currentPlayer as number]
+    && isObj(g.orders) && num(g.currentPlayer) && !!g.players[g.currentPlayer as number]
     && g.players.every((p, i) => isObj(p) && p.id === `p${i}` && p.isBot === (i > 0) && num(p.gold) && num(p.retreats) && isObj(p.jokers)
       && BANNERS.some((b) => b.id === p.bannerId))
     && ids.every((id) => {
@@ -27,9 +27,18 @@ export function isPlayableGame(g: unknown): g is GameState {
     });
 }
 
+/** Savaşın ortasında kalan ama sorusu okunamayan maç, aynı turun emir aşamasından sürer. */
+export function backToOrders(g: GameState): GameState {
+  const { battles: _b, done: _d, taken: _t, front: _f, ...rest } = g;
+  return { ...rest, orders: {} };
+}
+
 export function isPlayableDuel(d: unknown, g: GameState): d is DuelState {
   const has = (id: unknown) => g.players.some((p) => p.id === id);
-  return isObj(d) && has(d.attackerId) && (d.defenderId === null || has(d.defenderId)) && !!REGION_MAP[d.regionId as string]
-    && ['fort', 'breach', 'keep', 'storm'].includes(d.phase as string) && num(d.seconds) && Array.isArray(d.used) && Array.isArray(d.removed)
+  const c = isObj(d) ? d.contest : null;
+  return isObj(d) && isObj(d.sides) && isObj((d.sides as Record<string, unknown>).p0) && isObj(d.battle) && isObj(d.battle.rng) && num(d.battle.rng.s) && Array.isArray(d.battle.used) && Array.isArray(g.battles)
+    && (d.phase !== 'contest' || (isObj(c) && Array.isArray(c.ids) && c.ids.every(has) && isObj(c.score) && isObj(c.bots) && num(c.total)))
+    && has(d.attackerId) && (d.defenderId === null || has(d.defenderId)) && !!REGION_MAP[d.regionId as string]
+    && ['fort', 'breach', 'keep', 'storm', 'contest'].includes(d.phase as string) && num(d.seconds) && Array.isArray(d.used) && Array.isArray(d.removed)
     && isObj(d.question) && Array.isArray(d.question.options) && d.question.options.length === 4;
 }

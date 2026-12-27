@@ -6,7 +6,8 @@ import { questionsAt } from '../data/questions';
 import { TAGS, levelOf, localQuestions, pickChapterQuestion } from '../data/questions/journey';
 import { JOURNEY_LEVELS, JOURNEY_SEEN_MAX } from '../config/gameBalance';
 import { attackableRegions, canAttack, inPlay, regionCount } from './engine';
-import { startAttack } from './turn';
+import { openStage, startAttack } from './turn';
+import { examQuestions } from '../data/questions/exam';
 import { chooseBotAction } from './botAI';
 import { isUnlocked, newChapterGame, newJourney, nextChapter, readJourney, recordChapter, starsOf } from './journey';
 import { withRng } from './rng';
@@ -125,9 +126,21 @@ describe('ilerleme', () => {
     expect(j.seen).toHaveLength(JOURNEY_SEEN_MAX);
     expect(newChapterGame('ortadogu', 'france', j.seen, 'tr').usedQuestionIds).toEqual(['history-e-007']);
   });
+  it('sınavlı bölüm: sorular sınavdan, zorluk bölümden gelir; yıldız sayılır, genel soru listesi bozulmaz', () => {
+    for (const c of CHAPTERS) for (const exam of ['kpss', 'tyt', 'ayt'] as const) {
+      const g = newChapterGame(c.id, 'ottoman', [], 'tr', exam);
+      const ids = new Set(examQuestions(exam).map((q) => q.id));
+      const target = attackableRegions(g, 'p0')[0];
+      for (let i = 0; i < 15; i++) expect(ids.has(openStage(g, { attackerId: 'p0', regionId: target, fromId: g.players[0].capitalId!, stage: 1, siege: false }).question.id)).toBe(true);
+      expect(new Set(g.usedQuestionIds).size).toBe(15);
+    }
+    const g = Object.assign(done('ortadogu', 6), { exam: 'kpss', usedQuestionIds: ['x'] });
+    expect(recordChapter({ ...newJourney(), seen: ['history-e-007'] }, g)).toMatchObject({ stars: { ortadogu: 3 }, seen: ['history-e-007'] });
+  });
   it('bozuk kayıttan yalnızca geçerli olan alınır; bölüm atlanamaz', () => {
     expect(readJourney(null)).toEqual(newJourney());
     expect(readJourney({ bannerId: 'yok', stars: 'x', seen: 5 })).toEqual(newJourney());
-    expect(readJourney({ bannerId: 'russia', stars: { ortadogu: 9, avrupa: 3 }, seen: ['a', 1] })).toEqual({ bannerId: 'russia', stars: { ortadogu: 3 }, seen: ['a'] });
+    expect(readJourney({ bannerId: 'russia', stars: { ortadogu: 9, avrupa: 3 }, seen: ['a', 1], exam: 'lgs' })).toEqual({ bannerId: 'russia', stars: { ortadogu: 3 }, seen: ['a'], exam: null });
+    expect(readJourney({ exam: 'tyt' }).exam).toBe('tyt');
   });
 });

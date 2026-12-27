@@ -2,11 +2,10 @@
  * Harita ekranının gördüğü tek yüz: bota karşı maçta yerel mağazayı, arkadaş maçında
  * ağ mağazasını aynı biçimde sunar. Ekranlar hangisinde olduklarını bilmek zorunda değildir.
  */
-import type { DuelJoker, DuelState, FxEvent, GameState, JokerKind, Lang, Tactic, Watch } from '../types';
+import type { DuelJoker, DuelState, FxEvent, GameState, JokerKind, Lang, Order, Scene, Tactic, Watch } from '../types';
 import { useGame } from '../store/useGame';
+import { canOrder, duelOf, liveWatch, viewDuel } from '../utils/round';
 import { useNet } from './net';
-import type { Match } from './match';
-import { watchStep } from '../utils/turn';
 
 export interface Board {
   lang: Lang;
@@ -14,80 +13,69 @@ export interface Board {
   link: 'open' | 'lost';
   game: GameState | null;
   duel: DuelState | null;
+  scene: Scene | null; // ekranda oynayan olay; bitince nextScene
   watch: Watch | null; // rakibin sorusu; doğru şık ve seçimi içermez
+  planning: boolean; // benden emir bekleniyor
+  ready: Set<string>; // bu tur emrini veren insanlar
+  late: boolean; // arkadaşlarım hazır, bir tek ben kaldım
   fx: FxEvent | null;
   realmNotice: { playerId: string; realmId: string } | null;
   myId: string; // bu telefondaki oyuncu
   goMenu: () => void;
-  botAct: () => void;
   clearFx: () => void;
   clearRealmNotice: () => void;
   pickCapital: (regionId: string) => void;
-  beginAttack: (regionId: string, catapult?: boolean) => boolean;
-  buildFortress: (regionId: string) => boolean;
-  passTurn: () => void;
+  order: (o: Order) => boolean;
   playJoker: (kind: DuelJoker) => boolean;
   buyJoker: (kind: JokerKind) => boolean;
   answerDuel: (choice: number | null, timeMs: number) => void;
   retreat: () => boolean;
-  endWatch: () => void;
+  nextScene: () => void;
   closeDuel: (tactic?: Tactic) => void;
 }
 
-/** Ağdaki düelloyu "benim gözümden" düz bir düelloya çevirir. */
-export function duelFor(match: Match, shown: DuelState | null, myId: string, myChoice: number | null = null): DuelState | null {
-  const duel = shown ?? match.duel ?? (match.pending?.attackerId === myId ? match.pending : null);
-  const mine = duel?.sides?.[myId];
-  if (!duel || !mine) return null;
-  const rival = duel.attackerId === myId ? duel.defenderId : duel.attackerId;
-  const theirs = rival ? duel.sides![rival] : undefined;
-  return {
-    ...duel,
-    seconds: mine.seconds, removed: mine.removed, used: mine.used,
-    // Doğruysa şık bellidir; yanlışta yalnızca bu telefonun hatırladığı seçim gösterilir (null: süre doldu)
-    choice: !mine.answer ? undefined : mine.answer.correct ? duel.question.correctIndex : myChoice,
-    waiting: !!mine.answer && !duel.result,
-    botId: theirs ? rival : duel.botId,
-    botResult: theirs ? theirs.answer : duel.botResult,
-  };
-}
+const NONE = new Set<string>();
 
-/** Başka bir insanın şu an cevapladığı soru. */
-function liveWatch({ duel }: Match, myId: string): Watch | null {
-  if (!duel || duel.sides?.[myId]) return null;
-  return { id: 0, attackerId: duel.attackerId, regionId: duel.regionId, fromId: duel.fromId, steps: [watchStep(duel, 0, null)] };
+/** Canlı durum ve sıradaki sahneden ekranda görüneni seçer: sahne bitmeden canlı duruma geçilmez. */
+function stage(live: GameState | null, duels: DuelState[], scene: Scene | null, me: string, myChoice: number | null): Pick<Board, 'game' | 'duel' | 'scene' | 'watch' | 'planning' | 'ready' | 'late'> {
+  const game = scene?.before ?? live;
+  const mine = duelOf({ duels }, me);
+  const other = duels.find((d) => !d.result) ?? null;
+  const planning = !!live && !scene && canOrder(live, me);
+  return {
+    game, scene, planning,
+    duel: scene ? (scene.kind === 'result' ? viewDuel(scene.duel!, me, myChoice) : null) : viewDuel(mine, me, myChoice),
+    watch: scene ? (scene.kind === 'watch' ? { ...scene.watch!, id: scene.id } : null) : !mine && other ? liveWatch(other) : null,
+    ready: live?.phase === 'play' && !scene ? new Set(Object.keys(live.orders)) : NONE,
+    late: planning && Object.keys(live!.orders).length > 0 && live!.players.filter((p) => canOrder(live!, p.id)).length === 1,
+  };
 }
 
 export function useBoard(): Board {
   const local = useGame();
   const net = useNet();
-  const { match, seat, shown } = net;
-  if (!match) return { ...local, game: local.watch?.before ?? local.game, duel: local.watch ? null : local.duel, online: false, link: 'open', myId: 'p0' };
+  const { match, seat } = net;
+  if (!match) return { ...local, ...stage(local.game, local.duel ? [local.duel] : [], local.scenes[0] ?? null, 'p0', null), online: false, link: 'open', myId: 'p0' };
   const myId = `p${seat}`;
+  const live = match.game.exam && match.game.phase === 'ended' ? { ...match.game, report: match.reports[seat] } : match.game;
   return {
+    ...stage(live, match.duels, net.scenes[0] ?? null, myId, net.myChoice),
     lang: local.lang,
     online: true,
     link: net.link,
-    // Kendi sonucumu kapatmadan başkasının sorusu başlamaz; o bitmeden de yeni düello açılmaz
-    game: net.watch?.before ?? (match.game.exam && match.game.phase === 'ended' ? { ...match.game, report: match.reports[seat] } : match.game),
-    duel: net.watch && !shown ? null : duelFor(match, shown, myId, net.myChoice),
-    watch: shown ? null : net.watch ?? liveWatch(match, myId),
     fx: net.fx,
     realmNotice: net.realmNotice,
     myId,
     goMenu: () => { if (match.game.phase === 'ended') net.leave(); else net.suspend(); local.goMenu(); },
-    botAct: net.stepBot,
+    nextScene: net.nextScene,
     clearFx: net.clearFx,
     clearRealmNotice: net.clearRealmNotice,
     pickCapital: (id) => { net.act(['c', id]); },
-    beginAttack: (id, catapult) => net.act(['a', id, catapult ? 1 : 0]),
-    buildFortress: (id) => net.act(['b', id]),
-    passTurn: () => { net.act(['p']); },
+    order: (o) => net.act(o.type === 'attack' ? ['a', o.regionId, o.catapult ? 1 : 0] : o.type === 'build' ? ['b', o.regionId] : ['p']),
     playJoker: (kind) => net.act(['j', kind]),
     buyJoker: (kind) => net.act(['s', kind]),
     answerDuel: net.answer,
     retreat: () => net.act(['r']),
-    endWatch: net.endWatch,
     closeDuel: net.closeDuel,
   };
 }

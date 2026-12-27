@@ -1,27 +1,24 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { DEFAULT_THEME, type MapThemeId } from '../themes/mapThemes';
-import type {
-  AnswerResult, Difficulty, DuelJoker, DuelState, Exam, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, PendingWatch, Tactic,
-} from '../types';
-import { openStage, resolveBotAttack, startAttack } from '../utils/turn';
-import {
-  advance, applyResult, build, canBuild, canSettle, computeResult, duelSeconds, markReport, mkFx, newGameState, pName, pushLog, setCapital, raid, spendJoker,
-} from '../utils/engine';
-import { CHEST_PER_MATCH, JOKER_PRICES, RETREATS, ROUNDS, TIME_JOKER_SECONDS, WEEKLY_CHEST } from '../config/gameBalance';
-import { botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
+import type { Difficulty, DuelJoker, DuelState, Exam, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Order, Scene, Tactic } from '../types';
+import { canSettle, markReport, mkFx, newGameState, setCapital } from '../utils/engine';
+import { buy, canOrder, decide, duelOf, forViewer, giveAnswer, giveOrder, giveUp, nextScene, run, useJoker, type Ctx, type Table } from '../utils/round';
+import { CHEST_PER_MATCH, RETREATS, ROUNDS, WEEKLY_CHEST } from '../config/gameBalance';
+import { chooseBotCapital } from '../utils/botAI';
 import { getBanner } from '../data/banners';
 import { t } from '../utils/i18n';
 import { applyAudioSettings } from '../utils/sound';
 import { music } from '../utils/music';
-import { isPlayableDuel, isPlayableGame } from '../utils/save';
+import { backToOrders, isPlayableDuel, isPlayableGame } from '../utils/save';
 import { isUnlocked, newChapterGame, newJourney, readJourney, recordChapter, type Journey } from '../utils/journey';
 import { REWARDED_PER_MATCH } from '../ads/policy';
 
+const ME = 'p0';
 type Screen = 'menu' | 'game' | 'lobby' | 'journey' | 'ranks' | 'friends';
 type Chest = Record<DuelJoker, number>;
-/** Yolculuğun sorulanları kendi kaydında tutulur (utils/journey.ts). */
-const remember = (g: GameState) => (g.chapter ? {} : g.exam ? { seenExam: g.usedQuestionIds } : { seenQuestions: g.usedQuestionIds });
+/** Yolculuğun sorulanları kendi kaydında tutulur (utils/journey.ts); sınav soruları her modda ortak listededir. */
+const remember = (g: GameState) => (g.exam ? { seenExam: g.usedQuestionIds } : g.chapter ? {} : { seenQuestions: g.usedQuestionIds });
 const EMPTY_CHEST: Chest = { fifty: 0, time: 0, swap: 0, double: 0 };
 /** Yarım kalan maç: düello ve yolculuk birbirinin kaydını silmez. */
 type Kept = Pick<Store, 'game' | 'duel'>;
@@ -52,7 +49,7 @@ interface Store {
   duel: DuelState | null;
   fx: FxEvent | null;
   realmNotice: { playerId: string; realmId: string } | null; // yeni tamamlanan diyar
-  watch: PendingWatch | null; // rakibin saldırısı ekranda oynuyor
+  scenes: Scene[]; // hesaplanmış ama ekranda henüz oynamamış olaylar, sırayla
   chest: Chest; // haftalık ödül jokerleri; yalnızca bota karşı maçta kullanılır
   openedChests: string[]; // açılmış ödüllerin haftaları
   lastExam: Exam | null; // son kurulan maçın sınavı; genel moddaysa null
@@ -76,19 +73,17 @@ interface Store {
   resumeGame: (mode?: Mode) => void; // mod verilmezse son oynanan maç
   openJourney: () => void;
   setJourneyBanner: (bannerId: string) => void;
+  setJourneyExam: (exam: Exam | null) => void;
   startChapter: (id: string) => boolean;
   pickCapital: (regionId: string) => void;
-  buildFortress: (regionId: string) => boolean;
-  passTurn: () => void;
-  beginAttack: (regionId: string, catapult?: boolean) => boolean;
+  order: (o: Order) => boolean; // bu turun emri; rakipler de verince hepsi birden açılır
   playJoker: (kind: DuelJoker) => boolean;
   buyJoker: (kind: JokerKind) => boolean;
   rewardJoker: (kind: DuelJoker) => void; // ödüllü reklam izlenince
   answerDuel: (choice: number | null, timeMs: number) => void;
   retreat: () => boolean; // saldırırken soruyu pas geç
-  endWatch: () => void;
+  nextScene: () => void; // ekrandaki sahne bitti
   closeDuel: (tactic?: Tactic) => void; // tactic yalnızca gedik açan oyuncu için
-  botAct: () => void;
   clearFx: () => void;
   clearRealmNotice: () => void;
 }
@@ -102,6 +97,18 @@ export const useGame = create<Store>()(
         const g = structuredClone(cur);
         const fx = fn(g);
         set({ game: g, ...(fx ? { fx } : {}) });
+      };
+
+      /** Tur motorunun (utils/round.ts) bir hamlesi. false: hamle geçersiz, hiçbir şey değişmedi. */
+      const play = (fn: (tb: Table, c: Ctx) => boolean): boolean => {
+        const { game, duel, lang, scenes } = get();
+        if (!game) return false;
+        const tb: Table = structuredClone({ game, duels: duel ? [duel] : [] });
+        const c: Ctx = { lang, scenes: [] };
+        if (!fn(tb, c)) return false;
+        run(tb, c);
+        set({ game: tb.game, duel: tb.duels[0] ?? null, scenes: [...scenes, ...forViewer(c.scenes, ME, tb.game)], ...remember(tb.game) });
+        return true;
       };
 
       return {
@@ -119,7 +126,7 @@ export const useGame = create<Store>()(
         duel: null,
         fx: null,
         realmNotice: null,
-        watch: null,
+        scenes: [],
         chest: EMPTY_CHEST,
         openedChests: [],
         seenQuestions: [],
@@ -158,10 +165,10 @@ export const useGame = create<Store>()(
           music.setTrack(musicTrack);
           set({ musicTrack });
         },
-        goMenu: () => set({ screen: 'menu', fx: null, watch: null }),
+        goMenu: () => set({ screen: 'menu', fx: null, scenes: [] }),
         openLobby: () => set({ screen: 'lobby' }),
-        openRanks: () => set({ screen: 'ranks', fx: null, watch: null }),
-        openFriends: () => set({ screen: 'friends', fx: null, watch: null }),
+        openRanks: () => set({ screen: 'ranks', fx: null, scenes: [] }),
+        openFriends: () => set({ screen: 'friends', fx: null, scenes: [] }),
         addChest: (week, rank) => {
           const { chest, openedChests } = get();
           if (openedChests.includes(week)) return;
@@ -173,7 +180,7 @@ export const useGame = create<Store>()(
         },
         takeFromChest: (kind) => {
           const { game, chest } = get();
-          if (!game || game.phase !== 'play' || chest[kind] <= 0 || (game.chestJokers ?? 0) >= CHEST_PER_MATCH) return false;
+          if (!game || !canOrder(game, ME) || chest[kind] <= 0 || (game.chestJokers ?? 0) >= CHEST_PER_MATCH) return false;
           mutate((g) => {
             g.players[0].jokers[kind] += 1;
             g.chestJokers = (g.chestJokers ?? 0) + 1;
@@ -183,24 +190,25 @@ export const useGame = create<Store>()(
         },
         startGame: ({ mode, bannerId, botLevel, length, exam }) => {
           get().setMusicTrack(getBanner(bannerId).track); // sefer, seçilen devletin ezgisiyle başlar
-          set({ parked: parkFor(get(), 'duel'), game: { ...newGameState(mode, bannerId, botLevel, length, exam), usedQuestionIds: exam ? get().seenExam : get().seenQuestions }, lastExam: exam ?? null, screen: 'game', duel: null, fx: null, realmNotice: null, watch: null });
+          set({ parked: parkFor(get(), 'duel'), game: { ...newGameState(mode, bannerId, botLevel, length, exam), usedQuestionIds: exam ? get().seenExam : get().seenQuestions }, lastExam: exam ?? null, screen: 'game', duel: null, fx: null, realmNotice: null, scenes: [] });
         },
         resumeGame: (mode) => {
           const s = get();
           const target = mode ?? (unfinished(s.game) ? modeOf(s.game) : s.parked?.game ? modeOf(s.parked.game) : null);
           if (!target || !keptGame(s, target)) return;
           const swap = !(unfinished(s.game) && modeOf(s.game) === target);
-          set({ ...(swap ? { ...s.parked!, parked: parkFor(s, target), realmNotice: null } : {}), screen: 'game', fx: null, watch: null });
+          set({ ...(swap ? { ...s.parked!, parked: parkFor(s, target), realmNotice: null } : {}), screen: 'game', fx: null, scenes: [] });
         },
-        openJourney: () => set({ screen: 'journey', fx: null, watch: null }),
+        openJourney: () => set({ screen: 'journey', fx: null, scenes: [] }),
         setJourneyBanner: (bannerId) => set({ journey: { ...get().journey, bannerId } }),
+        setJourneyExam: (exam) => set({ journey: { ...get().journey, exam } }),
         startChapter: (id) => {
-          const { journey, lang } = get();
+          const { journey, lang, seenExam } = get();
           if (!isUnlocked(journey, id)) return false;
           get().setMusicTrack(getBanner(journey.bannerId).track);
           set({
-            parked: parkFor(get(), 'journey'), game: newChapterGame(id, journey.bannerId, journey.seen, lang),
-            screen: 'game', duel: null, fx: null, realmNotice: null, watch: null,
+            parked: parkFor(get(), 'journey'), game: newChapterGame(id, journey.bannerId, journey.exam ? seenExam : journey.seen, lang, journey.exam),
+            screen: 'game', duel: null, fx: null, realmNotice: null, scenes: [],
           });
           return true;
         },
@@ -217,78 +225,9 @@ export const useGame = create<Store>()(
           });
         },
 
-        buildFortress: (regionId) => {
-          const g0 = get().game;
-          if (!g0 || get().duel || !canBuild(g0, regionId)) return false;
-          mutate((g) => build(g, regionId, get().lang));
-          return true;
-        },
-
-        passTurn: () => {
-          const lang = get().lang;
-          if (get().game?.phase !== 'play' || get().duel) return;
-          mutate((g) => {
-            pushLog(g, t(lang, 'log_pass', { a: pName(lang, g.players[g.currentPlayer]) }));
-            advance(g);
-          });
-        },
-
-        beginAttack: (regionId, catapult = false) => {
-          const cur = get().game;
-          if (!cur || cur.phase !== 'play' || get().duel) return false;
-          const g = structuredClone(cur);
-          const att = g.players[g.currentPlayer];
-          const base = startAttack(g, att.id, regionId, catapult);
-          if (!base) return false;
-          const owner = g.players.find((p) => p.id === g.regions[regionId].owner);
-          if (!att.isBot || (owner && !owner.isBot)) {
-            const duel = openStage(g, base);
-            set({ game: g, duel, ...remember(g), fx: mkFx(att.isBot ? 'defend' : 'attack', regionId, att.bannerId, base.fromId) });
-            return true;
-          }
-
-          // Botun savaşı hemen hesaplanır ve kaydedilir; ekranda sorusu ve düşünme süresi oynarken harita eski halinde bekler
-          const { fx, gained, steps } = resolveBotAttack(g, base, get().lang);
-          set({
-            game: g, fx: null,
-            watch: { id: fx.id, attackerId: att.id, regionId, fromId: base.fromId, steps, before: cur, fx, realm: gained ? { playerId: att.id, realmId: gained } : null },
-          });
-          return true;
-        },
-
-        playJoker: (kind) => {
-          const { game, duel } = get();
-          const me = game?.players.find((p) => !p.isBot);
-          if (!game || !duel || duel.result || !me || duel.used.includes(kind)) return false;
-          const g = structuredClone(game);
-          if (!spendJoker(g, me.id, kind)) return false;
-          let next: DuelState = { ...duel, used: [...duel.used, kind] };
-          if (kind === 'fifty') {
-            const wrong = [0, 1, 2, 3].filter((i) => i !== duel.question.correctIndex).sort(() => Math.random() - 0.5);
-            next.removed = wrong.slice(0, 2);
-          } else if (kind === 'time') {
-            next.seconds += TIME_JOKER_SECONDS;
-          } else if (kind === 'swap') {
-            // Yeni soru, temiz süre; çift altın hakkı yeni soruya taşınır.
-            const { question, botResult } = openStage(g, duel);
-            next = { ...next, question, botResult, removed: [], used: next.used.filter((k) => k === 'swap' || k === 'double') };
-            next.seconds = duelSeconds(g, me.id);
-          }
-          set({ game: g, duel: next, ...remember(g) });
-          return true;
-        },
-
-        buyJoker: (kind) => {
-          const { game, duel } = get();
-          const me = game?.players[game.currentPlayer];
-          if (!game || duel || game.phase !== 'play' || !me || me.isBot || me.gold < JOKER_PRICES[kind]) return false;
-          mutate((g) => {
-            const p = g.players[g.currentPlayer];
-            p.gold -= JOKER_PRICES[kind];
-            p.jokers[kind] += 1;
-          });
-          return true;
-        },
+        order: (o) => play((tb) => giveOrder(tb, ME, o)),
+        playJoker: (kind) => play((tb, c) => useJoker(tb, ME, kind, c)),
+        buyJoker: (kind) => play((tb) => buy(tb, ME, kind)),
 
         rewardJoker: (kind) => {
           if (!get().game || (get().game!.adJokers ?? 0) >= REWARDED_PER_MATCH) return;
@@ -299,57 +238,19 @@ export const useGame = create<Store>()(
         },
 
         answerDuel: (choice, timeMs) => {
-          const { duel, game } = get();
-          if (!duel || !game || duel.result) return;
-          const human: AnswerResult = { correct: choice === duel.question.correctIndex, timeMs, choice };
-          const humanAttacks = !game.players.find((p) => p.id === duel.attackerId)!.isBot;
-          const att = humanAttacks ? human : duel.botResult!;
-          const def = duel.defenderId ? (humanAttacks ? duel.botResult : human) : null;
-          const g = structuredClone(game);
-          markReport(g, duel.question, human.correct);
-          set({ game: g, duel: { ...duel, choice, result: computeResult(game, duel, att, def) } });
+          play((tb, c) => {
+            const question = duelOf(tb, ME)?.question;
+            if (!question || !giveAnswer(tb, ME, { choice, timeMs, correct: choice === question.correctIndex }, c)) return false;
+            markReport(tb.game, question, choice === question.correctIndex);
+            return true;
+          });
         },
-
-        retreat: () => {
-          const { duel, game } = get();
-          const att = game?.players.find((p) => p.id === duel?.attackerId);
-          if (!duel || !game || duel.result || !att || att.isBot || att.retreats <= 0) return false;
-          set({ duel: { ...duel, choice: null, result: computeResult(game, duel, { correct: false, timeMs: 0, choice: null, passed: true }, duel.botResult) } });
-          return true;
-        },
-
-        endWatch: () => {
-          const { watch } = get();
-          if (watch) set({ watch: null, fx: watch.fx, ...(watch.realm ? { realmNotice: watch.realm } : {}) });
-        },
-
+        retreat: () => play((tb, c) => giveUp(tb, ME, c)),
+        nextScene: () => set(nextScene(get())),
         closeDuel: (tactic = 'assault') => {
-          const { duel, game, lang } = get();
-          if (!duel?.result || !game) return;
-          const g = structuredClone(game);
-          const { fx, continues, gained } = applyResult(g, duel, duel.result, lang);
-          const mine = !g.players.find((p) => p.id === duel.attackerId)!.isBot && duel.result.outcome === 'breached';
-          if (mine && tactic === 'raid') {
-            const looted = raid(g, duel, lang);
-            advance(g);
-            return set({ game: g, duel: null, fx: looted });
-          }
-          const next = continues ? openStage(g, { ...duel, stage: duel.stage + 1, tactic: mine ? tactic : duel.tactic }) : null;
-          if (!continues) advance(g);
-          set({ game: g, duel: next, fx, ...remember(g), ...(gained ? { realmNotice: { playerId: duel.attackerId, realmId: gained } } : {}) });
-        },
-
-        botAct: () => {
-          const g = get().game;
-          if (!g || g.phase !== 'play' || get().duel || get().watch) return;
-          const bot = g.players[g.currentPlayer];
-          if (!bot.isBot) return;
-          mutate((s) => botShop(s, s.players[s.currentPlayer]));
-          const now = get().game!;
-          const act = chooseBotAction(now, now.players[now.currentPlayer]);
-          if (act.type === 'build') get().buildFortress(act.regionId);
-          else if (act.type === 'attack') get().beginAttack(act.regionId, act.catapult);
-          else get().passTurn();
+          // Gediği ben açtıysam karar motora gider; sonuç ekranı ondan sonra kapanır
+          if (get().duel?.result && !play((tb, c) => decide(tb, ME, tactic, c))) return;
+          if (get().scenes[0]?.kind === 'result') set(nextScene(get()));
         },
 
         clearFx: () => set({ fx: null }),
@@ -358,15 +259,16 @@ export const useGame = create<Store>()(
     },
     {
       name: 'bilge-sancak-save',
-      version: 7,
+      version: 8,
       // Devletler ve müzik listesi değişti: eski maç açılamaz, dil ve ses ayarları korunur.
       // 5: fetih iki aşamalı oldu; maç sürer, yarım kalan soru yeni kurallarla baştan sorulur.
       // 6: geri çekilme hakkı geldi; süren maçta herkes maçın uzunluğuna göre hakkını tam alır.
       // 7: Fetih Yolculuğu; süren düello olduğu gibi kalır, yolculuk baştan başlar.
+      // 8: hamleler eş zamanlı oldu; süren maç kaldığı turun emir aşamasından sürer, yarım kalan soru düşer (merge).
       migrate: (old, v) => {
         const s = old as Partial<Store>;
         if (v < 4) return { ...s, game: null, duel: null, musicTrack: 0 } as Store;
-        if (v === 6) return s as Store;
+        if (v >= 6) return s as Store;
         const len = (['short', 'normal', 'long'] as const).find((l) => ROUNDS[l] === s.game?.maxRounds) ?? 'normal';
         const game = s.game && Array.isArray(s.game.players)
           ? { ...s.game, players: s.game.players.map((p) => ({ ...p, retreats: p.retreats ?? RETREATS[len] })) } : null;
@@ -375,8 +277,10 @@ export const useGame = create<Store>()(
       merge: (saved, fresh) => {
         const s = { ...fresh, ...(saved as Partial<Store>) };
         const keep = (k: Kept | null | undefined): Kept => {
-          const g = isPlayableGame(k?.game) ? k.game : null;
-          return { game: g, duel: g && isPlayableDuel(k!.duel, g) ? k!.duel : null };
+          const raw = k?.game && typeof k.game === 'object' ? { ...k.game, orders: k.game.orders ?? {} } : null;
+          if (!isPlayableGame(raw)) return { game: null, duel: null };
+          const duel = isPlayableDuel(k!.duel, raw) ? k!.duel : null;
+          return { game: !duel && raw.battles ? backToOrders(raw) : raw, duel };
         };
         const main = keep(s);
         const side = keep(s.parked);

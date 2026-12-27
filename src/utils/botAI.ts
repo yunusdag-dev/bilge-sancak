@@ -1,10 +1,10 @@
-import type { Difficulty, GameState, Player, AnswerResult, Question, SiegePhase } from '../types';
+import type { Difficulty, GameState, Order, Player, AnswerResult, Question, SiegePhase } from '../types';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { attackableRegions, canBuild, canSettle, distance, duelSeconds, fortressCost, isStrategic, realmProgress, resting, scoreOf, spendJoker } from './engine';
 import {
   BOT_ACCURACY, BOT_ANSWER_SECONDS, BOT_BUILD_CHANCE, BOT_DECIDE_FULL_SPEED, BOT_DECIDE_MS, BOT_EXTRA_SECOND_ACCURACY, BOT_RETREAT_CHANCE,
-  BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, EXAM_SECONDS, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
+  BOT_CONTEST_SECONDS, BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, EXAM_SECONDS, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
 } from '../config/gameBalance';
 import { random } from './rng';
 
@@ -47,16 +47,16 @@ export function botReply(g: GameState, bot: Player, q: Question, attacking: Sieg
   let reply = botAnswer(level, q, extra, knows);
   if (!reply.correct && (spendJoker(g, bot.id, 'swap') || spendJoker(g, bot.id, 'fifty'))) reply = botAnswer(level, q, extra, knows);
   const atStake = attacking === 'storm' || attacking === 'keep' || bot.streak >= 2;
-  if (!reply.correct && attacking && atStake && bot.retreats > 0 && random() < BOT_RETREAT_CHANCE[level]) {
+  if (!reply.correct && attacking && attacking !== 'contest' && atStake && bot.retreats > 0 && random() < BOT_RETREAT_CHANCE[level]) {
     return { correct: false, timeMs: reply.timeMs, choice: null, passed: true };
+  }
+  // Yarışta süre sonucu belirler: bot da soruyu bir insan gibi okur
+  if (attacking === 'contest') {
+    const [a, b] = BOT_CONTEST_SECONDS[level];
+    return { ...reply, timeMs: rnd(a, b) * 1000 + (g.exam ? EXAM_SECONDS * 400 : 0) };
   }
   return reply;
 }
-
-export type BotAction =
-  | { type: 'attack'; regionId: string; catapult: boolean }
-  | { type: 'build'; regionId: string }
-  | { type: 'pass' };
 
 /** Botlar da pazardan alışveriş yapar. */
 export function botShop(g: GameState, bot: Player) {
@@ -70,9 +70,9 @@ export function botShop(g: GameState, bot: Player) {
 }
 
 /** Bot karar motoru: zorluk seviyesi arttıkça daha akıllı hedef/inşa seçimi. */
-export function chooseBotAction(game: GameState, bot: Player): BotAction {
+export function chooseBotAction(game: GameState, bot: Player): Order {
   const level = bot.botLevel ?? 'medium';
-  const buildable = Object.keys(game.regions).filter((id) => canBuild(game, id)); // para ve kale hakkı dahil
+  const buildable = Object.keys(game.regions).filter((id) => canBuild(game, bot.id, id)); // para ve kale hakkı dahil
 
   // 0) Başkent tehdit altındaysa önce oraya kale (kolay botlar bunu düşünmez)
   const cap = bot.capitalId;
@@ -94,7 +94,7 @@ export function chooseBotAction(game: GameState, bot: Player): BotAction {
   // 2) Saldırı kararı
   const targets = attackableRegions(game, bot.id);
   if (targets.length === 0) return { type: 'pass' };
-  const attack = (regionId: string): BotAction => (
+  const attack = (regionId: string): Order => (
     { type: 'attack', regionId, catapult: game.regions[regionId].hasFortress && bot.jokers.catapult > 0 });
   if (level === 'easy' && random() < 0.35) return attack(targets[Math.floor(random() * targets.length)]);
 

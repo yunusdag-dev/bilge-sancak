@@ -2,20 +2,17 @@
  * Arkadaş maçı: ağdan ve ekrandan bağımsız. İki telefon aynı ayarla (seed) kurar, aynı hamleleri
  * uygular ve birebir aynı haritaya ulaşır. Sunucu haritayı hiç görmez.
  */
-import type { DuelJoker, DuelSide, DuelState, Exam, FxEvent, GameLength, GameState, JokerKind, Lang, Player, Tactic, Watch } from '../types';
-import { botReply, botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
-import {
-  advance, applyResult, build, canBuild, canSettle, computeResult, duelSeconds, markReport, mkFx, newMatchState, pName, pushLog, raid, setCapital, spendJoker,
-} from '../utils/engine';
+import type { DuelJoker, Exam, GameLength, GameState, JokerKind, Lang, Scene, Tactic } from '../types';
+import { chooseBotCapital } from '../utils/botAI';
+import { canSettle, markReport, mkFx, newMatchState, setCapital } from '../utils/engine';
 import { BANNERS } from '../data/banners';
 import { EXAMS } from '../data/questions/exam';
-import { JOKER_PRICES, TIME_JOKER_SECONDS } from '../config/gameBalance';
-import { hash32, nextRandom, withRng, type Rng } from '../utils/rng';
-import { openStage, resolveBotAttack, startAttack, watchStep, type AttackBase } from '../utils/turn';
-import { t } from '../utils/i18n';
+import { JOKERS } from '../config/gameBalance';
+import { hash32, withRng, type Rng } from '../utils/rng';
+import { botTakesOver, buy, decide, duelOf, giveAnswer, giveOrder, giveUp, run, useJoker, type Ctx, type Table } from '../utils/round';
 
 /** Kurallar değişince artırılır; farklı sürümler aynı odaya giremez. */
-export const PROTO = 7;
+export const PROTO = 8;
 
 export interface MatchConfig {
   seed: number;
@@ -29,9 +26,9 @@ export interface MatchConfig {
 export type Move =
   | ['e', Exam] // ev sahibi: sınav modu. Yalnızca başkent seçilirken; hangi başkent hamlesinden önce geldiği sonucu değiştirmez.
   | ['c', string] // başkent
-  | ['a', string, 0 | 1] // saldır (1: mancınıkla)
-  | ['b', string] // kale
-  | ['p'] // pas
+  | ['a', string, 0 | 1] // emir: saldır (1: mancınıkla)
+  | ['b', string] // emir: kale
+  | ['p'] // emir: pas
   | ['s', JokerKind] // joker satın al
   | ['x', Tactic] // gedik açıldıktan sonraki karar
   | ['j', DuelJoker] // düelloda joker
@@ -41,24 +38,12 @@ export type Move =
   | ['u']; // oyuncu geri döndü
 export type Entry = [seat: number, ...move: Move];
 
-export interface Match {
+export interface Match extends Table {
   cfg: MatchConfig;
-  game: GameState;
-  duel: DuelState | null;
-  pending: DuelState | null; // gedik açıldı, saldıran insanın taktik seçmesi bekleniyor
   rng: Rng;
   log: Entry[];
   reports: Record<number, GameState['report']>; // koltuk -> sınav karnesi. Haritaya yazılmaz: herkes yalnız kendininkini görür
 }
-
-export interface Step {
-  fx: FxEvent | null;
-  finished: DuelState | null; // sonucu belli olan düello (ekranda göstermek için)
-  realm: { playerId: string; realmId: string } | null;
-  watch: Omit<Watch, 'id'> | null; // başkasının sorusu: katılmayanların ekranında oynar
-  before: GameState | null; // hamleden önceki harita
-}
-const nothing = (): Step => ({ fx: null, finished: null, realm: null, watch: null, before: null });
 
 /** Aynı sancağı iki kişi seçtiyse sonrakine boştaki ilk sancak verilir. */
 export function uniqueBanners(wanted: string[]): string[] {
@@ -75,239 +60,85 @@ export function createMatch(cfg: MatchConfig): Match {
   const banners = uniqueBanners(cfg.banners);
   const bots = Math.max(0, Math.min(cfg.bots, BANNERS.length - banners.length));
   const game = withRng(rng, () => newMatchState(banners, bots, 'medium', cfg.length));
-  return { cfg: { ...cfg, banners, bots }, game, duel: null, pending: null, rng, log: [], reports: {} };
+  return { cfg: { ...cfg, banners, bots }, game, duels: [], rng, log: [], reports: {} };
 }
 
-export const botPending = (m: Match) => !m.duel && !m.pending && m.game.phase === 'play' && m.game.players[m.game.currentPlayer].isBot;
-
-function open(m: Match, base: AttackBase): DuelState {
-  const duel = openStage(m.game, base, m.cfg.qv);
-  const sides: Record<string, DuelSide> = {};
-  for (const id of [duel.attackerId, duel.defenderId]) {
-    const p = m.game.players.find((x) => x.id === id);
-    if (p && !p.isBot) sides[p.id] = { seconds: duelSeconds(m.game, p.id), removed: [], used: [], answer: null };
-  }
-  return { ...duel, sides };
-}
-
-/** Sıradaki botun tek hamlesi. */
-export function stepBot(m: Match, lang: Lang): Step | null {
-  if (!botPending(m)) return null;
-  const before = m.game;
-  const step = withRng(m.rng, () => {
-    const g = (m.game = structuredClone(m.game));
-    const bot = g.players[g.currentPlayer];
-    botShop(g, bot);
-    const act = chooseBotAction(g, bot);
-    if (act.type === 'build' && canBuild(g, act.regionId)) return { ...nothing(), fx: build(g, act.regionId, lang) };
-    const fought = act.type === 'attack' ? attack(m, bot, act.regionId, act.catapult, lang) : null;
-    if (fought) return fought;
-    pushLog(g, t(lang, 'log_pass', { a: pName(lang, bot) }));
-    advance(g);
-    return nothing();
-  });
-  return { ...step, before };
-}
-
-/** Kuşatmanın sıradaki sorusu. İki taraf da botsa (yerine bot geçen oyuncu dahil) kalanı hemen çözülür. */
-function carryOn(m: Match, base: AttackBase, lang: Lang): Step {
-  const owner = m.game.regions[base.regionId].owner;
-  if (m.game.players.some((p) => !p.isBot && (p.id === base.attackerId || p.id === owner))) {
-    m.duel = open(m, base);
-    return nothing();
-  }
-  m.duel = null;
-  return botWar(m.game, base, lang, m.cfg.qv);
-}
-
-function botWar(g: GameState, base: AttackBase, lang: Lang, qv: number): Step {
-  const { fx, gained, steps } = resolveBotAttack(g, base, lang, qv);
-  const { attackerId, regionId, fromId } = base;
-  return { ...nothing(), fx, realm: gained ? { playerId: attackerId, realmId: gained } : null, watch: { attackerId, regionId, fromId, steps } };
-}
-
-function attack(m: Match, att: Player, regionId: string, catapult: boolean, lang: Lang): Step | null {
+function move(m: Match, seat: number, mv: Move, c: Ctx): boolean {
   const g = m.game;
-  const base = startAttack(g, att.id, regionId, catapult);
-  if (!base) return null;
-  const owner = g.players.find((p) => p.id === g.regions[regionId].owner);
-  if (!att.isBot || (owner && !owner.isBot)) {
-    m.duel = open(m, base);
-    return { ...nothing(), fx: mkFx(att.isBot ? 'defend' : 'attack', regionId, att.bannerId, base.fromId) };
-  }
-  return botWar(g, base, lang, m.cfg.qv);
-}
-
-/** Herkes cevapladıysa sonucu haritaya işler. */
-function settle(m: Match, lang: Lang): Step {
-  const duel = m.duel!;
-  const sides = duel.sides!;
-  if (Object.values(sides).some((s) => !s.answer)) return nothing();
-  const g = m.game;
-  const att = sides[duel.attackerId]?.answer ?? duel.botResult!;
-  const def = duel.defenderId ? sides[duel.defenderId]?.answer ?? duel.botResult! : null;
-  const result = computeResult(g, duel, att, def);
-  const { fx, continues, gained } = applyResult(g, duel, result, lang);
-  const finished = { ...duel, result };
-  const { attackerId, regionId, fromId } = duel;
-  const watch = { attackerId, regionId, fromId, steps: [watchStep(duel, 0, att.passed ? 'retreat' : !att.correct ? 'wrong' : result.attackerWins ? 'right' : 'late')] };
-  m.duel = null;
-  if (continues) {
-    if (result.outcome === 'breached' && !g.players.find((p) => p.id === duel.attackerId)!.isBot) {
-      m.pending = finished;
-      return { ...nothing(), fx, finished, watch };
-    }
-    const rest = carryOn(m, { ...duel, stage: duel.stage + 1 }, lang);
-    return { ...rest, fx: rest.fx ?? fx, finished, watch: { ...watch, steps: [...watch.steps, ...(rest.watch?.steps ?? [])] } };
-  }
-  advance(g);
-  return { ...nothing(), fx, finished, realm: gained ? { playerId: duel.attackerId, realmId: gained } : null, watch };
-}
-
-function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
-  const g = (m.game = structuredClone(m.game));
   const p = g.players[seat];
-  if (!p || seat >= m.cfg.banners.length) return null; // botlar adına hamle gönderilemez
+  if (!p || seat >= m.cfg.banners.length) return false; // botlar adına hamle gönderilemez
   const id = p.id;
 
   if (mv[0] === 't' || mv[0] === 'u') {
-    if (p.isBot === (mv[0] === 't')) return null;
+    if (p.isBot === (mv[0] === 't')) return false;
     p.isBot = mv[0] === 't';
     p.botLevel = p.isBot ? 'medium' : undefined;
-    const side = m.duel?.sides?.[id];
-    if (mv[0] === 't' && side && !side.answer) {
-      m.duel = { ...m.duel!, sides: { ...m.duel!.sides!, [id]: { ...side, answer: botReply(g, p, m.duel!.question) } } };
-      return settle(m, lang);
-    }
-    if (mv[0] === 't' && m.pending?.attackerId === id) {
-      const { pending } = m;
-      m.pending = null;
-      return carryOn(m, { ...pending, stage: pending.stage + 1, tactic: undefined }, lang);
-    }
-    if (mv[0] === 't' && g.phase === 'pickCapital' && g.currentPlayer === seat) return nextCapital(m, lang);
-    return nothing();
+    if (!p.isBot) return true;
+    if (g.phase === 'pickCapital') { if (g.currentPlayer === seat) nextCapital(m, c.lang); } else botTakesOver(m, id, c);
+    return true;
   }
-  if (p.isBot || g.phase === 'ended') return null;
+  if (p.isBot || g.phase === 'ended') return false;
 
-  if (mv[0] === 'e') {
-    // Ev sahibi başkentini seçmeden oyun başlayamaz; bu yüzden seçim ilk sorudan önce herkese ulaşmış olur
-    if (seat !== (m.cfg.host ?? 0) || g.phase !== 'pickCapital' || g.exam || !EXAMS.includes(mv[1])) return null;
-    g.exam = mv[1];
-    return nothing();
-  }
-
-  if (mv[0] === 'j' || mv[0] === 'q' || mv[0] === 'r') {
-    const duel = m.duel;
-    const side = duel?.sides?.[id];
-    if (!duel || !side || side.answer) return null;
-    const put = (next: DuelSide, extra: Partial<DuelState> = {}) => {
-      m.duel = { ...duel, ...extra, sides: { ...duel.sides!, [id]: next } };
-    };
-    if (mv[0] === 'q') {
-      const timeMs = Math.max(0, Math.min(side.seconds * 1000, Number(mv[2]) || 0));
-      put({ ...side, answer: { choice: null, timeMs, correct: mv[1] === 1 } });
+  switch (mv[0]) {
+    case 'e':
+      // Ev sahibi başkentini seçmeden oyun başlayamaz; bu yüzden seçim ilk sorudan önce herkese ulaşmış olur
+      if (seat !== (m.cfg.host ?? 0) || g.phase !== 'pickCapital' || g.exam || !EXAMS.includes(mv[1])) return false;
+      g.exam = mv[1];
+      return true;
+    case 'c': {
+      if (g.currentPlayer !== seat || g.phase !== 'pickCapital' || !canSettle(g, id, mv[1])) return false;
+      const before = structuredClone(g);
+      setCapital(g, id, mv[1], c.lang);
+      nextCapital(m, c.lang);
+      c.scenes.push({ id: -m.log.length - 1, kind: 'fx', before, fx: mkFx('capture', mv[1], p.bannerId), realm: null });
+      return true;
+    }
+    case 'a': return giveOrder(m, id, { type: 'attack', regionId: mv[1], catapult: !!mv[2] });
+    case 'b': return giveOrder(m, id, { type: 'build', regionId: mv[1] });
+    case 'p': return giveOrder(m, id, { type: 'pass' });
+    case 's': return buy(m, id, mv[1]);
+    case 'x': return decide(m, id, mv[1], c);
+    case 'j': return useJoker(m, id, mv[1], c);
+    case 'r': return giveUp(m, id, c);
+    case 'q': {
+      const question = duelOf(m, id)?.question;
+      if (!question || !giveAnswer(m, id, { correct: mv[1] === 1, timeMs: mv[2], choice: null }, c)) return false;
       const mine = { exam: g.exam, report: m.reports[seat] };
-      markReport(mine, duel.question, mv[1] === 1);
+      markReport(mine, question, mv[1] === 1);
       m.reports = { ...m.reports, [seat]: mine.report };
-      return settle(m, lang);
+      return true;
     }
-    // Geri çekilme de bir cevaptır: savunanın yolda olan cevabıyla hangi sırada gelirse gelsin sonuç aynı kalır
-    if (mv[0] === 'r') {
-      if (duel.attackerId !== id || p.retreats <= 0) return null;
-      put({ ...side, answer: { choice: null, timeMs: 0, correct: false, passed: true } });
-      return settle(m, lang);
-    }
-    const kind = mv[1];
-    const shared = Object.keys(duel.sides!).length > 1; // iki insan aynı soruyu görür: soru değiştirilemez
-    if (!['fifty', 'time', 'swap', 'double'].includes(kind) || side.used.includes(kind) || (kind === 'swap' && shared)) return null;
-    if (!spendJoker(g, id, kind)) return null;
-    const next: DuelSide = { ...side, used: [...side.used, kind] };
-    if (kind === 'time') next.seconds += TIME_JOKER_SECONDS;
-    if (kind === 'fifty') {
-      // Sırayla değil koltuk+soruya göre: iki telefona farklı sırada ulaşsa da aynı şıklar silinir
-      const own = { s: hash32(`${m.cfg.seed}:${duel.question.id}:${seat}`) };
-      const wrong = [0, 1, 2, 3].filter((i) => i !== duel.question.correctIndex);
-      wrong.splice(Math.floor(nextRandom(own) * 3), 1);
-      next.removed = wrong;
-    }
-    if (kind === 'swap') {
-      const fresh = openStage(g, duel, m.cfg.qv);
-      // Yerine bot cevaplayan oyuncu bu arada döndüyse de bu soruyu bot cevaplar; yoksa karşı taraf cevapsız kalır
-      const away = g.players.find((x) => x.id !== id && (x.id === duel.attackerId || x.id === duel.defenderId));
-      const botResult = fresh.botResult ?? (duel.botResult && away
-        ? botReply(g, { ...away, botLevel: away.botLevel ?? 'medium' }, fresh.question, away.id === duel.attackerId ? duel.phase : null) : null);
-      put({ ...next, seconds: duelSeconds(g, id), removed: [], used: next.used.filter((k) => k === 'swap' || k === 'double') },
-        { question: fresh.question, botResult });
-    } else put(next);
-    return nothing();
   }
-
-  if (mv[0] === 'x') {
-    const { pending } = m;
-    if (pending?.attackerId !== id || !['assault', 'elite', 'raid'].includes(mv[1])) return null;
-    m.pending = null;
-    if (mv[1] === 'raid') {
-      const fx = raid(g, pending, lang);
-      advance(g);
-      return { ...nothing(), fx };
-    }
-    return carryOn(m, { ...pending, stage: pending.stage + 1, tactic: mv[1] }, lang);
-  }
-
-  if (g.currentPlayer !== seat || m.duel || m.pending) return null;
-  if (mv[0] === 'c') {
-    if (g.phase !== 'pickCapital' || !canSettle(g, id, mv[1])) return null;
-    setCapital(g, id, mv[1], lang);
-    const step = nextCapital(m, lang);
-    return { ...step, fx: mkFx('capture', mv[1], p.bannerId) };
-  }
-  if (g.phase !== 'play') return null;
-  if (mv[0] === 'b') return canBuild(g, mv[1]) ? { ...nothing(), fx: build(g, mv[1], lang) } : null;
-  if (mv[0] === 'p') {
-    pushLog(g, t(lang, 'log_pass', { a: pName(lang, p) }));
-    advance(g);
-    return nothing();
-  }
-  if (mv[0] === 's') {
-    if (!(mv[1] in JOKER_PRICES) || p.gold < JOKER_PRICES[mv[1]]) return null;
-    p.gold -= JOKER_PRICES[mv[1]];
-    p.jokers[mv[1]] += 1;
-    return nothing();
-  }
-  if (mv[0] === 'a') return attack(m, p, mv[1], !!mv[2], lang);
-  return null;
 }
 
 /** Başkentler koltuk sırasıyla seçilir; son insandan sonra botlar da seçer ve oyun başlar. */
-function nextCapital(m: Match, lang: Lang): Step {
+function nextCapital(m: Match, lang: Lang) {
   const g = m.game;
   const waiting = g.players.findIndex((p) => !p.isBot && !p.capitalId);
   if (waiting >= 0) {
     g.currentPlayer = waiting;
-    return nothing();
+    return;
   }
   for (const bot of g.players.filter((x) => !x.capitalId)) setCapital(g, bot.id, chooseBotCapital(g, bot), lang);
   g.phase = 'play';
   g.currentPlayer = 0;
-  return nothing();
 }
 
 /**
- * Bir hamleyi uygular. Önce sırası gelmiş bot hamleleri oynatılır; böylece hangi telefonda olursa
- * olsun hamle aynı duruma uygulanır. Geçersiz hamlede null döner ve maç değişmez.
+ * Bir hamleyi uygular ve maçı bir insana iş düşene dek ilerletir. Ekranda oynayacak sahneleri döner.
+ * Geçersiz hamlede null döner ve maç değişmez.
  */
-export function applyMove(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
-  const before = { game: m.game, duel: m.duel, pending: m.pending, rng: m.rng.s };
-  let bots: Step | null = null;
-  while (botPending(m)) bots = stepBot(m, lang);
-  const step = withRng(m.rng, () => move(m, seat, mv, lang));
-  if (!step) {
-    Object.assign(m, { game: before.game, duel: before.duel, pending: before.pending });
-    m.rng.s = before.rng;
-    return null;
-  }
-  m.log = [...m.log, [seat, ...mv] as Entry];
-  return { ...step, fx: step.fx ?? bots?.fx ?? null, realm: step.realm ?? bots?.realm ?? null, before: before.game };
+export function applyMove(m: Match, seat: number, mv: Move, lang: Lang): Scene[] | null {
+  const next: Match = { ...m, ...structuredClone({ game: m.game, duels: m.duels, rng: m.rng }) };
+  const c: Ctx = { lang, qv: m.cfg.qv, scenes: [] };
+  const ok = withRng(next.rng, () => {
+    if (!move(next, seat, mv, c)) return false;
+    run(next, c);
+    return true;
+  });
+  if (!ok) return null;
+  Object.assign(m, next, { log: [...m.log, [seat, ...mv] as Entry] });
+  return c.scenes;
 }
 
 /** Kayıttan veya karşı telefondan gelen hamle listesinden maçı baştan kurar. Bozuksa null. */
@@ -317,9 +148,41 @@ export function replay(cfg: MatchConfig, log: Entry[], lang: Lang): Match | null
   return m;
 }
 
+/**
+ * İki telefonun hamle listesini birleştirir. Herkes aynı anda hamle yaptığı için hamleler yolda kesişebilir:
+ * uzun liste (eşitse küçük koltuğunki) esas alınır, ötekinde olup onda olmayan hamleler eklenir, hiçbiri kaybolmaz.
+ */
+export function mergeLogs(m: Match, seat: number, from: number, log: Entry[], lang: Lang): Match | null {
+  const theirs = replay(m.cfg, log, lang);
+  if (!theirs) return null;
+  const useTheirs = log.length > m.log.length || (log.length === m.log.length && from < seat);
+  const [base, other]: [Match, Entry[]] = useTheirs ? [theirs, m.log] : [{ ...m }, log];
+  const of = (l: Entry[], s: number) => l.filter((e) => e[0] === s);
+  const missing = m.cfg.banners.map((_, s) => {
+    const [a, b] = [of(base.log, s), of(other, s)];
+    return b.length > a.length && JSON.stringify(b.slice(0, a.length)) === JSON.stringify(a) ? b.slice(a.length) : [];
+  });
+  // Biri ötekinin hamlesini bekliyor olabilir: hiçbiri uygulanamayana dek dolaş
+  for (let moved = true; moved;) {
+    moved = false;
+    for (const q of missing) {
+      while (q.length && applyMove(base, q[0][0], q[0].slice(1) as unknown as Move, lang)) { q.shift(); moved = true; }
+    }
+  }
+  return base;
+}
+
 /** İki telefonun aynı yerde olup olmadığını anlamak için kısa özet (dile bağlı günlük hariç). */
 export function digest(m: Match): number {
   const g = m.game;
-  return hash32(JSON.stringify([!!m.pending, g.exam ?? 0, g.round, g.currentPlayer, g.phase, g.regions, g.usedQuestionIds,
-    g.players.map((p) => [p.gold, p.alive, p.isBot, p.streak, p.jokers, p.retreats])]));
+  const at = <T extends { regionId: string }>(xs: T[]) => [...xs].sort((a, b) => (a.regionId < b.regionId ? -1 : 1));
+  return hash32(JSON.stringify([
+    m.rng.s, g.exam ?? 0, g.round, g.currentPlayer, g.phase, g.usedQuestionIds, g.winnerId,
+    Object.keys(g.orders).sort().map((id) => [id, g.orders[id]]),
+    Object.keys(g.regions).map((id) => { const r = g.regions[id]; return [r.owner, r.shields, r.hasFortress, r.isCapital, r.breach ?? null]; }),
+    g.battles && at(g.battles).map((b) => [b.regionId, b.attackers.map((a) => a.id), b.rng.s]),
+    at(m.duels).map((d) => [d.regionId, d.stage, d.question.id, !!d.result, d.battle!.rng.s, d.contest?.score ?? 0,
+      Object.keys(d.sides!).sort().map((id) => [id, d.sides![id].answer, d.sides![id].removed, [...d.sides![id].used]])]),
+    g.players.map((p) => [p.gold, p.alive, p.isBot, p.streak, JOKERS.map((k) => p.jokers[k]), p.retreats, p.conquests, p.restUntil ?? 0]),
+  ]));
 }

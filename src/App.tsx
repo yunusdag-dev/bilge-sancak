@@ -10,6 +10,7 @@ import { FriendsScreen, InviteToast } from './components/Friends';
 import { initFriends } from './multiplayer/friends';
 import { initInvites } from './multiplayer/invite';
 import { useNet } from './multiplayer/net';
+import { duelOf } from './utils/round';
 import { checkForPack, loadPack } from './questions/pack';
 import { initAds } from './ads';
 import { initAuth } from './utils/auth';
@@ -35,13 +36,13 @@ function introSound() {
 export default function App() {
   const [intro, setIntro] = useState(true); // stüdyo açılışı bitince müzik başlar
   const screen = useGame((s) => s.screen);
-  const localEnded = useGame((s) => s.game?.phase === 'ended' && !s.watch && !planting(s.fx)); // son savaş ekranda bitsin
+  const localEnded = useGame((s) => s.game?.phase === 'ended' && !s.scenes.length && !planting(s.fx)); // son savaş ekranda bitsin
   const netPhase = useNet((s) => s.match?.game.phase ?? null);
-  const netWatch = useNet((s) => !!s.watch || planting(s.fx));
+  const netWatch = useNet((s) => s.scenes.length > 0 || planting(s.fx));
   const ended = netPhase ? netPhase === 'ended' && !netWatch : localEnded;
   const musicOn = useGame((s) => s.musicOn);
-  const localDuel = useGame((s) => !!s.duel);
-  const netDuel = useNet((s) => !!(s.match?.duel ?? s.shown));
+  const localDuel = useGame((s) => !!s.duel || s.scenes[0]?.kind === 'result');
+  const netDuel = useNet((s) => !!s.match && (!!duelOf(s.match, `p${s.seat}`) || s.scenes[0]?.kind === 'result'));
   const inDuel = netPhase ? netDuel : localDuel;
 
   // Soru güncellemesi: yalnızca açılışta ve ana menüdeyken; maç sırasında ağ isteği yok

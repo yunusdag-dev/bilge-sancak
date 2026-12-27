@@ -1,30 +1,23 @@
 /** Arkadaş maçında sınav modu: motor (match.ts) tarafı. */
 import { expect, it } from 'vitest';
-import { applyMove, botPending, createMatch, digest, PROTO, replay, stepBot, type Match, type MatchConfig, type Move } from './match';
+import { applyMove, createMatch, digest, PROTO, replay, type Match, type MatchConfig, type Move } from './match';
 import { attackableRegions, canSettle } from '../utils/engine';
+import { any, mayAct, randomMove } from './testkit';
+import { duelOf } from '../utils/round';
 import { BANNERS } from '../data/banners';
 import { EXAMS, examQuestions } from '../data/questions/exam';
 import { bankVersion } from '../data/questions';
 import { hash32 } from '../utils/rng';
 import { DUEL_SECONDS, EXAM_SECONDS } from '../config/gameBalance';
 
-const any = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)];
 const cfg = (seed: number, humans = 2, bots = 1, host = 0): MatchConfig => ({ seed, banners: BANNERS.slice(0, humans).map((b) => b.id), bots, length: 'short', qv: bankVersion(), host });
 const settle = (m: Match): [number, Move] => {
   const seat = m.game.currentPlayer;
   return [seat, ['c', any(Object.keys(m.game.regions).filter((r) => canSettle(m.game, `p${seat}`, r)))]];
 };
 function choose(m: Match): [number, Move] {
-  if (m.game.phase === 'pickCapital') return settle(m);
-  if (m.pending) return [Number(m.pending.attackerId.slice(1)), ['x', any(['assault', 'elite', 'raid'] as const)]];
-  if (m.duel) {
-    const seat = Number(any(Object.entries(m.duel.sides!).filter(([, s]) => !s.answer))[0].slice(1));
-    if (Math.random() < 0.15) return [seat, ['j', any(['fifty', 'time', 'swap'] as const)]];
-    return [seat, ['q', Math.random() < 0.65 ? 1 : 0, Math.floor(Math.random() * 15000)]];
-  }
-  const seat = m.game.currentPlayer;
-  const targets = attackableRegions(m.game, `p${seat}`);
-  return targets.length ? [seat, ['a', any(targets), 0]] : [seat, ['p']];
+  const seat = any(m.cfg.banners.map((_, i) => i).filter((i) => mayAct(m, i)));
+  return [seat, randomMove(m, seat)];
 }
 
 it.each(EXAMS)('%s: iki telefon maç boyunca aynı soruları görür, hepsi o sınavdandır, karneler ayrıdır', (exam) => {
@@ -36,17 +29,15 @@ it.each(EXAMS)('%s: iki telefon maç boyunca aynı soruları görür, hepsi o s�
     const asked: Record<number, number> = {};
     for (let i = 0; a.game.phase !== 'ended'; i++) {
       expect(i).toBeLessThan(6000);
-      if (botPending(a)) { stepBot(a, 'tr'); continue; }
       const [seat, mv] = choose(a);
-      const question = a.duel?.question;
+      const question = duelOf(a, `p${seat}`)?.question;
       if (!applyMove(a, seat, mv, 'tr')) continue;
       if (mv[0] === 'q') asked[seat] = (asked[seat] ?? 0) + 1;
       expect(applyMove(b, seat, structuredClone(mv), 'en')).not.toBeNull();
       if (question) expect(allowed.has(question.id), question.id).toBe(true);
-      expect(b.duel?.question).toEqual(a.duel?.question);
-      if (!botPending(a)) { while (botPending(b)) stepBot(b, 'en'); expect(digest(b)).toBe(digest(a)); }
+      expect(b.duels.map((d) => d.question)).toEqual(a.duels.map((d) => d.question));
+      expect(digest(b)).toBe(digest(a));
     }
-    while (botPending(b)) stepBot(b, 'en');
     expect(b.reports).toEqual(a.reports);
     for (const [seat, n] of Object.entries(asked)) expect(Object.values(a.reports[Number(seat)]!).reduce((s, r) => s + r![0], 0)).toBe(n);
     const again = replay(a.cfg, a.log, 'tr')!; // kopup dönen oyuncu karnesini de geri alır
@@ -77,7 +68,6 @@ it('seçim rakibin başkent hamlesinden önce de sonra da ulaşsa maç aynıdır
     const second = settle(a);
     applyMove(a, ...second, 'tr'); applyMove(b, ...second, 'tr');
     for (let i = 0; i < 40 && a.game.phase === 'play'; i++) {
-      if (botPending(a)) { stepBot(a, 'tr'); stepBot(b, 'tr'); continue; }
       const [seat, mv] = choose(a);
       if (applyMove(a, seat, mv, 'tr')) applyMove(b, seat, mv, 'tr');
       expect(digest(a)).toBe(digest(b));
@@ -91,8 +81,9 @@ it('süre sınavda uzar; genel arkadaş maçında sınav sorusu ve karne yoktur'
     if (exam) applyMove(m, 0, ['e', exam], 'tr');
     while (m.game.phase === 'pickCapital') applyMove(m, ...settle(m), 'tr');
     applyMove(m, 0, ['a', any(attackableRegions(m.game, 'p0')), 0], 'tr');
-    expect(m.duel!.sides!.p0.seconds).toBeGreaterThanOrEqual(DUEL_SECONDS + (exam ? EXAM_SECONDS : 0));
-    expect(!!m.duel!.question.exams).toBe(!!exam);
+    applyMove(m, 1, ['p'], 'tr');
+    expect(m.duels[0].sides!.p0.seconds).toBeGreaterThanOrEqual(DUEL_SECONDS + (exam ? EXAM_SECONDS : 0));
+    expect(!!m.duels[0].question.exams).toBe(!!exam);
     applyMove(m, 0, ['q', 1, 1000], 'tr');
     expect(!!m.reports[0]).toBe(!!exam);
   }
@@ -101,5 +92,5 @@ it('süre sınavda uzar; genel arkadaş maçında sınav sorusu ve karne yoktur'
 it('sınav soruları değiştiyse PROTO artırılmalı: farklı listeli iki telefon aynı odaya giremez', () => {
   const print = hash32(JSON.stringify(EXAMS.map((e) => examQuestions(e, bankVersion()).map((q) => [q.id, q.subject, q.difficulty, q.question, q.options, q.correctIndex]))));
   // Bu satır kırılırsa: match.ts içindeki PROTO'yu bir artır, sonra buraya yeni [PROTO, özet] çiftini yaz.
-  expect([PROTO, print]).toEqual([7, 3578546890]);
+  expect([PROTO, print]).toEqual([8, 3578546890]);
 });
