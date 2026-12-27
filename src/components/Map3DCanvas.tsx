@@ -10,6 +10,7 @@ import { inPlay } from '../utils/engine';
 import { t } from '../utils/i18n';
 import type { MapProps } from './MapCanvas';
 import type { GameState, Lang } from '../types';
+import { afterLoss } from '../map3d/settings';
 import { mapTheme } from '../themes/mapThemes';
 import { useGame } from '../store/useGame';
 import { Battle, Route } from '../map3d/Battle';
@@ -56,7 +57,7 @@ const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels }:
   );
 });
 
-export default function Map3DCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, myBannerId, onSelect, perf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
+export default function Map3DCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, myBannerId, onSelect, perf: chosenPerf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
   // Kamera yalnızca oyuncuyu ilgilendiren savaşın peşinden gider; rakipler kendi aralarında savaşırken harita yerinde durur
   const followed = fx && (fx.bannerId === myBannerId || fx.kind === 'defend' || fx.regionId === focusId) ? fx : null;
   const theme = mapTheme(useGame((s) => s.activeTheme));
@@ -71,12 +72,32 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, preview
     return id === selectedId ? 0 : s.isCapital ? 1 : s.breach || s.hasFortress ? 2 : GREAT_CITIES.has(id) ? 3 : 4;
   }, [game.regions, game.chapter, selectedId]);
 
-  // Telefon ekran kartını geri alırsa beklemeden düz haritaya geçilir
+  // Telefon ekran kartını geri alırsa harita baştan kurulur. Oyun ekrandayken olduysa yük fazladır: bu oturumda hafif görünümle sürer.
+  // Uygulama arka plandayken olduysa dönünce aynı görünümle kurulur. Tekrarlarsa düz haritaya geçilir.
+  const [rescue, setRescue] = useState({ round: 0, light: false, down: false });
+  const perf = chosenPerf || rescue.light;
+  const losses = useRef<number[]>([]);
+  useEffect(() => {
+    if (!rescue.down) return;
+    let id = 0;
+    const wake = () => { if (!document.hidden) { clearTimeout(id); id = window.setTimeout(() => setRescue((r) => ({ ...r, round: r.round + 1, down: false })), 700); } };
+    wake();
+    document.addEventListener('visibilitychange', wake);
+    return () => { clearTimeout(id); document.removeEventListener('visibilitychange', wake); };
+  }, [rescue.down]);
   const fail = useRef(onFail);
   fail.current = onFail;
   useEffect(() => {
     const el = box.current!;
-    const lost = () => { if (el.isConnected) fail.current(); };
+    const lost = () => {
+      if (!el.isConnected) return;
+      const now = Date.now();
+      const next = afterLoss(losses.current, now);
+      console.warn('Ekran kartı bağlantısı koptu', next);
+      if (next === 'flat') return fail.current();
+      losses.current.push(now);
+      setRescue((r) => ({ ...r, down: true, light: r.light || !document.hidden }));
+    };
     el.addEventListener('webglcontextlost', lost, true);
     return () => el.removeEventListener('webglcontextlost', lost, true);
   }, []);
@@ -106,7 +127,7 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, preview
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: theme.sea }}>
       <div ref={box} className="absolute inset-0 touch-none" onPointerDown={down} onPointerMove={movePointer} onPointerUp={up} onPointerCancel={() => { press.current.fingers = 0; }}>
-        <Canvas resize={{ debounce: 0 }} key={perf ? 'p' : 'k'} flat frameloop="demand" dpr={perf ? 1 : [1, 1.5]} shadows={perf ? false : 'percentage'} gl={gl}
+        {!rescue.down && <Canvas resize={{ debounce: 0 }} key={`${perf ? 'p' : 'k'}${rescue.round}`} flat frameloop="demand" dpr={perf ? 1 : [1, 1.5]} shadows={perf ? false : 'percentage'} gl={gl}
           camera={{ fov: FOV, near: 20, far: 9000, position: [0, 900, 600] }}
           onCreated={({ gl: r }) => { r.info.autoReset = false; }}>
           <Scene game={game} selectedId={selectedId} highlight={highlight} shadows={!perf} theme={theme} />
@@ -120,8 +141,9 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, preview
               <SMAA />
             </EffectComposer>
           )}
-        </Canvas>
+        </Canvas>}
       </div>
+      {rescue.down && <div role="status" className="absolute inset-0 flex items-center justify-center bg-black/40 text-sm font-bold text-amber-100">{t(lang, 'map3dRescue')}</div>}
       <Marks game={game} lang={lang} selectedId={selectedId} highlight={highlight} labels={labels} />
       {TRIAL && <TrialInfo box={box} stats={stats} perf={perf} />}
       <div className="absolute bottom-3 right-3 flex flex-col gap-2">

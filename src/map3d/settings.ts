@@ -32,6 +32,11 @@ export function markTrying() {
   if (mode === 'new') write({ mode: 'trying', perf });
 }
 
+/** Telefon ekran kartını geri aldı: harita yeniden mi kurulsun, düz haritaya mı geçilsin? Bir dakikada üçüncü kayıpta ısrar edilmez. */
+export function afterLoss(losses: number[], now: number): 'restart' | 'flat' {
+  return losses.filter((t) => now - t < 60_000).length < 2 ? 'restart' : 'flat';
+}
+
 let supported: boolean | null = null;
 export function webglWorks(): boolean {
   if (supported !== null) return supported;

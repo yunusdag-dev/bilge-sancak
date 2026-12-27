@@ -13,13 +13,18 @@ import { informed, needsAdChoice, usePrivacy } from './legal/privacy';
 import { PrivacyGate } from './components/Privacy';
 import { getAudioContext, setAudioPaused, setMusicDucked, wakeAudio } from './utils/sound';
 import { music } from './utils/music';
+import { plantAt } from './map3d/timing';
+import type { FxEvent } from './types';
 import { ErrorBoundary } from './components/ErrorBoundary';
+
+/** Son fethin sancağı dikiliyor; bitiş ekranı bunu bekler. Harita ekranı olayı kendisi temizler. */
+const planting = (fx: FxEvent | null) => !!fx && plantAt(fx) >= 0;
 
 export default function App() {
   const screen = useGame((s) => s.screen);
-  const localEnded = useGame((s) => s.game?.phase === 'ended' && !s.watch); // son savaş ekranda bitsin
+  const localEnded = useGame((s) => s.game?.phase === 'ended' && !s.watch && !planting(s.fx)); // son savaş ekranda bitsin
   const netPhase = useNet((s) => s.match?.game.phase ?? null);
-  const netWatch = useNet((s) => !!s.watch);
+  const netWatch = useNet((s) => !!s.watch || planting(s.fx));
   const ended = netPhase ? netPhase === 'ended' && !netWatch : localEnded;
   const musicOn = useGame((s) => s.musicOn);
   const localDuel = useGame((s) => !!s.duel);

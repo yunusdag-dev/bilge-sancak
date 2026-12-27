@@ -40,7 +40,7 @@ export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
     id: 'war_room',
     name: { tr: 'Savaş Odası', en: 'War Room' },
     info: { tr: 'Mum ışığında, masadaki ahşap harita', en: 'A wooden campaign table by candlelight' },
-    swatch: ['#3f6a68', '#c9a86a', '#6b3f1f'],
+    swatch: ['#3f6a68', '#c9a86a', '#ffce7a'],
     sea: '#3d6764', shore: ['#4b7873', '#6a938a'], water: ['#4d7d7a', '#5b8c86'],
     outside: '#8a7650', closed: '#7a6a49', wash: ['#d8bd86', 0.35],
     border: { idle: '#5a3f22', target: '#ffcf4a', selected: '#fffaf0' },

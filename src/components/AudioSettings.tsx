@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Map as MapIcon, Music, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle } from 'lucide-react';
+import { Map as MapIcon, Music, Settings, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle } from 'lucide-react';
 import { useGame } from '../store/useGame';
 import { TRACKS } from '../utils/music';
 import { BANNERS } from '../data/banners';
 import { BannerBadge } from './Banner';
 import { sfx } from '../utils/sound';
 import { setMapSettings, useMapSettings } from '../map3d/settings';
+import { MAP_THEMES, mapTheme, THEME_IDS } from '../themes/mapThemes';
 import { useBack } from '../utils/native';
 import { t } from '../utils/i18n';
 
-/** Üst çubuk ve ana menüde kullanılan Ses Ayarları butonu + açılır modalı. */
+/** Üst çubuk ve ana menüde kullanılan Ayarlar (harita teması, performans, müzik, ses) butonu + açılır modalı. */
 export function AudioSettingsButton() {
   const [open, setOpen] = useState(false);
   useBack(open, () => setOpen(false));
@@ -26,9 +27,12 @@ export function AudioSettingsButton() {
     toggleMusic,
     setMusicVolume,
     setMusicTrack,
+    activeTheme: savedTheme,
+    setActiveTheme,
   } = useGame();
 
   const view = useMapSettings();
+  const activeTheme = mapTheme(savedTheme).id;
   const anyOn = soundOn || musicOn;
 
   return (
@@ -41,7 +45,7 @@ export function AudioSettingsButton() {
         aria-label={t(lang, 'audioSettings')}
         className="flex items-center gap-1 rounded-full bg-black/50 p-2 text-amber-100 active:scale-90"
       >
-        {anyOn ? <Volume2 size={16} /> : <VolumeX size={16} className="text-red-300" />}
+        {anyOn ? <Settings size={16} /> : <VolumeX size={16} className="text-red-300" />}
       </button>
 
       <AnimatePresence>
@@ -79,11 +83,37 @@ export function AudioSettingsButton() {
                     <span className="flex items-center gap-2 text-sm font-bold"><MapIcon size={16} className="text-amber-900" /> {t(lang, key)}</span>
                     <button onClick={() => { sfx.click(); flip(); }} aria-pressed={on} aria-label={t(lang, key)}
                       className={`rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${on ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}>
-                      {on ? 'ON' : 'OFF'}
+                      {on ? t(lang, 'on') : t(lang, 'off')}
                     </button>
                   </div>
                 ))}
                 <p className="text-[11px] opacity-80">{t(lang, 'perfInfo')}</p>
+                {view.mode !== 'off' && (
+                  <div className="pt-1" role="radiogroup" aria-label={t(lang, 'mapTheme')}>
+                    <div className="mb-1 text-[11px] font-bold uppercase opacity-70">{t(lang, 'mapTheme')}</div>
+                    <div className="grid grid-cols-3 gap-1.5">
+                      {THEME_IDS.map((id) => {
+                        const { name, info, swatch } = MAP_THEMES[id];
+                        const on = activeTheme === id;
+                        return (
+                          <button key={id} role="radio" aria-checked={on} aria-label={`${name[lang]}: ${info[lang]}`}
+                            onClick={() => { sfx.click(); setActiveTheme(id); }}
+                            className={`overflow-hidden rounded-lg border-2 text-center transition active:scale-95 ${on ? 'border-amber-900 bg-amber-900 text-amber-50 shadow' : 'border-amber-900/25 bg-amber-900/10'}`}>
+                            <svg viewBox="0 0 60 34" className="block w-full" aria-hidden="true">
+                              <rect width="60" height="34" fill={swatch[0]} />
+                              <path d="M-2 25 L12 15 L23 19 L34 10 L47 14 L62 6 L62 36 L-2 36 Z" fill="#0005" transform="translate(0 2.5)" />
+                              <path d="M-2 25 L12 15 L23 19 L34 10 L47 14 L62 6 L62 36 L-2 36 Z" fill={swatch[1]} />
+                              <circle cx="13" cy="8" r="3.6" fill={swatch[2]} />
+                              <path d="M35 24 v-13 h8 l-2 2.5 2 2.5 h-7" fill="#a81c2b" stroke="#3a2414" strokeWidth="1" />
+                            </svg>
+                            <span className="block px-0.5 py-1 text-[11px] font-bold leading-tight">{name[lang]}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="mt-1 text-[11px] opacity-80">{MAP_THEMES[activeTheme].info[lang]}</p>
+                  </div>
+                )}
               </div>
 
               {/* Orta Çağ Müziği */}
@@ -93,10 +123,10 @@ export function AudioSettingsButton() {
                     <Music size={16} className="text-amber-900" /> {t(lang, 'musicLabel')}
                   </span>
                   <button
-                    onClick={() => { sfx.click(); toggleMusic(); }}
+                    onClick={() => { sfx.click(); toggleMusic(); }} aria-pressed={musicOn} aria-label={t(lang, 'musicLabel')}
                     className={`rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${musicOn ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}
                   >
-                    {musicOn ? 'ON' : 'OFF'}
+                    {musicOn ? t(lang, 'on') : t(lang, 'off')}
                   </button>
                 </div>
                 <input
@@ -131,10 +161,10 @@ export function AudioSettingsButton() {
                     <Volume2 size={16} className="text-amber-900" /> {t(lang, 'sfxLabel')}
                   </span>
                   <button
-                    onClick={() => { toggleSound(); }}
+                    onClick={() => { toggleSound(); }} aria-pressed={soundOn} aria-label={t(lang, 'sfxLabel')}
                     className={`rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${soundOn ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}
                   >
-                    {soundOn ? 'ON' : 'OFF'}
+                    {soundOn ? t(lang, 'on') : t(lang, 'off')}
                   </button>
                 </div>
                 <input
