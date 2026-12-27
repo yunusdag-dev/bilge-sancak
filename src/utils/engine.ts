@@ -12,7 +12,7 @@ import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { outcomeKey, t } from './i18n';
 import { random, shuffle } from './rng';
 import {
-  CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, GARRISON_SHIELDS, INCOME_PER_REGION,
+  BOT_GUARD_HARDER, CAPITAL_LOOT, CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION,
   JOKER_EVERY, PHASE_PAY, QUESTION_MIX, RAID_GOLD, REALM_SCORE, RETREATS, REWARDS, ROUNDS, START_GOLD, START_JOKERS,
   JOURNEY_LEVELS, VASSAL_FEW_PLAYERS,
 } from '../config/gameBalance';
@@ -98,19 +98,23 @@ export function nearestOwnedNeighbor(g: GameState, pid: string, regionId: string
 /** Saldıranın bu bölgede sıradaki işi. Haritadan okunur; ayrıca saklanmaz. */
 export function siegePhase(g: GameState, pid: string, regionId: string): SiegePhase {
   const r = g.regions[regionId];
-  return r.hasFortress ? 'fort' : r.breach === pid ? 'storm' : 'breach';
+  return r.hasFortress ? 'fort' : r.breach !== pid ? 'breach' : r.isCapital && r.shields > 1 ? 'keep' : 'storm';
 }
 
-/** Bölgeyi (başkentte bir kalkanı) almak için gereken doğru cevap sayısı. */
-export const answersNeeded = (g: GameState, pid: string, regionId: string) =>
-  (g.regions[regionId].hasFortress ? 1 : 0) + (g.regions[regionId].breach === pid ? 1 : 2);
+/** Bölgeyi (seçkin birlikli bölgede bir kalkanı) almak için gereken doğru cevap sayısı. Başkentte iç kale bir soru ekler. */
+export const answersNeeded = (g: GameState, pid: string, regionId: string) => {
+  const r = g.regions[regionId];
+  return (r.hasFortress ? 1 : 0) + (r.breach === pid ? 1 : 2) + (r.isCapital ? r.shields - 1 : 0);
+};
 
-export function pickDifficulty(g: GameState, regionId: string, phase: SiegePhase, tactic?: Tactic): Difficulty {
+export function pickDifficulty(g: GameState, attackerId: string, regionId: string, phase: SiegePhase, tactic?: Tactic): Difficulty {
   if (tactic === 'elite') return 'hard';
   const r = g.regions[regionId];
-  const w = QUESTION_MIX[r.isCapital || r.hasFortress ? 'strong' : phase === 'storm' ? 'storm' : 'breach'];
+  const w = phase === 'fort' ? QUESTION_MIX.strong : r.isCapital ? QUESTION_MIX.capital[phase] : QUESTION_MIX[phase === 'breach' ? 'breach' : 'storm'];
   const x = random();
-  const easy = w.easy - (g.chapter ? JOURNEY_LEVELS[g.chapter].harder : 0);
+  const owner = player(g, r.owner);
+  const guard = owner?.isBot && !player(g, attackerId)!.isBot ? BOT_GUARD_HARDER[owner.botLevel ?? 'medium'] : 0;
+  const easy = w.easy - (g.chapter ? JOURNEY_LEVELS[g.chapter].harder : guard + (frontRunner(g)?.id === attackerId ? FRONT_RUNNER.harder : 0));
   return x < easy ? 'easy' : x < easy + w.medium ? 'medium' : 'hard';
 }
 
@@ -213,13 +217,27 @@ export function fireCatapult(g: GameState, pid: string, regionId: string): boole
   return true;
 }
 
+/** Arayı açmış oyuncu; saldırı soruları ona zorlaşır. Yoksa null. */
+export function frontRunner(g: GameState): Player | null {
+  const [first, second] = g.players.filter((p) => p.alive).map((p) => ({ p, v: scoreOf(g, p) })).sort((a, b) => b.v - a.v);
+  return g.round >= FRONT_RUNNER.fromRound && second && first.v >= second.v * FRONT_RUNNER.lead ? first.p : null;
+}
+
 // ---------- düello ----------
+
+/**
+ * İki taraf da bildiğinde savunan hızıyla kurtulur mu? Yalnızca denk taraflar yarışır (iki insan ya da iki bot).
+ * Bota karşı oynayan insanın doğru cevabı hiç boşa gitmez: botun süresi zarla belirlenir, insan onunla yarışamaz.
+ */
+export function outpaced(attacker: Player, defender: Player, attMs: number, defMs: number): boolean {
+  if (attacker.isBot !== defender.isBot) return attacker.isBot;
+  return attMs >= defMs - (perkOf(defender).defenceSeconds ?? 0) * 1000;
+}
 
 export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, def: AnswerResult | null): DuelResult {
   const q = duel.question;
   const defender = player(g, duel.defenderId);
-  const head = defender ? (perkOf(defender).defenceSeconds ?? 0) * 1000 : 0;
-  const attackerWins = att.correct && (!def?.correct || att.timeMs < def.timeMs - head);
+  const attackerWins = att.correct && (!defender || !def?.correct || !outpaced(player(g, duel.attackerId)!, defender, att.timeMs, def.timeMs));
   const gold: Record<string, number> = {};
   const bonus: Record<string, number> = {};
 
@@ -266,7 +284,7 @@ function joinVassal(g: GameState, p: Player, regionId: string): string | null {
 }
 
 /**
- * Sonucu haritaya işler. `continues` true ise kale yıkılmış ya da gedik açılmıştır ve saldıran aynı
+ * Sonucu haritaya işler. `continues` true ise kale ya da iç kale yıkılmış veya gedik açılmıştır ve saldıran aynı
  * hamlede bir soru daha çözer; false ise sırayı ilerletmek (advance) çağırana kalır.
  */
 export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang: Lang) {
@@ -295,7 +313,7 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
       break;
     case 'shieldDown':
       reg.shields -= 1;
-      reg.breach = null;
+      if (!reg.isCapital) reg.breach = null; // başkentte iç kale düşünce saldıran tahtın önündedir
       fx = mkFx('breach', duel.regionId, att.bannerId, duel.fromId);
       break;
     case 'captured':
@@ -305,6 +323,10 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
       fx = mkFx(res.outcome === 'capitalFell' ? 'capital' : 'capture', duel.regionId, att.bannerId, duel.fromId);
       if (res.outcome === 'capitalFell' && def) {
         def.alive = false;
+        const loot = Math.min(CAPITAL_LOOT.max, Math.floor((def.gold * CAPITAL_LOOT.share) / 5) * 5);
+        def.gold -= loot;
+        att.gold += loot;
+        if (loot > 0) pushLog(g, t(lang, 'log_loot', { a: pName(lang, att), n: loot }));
         for (const r of Object.values(g.regions)) {
           if (r.owner === def.id) Object.assign(r, { owner: null, shields: 1, hasFortress: false, isCapital: false, breach: null });
         }
@@ -317,7 +339,7 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
       break;
     default:
       // Yeni açılan gedik bir sonraki saldırıya kalır; eski gedikten yapılan saldırı da püskürtülürse kapanır
-      if (duel.phase === 'storm' && duel.stage === 1) reg.breach = null;
+      if (duel.phase !== 'fort' && duel.phase !== 'breach' && duel.stage === 1) reg.breach = null;
       fx = mkFx('repel', duel.regionId, def?.bannerId ?? att.bannerId, duel.fromId);
   }
 
@@ -325,7 +347,7 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
 
   const names = { a: pName(lang, att), r: rName(lang, duel.regionId) };
   pushLog(g, res.attackerWins
-    ? t(lang, 'log_attackWin', { ...names, o: t(lang, outcomeKey(res.outcome)) })
+    ? t(lang, 'log_attackWin', { ...names, o: t(lang, res.outcome === 'shieldDown' && reg.isCapital ? 'log_keepDown' : outcomeKey(res.outcome)) })
     : t(lang, res.outcome === 'retreated' ? 'log_retreat' : 'log_attackFail', names));
 
   if (vassal) pushLog(g, t(lang, 'log_vassal', { a: pName(lang, att), r: rName(lang, duel.regionId), v: rName(lang, vassal) }));
@@ -333,7 +355,7 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
   const gained = heldRealms(g, att.id).find((r) => !before.has(r.id)) ?? null;
   if (gained) pushLog(g, t(lang, 'log_realm', { a: pName(lang, att), m: REALM_MAP[gained.id].name[lang] }));
 
-  return { fx, continues: res.outcome === 'fortressBroken' || res.outcome === 'breached', gained: gained?.id ?? null };
+  return { fx, continues: res.outcome === 'fortressBroken' || res.outcome === 'breached' || (res.outcome === 'shieldDown' && reg.isCapital), gained: gained?.id ?? null };
 }
 
 /** Gedikten girip ganimeti alarak çekilme: bölge el değiştirmez, gedik kapanır. Sırayı çağıran ilerletir. */

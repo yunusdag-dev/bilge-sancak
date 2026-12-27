@@ -15,6 +15,8 @@ export interface RoomView {
   bots: number;
   seed: string | null;
   qv: number;
+  open?: boolean; // rastgele oda arayanlar da girebilir
+  joinedAgo?: number; // son oyuncu kaç saniye önce katıldı
   players: RoomMember[];
 }
 
@@ -48,7 +50,9 @@ export interface Profile { name: string; banner: string }
 export interface RoomService {
   /** Oturum yoksa misafir oturumu açar ve adı/sancağı kaydeder. */
   setProfile(p: Profile): Promise<void>;
-  create(o: { length: GameLength; proto: number; qv: number }): Promise<RoomView>;
+  create(o: { length: GameLength; proto: number; qv: number; open: boolean }): Promise<RoomView>;
+  /** Bekleyen bir açık odaya girer; yoksa yenisini açıp bekler. */
+  quick(o: { proto: number; qv: number }): Promise<RoomView>;
   /** Kopan oyuncu da aynı çağrıyla koltuğuna döner. */
   join(code: string, o: { proto: number; qv: number }): Promise<RoomView>;
   get(roomId: string): Promise<RoomView | null>;
@@ -56,7 +60,36 @@ export interface RoomService {
   touch(roomId: string): Promise<void>;
   leave(roomId: string): Promise<void>;
   finish(roomId: string, winnerSeat: number): Promise<void>;
+  /** Maçın puanı; diğer oyuncuların onayı gelmediyse null. */
+  points(roomId: string): Promise<MatchPoints | null>;
   connect(room: RoomView): Promise<RoomLink>;
+}
+
+export interface MatchPoints { points: number; week: number; rank: number | null }
+
+export type Medals = [gold: number, silver: number, bronze: number];
+export interface BoardRow { rank: number; name: string | null; banner: string; points: number; wins: number; me: boolean; tag: string; medals: Medals } // name null: adını gizlemiş
+export interface BoardView {
+  players: number;
+  endsIn: number; // haftanın bitmesine kalan saniye
+  me: { rank: number; points: number; wins: number } | null;
+  listed: boolean | null; // null: oyuncuya henüz sorulmadı
+  nameHidden: boolean;
+  medals: Medals;
+  rows: BoardRow[];
+  lastWeek: { rank: number; name: string | null; banner: string; points: number; me: boolean }[];
+}
+export type BoardScope = 'week' | 'all';
+export interface WeeklyReward { week: string; rank: 1 | 2 | 3; points: number }
+
+export interface RankService {
+  /** Bu telefonda çevrimiçi oyuncu kaydı var mı? Yoksa hiçbir istek atılmaz. */
+  joined(): boolean;
+  board(scope: BoardScope): Promise<BoardView>;
+  setListed(listed: boolean): Promise<void>;
+  report(tag: string): Promise<void>;
+  rewards(): Promise<WeeklyReward[]>;
+  claim(week: string): Promise<void>;
 }
 
 export interface SaveService {
@@ -70,5 +103,6 @@ export interface Backend {
   /** false: odalar yalnızca bu cihazda çalışır (deneme). */
   online: boolean;
   rooms: RoomService;
+  ranks: RankService;
   saves: SaveService;
 }

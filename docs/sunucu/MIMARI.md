@@ -6,7 +6,7 @@ Durum: **onaylandı; ilk üç adım kodda (0.6.0).** Supabase projesi kuruldu; a
 
 1. Bota karşı oyun tamamen telefonda çalışır; sunucuya hiç istek gitmez.
 2. Sorular uygulamanın içindedir. Yenileri günde en fazla bir kez, ücretsiz statik adresten iner.
-3. Sunucu yalnızca davet kodlu maçta devreye girer. O maçta da harita sunucuya gitmez: iki telefon aynı oyunu aynı başlangıç sayısıyla (seed) oynatır, aradan yalnızca hamleler geçer.
+3. Sunucu yalnızca çok oyunculu maçta ve sıralama ekranında devreye girer. O maçta da harita sunucuya gitmez: iki telefon aynı oyunu aynı başlangıç sayısıyla (seed) oynatır, aradan yalnızca hamleler geçer.
 4. Supabase'e özgü kod tek klasörde durur; ileride yerine kendi sunucumuz konur.
 
 ## 2. Bugünkü durum
@@ -59,7 +59,7 @@ flowchart LR
 
 ## 4. Veritabanı
 
-Tam şema: [sema.sql](sema.sql). Tablolar: `profiles`, `match_rooms`, `room_players`, `match_results`, `cloud_saves`, `rate_limits`. E-posta yalnızca Supabase'in kendi `auth.users` tablosundadır.
+İlk şema: [sema.sql](sema.sql); üstüne [0002-oda-ve-siralama.sql](0002-oda-ve-siralama.sql) uygulanır (bölüm 10). Tablolar: `profiles`, `match_rooms`, `room_players`, `match_results`, `cloud_saves`, `rate_limits`. E-posta yalnızca Supabase'in kendi `auth.users` tablosundadır.
 
 - Telefon tablolara doğrudan yazamaz; yalnızca izinli işlevleri çağırır.
 - Sonuç, odadaki herkes aynı kazananı bildirince yazılır. Yarım kalan maç istatistiğe işlenmez.
@@ -200,6 +200,16 @@ Arkadaş maçında ilk sürüm 2 insan (isteğe bağlı botlarla) olur; şema ve
 ## 9. Sınanan ve sınanmayan
 
 Şema gerçek PostgreSQL'de (PGlite) çalıştırıldı: oda açma, katılma, dolu oda, geri dönme, yanlış sürüm, başkasının koltuğuna yazma, yabancının dinlemesi, doğrudan tabloya yazma, sonuç onayı, deneme sınırı, 190 kişi sınırı, temizlik ve hesap silme. Supabase'e özgü bölümler (`auth`, `realtime`, `cron`) burada taklit edildi; gerçek projede yeniden sınanacak.
+
+## 10. Açık odalar, sıralama ve haftalık ödül (0002)
+
+**Rastgele oda:** `quick_match` bekleyen bir açık odaya oturtur; yoksa açık oda kurar. İkinci oyuncu gelince 20 saniyelik geri sayım başlar. Ev sahibi başlatmazsa 34. saniyeden sonra sıradaki oyuncu başlatır.
+**Oda sahipliği:** Ev sahibi çıkarsa oda kapanmaz, sıradaki oyuncuya geçer. Maç başlarken koltuklar 0'dan sıralanır; koltuğu değişen telefon yeni kanalına bağlanır.
+**Puan:** Yalnızca en az iki gerçek oyunculu ve sonucu onaylanmış maç puan verir. 3 dakikadan uzun süredir sessiz olan oyuncunun onayı beklenmez, ona puan da yazılmaz.
+**Sınırlar:** 2 dakikadan kısa maç puan vermez; aynı rakiple günde 3, toplamda günde 20 maç sayılır.
+**Hafta:** Pazartesi 00.00 (Türkiye). İlk üçün ödülü `weekly_rewards` tablosuna yazılır, oyuncu uygulamada sandığını açınca teslim edilir.
+**Gizlilik:** Ad, oyuncu istemedikçe `null` döner. Hesap numarası hiçbir zaman gönderilmez; bildirim için rastgele üretilmiş `tag` kullanılır.
+**Bilinen sınır:** Doğru cevap ve süre telefonda ölçülür. Bu yüzden ödüller yalnızca oyun içidir ve bota karşı maçta kullanılır; paraya çevrilebilen ödül verilmemelidir.
 
 ## Kaynaklar
 - Supabase: [Realtime limitleri](https://supabase.com/docs/guides/realtime/limits), [mesaj ücreti](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-messages), [bağlantı ücreti](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-peak-connections), [harcama sınırı](https://supabase.com/docs/guides/platform/cost-control), [kanal yetkisi](https://supabase.com/docs/guides/realtime/authorization), [fiyatlar](https://supabase.com/pricing)

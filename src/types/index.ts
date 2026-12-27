@@ -7,7 +7,7 @@ export type GameLength = 'short' | 'normal' | 'long';
 export type JokerKind = 'fifty' | 'time' | 'swap' | 'double' | 'catapult';
 export type DuelJoker = Exclude<JokerKind, 'catapult'>;
 /** Kuşatmanın aşaması: önce varsa kale, sonra surda gedik, en son bölge. */
-export type SiegePhase = 'fort' | 'breach' | 'storm';
+export type SiegePhase = 'fort' | 'breach' | 'keep' | 'storm'; // keep: yalnızca başkentte, gedik ile son hücum arasındaki iç kale
 /** Gedik açıldıktan sonra: hücum, seçkin birlik (zor soru, alınan yer korunaklı olur) veya yağmalayıp çekilme. */
 export type Tactic = 'assault' | 'elite' | 'raid';
 
@@ -101,6 +101,7 @@ export interface GameState {
   maxRounds: number;
   phase: GamePhase;
   winnerId: string | null;
+  chestJokers?: number; // bu maçta hazine sandığından alınan joker sayısı
   adJokers?: number; // bu maçta reklamla alınan joker sayısı
   usedQuestionIds: string[];
   log: string[];
@@ -183,11 +184,13 @@ export interface PendingWatch extends Watch {
   realm: { playerId: string; realmId: string } | null;
 }
 
-export type FxKind = 'attack' | 'defend' | 'breach' | 'capture' | 'capital' | 'build' | 'repel';
+/** march: rakibin birliği hedefe yürür ve sorusu bitene dek önünde bekler. */
+export type FxKind = 'attack' | 'defend' | 'march' | 'breach' | 'capture' | 'capital' | 'build' | 'repel';
 export interface FxEvent {
   id: number;
   kind: FxKind;
   regionId: string;
   fromId?: string;
   bannerId?: string;
+  arrived?: boolean; // birlik zaten hedefin önünde: baştan yürümez
 }

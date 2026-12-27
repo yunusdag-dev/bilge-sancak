@@ -12,7 +12,7 @@ import { Safe } from './Models';
 import { modelMaterial } from './paint';
 import { Squad, type Pose } from './Pawns';
 import { flagShape, shipShape, soldierShape, standardShape } from './shapes';
-import { DROP, FLIGHT, lifeOf, marches, MOTION, plantAt, TRAVEL } from './timing';
+import { DROP, FLIGHT, lifeOf, marches, MOTION, plantAt, TRAVEL, walks } from './timing';
 
 const SHARDS = 16;
 const SPARKS = 30;
@@ -27,8 +27,8 @@ function arc(fromId: string, toId: string) {
   return new QuadraticBezierCurve3(from, mid, to);
 }
 
-/** Seçilen hedefe altın noktalı yol. */
-export function Route({ fromId, toId }: { fromId: string; toId: string }) {
+/** Hedefe noktalı yol: kendi seçimim altın, rakibinki kendi renginde. */
+export function Route({ fromId, toId, color }: { fromId: string; toId: string; color: string }) {
   const ref = useRef<InstancedMesh>(null);
   const dots = 14;
   useEffect(() => {
@@ -48,7 +48,7 @@ export function Route({ fromId, toId }: { fromId: string; toId: string }) {
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, dots]}>
       <sphereGeometry args={[2.2, 10, 8]} />
-      <meshBasicMaterial color="#ffd24a" />
+      <meshBasicMaterial color={color} />
     </instancedMesh>
   );
 }
@@ -85,7 +85,10 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
   const from = fx.fromId && fx.fromId !== fx.regionId ? REGION_MAP[fx.fromId] : null;
   const siege = fx.kind === 'breach'; // ordu zaten surun önünde: mancınık konuşur
   const marching = !!from && marches(fx);
-  const hit = marching ? TRAVEL : from && siege ? FLIGHT : 0;
+  const camping = fx.kind === 'march'; // sorusu bitene dek hedefin önünde bekler
+  const walking = walks(fx);
+  const later = useRef(0);
+  const hit = marching ? (walking ? TRAVEL : 0) : from && siege ? FLIGHT : 0;
   const color = fx.kind === 'defend' ? '#f87171' : banner?.accent ?? '#ffd24a';
   const land = plantAt(fx); // sancağın yere değdiği an
   const plants = !!banner && land >= 0;
@@ -121,7 +124,8 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
   }, [banner, color, invalidate]);
 
   const boom = !calm && (siege || fx.kind === 'capital');
-  const rings = fx.kind === 'capture' || fx.kind === 'capital' || fx.kind === 'build' || fx.kind === 'repel';
+  useEffect(() => () => clearTimeout(later.current), []);
+  const rings = camping || fx.kind === 'capture' || fx.kind === 'capital' || fx.kind === 'build' || fx.kind === 'repel';
   const size = fx.kind === 'capital' ? 75 : 42;
 
   useFrame(({ camera }) => {
@@ -131,11 +135,12 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
     const after = t - hit; // çarpışmadan beri geçen süre
 
     if (from && army.current && flagRef.current && boat.current) {
-      const go = Math.min(1, t / TRAVEL);
-      march.current = go < 1 ? 'yuru' : 'vur'; // varınca kılıçlar iner
+      const go = walking ? Math.min(1, t / TRAVEL) : 1;
+      // Varınca kılıçlar iner; bekleyen birlik arada bir yeniden hücum eder
+      march.current = go < 1 ? 'yuru' : camping && after % 2.4 > 0.7 ? 'dur' : 'vur';
       const k = go * (1 - (16 * big) / Math.max(28 * big, length)); // hedefin önünde durur
       army.current.position.set(toX(from.cx + (target.cx - from.cx) * k), 0, toZ(from.cy + (target.cy - from.cy) * k));
-      const fade = Math.max(0, Math.min(1, t * 8, 1 - (after - 0.45) * 5));
+      const fade = Math.max(0, Math.min(1, t * 8, camping ? 1 : 1 - (after - 0.45) * 5));
       const sail = wet[Math.round(k * STEPS)] === true;
       boat.current.visible = sail;
       flagRef.current.visible = !sail;
@@ -165,9 +170,10 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
       stones.current.instanceMatrix.needsUpdate = true;
     }
     if (ring.current) {
-      const k = Math.min(1, Math.max(0, (after - (plants ? DROP : 0)) / 0.8));
-      ring.current.visible = after > 0 && k < 1;
-      ring.current.scale.setScalar(4 + k * size);
+      // Rakibin hedefi yola çıktığı andan itibaren halkayla gösterilir
+      const k = camping ? (perf ? 0.5 : (t % 1.4) / 1.4) : Math.min(1, Math.max(0, (after - (plants ? DROP : 0)) / 0.8));
+      ring.current.visible = camping || (after > 0 && k < 1);
+      ring.current.scale.setScalar((4 + k * size) * (camping ? big * 0.8 : 1));
       (ring.current.material as MeshBasicMaterial).opacity = 0.95 * (1 - k);
     }
     if (shards.current && dust.current) {
@@ -212,7 +218,10 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
       sparks.current.instanceMatrix.needsUpdate = true;
     }
     if (winners.current) winners.current.scale.setScalar(Math.max(0.001, Math.min(1, (after - 0.1) * 5, (lifeOf(fx.kind) - t) * 5) * big));
-    invalidate();
+    // Beklerken telefon ısınmasın: saniyede 30 kare yeter; performans modunda görüntü durur
+    if (!camping || after < 0.9) return invalidate();
+    clearTimeout(later.current);
+    if (!perf) later.current = window.setTimeout(invalidate, 30);
   });
 
   const crowd = <instancedMesh ref={men} args={[soldierShape(), modelMaterial, SOLDIERS]} frustumCulled={false} />;

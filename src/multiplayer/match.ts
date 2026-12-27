@@ -14,7 +14,7 @@ import { openStage, resolveBotAttack, startAttack, watchStep, type AttackBase } 
 import { t } from '../utils/i18n';
 
 /** Kurallar değişince artırılır; farklı sürümler aynı odaya giremez. */
-export const PROTO = 4;
+export const PROTO = 5;
 
 export interface MatchConfig {
   seed: number;
@@ -153,7 +153,7 @@ function settle(m: Match, lang: Lang): Step {
       m.pending = finished;
       return { ...nothing(), fx, finished, watch };
     }
-    const rest = carryOn(m, { ...duel, stage: duel.stage + 1, tactic: undefined }, lang);
+    const rest = carryOn(m, { ...duel, stage: duel.stage + 1 }, lang);
     return { ...rest, fx: rest.fx ?? fx, finished, watch: { ...watch, steps: [...watch.steps, ...(rest.watch?.steps ?? [])] } };
   }
   advance(g);

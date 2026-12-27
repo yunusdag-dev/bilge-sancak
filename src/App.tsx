@@ -5,6 +5,8 @@ import { MapScreen } from './components/MapScreen';
 import { EndScreen } from './components/EndScreen';
 import { JourneyScreen } from './components/JourneyScreen';
 import { Lobby } from './components/Lobby';
+import { RanksScreen } from './components/Ranks';
+import { initInvites } from './multiplayer/invite';
 import { useNet } from './multiplayer/net';
 import { checkForPack, loadPack } from './questions/pack';
 import { initAds } from './ads';
@@ -35,7 +37,7 @@ export default function App() {
   // Aydınlatma okunmadan dışarıya hiçbir bağlantı kurulmaz; reklam SDK'sı reklam tercihini de bekler
   const mayConnect = usePrivacy(informed);
   const askAds = usePrivacy(needsAdChoice);
-  useEffect(() => { void loadPack(); }, []);
+  useEffect(() => { void loadPack(); initInvites(); }, []);
   useEffect(() => { if (mayConnect) { void initAuth(); void checkForPack(); } }, [mayConnect]);
   useEffect(() => { if (mayConnect && !askAds) void initAds(); }, [mayConnect, askAds]);
 
@@ -87,7 +89,7 @@ export default function App() {
   return (
     <div className="mx-auto h-[100dvh] w-full overflow-hidden bg-[#1b1410]">
       <ErrorBoundary>
-        {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'journey' ? <JourneyScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
+        {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'journey' ? <JourneyScreen /> : screen === 'ranks' ? <RanksScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
       </ErrorBoundary>
     </div>
   );

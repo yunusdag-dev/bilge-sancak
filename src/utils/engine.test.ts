@@ -5,11 +5,11 @@ import { REALMS, GREAT_CITIES } from '../data/realms';
 import { REALM_REGIONS, REGIONS, REGION_MAP } from '../data/regions';
 import { chooseBotAction, chooseBotCapital, botAnswer } from './botAI';
 import {
-  advance, applyResult, attackableRegions, build, canBuild, computeResult, duelSeconds, fireCatapult, fortressCost,
+  advance, applyResult, attackableRegions, build, canBuild, computeResult, duelSeconds, fireCatapult, fortressCost, frontRunner,
   answersNeeded, heldRealms, incomeOf, newGameState, pickDifficulty, raid, regionCount, setCapital, siegePhase,
 } from './engine';
 import { TRACKS } from './music';
-import { DUEL_SECONDS, FORTRESS_COST, GARRISON_SHIELDS, INCOME_PER_REGION, RAID_GOLD } from '../config/gameBalance';
+import { CAPITAL_LOOT, DUEL_SECONDS, FORTRESS_COST, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION, RAID_GOLD } from '../config/gameBalance';
 
 const right = { correct: true, timeMs: 1000, choice: 0 };
 const wrong = { correct: false, timeMs: 1000, choice: 1 };
@@ -100,7 +100,7 @@ describe('gedik', () => {
   });
   it('seçkin birlik zor soru getirir, alınan bölge korunaklı olur', () => {
     fight(g, 'aegean', right, null);
-    expect(pickDifficulty(g, 'aegean', 'storm', 'elite')).toBe('hard');
+    expect(pickDifficulty(g, 'p0', 'aegean', 'storm', 'elite')).toBe('hard');
     fight(g, 'aegean', right, null, { stage: 2, tactic: 'elite' });
     expect(g.regions.aegean).toMatchObject({ owner: 'p0', shields: GARRISON_SHIELDS });
   });
@@ -128,13 +128,63 @@ describe('gedik', () => {
 });
 
 describe('başkent', () => {
-  it('kalkandan sonra düşer; sahibi elenir, toprakları tarafsız kalır', () => {
-
+  it('tek hamlede üç doğru ister: gedik, iç kale, taht', () => {
+    expect(answersNeeded(g, 'p0', 'paris')).toBe(3);
+    for (const [k, outcome] of (['breached', 'shieldDown', 'capitalFell'] as const).entries()) {
+      const step = fight(g, 'paris', right, wrong, { stage: k + 1 });
+      expect(step.res.outcome).toBe(outcome);
+      expect(step.continues).toBe(k < 2);
+    }
+    expect(g.players[1].alive).toBe(false);
+  });
+  it('kırılan iç kale onarılmaz: yarım kalan kuşatma kaldığı yerden sürer', () => {
+    fight(g, 'paris', right);
+    fight(g, 'paris', right, wrong, { stage: 2 });
+    expect(fight(g, 'paris', wrong, right, { stage: 3 }).continues).toBe(false);
+    expect(answersNeeded(g, 'p0', 'paris')).toBe(1);
+    fight(g, 'paris', wrong, right); // eski gedikten gelen hücum da püskürtülür: gedik kapanır
+    expect(answersNeeded(g, 'p0', 'paris')).toBe(2);
+  });
+  it('taht sorusu asla kolay çıkmaz; adımlar giderek zorlaşır', () => {
+    const roll = (phase: 'breach' | 'keep' | 'storm') => Array.from({ length: 2000 }, () => pickDifficulty(g, 'p0', 'paris', phase));
+    const hard = (phase: 'breach' | 'keep' | 'storm') => roll(phase).filter((d) => d === 'hard').length;
+    expect(roll('storm')).not.toContain('easy');
+    expect(hard('keep')).toBeGreaterThan(hard('breach'));
+    expect(hard('storm')).toBeGreaterThan(hard('keep'));
+  });
+  it('bota karşı doğru cevap hiç boşa gitmez; iki insan yarışınca hızlı olan kazanır', () => {
+    const slow = { ...right, timeMs: 11000 };
+    const wins = () => computeResult(g, duelOn(g, 'paris'), slow, right).attackerWins;
+    expect(wins()).toBe(true);
+    g.players[1].isBot = false;
+    expect(wins()).toBe(false);
+    Object.assign(g.players[0], { isBot: true }); // bot saldırıyor, insan biliyor: savunma tutar
+    expect(computeResult(g, duelOn(g, 'paris'), right, slow).attackerWins).toBe(false);
+  });
+  it('arayı açan oyuncuya saldırı soruları zorlaşır; yolculukta bölümün zorluğu geçerlidir', () => {
+    const hard = () => Array.from({ length: 2000 }, () => pickDifficulty(g, 'p0', 'aegean', 'breach')).filter((d) => d === 'hard').length;
+    expect(frontRunner(g)).toBeNull();
+    const even = hard();
+    for (const id of REALM_REGIONS.anatolia) if (id !== 'aegean') g.regions[id].owner = 'p0';
+    expect(frontRunner(g)).toBeNull(); // ilk turlarda sayılmaz
+    g.round = FRONT_RUNNER.fromRound;
+    expect(frontRunner(g)?.id).toBe('p0');
+    expect(hard()).toBeGreaterThan(even * 1.8);
+    g.chapter = 'anadolu';
+    expect(hard()).toBeLessThan(even * 1.8);
+  });
+  it('düşen başkentin hazinesinden pay gelir, üst sınırı aşmaz', () => {
+    Object.assign(g.regions.paris, { shields: 1, breach: 'p0' });
+    g.players[1].gold = 10000;
+    const before = g.players[0].gold;
+    const { res } = fight(g, 'paris', right);
+    expect(g.players[0].gold).toBe(before + res.gold.p0 + CAPITAL_LOOT.max);
+  });
+  it('düşünce sahibi elenir, toprakları tarafsız kalır', () => {
     g.regions.rome.owner = 'p1';
     expect(fight(g, 'paris', right).res.outcome).toBe('breached');
     expect(fight(g, 'paris', right).res.outcome).toBe('shieldDown');
     expect(g.regions.paris.owner).toBe('p1');
-    expect(fight(g, 'paris', right).res.outcome).toBe('breached');
     expect(fight(g, 'paris', right).res.outcome).toBe('capitalFell');
     expect(g.regions.paris.owner).toBe('p0');
     expect(g.players[1].alive).toBe(false);
@@ -271,6 +321,7 @@ describe('devletler', () => {
   it('Rus savunması az farkla geç kalsa da kazanır', () => {
     const s = as('france', 'russia');
     s.regions.moscow.owner = 'p1';
+    s.players[1].isBot = false; // hız yalnızca iki insan (ya da iki bot) arasında sayılır
     const late = (timeMs: number) => computeResult(s, duelOn(s, 'moscow'), right, { ...right, timeMs }).attackerWins;
     const head = getBanner('russia').perk.defenceSeconds! * 1000;
     expect(late(right.timeMs + head - 100)).toBe(false);

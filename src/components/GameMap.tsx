@@ -15,7 +15,8 @@ class Guard extends Component<{ onFail: () => void; children: ReactNode }, { fai
 }
 
 export function GameMap(props: MapProps) {
-  const { mode, perf } = useMapSettings();
+  const { mode, perf, follow: wanted } = useMapSettings();
+  const follow = wanted && props.follow !== false;
   const [failed, setFailed] = useState(false);
   const flat = mode === 'off' || failed || !webglWorks();
   useEffect(() => { if (!flat) markTrying(); }, [flat]);
@@ -31,7 +32,7 @@ export function GameMap(props: MapProps) {
   if (flat) {
     return (
       <>
-        <MapCanvas {...props} />
+        <MapCanvas {...props} focusId={follow && props.fx?.kind === 'march' ? props.fx.regionId : props.focusId} />
         {notice && <div role="status" className="pointer-events-none absolute inset-x-6 bottom-3 mr-10 rounded-lg bg-black/75 px-3 py-2 text-center text-xs text-amber-100">{t(props.lang, 'map3dFailed')}</div>}
       </>
     );
@@ -40,7 +41,7 @@ export function GameMap(props: MapProps) {
   return (
     <Guard onFail={() => setFailed(true)}>
       <Suspense fallback={<div className="sea h-full w-full" />}>
-        <Map3DCanvas {...props} perf={perf} onFail={() => setFailed(true)} />
+        <Map3DCanvas {...props} follow={follow} perf={perf} onFail={() => setFailed(true)} />
       </Suspense>
       {mode === 'new' && (
         <div role="dialog" aria-label={t(props.lang, 'map3dAsk')} className="parchment absolute inset-x-3 bottom-14 mx-auto max-w-sm rounded-xl border-2 border-amber-900 p-3 text-center shadow-2xl">

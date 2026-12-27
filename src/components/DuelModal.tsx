@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Castle, Check, Coins, Crown, Flag, Flame, Hammer, Swords, Shield, Undo2, Zap } from 'lucide-react';
+import { Castle, Check, Coins, Crown, DoorOpen, Flag, Flame, Hammer, Swords, Shield, Undo2, Zap } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { CATEGORY_NAMES, DIFFICULTY_NAMES, outcomeKey, t } from '../utils/i18n';
 import { PHASE_PAY, RAID_GOLD, REWARDS, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { duelWait } from '../utils/botAI';
+import { frontRunner } from '../utils/engine';
 import type { DuelJoker, Lang, SiegePhase, Tactic } from '../types';
 import { JOKER_ICONS } from './jokerIcons';
 import { sfx } from '../utils/sound';
@@ -19,26 +20,26 @@ const DIFF_STYLE = {
   hard: 'bg-red-700 text-white',
 } as const;
 
-const PHASE_ICON = { fort: Castle, breach: Hammer, storm: Flag } as const;
+const PHASE_ICON = { fort: Castle, breach: Hammer, keep: DoorOpen, storm: Flag } as const;
 const TACTICS: { id: Tactic; icon: typeof Swords; style: string }[] = [
   { id: 'assault', icon: Swords, style: 'bg-red-800 text-white' },
   { id: 'elite', icon: Crown, style: 'bg-indigo-800 text-white' },
   { id: 'raid', icon: Coins, style: 'bg-amber-500 text-black' },
 ];
 
-/** Kuşatma adımları: (kale) → gedik → fetih. */
-function SiegeSteps({ siege, phase, won, lang }: { siege: boolean; phase: SiegePhase; won: boolean; lang: Lang }) {
-  const steps: SiegePhase[] = siege ? ['fort', 'breach', 'storm'] : ['breach', 'storm'];
+/** Kuşatma adımları: (kale) → gedik → (başkentte iç kale) → fetih. keepDown: iç kale önceki bir hamlede yıkılmıştı. */
+function SiegeSteps({ siege, capital, keepDown, phase, won, lang }: { siege: boolean; capital: boolean; keepDown: boolean; phase: SiegePhase; won: boolean; lang: Lang }) {
+  const steps: SiegePhase[] = [...(siege ? ['fort' as const] : []), 'breach', ...(capital ? ['keep' as const] : []), 'storm'];
   const now = steps.indexOf(phase);
   return (
     <ol className="mb-2 flex gap-1.5 text-xs font-bold">
       {steps.map((s, i) => {
-        const done = i < now || (i === now && won);
-        const Icon = done ? Check : PHASE_ICON[s];
+        const done = i < now || (i === now && won) || (s === 'keep' && keepDown);
+        const Icon = done ? Check : capital && s === 'storm' ? Crown : PHASE_ICON[s];
         return (
           <li key={s} aria-current={i === now ? 'step' : undefined}
             className={`flex flex-1 items-center justify-center gap-1 rounded-lg py-1.5 ${done ? 'bg-emerald-700 text-white' : i === now ? 'bg-stone-800 text-amber-100' : 'bg-black/10 text-stone-700'}`}>
-            <Icon size={14} className="shrink-0" /> {i + 1}. {t(lang, `step_${s}`)}
+            <Icon size={14} className="shrink-0" /> {i + 1}. {t(lang, capital && s === 'storm' ? 'step_throne' : `step_${s}`)}
           </li>
         );
       })}
@@ -156,7 +157,10 @@ export function DuelModal() {
   const defender = game.players.find((p) => p.id === duel.defenderId);
   const bot = game.players.find((p) => p.id === duel.botId);
   const myPerk = getBanner(me.bannerId).perk;
-  const defPerk = defender ? getBanner(defender.bannerId) : null;
+  const attacker = game.players.find((p) => p.id === duel.attackerId)!;
+  const defPerk = defender && defender.isBot === attacker.isBot ? getBanner(defender.bannerId) : null; // hız yalnızca denk taraflar arasında sayılır
+  // Arkadaş maçında sonuç, harita işlendikten sonra gösterilir: düşen başkent artık başkent değildir
+  const capital = game.regions[duel.regionId].isCapital || duel.phase === 'keep' || duel.result?.outcome === 'capitalFell';
 
   const pick = (i: number) => {
     if (answered || removed.includes(i)) return;
@@ -192,7 +196,7 @@ export function DuelModal() {
             </div>
           </div>
 
-          <SiegeSteps siege={duel.siege} phase={duel.phase} won={!!res?.attackerWins} lang={lang} />
+          <SiegeSteps siege={duel.siege} capital={capital} keepDown={duel.phase !== 'keep' && game.regions[duel.regionId].shields === 1} phase={duel.phase} won={!!res?.attackerWins} lang={lang} />
 
           {/* rozetler */}
           <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
@@ -200,6 +204,7 @@ export function DuelModal() {
             <span className={`rounded-full px-2.5 py-1 ${DIFF_STYLE[q.difficulty]}`}>{DIFFICULTY_NAMES[q.difficulty][lang]}</span>
             <span className="flex items-center gap-1 rounded-full bg-yellow-500 px-2.5 py-1 text-black"><Coins size={12} />{REWARDS[q.difficulty] * PHASE_PAY[duel.phase]}</span>
             {q.category === myPerk.category && <span className="rounded-full bg-emerald-800 px-2.5 py-1 text-white">{t(lang, 'perkExpert', { n: Math.round(myPerk.categoryBonus * 100) })}</span>}
+            {youAttack && !game.chapter && frontRunner(game)?.id === me.id && <span className="rounded-full bg-orange-800 px-2.5 py-1 text-white">{t(lang, 'frontRunner')}</span>}
             {defPerk?.perk.defenceSeconds && <span className="rounded-full bg-sky-900 px-2.5 py-1 text-white">{t(lang, 'perkRivalDefence', { a: defPerk.name[lang], n: defPerk.perk.defenceSeconds.toLocaleString(lang) })}</span>}
           </div>
 
@@ -271,7 +276,8 @@ export function DuelModal() {
               <div className={`font-display text-xl font-extrabold ${iRetreated ? 'text-stone-800' : myWins ? 'text-emerald-800' : 'text-red-800'}`}>
                 {iRetreated ? t(lang, 'retreatTitle') : choice === null ? t(lang, 'timeUp') : choice === q.correctIndex ? t(lang, 'correct') : t(lang, 'wrong')}
               </div>
-              <div className="text-sm font-semibold">{!youAttack && res.outcome === 'retreated' ? t(lang, 'out_repelled') : t(lang, duel.phase === 'storm' && !res.attackerWins && res.outcome !== 'retreated' ? (duel.stage > 1 ? 'breachKept' : 'breachLost') : outcomeKey(res.outcome))}</div>
+              <div className="text-sm font-semibold">{!youAttack && res.outcome === 'retreated' ? t(lang, 'out_repelled') : t(lang, (duel.phase === 'storm' || duel.phase === 'keep') && !res.attackerWins && res.outcome !== 'retreated' ? (duel.stage > 1 ? 'breachKept' : 'breachLost') : res.outcome === 'shieldDown' && capital ? 'out_keepDown' : outcomeKey(res.outcome))}</div>
+              {!myWins && !iRetreated && choice === q.correctIndex && <div className="mt-1 text-sm font-bold text-red-900">{t(lang, 'out_outpaced')}</div>}
               {bot && duel.botResult && (
                 <div className="mt-1 text-xs opacity-75">
                   {duel.botResult.passed ? t(lang, 'oppRetreated', { name: getBanner(bot.bannerId).name[lang] }) : duel.botResult.correct ? t(lang, 'oppCorrect', { name: getBanner(bot.bannerId).name[lang] }) : t(lang, 'oppWrong', { name: getBanner(bot.bannerId).name[lang] })}
@@ -296,14 +302,14 @@ export function DuelModal() {
                       <Icon size={20} className="shrink-0" />
                       <span>
                         <span className="block text-sm font-extrabold">{t(lang, `tac_${id}` as 'tac_raid')}</span>
-                        <span className="block text-xs font-semibold opacity-90">{t(lang, `tac_${id}_info` as 'tac_raid_info', { n: RAID_GOLD })}</span>
+                        <span className="block text-xs font-semibold opacity-90">{id === 'assault' && capital ? t(lang, 'tac_assault_capital', { n: game.regions[duel.regionId].shields }) : t(lang, `tac_${id}_info` as 'tac_raid_info', { n: RAID_GOLD })}</span>
                       </span>
                     </button>
                   ))}
                 </div>
               ) : (
                 <button onClick={() => close()} className="mt-2.5 w-full rounded-xl bg-amber-900 py-3 font-bold text-amber-50 shadow active:scale-95">
-                  {t(lang, youAttack && res.outcome === 'fortressBroken' ? 'nextStage' : 'proceed')}
+                  {t(lang, youAttack && (res.outcome === 'fortressBroken' || (res.outcome === 'shieldDown' && capital)) ? 'nextStage' : 'proceed')}
                 </button>
               )}
             </motion.div>

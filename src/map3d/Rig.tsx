@@ -9,7 +9,7 @@ import type { MapTheme } from '../themes/mapThemes';
 import type { FxEvent } from '../types';
 import { reduced } from './Battle';
 import { BOUNDS, toX, toZ } from './geometry';
-import { FLIGHT, marches, MOTION, plantAt, TRAVEL } from './timing';
+import { FLIGHT, MOTION, plantAt, TRAVEL, walks } from './timing';
 
 export const FOV = 35;
 const SPAN = 2 * Math.tan((FOV * Math.PI) / 360); // 1 birim uzaktan görünen yükseklik
@@ -31,9 +31,14 @@ const ndc = new Vector2();
 const v = new Vector3();
 const shift = new Vector3();
 
-export function Rig({ focusId, fx, theme, api, labels, priority, stats }: {
+/** Oyuncu haritayı elledikten sonra bu süre rakip seferleri kamerayı çekmez. */
+const HANDS_OFF_MS = 6000;
+
+export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority, stats }: {
   focusId: string | null;
   fx: FxEvent | null;
+  rival: boolean; // izlenen olay rakibin seferi: bitince oyuncunun baktığı yere dönülür
+  rest: boolean; // sıra oyuncuda
   theme: MapTheme;
   api: RefObject<MapApi | null>;
   labels: RefObject<(HTMLDivElement | null)[]>;
@@ -70,7 +75,9 @@ export function Rig({ focusId, fx, theme, api, labels, priority, stats }: {
   // Sabit kalmalı: her çizimde değişirse MapControls parmak ekrandayken kendini söküp takar ve harita kilitlenir
   const shot = useRef<Shot | null>(null);
   const back = useRef(0); // olay bitince dönülecek uzaklık; 0 ise dönülmez
-  const onStart = useCallback(() => { goal.current.on = false; shot.current = null; back.current = 0; }, []);
+  const home = useRef<{ x: number; z: number; d: number } | null>(null); // rakip seferlerinden önce oyuncunun baktığı yer
+  const touched = useRef(-HANDS_OFF_MS);
+  const onStart = useCallback(() => { goal.current.on = false; shot.current = null; back.current = 0; home.current = null; touched.current = performance.now(); }, []);
 
   // Savaş anı: kamera birliğin peşinden hedefe süzülür, olay bitince eski uzaklığına çekilir
   useEffect(() => {
@@ -83,18 +90,34 @@ export function Rig({ focusId, fx, theme, api, labels, priority, stats }: {
     }
     const to = REGION_MAP[fx.regionId];
     const from = fx.fromId && fx.fromId !== fx.regionId ? REGION_MAP[fx.fromId] : null;
-    const walk = !!from && marches(fx);
+    const walk = !!from && walks(fx);
     const calm = reduced();
-    const [x, z] = [toX(to.cx), toZ(to.cy)];
+    const now = goal.current.on ? goal.current.d : c.getDistance();
+    const length = from ? Math.hypot(to.cx - from.cx, to.cy - from.cy) : 0;
+    let d = Math.min(now, Math.max(NEAR_D * 1.3, length * 2.1));
+    let low = 0;
+    if (rival) {
+      if (performance.now() - touched.current < HANDS_OFF_MS) { shot.current = null; return; }
+      home.current ??= { x: goal.current.on ? goal.current.x : c.target.x, z: goal.current.on ? goal.current.z : c.target.z, d: now };
+      d = Math.min(homeD, Math.max(homeD * 0.54, length * 2.3)); // art arda seferlerde yakınlık değişip durmasın
+      low = d * SPAN * 0.16; // alttaki soru kartı hedefin üstünü örtmesin
+    }
+    const [x, z] = [toX(to.cx), toZ(to.cy) + low];
     shot.current = {
-      at: performance.now(), calm, walk: walk && !calm, x1: x, z1: z, x0: walk ? toX(from!.cx) : x, z0: walk ? toZ(from!.cy) : z,
+      at: performance.now(), calm, walk: walk && !calm, x1: x, z1: z, x0: walk ? toX(from!.cx) : x, z0: walk ? toZ(from!.cy) + low : z,
       slam: fx.kind === 'breach' ? FLIGHT : plantAt(fx),
     };
-    const now = goal.current.on ? goal.current.d : c.getDistance();
-    if (!back.current) back.current = now;
-    const length = walk ? Math.hypot(to.cx - from!.cx, to.cy - from!.cy) : 0;
-    go(shot.current.x0, shot.current.z0, Math.min(now, Math.max(NEAR_D * 1.3, length * 2.1)));
+    if (!rival && !back.current) back.current = now;
+    go(shot.current.x0, shot.current.z0, d);
   }, [fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Sıra oyuncuya gelince kamera, rakipler oynamadan önce baktığı yere döner
+  useEffect(() => {
+    if (!rest || fx || !home.current) return;
+    const { x, z, d } = home.current;
+    home.current = null;
+    go(x, z, d);
+  }, [rest, !fx]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const inited = useRef(false);
   useEffect(() => {

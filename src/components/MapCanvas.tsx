@@ -17,6 +17,8 @@ export interface MapProps {
   highlight: string[];
   previewRoute?: { fromId: string; toId: string; color: string } | null;
   fx: FxEvent | null;
+  follow?: boolean; // rakibin seferi kamerayla izlensin mi
+  myTurn?: boolean;
   focusId: string | null;
   myBannerId?: string;
   onSelect: (id: string | null) => void;
@@ -193,6 +195,7 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
   const prevTo = previewRoute ? REGION_MAP[previewRoute.toId] : null;
   const prevArc = prevFrom && prevTo ? arcPath(prevFrom.cx, prevFrom.cy, prevTo.cx, prevTo.cy) : null;
   const fxArc = from && to ? arcPath(from.cx, from.cy, to.cx, to.cy) : null;
+  const camping = fx?.kind === 'march'; // rakibin birliği sorusu bitene dek hedefte bekler
 
   return (
     <>
@@ -272,7 +275,7 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
           <path
             d={prevArc.d}
             fill="none"
-            stroke="#ffd24a"
+            stroke={previewRoute.color}
             strokeWidth="3"
             strokeDasharray="8 6"
             strokeLinecap="round"
@@ -294,8 +297,8 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
             strokeLinecap="round"
             markerEnd={fx!.kind === 'defend' ? 'url(#arrowRed)' : 'url(#arrowGold)'}
             initial={{ pathLength: 0, opacity: 1 }}
-            animate={{ pathLength: 1, opacity: [1, 1, 0] }}
-            transition={{ duration: 1.15 }}
+            animate={{ pathLength: 1, opacity: [1, 1, camping ? 1 : 0] }}
+            transition={{ duration: fx!.arrived ? 0 : 1.15 }}
           />
           {/* Yay boyunca ilerleyen ordu/kılıç nişanı */}
           <motion.g
@@ -305,9 +308,9 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
               x: [from.cx, fxArc.cx, to.cx],
               y: [from.cy, fxArc.cy, to.cy],
               scale: [0.8, 1.25, 1],
-              opacity: [1, 1, 0],
+              opacity: [1, 1, camping ? 1 : 0],
             }}
-            transition={{ duration: 0.95, ease: 'easeInOut' }}
+            transition={{ duration: fx!.arrived ? 0 : 0.95, ease: 'easeInOut' }}
           >
             <circle r="11" fill={fxBanner.color} stroke={fxBanner.accent} strokeWidth="2" />
             {fx!.kind === 'defend' ? (

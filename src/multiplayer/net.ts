@@ -5,7 +5,8 @@
 import { create } from 'zustand';
 import type { DuelState, FxEvent, GameLength, Lang, PendingWatch, Tactic } from '../types';
 import { backend } from '../services';
-import { RoomError, type Packet, type RoomFailure, type RoomLink, type RoomView, type Profile } from '../services/types';
+import { RoomError, type Packet, type RoomFailure, type RoomLink, type MatchPoints, type RoomView, type Profile } from '../services/types';
+import { OPEN_ROOM } from '../config/gameBalance';
 import { bankVersion } from '../data/questions';
 import { BANNERS } from '../data/banners';
 import { useGame } from '../store/useGame';
@@ -15,7 +16,10 @@ const SAVED = 'bilge-sancak-oda';
 const PING_MS = 15_000;
 const AWAY_MS = 60_000;
 const IDLE_MS = 5 * 60_000;
-const TOUCH_MS = 2 * 60_000;
+const LOBBY_IDLE_MS = 15 * 60_000; // davet gönderip arkadaşını beklerken oda kapanmasın
+const TOUCH_MS = 90_000; // sunucu 3 dakika sessiz kalanı maçı bırakmış sayar
+/** Sonuç bildirimi ve onay beklemesi (ms). Rakip maçı bıraktıysa sunucu en geç 3-4 dakikada karar verir. */
+const CONFIRM_MS = [0, 1500, 3000, 6000, 12_000, 25_000, 45_000, 60_000, 60_000, 60_000];
 
 export interface Saved { code: string; roomId: string; seat: number; cfg: MatchConfig; log: Entry[]; proto?: number }
 export const savedMatch = (): Saved | null => {
@@ -40,10 +44,14 @@ interface NetStore {
   link: 'open' | 'lost';
   busy: boolean;
   error: NetError;
-  create(profile: Profile, length: GameLength): Promise<void>;
+  startsAt: number | null; // açık oda bu anda kendiliğinden başlar
+  setup: { length: GameLength; bots: number }; // ev sahibinin seçimi
+  earned: MatchPoints | 'wait' | null; // biten maçın puanı
+  create(profile: Profile, open: boolean): Promise<void>;
+  quick(profile: Profile): Promise<void>;
   join(profile: Profile, code: string): Promise<void>;
   setBanner(profile: Profile): Promise<void>;
-  start(length: GameLength, bots: number): Promise<void>;
+  start(): Promise<void>;
   resume(): Promise<void>;
   leave(): void;
   suspend(): void; // ana menüye dön; maç kayıtlı kalır
@@ -64,6 +72,7 @@ let movedAt = 0;
 let touchedAt = 0;
 let lastTick = 0;
 let watchId = 1;
+let autoTimer: ReturnType<typeof setTimeout> | null = null;
 let generation = 0; // ayrıldıktan sonra geç gelen cevaplar yok sayılır
 
 const lang = (): Lang => useGame.getState().lang;
@@ -76,6 +85,37 @@ export const useNet = create<NetStore>()((set, get) => {
     if (!room || !match) return;
     if (match.game.phase === 'ended') return forget();
     localStorage.setItem(SAVED, JSON.stringify({ code: room.code, roomId: room.id, seat, cfg: match.cfg, log: match.log, proto: PROTO } satisfies Saved));
+  };
+
+  /** Sonucu bildirir (bağlantı koptuysa yineler), sonra puanın onaylanmasını bekler. */
+  const confirm = async (roomId: string, winner: number) => {
+    let sent = false;
+    for (const wait of CONFIRM_MS) {
+      await new Promise((done) => setTimeout(done, wait));
+      if (sent && get().room?.id !== roomId) return; // oyuncu ekrandan çıktı
+      try {
+        if (!sent) { await backend().rooms.finish(roomId, winner); sent = true; }
+        const earned = await backend().rooms.points(roomId);
+        if (get().room?.id !== roomId) return;
+        if (earned) return set({ earned });
+      } catch { /* bir sonraki turda yeniden */ }
+    }
+    if (get().room?.id === roomId) set({ earned: null });
+  };
+
+  /** Açık odada ikinci oyuncu gelince geri sayım başlar. Ev sahibi başlatmazsa sıradaki oyuncu devralır. */
+  const schedule = (room: RoomView) => {
+    if (autoTimer) clearTimeout(autoTimer);
+    autoTimer = null;
+    if (!room.open || room.status !== 'lobby' || room.players.length < 2) return set({ startsAt: null });
+    const ago = (room.joinedAgo ?? 0) * 1000;
+    const at = Date.now() + OPEN_ROOM.autoStart * 1000 - ago;
+    const old = get().startsAt;
+    set({ startsAt: old && Math.abs(old - at) < 2000 ? old : at });
+    const line = room.players.filter((p) => !p.host).findIndex((p) => p.me); // ev sahibi: -1
+    const wait = (line < 0 ? OPEN_ROOM.autoStart : OPEN_ROOM.takeover + line * 4) * 1000 - ago;
+    // Süresi çoktan geçmişse (oda verisi gecikmeli geldi) bir an bekleyip dener
+    autoTimer = setTimeout(() => void get().start(), Math.max(500, wait));
   };
 
   /** Maç durumunu ekrana yansıtır; sonuçlanan düello benimse gösterilir. */
@@ -96,8 +136,8 @@ export const useNet = create<NetStore>()((set, get) => {
       const winner = Number(match.game.winnerId?.slice(1) ?? 0);
       const room = get().room;
       if (room && room.status !== 'done') {
-        set({ room: { ...room, status: 'done' } });
-        void backend().rooms.finish(room.id, winner).catch(() => {});
+        set({ room: { ...room, status: 'done' }, earned: 'wait' });
+        void confirm(room.id, winner);
       }
     }
   };
@@ -147,15 +187,19 @@ export const useNet = create<NetStore>()((set, get) => {
       const room = await backend().rooms.get(roomId);
       if (gen !== generation) return;
       if (!room) return fail('closed');
-      set({ room, seat: room.players.find((p) => p.me)!.seat });
+      const seat = room.players.find((p) => p.me)!.seat;
+      const moved = seat !== get().seat; // aradan biri çıktı, koltuklar kaydı: kendi kanalıma yeniden bağlanmalıyım
+      set({ room, seat });
+      schedule(room);
       if (room.status === 'playing' && !get().match && room.seed) {
         const match = createMatch({
           seed: Number(room.seed), banners: room.players.map((p) => p.banner), bots: room.bots, length: room.length, qv: room.qv,
         });
         movedAt = Date.now();
         heard = Object.fromEntries(room.players.map((p) => [p.seat, Date.now()]));
-        set({ match, shown: null, watch: null, fx: null, realmNotice: null });
+        set({ match, shown: null, watch: null, fx: null, realmNotice: null, earned: null });
         persist();
+        if (moved) await reconnect(room);
       }
     } catch { /* bir sonraki turda yeniden denenir */ }
   };
@@ -163,7 +207,8 @@ export const useNet = create<NetStore>()((set, get) => {
   const stop = () => {
     generation++;
     if (timer) clearInterval(timer);
-    timer = null;
+    if (autoTimer) clearTimeout(autoTimer);
+    timer = autoTimer = null;
     conn?.close();
     conn = null;
   };
@@ -171,7 +216,7 @@ export const useNet = create<NetStore>()((set, get) => {
   const fail = (error: NetError) => {
     stop();
     forget();
-    set({ room: null, match: null, shown: null, watch: null, busy: false, error });
+    set({ room: null, match: null, shown: null, watch: null, busy: false, startsAt: null, error });
   };
 
   /** 5 saniyede bir: yaşam sinyali, kopan oyuncu, boşta kalan oda. */
@@ -187,7 +232,7 @@ export const useNet = create<NetStore>()((set, get) => {
       return;
     }
     if (now - sentAt > PING_MS) send(['i']);
-    if (now - movedAt > IDLE_MS && match?.game.phase !== 'ended') return fail('idle');
+    if (now - movedAt > (match ? IDLE_MS : LOBBY_IDLE_MS) && match?.game.phase !== 'ended') return fail('idle');
     if (!match) return void refresh(room.id);
     if (match.game.phase === 'ended') return;
     if (now - touchedAt > TOUCH_MS) {
@@ -216,6 +261,7 @@ export const useNet = create<NetStore>()((set, get) => {
     set({ room, seat: room.players.find((p) => p.me)!.seat, busy: false, error: null, link: 'lost' });
     heard = Object.fromEntries(room.players.map((p) => [p.seat, Date.now()]));
     movedAt = lastTick = touchedAt = Date.now();
+    schedule(room);
     link.onPacket(receive);
     link.onStatus((s) => {
       set({ link: s });
@@ -224,6 +270,14 @@ export const useNet = create<NetStore>()((set, get) => {
       if (get().match) send(['r']);
     });
     timer = setInterval(tick, 5000);
+  };
+
+  /** Koltuğum değişti: yeni kanala bağlan, internet yoksa oyuncu maçtan çıkana dek yinele. */
+  const reconnect = async (room: RoomView) => {
+    try { await open(room); } catch {
+      const gen = generation;
+      setTimeout(() => { if (gen === generation) void reconnect(room); }, 3000);
+    }
   };
 
   /** Oda kurma ve katılma ortak akışı. */
@@ -249,8 +303,18 @@ export const useNet = create<NetStore>()((set, get) => {
 
   return {
     room: null, seat: 0, match: null, shown: null, myChoice: null, watch: null, fx: null, realmNotice: null, link: 'lost', busy: false, error: null,
+    startsAt: null, setup: { length: 'normal', bots: 1 }, earned: null,
 
-    create: (profile, length) => enter(profile, () => backend().rooms.create({ length, proto: PROTO, qv: bankVersion() })),
+    create: (profile, open) => enter(profile, () => {
+      const length = open ? 'short' as const : get().setup.length; // tanımadığın biriyle ilk maç kısa olsun; ev sahibi değiştirebilir
+      set({ setup: { ...get().setup, length } });
+      return backend().rooms.create({ length, proto: PROTO, qv: bankVersion(), open });
+    }),
+    quick: (profile) => enter(profile, async () => {
+      const room = await backend().rooms.quick({ proto: PROTO, qv: bankVersion() });
+      set({ setup: { length: room.length, bots: room.bots } });
+      return room;
+    }),
     join: (profile, code) => enter(profile, () => backend().rooms.join(code, { proto: PROTO, qv: bankVersion() })),
     async setBanner(profile) {
       const room = get().room;
@@ -261,15 +325,21 @@ export const useNet = create<NetStore>()((set, get) => {
         await refresh(room.id);
       } catch { set({ error: 'offline' }); }
     },
-    async start(length, bots) {
+    async start() {
       const room = get().room;
-      if (!room || get().busy) return;
+      if (!room || room.status !== 'lobby' || get().match || get().busy) return;
+      const host = room.players.find((p) => p.me)?.host;
+      const { length, bots } = host ? get().setup : room;
       set({ busy: true });
       try {
-        await backend().rooms.start(room.id, { length, bots });
+        await backend().rooms.start(room.id, { length, bots: Math.min(bots, BANNERS.length - room.players.length) });
         send(['g']);
         await refresh(room.id);
-      } catch (e) { set({ error: e instanceof RoomError ? e.reason : 'offline' }); }
+      } catch (e) {
+        // Başkası benden önce başlatmış olabilir: gerçek durumu sunucudan al
+        if (host) set({ error: e instanceof RoomError ? e.reason : 'offline' });
+        await refresh(room.id);
+      }
       set({ busy: false });
     },
     async resume() {
@@ -299,11 +369,11 @@ export const useNet = create<NetStore>()((set, get) => {
       send(['u']);
       stop();
       forget();
-      set({ room: null, match: null, shown: null, watch: null, fx: null, realmNotice: null, busy: false, error: null });
+      set({ room: null, match: null, shown: null, watch: null, fx: null, realmNotice: null, busy: false, startsAt: null, earned: null, error: null });
     },
     suspend() {
       stop();
-      set({ room: null, match: null, shown: null, watch: null, fx: null, realmNotice: null, busy: false, error: null });
+      set({ room: null, match: null, shown: null, watch: null, fx: null, realmNotice: null, busy: false, startsAt: null, earned: null, error: null });
     },
     act(mv) {
       const { match, seat, link } = get();

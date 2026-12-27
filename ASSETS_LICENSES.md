@@ -57,3 +57,10 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 | @react-three/drei | 10.7.9 | MIT |
 | @react-three/postprocessing | 3.2.2 | MIT |
 | postprocessing | 6.39.6 | Zlib |
+
+## Yazılım paketleri (davet ve sunucu testleri)
+
+| Paket | Sürüm | Lisans |
+|---|---|---|
+| @capacitor/share | 9.0.3 | MIT |
+| @electric-sql/pglite (yalnız test) | 0.6.4 | Apache-2.0 |

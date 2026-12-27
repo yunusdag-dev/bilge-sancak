@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Clapperboard, Coins, X } from 'lucide-react';
+import { Clapperboard, Coins, Gift, X } from 'lucide-react';
 import { useGame } from '../store/useGame';
 import { useAds, watchRewarded } from '../ads';
 import { REWARDED_PER_MATCH } from '../ads/policy';
@@ -9,7 +9,7 @@ import { REALMS, type Realm } from '../data/realms';
 import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { fortCount, fortQuota, incomeOf, realmProgress, inPlay, vassalsIn } from '../utils/engine';
-import { EXTRA_TIME_PERK, FORTRESS_DISCOUNT, JOKERS, JOKER_EVERY, JOKER_PRICES, TIME_JOKER_SECONDS } from '../config/gameBalance';
+import { CHEST_PER_MATCH, EXTRA_TIME_PERK, FORTRESS_DISCOUNT, JOKERS, JOKER_EVERY, JOKER_PRICES, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
 import { CATEGORY_NAMES, t } from '../utils/i18n';
@@ -41,6 +41,8 @@ export function statePerks(lang: Lang, { perk }: Banner, joins: number): string[
 export function Council({ onClose }: { onClose: () => void }) {
   const { game, lang, duel, buyJoker, myId, online } = useBoard();
   const rewardJoker = useGame((s) => s.rewardJoker);
+  const chest = useGame((s) => s.chest);
+  const takeFromChest = useGame((s) => s.takeFromChest);
   const ads = useAds();
   const [tab, setTab] = useState<'realms' | 'market'>('realms');
   useBack(true, onClose);
@@ -52,6 +54,8 @@ export function Council({ onClose }: { onClose: () => void }) {
     .sort((a, b) => b.owned / b.total - a.owned / a.total);
 
   // Ücretsiz joker yalnızca bota karşı maçta: arkadaş maçında iki taraf eşit kalsın
+  const chestLeft = CHEST_PER_MATCH - (game.chestJokers ?? 0);
+  const chestOpen = !online && game.phase === 'play' && chestLeft > 0;
   const adsLeft = REWARDED_PER_MATCH - (game.adJokers ?? 0);
   const adOffer = ads.ready && !online && game.phase === 'play' && adsLeft > 0 && navigator.onLine;
 
@@ -104,9 +108,15 @@ export function Council({ onClose }: { onClose: () => void }) {
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-extrabold">{t(lang, `joker_${k}`)} <span className="opacity-60">×{me.jokers[k]}</span></div>
                       <div className="text-xs">{t(lang, `jokerInfo_${k}`, { n: TIME_JOKER_SECONDS })}</div>
+                      {chestOpen && k !== 'catapult' && chest[k] > 0 && (
+                        <button onClick={() => { if (takeFromChest(k)) sfx.joker(); }}
+                          className="mr-1.5 mt-1 inline-flex items-center gap-1 rounded-lg bg-indigo-900 px-2 py-1.5 text-[11px] font-bold text-amber-100 active:scale-95">
+                          <Gift size={12} /> {t(lang, 'chestTake', { n: chest[k] })}
+                        </button>
+                      )}
                       {adOffer && k !== 'catapult' && (
                         <button disabled={ads.busy} onClick={() => { sfx.click(); void watchRewarded().then((ok) => { if (ok) { rewardJoker(k); sfx.joker(); } }); }}
-                          className="mt-1 flex items-center gap-1 rounded-lg border border-indigo-900/50 px-2 py-1 text-[11px] font-bold text-indigo-900 disabled:opacity-40 active:scale-95">
+                          className="mt-1 inline-flex items-center gap-1 rounded-lg border border-indigo-900/50 px-2 py-1 text-[11px] font-bold text-indigo-900 disabled:opacity-40 active:scale-95">
                           <Clapperboard size={12} /> {t(lang, 'adJoker', { n: adsLeft })}
                         </button>
                       )}

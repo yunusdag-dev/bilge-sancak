@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Play, Swords, Languages, Map as MapIcon, Users } from 'lucide-react';
+import { Play, Swords, Languages, Map as MapIcon, Trophy, Users } from 'lucide-react';
 import { keptGame, useGame } from '../store/useGame';
 import { BANNERS, getBanner } from '../data/banners';
 import { REGION_MAP } from '../data/regions';
@@ -9,7 +9,9 @@ import { BannerFlag } from './Banner';
 import { AudioSettingsButton } from './AudioSettings';
 import { AccountButton } from './Account';
 import { PrivacyButton } from './Privacy';
+import { ChestDialog } from './Ranks';
 import { Seg } from './Seg';
+import { useRanks } from '../store/useRanks';
 import type { Difficulty, GameLength, GameMode } from '../types';
 import { DIFFICULTY_NAMES, t } from '../utils/i18n';
 import { ROUNDS } from '../config/gameBalance';
@@ -22,7 +24,8 @@ const spring = { type: 'spring', stiffness: 400, damping: 15 } as const;
 
 export function MainMenu() {
   const s = useGame();
-  const { lang, setLang, resumeGame, startGame, openLobby, openJourney } = s;
+  const { lang, setLang, resumeGame, startGame, openLobby, openJourney, openRanks } = s;
+  useEffect(() => { void useRanks.getState().checkRewards(); }, []); // haftalık ödül; yalnızca çevrimiçi oynamış oyuncuda istek atar
   const [setup, setSetup] = useState(false);
   useBack(setup, () => setSetup(false));
   const [mode, setMode] = useState<GameMode>('1v1');
@@ -103,9 +106,14 @@ export function MainMenu() {
               className="flex items-center justify-center gap-2 rounded-2xl border-2 border-emerald-300/60 bg-gradient-to-b from-emerald-700 to-emerald-900 py-4 text-lg font-extrabold shadow-[0_6px_0_#06342a]">
               <MapIcon size={20} /> {t(lang, 'journey')}
             </motion.button>
-            <button onClick={() => { sfx.click(); openLobby(); }}
+            <motion.button whileTap={{ scale: 0.94 }} whileHover={{ scale: 1.03 }} onClick={() => { sfx.click(); openLobby(); }}
+              className="flex flex-col items-center justify-center rounded-2xl border-2 border-sky-300/60 bg-gradient-to-b from-sky-800 to-sky-950 py-2.5 font-extrabold shadow-[0_6px_0_#082032]">
+              <span className="flex items-center gap-2 text-lg"><Users size={20} /> {t(lang, 'multiplayer')}</span>
+              <span className="text-[11px] font-semibold text-sky-100/80">{t(lang, 'mpSub')}</span>
+            </motion.button>
+            <button onClick={() => { sfx.click(); openRanks(); }}
               className="mt-1 flex items-center justify-center gap-2 rounded-2xl border-2 border-amber-200/40 bg-black/40 py-3 font-bold text-amber-100 active:scale-95">
-              <Users size={18} /> {t(lang, 'multiplayer')}
+              <Trophy size={18} className="text-yellow-300" /> {t(lang, 'ranks')}
             </button>
           </div>
         ) : (
@@ -149,6 +157,7 @@ export function MainMenu() {
         )}
         <div className="text-[11px] text-amber-100/50">{t(lang, 'rules')}</div>
       </div>
+      <ChestDialog />
     </div>
   );
 }

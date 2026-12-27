@@ -1,5 +1,5 @@
 import type { RealtimeChannel } from '@supabase/supabase-js';
-import { RoomError, type Backend, type Packet, type RoomFailure, type RoomLink, type RoomView } from '../types';
+import { RoomError, type Backend, type Packet, type RoomFailure, type RoomLink, type BoardView, type MatchPoints, type RoomView, type WeeklyReward } from '../types';
 import { supabase } from './client';
 
 const FAIL: Record<string, RoomFailure> = {
@@ -58,9 +58,11 @@ async function connect(room: RoomView): Promise<RoomLink> {
   };
 }
 
+/** Hiç çevrimiçi oynamamış kişinin sunucuda verisi yoktur; boşuna hesap açılmaz. */
+const joined = () => Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k));
+
 async function deleteAccount() {
-  // Hiç çevrimiçi oynamamış kişinin sunucuda verisi yoktur; silmek için hesap açma
-  if (!Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k))) return;
+  if (!joined()) return;
   const sb = await supabase();
   const { data, error } = await sb.auth.getSession();
   if (!data.session) {
@@ -76,14 +78,24 @@ export const supabaseBackend: Backend = {
   deleteAccount,
   rooms: {
     setProfile: (p) => call<void>('save_profile', { p_name: p.name, p_banner: p.banner }),
-    create: (o) => call('create_room', { p_length: o.length, p_proto: o.proto, p_questions_v: o.qv }),
+    create: (o) => call('create_room', { p_length: o.length, p_proto: o.proto, p_questions_v: o.qv, p_open: o.open }),
+    quick: (o) => call('quick_match', { p_proto: o.proto, p_questions_v: o.qv }),
     join: (code, o) => call('join_room', { p_code: code, p_proto: o.proto, p_questions_v: o.qv }),
     get: (id) => call<RoomView | null>('room_view', { p_room: id }),
     start: (id, o) => call('start_room', { p_room: id, p_length: o.length, p_bots: o.bots }),
     touch: (id) => call<void>('touch_room', { p_room: id }),
     leave: (id) => call<void>('leave_room', { p_room: id }),
     finish: async (id, seat) => { await call('finish_room', { p_room: id, p_winner: seat }); },
+    points: (id) => call<MatchPoints | null>('match_points', { p_room: id }),
     connect,
+  },
+  ranks: {
+    joined,
+    board: (scope) => call<BoardView>('leaderboard', { p_scope: scope }),
+    setListed: (on) => call<void>('set_listed', { p_listed: on }),
+    report: (tag) => call<void>('report_name', { p_tag: tag }),
+    rewards: () => call<WeeklyReward[]>('my_rewards', {}),
+    claim: (week) => call<void>('claim_reward', { p_week: week }),
   },
   saves: {
     backup: (payload, saveV) => call<void>('backup_save', { p_payload: payload, p_save_v: saveV }),

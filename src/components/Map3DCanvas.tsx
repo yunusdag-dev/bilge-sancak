@@ -57,20 +57,25 @@ const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels }:
   );
 });
 
-export default function Map3DCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, myBannerId, onSelect, perf: chosenPerf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
-  // Kamera yalnızca oyuncuyu ilgilendiren savaşın peşinden gider; rakipler kendi aralarında savaşırken harita yerinde durur
-  const followed = fx && (fx.bannerId === myBannerId || fx.kind === 'defend' || fx.regionId === focusId) ? fx : null;
+export default function Map3DCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, myBannerId, follow, myTurn, onSelect, perf: chosenPerf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
+  // Kamera oyuncunun savaşlarını hep izler; rakibin seferini ve sonucunu ise ayar açıksa
+  const mine = !!fx && (fx.bannerId === myBannerId || fx.kind === 'defend');
+  const trail = useRef('');
+  if (fx?.kind === 'march') trail.current = fx.regionId;
+  const rival = !!fx && !mine && !!follow && fx.regionId === trail.current;
+  const followed = fx && (mine || rival || (fx.regionId === focusId && fx.kind !== 'march')) ? fx : null;
   const theme = mapTheme(useGame((s) => s.activeTheme));
   const box = useRef<HTMLDivElement>(null);
   const api = useRef<MapApi | null>(null);
   const labels = useRef<(HTMLDivElement | null)[]>([]);
   const stats = useRef<FrameStats>({ fps: 0, calls: 0, triangles: 0 });
 
+  const target = fx?.kind === 'march' ? fx.regionId : null; // rakibin hedefinin adı her zaman okunsun
   const priority = useCallback((id: string) => {
     const s = game.regions[id];
     if (!inPlay(game, id)) return Infinity; // yazısı hiç gösterilmez
-    return id === selectedId ? 0 : s.isCapital ? 1 : s.breach || s.hasFortress ? 2 : GREAT_CITIES.has(id) ? 3 : 4;
-  }, [game.regions, game.chapter, selectedId]);
+    return id === selectedId || id === target ? 0 : s.isCapital ? 1 : s.breach || s.hasFortress ? 2 : GREAT_CITIES.has(id) ? 3 : 4;
+  }, [game.regions, game.chapter, selectedId, target]);
 
   // Telefon ekran kartını geri alırsa harita baştan kurulur. Oyun ekrandayken olduysa yük fazladır: bu oturumda hafif görünümle sürer.
   // Uygulama arka plandayken olduysa dönünce aynı görünümle kurulur. Tekrarlarsa düz haritaya geçilir.
@@ -131,9 +136,9 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, preview
           camera={{ fov: FOV, near: 20, far: 9000, position: [0, 900, 600] }}
           onCreated={({ gl: r }) => { r.info.autoReset = false; }}>
           <Scene game={game} selectedId={selectedId} highlight={highlight} shadows={!perf} theme={theme} />
-          {previewRoute && <Route fromId={previewRoute.fromId} toId={previewRoute.toId} />}
+          {previewRoute && <Route fromId={previewRoute.fromId} toId={previewRoute.toId} color={previewRoute.color} />}
           {fx && <Battle key={fx.id} fx={fx} perf={perf} />}
-          <Rig focusId={focusId} fx={followed} theme={theme} api={api} labels={labels} priority={priority} stats={stats} />
+          <Rig focusId={focusId} fx={followed} rival={rival} rest={!!myTurn} theme={theme} api={api} labels={labels} priority={priority} stats={stats} />
           {!perf && (
             <EffectComposer multisampling={0}>
               <Bloom mipmapBlur intensity={theme.bloom.power} luminanceThreshold={theme.bloom.threshold} />

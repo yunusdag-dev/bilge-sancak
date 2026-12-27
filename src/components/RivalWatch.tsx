@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, FastForward, Flag, X } from 'lucide-react';
+import { Check, FastForward, Flag, Footprints, X } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
@@ -17,18 +17,25 @@ const VERDICT = {
   retreat: { style: 'bg-stone-700 text-white', icon: Flag },
 } as const;
 
-/** Rakibin sırası: sorusu görünür, düşünür, sonra yalnızca bilip bilmediği söylenir. Doğru şık bu bileşene hiç gelmez. */
-export function RivalWatch({ watch, onSkip }: { watch: Watch; onSkip: () => void }) {
+/** Rakibin sırası: önce ordusu yürür (kart küçük kalır, harita görünür), sonra sorusu görünür, düşünür, sonra yalnızca bilip bilmediği söylenir. Doğru şık bu bileşene hiç gelmez. */
+export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrivesAt: number; onSkip: () => void }) {
   const { game, lang, endWatch, myId } = useBoard();
   const [i, setI] = useState(0);
   const [told, setTold] = useState(false);
+  const [walking, setWalking] = useState(() => arrivesAt > performance.now());
   const step = watch.steps[i];
   const rivals = game?.players.filter((p) => p.alive && p.id !== myId).length ?? 1;
 
   useEffect(() => {
-    if (!step?.verdict) return; // canlı rakip hâlâ düşünüyor
+    if (!walking) return;
+    const id = setTimeout(() => setWalking(false), arrivesAt - performance.now());
+    return () => clearTimeout(id);
+  }, [walking, arrivesAt]);
+
+  useEffect(() => {
+    if (walking || !step?.verdict) return; // canlı rakip hâlâ düşünüyor
     if (!told) {
-      const id = setTimeout(() => setTold(true), step.timeMs ? watchDelay(step.timeMs, rivals) : 0);
+      const id = setTimeout(() => setTold(true), step.timeMs ? Math.max(WATCH.minMs, watchDelay(step.timeMs, rivals) - (i === 0 && arrivesAt ? WATCH.marchCreditMs : 0)) : 0);
       return () => clearTimeout(id);
     }
     const id = setTimeout(() => {
@@ -37,7 +44,7 @@ export function RivalWatch({ watch, onSkip }: { watch: Watch; onSkip: () => void
       setTold(false);
     }, WATCH.verdictMs);
     return () => clearTimeout(id);
-  }, [i, told, step?.verdict]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [i, told, walking, step?.verdict]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const rival = game?.players.find((p) => p.id === watch.attackerId);
   if (!rival || !step) return null;
@@ -50,15 +57,19 @@ export function RivalWatch({ watch, onSkip }: { watch: Watch; onSkip: () => void
     <motion.section aria-label={t(lang, 'watchTitle', { a: name, r: REGION_MAP[watch.regionId].name[lang] })}
       initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
       className="parchment absolute inset-x-2 bottom-2 z-10 mx-auto max-w-lg rounded-2xl border-2 border-amber-900 p-3 shadow-2xl">
-      <div className="mb-1.5 flex items-center gap-2">
+      <div className={`flex items-center gap-2 ${walking ? '' : 'mb-1.5'}`}>
         <BannerBadge bannerId={rival.bannerId} size={26} />
-        <span className="min-w-0 flex-1 truncate text-sm font-extrabold">{t(lang, 'watchTitle', { a: name, r: REGION_MAP[watch.regionId].name[lang] })}</span>
+        <span className="min-w-0 flex-1 text-sm font-extrabold leading-tight">
+          <span className="block truncate">{t(lang, 'watchTitle', { a: name, r: REGION_MAP[watch.regionId].name[lang] })}</span>
+          {walking && <span className="flex items-center gap-1 text-xs font-bold text-amber-900"><Footprints size={13} className="animate-pulse" /> {t(lang, 'watchMarch')}</span>}
+        </span>
         {watch.id > 0 && (
           <button onClick={onSkip} className="-my-1 flex shrink-0 items-center gap-1 rounded-lg bg-amber-900/15 px-3 py-2.5 text-xs font-bold active:scale-95">
             <FastForward size={14} /> {t(lang, 'watchSkip')}
           </button>
         )}
       </div>
+      {!walking && <>
       <div className="mb-1 text-xs font-bold text-amber-900">
         {t(lang, `step_${step.phase}`)} · {CATEGORY_NAMES[q.category][lang]} · {DIFFICULTY_NAMES[q.difficulty][lang]}
       </div>
@@ -76,6 +87,7 @@ export function RivalWatch({ watch, onSkip }: { watch: Watch; onSkip: () => void
           </>
         )}
       </div>
+      </>}
     </motion.section>
   );
 }

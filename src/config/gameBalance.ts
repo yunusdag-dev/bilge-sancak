@@ -33,22 +33,39 @@ export const REWARDS: ByLevel<number> = { easy: 100, medium: 150, hard: 250 };
 /** Hız en fazla yarım ödül ekler: acele eden değil, bilen kazansın. */
 export const SPEED_BONUS_MAX = 0.5;
 /** Gedik sorusu yarım öder: fetih iki soruya çıkınca altın iki katına çıkmasın. */
-export const PHASE_PAY: Record<SiegePhase, number> = { fort: 1, breach: 0.5, storm: 1 };
+export const PHASE_PAY: Record<SiegePhase, number> = { fort: 1, breach: 0.5, keep: 1, storm: 1 };
 /** Üst üste doğru sayısı -> altın çarpanı. 4'ten sonra artmaz: öndeki oyuncu iyice kopmasın. */
 export const STREAK_MULTIPLIER: [streak: number, multiplier: number][] = [[4, 1.5], [3, 1.3], [2, 1.15]];
-/** Sorunun kolay ve orta çıkma olasılığı (kalanı zor). Kale ve başkent bilerek belirgin biçimde zor. */
+/** Sorunun kolay ve orta çıkma olasılığı (kalanı zor). Kale belirgin biçimde zor; başkentte her adım bir öncekinden zor. */
 export const QUESTION_MIX = {
   strong: { easy: 0.15, medium: 0.5 },
   breach: { easy: 0.5, medium: 0.38 },
   storm: { easy: 0.35, medium: 0.45 },
+  capital: { breach: { easy: 0.3, medium: 0.55 }, keep: { easy: 0.1, medium: 0.6 }, storm: { easy: 0, medium: 0.45 } },
 };
+/**
+ * Bota saldıran oyuncunun kolay soru olasılığından düşülür. Bota karşı sonucu hız değil bilgi belirler (engine.ts: outpaced);
+ * zor bot bu yüzden hızıyla değil, toprağını daha zor sorularla koruyarak zorlar. Yolculukta bölümün kendi değeri geçerlidir.
+ */
+export const BOT_GUARD_HARDER: ByLevel<number> = { easy: -0.1, medium: 0.1, hard: 0.25 };
+/**
+ * Biri en yakın rakibini `lead` kat geçerse saldırı soruları zorlaşır (kolay soru olasılığından `harder` düşülür).
+ * İlk turlarda sayılmaz: devletler farklı büyüklükte başlar. Öndeki durdurulmaz ama yavaşlar: maç son turlara kadar açık kalır. Kural herkese aynıdır, bot öndeyse ona da uygulanır.
+ * Botların öndekine topluca saldırması da denendi: savunan her doğruda altın kazandığı için öndekine yaradı, kullanılmadı.
+ */
+export const FRONT_RUNNER = { fromRound: 5, lead: 1.1, harder: 0.35 };
 
 // ---------- kuşatma ----------
 
-/** Başkent iki kez kırılmalı: oyuncu tek şanssız turda elenmesin, karşılık verecek bir turu olsun. */
+/**
+ * Başkent üç doğru ister: gedik, iç kale (bu kalkan) ve taht. Normal bölge iki doğru ister.
+ * Kırılan iç kale onarılmaz: yarım kalan kuşatma sonraki turda kaldığı yere yakın sürer.
+ */
 export const CAPITAL_SHIELDS = 2;
 /** Seçkin birlikle alınan yer bir kez fazladan dayanır; zor soruyu göze almanın karşılığı. */
 export const GARRISON_SHIELDS = 2;
+/** Düşen başkentin hazinesinden alana geçen pay. Rakibi elemek yalnızca toprağını boşaltmasın, alana da güç versin; üst sınır maçı tek hamlede bitirmez. */
+export const CAPITAL_LOOT = { share: 0.5, max: 600 };
 /** Ortalama bir soru ödülü kadar: bölgeyi almak genelde daha iyi, ama yağma da boş hamle değil. */
 export const RAID_GOLD = 150;
 
@@ -124,6 +141,7 @@ export const WATCH = {
   fullRivals: 1.5, // bu kadar rakibe dek tam süre; fazlasında fullRivals / rakip sayısı kadar
   minMs: 1200,
   maxMs: 6000,
+  marchCreditMs: 600, // birliğin yürüyüşü düşünme süresinin bu kadarından düşülür; sıra uzamasın
   verdictMs: 1100, // "Doğru / Yanlış" yazısının ekranda kalması
 };
 /** Kendi düellomda cevabımdan sonra rakibin cevabını bekleme (ms): sonuç hiç bir zaman anında gelmez, ama uzamaz da. */
@@ -170,3 +188,36 @@ export const JOURNEY_LEVELS: Record<string, JourneyLevel> = {
 export const STAR_LEAD: [two: number, three: number] = [1.5, 2.2];
 /** Son sorulan bu kadar yolculuk sorusu hatırlanır; bölümü tekrar oynayan önce görmediklerini görür. */
 export const JOURNEY_SEEN_MAX = 150;
+
+// ---------- sıralama ve haftalık ödül ----------
+
+/**
+ * Puan yalnızca gerçek kişilerle oynanan maçtan gelir ve sunucuda hesaplanır: docs/sunucu/0002-oda-ve-siralama.sql.
+ * Buradaki sayılar ekrandaki açıklama içindir; schema.test.ts ikisinin aynı olduğunu denetler.
+ * Kazanmak kaybetmenin en az 3 katı verir; maçı bitiren kaybeden de eli boş dönmez ki yarıda bırakmasın.
+ */
+export const RANKED = {
+  win: 20,
+  perRival: 10,
+  loss: 10,
+  length: { short: 1, normal: 1.5, long: 2 } satisfies Record<GameLength, number>,
+  sameRivalPerDay: 3, // iki arkadaş birbirini yenerek tabloyu dolduramasın
+  matchesPerDay: 20,
+};
+export const rankedPoints = (length: GameLength, players: number, won: boolean) =>
+  Math.round((won ? RANKED.win + RANKED.perRival * (players - 1) : RANKED.loss) * RANKED.length[length]);
+/**
+ * Haftalık ilk üçün hazine sandığı: birinci, ikinci ve üçüncü, dört düello jokerinin her birinden kaçar tane alır.
+ * Yalnızca bota karşı maçta ve yolculukta kullanılır; gerçek rakibe karşı üstünlük sağlamaz.
+ */
+export const WEEKLY_CHEST: [number, number, number] = [3, 2, 1];
+/** Bir maçta sandıktan en çok bu kadar joker çıkar: ödül sevindirsin ama bölümü tek başına kazandırmasın. */
+export const CHEST_PER_MATCH = 3;
+
+// ---------- açık oda ----------
+
+/**
+ * Saniye. autoStart: ikinci oyuncu gelince maç kendiliğinden başlar, ev sahibi beklemeden de başlatabilir.
+ * takeover: ev sahibi başlatmadıysa sıradaki oyuncu başlatır (sunucu 30 saniyeden önce izin vermez).
+ */
+export const OPEN_ROOM = { autoStart: 20, takeover: 34 };

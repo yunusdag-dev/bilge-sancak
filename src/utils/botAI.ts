@@ -46,7 +46,7 @@ export function botReply(g: GameState, bot: Player, q: Question, attacking: Sieg
   const knows = g.chapter && bot.id !== 'p0' ? JOURNEY_LEVELS[g.chapter].knows : undefined;
   let reply = botAnswer(level, q, extra, knows);
   if (!reply.correct && (spendJoker(g, bot.id, 'swap') || spendJoker(g, bot.id, 'fifty'))) reply = botAnswer(level, q, extra, knows);
-  const atStake = attacking === 'storm' || bot.streak >= 2;
+  const atStake = attacking === 'storm' || attacking === 'keep' || bot.streak >= 2;
   if (!reply.correct && attacking && atStake && bot.retreats > 0 && random() < BOT_RETREAT_CHANCE[level]) {
     return { correct: false, timeMs: reply.timeMs, choice: null, passed: true };
   }

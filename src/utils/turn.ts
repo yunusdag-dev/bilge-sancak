@@ -26,7 +26,7 @@ export function watchStep({ question: q, phase }: DuelState, timeMs: number, ver
 export function openStage(g: GameState, base: AttackBase, qv?: number): DuelState {
   const phase = siegePhase(g, base.attackerId, base.regionId);
   const chapter = CHAPTER_MAP[g.chapter ?? ''];
-  const level = pickDifficulty(g, base.regionId, phase, base.tactic);
+  const level = pickDifficulty(g, base.attackerId, base.regionId, phase, base.tactic);
   const { question, resetPool } = chapter ? pickChapterQuestion(chapter, level, g.usedQuestionIds) : pickQuestion(level, g.usedQuestionIds, qv);
   const att = g.players.find((p) => p.id === base.attackerId)!;
   const def = g.players.find((p) => p.id === g.regions[base.regionId].owner) ?? null;

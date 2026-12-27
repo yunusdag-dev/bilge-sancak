@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBoard } from '../multiplayer/board';
 import { attackableRegions, nearestOwnedNeighbor, pName } from '../utils/engine';
@@ -6,6 +6,7 @@ import { REALM_MAP } from '../data/realms';
 import { getBanner } from '../data/banners';
 import { thinkDelay } from '../utils/botAI';
 import { conquestConfetti, grandConfetti } from '../utils/effects';
+import type { FxEvent } from '../types';
 import { FLIGHT, INTRO, lifeOf, plantAt, TRAVEL } from '../map3d/timing';
 import { sfx } from '../utils/sound';
 import { haptic, useBack } from '../utils/native';
@@ -38,6 +39,24 @@ export function MapScreen() {
     [game, myTurn, myId],
   );
 
+  // Rakibin seferi: birlik hedefe yürür ve sorusu bitene dek orada bekler. Aynı kuşatmanın sonraki sorusunda baştan yürümez.
+  const camped = useRef<string | null>(null);
+  const marchKey = watch && game && !duel && !(hurry && watch.id > 0) && watch.fromId !== watch.regionId
+    ? `${watch.attackerId}:${watch.fromId}>${watch.regionId}:${game.round}` : null;
+  const march = useMemo(() => {
+    const bannerId = game?.players.find((p) => p.id === watch?.attackerId)?.bannerId;
+    if (!marchKey || !watch || !bannerId) return null;
+    const arrived = camped.current === marchKey;
+    const fx: FxEvent = { id: -performance.now(), kind: 'march', regionId: watch.regionId, fromId: watch.fromId, bannerId, arrived };
+    return { fx, arrivesAt: arrived ? 0 : performance.now() + TRAVEL * 1000 };
+  }, [marchKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!march) return;
+    if (!march.fx.arrived) sfx.march();
+    return () => { camped.current = marchKey; };
+  }, [march]); // eslint-disable-line react-hooks/exhaustive-deps
+  const shownFx = march && (!fx || fx.kind === 'attack') ? march.fx : fx;
+
   // Seçili saldırılabilir hedef için canlı sefer önizleme oku
   const previewRoute = useMemo(() => {
     if (watch && game) {
@@ -47,7 +66,7 @@ export function MapScreen() {
     if (!game || !myTurn || !selected || !attackable.includes(selected)) return null;
     const fromId = nearestOwnedNeighbor(game, myId, selected);
     if (!fromId) return null;
-    return { fromId, toId: selected, color: getBanner(me!.bannerId).accent };
+    return { fromId, toId: selected, color: '#ffd24a' };
   }, [game, myTurn, selected, attackable, watch?.id, watch?.regionId]);
 
   useEffect(() => { if (myTurn || duel) setHurry(false); }, [myTurn, !!duel]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -78,8 +97,8 @@ export function MapScreen() {
     const colors = fx.bannerId ? [getBanner(fx.bannerId).color, getBanner(fx.bannerId).accent, '#ffd24a'] : ['#ffd24a'];
     switch (fx.kind) {
       case 'attack':
-        sfx.march();
-        if (!mine) sfx.attackCharge(); // Oyuncu saldırırken buton zaten attackCharge çalar
+        if (mine) sfx.march(); // Oyuncu saldırırken buton zaten attackCharge çalar
+        else sfx.attackCharge(); // rakibin adım sesi, birliği yürürken çalınır
         break;
       case 'defend':
         haptic('warn');
@@ -152,7 +171,9 @@ export function MapScreen() {
           selectedId={selected}
           highlight={attackable}
           previewRoute={previewRoute}
-          fx={fx}
+          fx={shownFx}
+          follow={!hurry}
+          myTurn={myTurn}
           focusId={focus}
           myBannerId={me?.bannerId}
           onSelect={(id) => { if (id) sfx.click(); setSelected(id); }}
@@ -175,7 +196,7 @@ export function MapScreen() {
             </motion.div>
           )}
         </AnimatePresence>
-        {watch && !duel && !(hurry && watch.id > 0) && <RivalWatch key={`${watch.id}-${watch.steps[0].question.question}`} watch={watch} onSkip={() => setHurry(true)} />}
+        {watch && !duel && !(hurry && watch.id > 0) && <RivalWatch key={`${watch.id}-${watch.steps[0].question.question}`} watch={watch} arrivesAt={march?.arrivesAt ?? 0} onSkip={() => setHurry(true)} />}
       </div>
       <RegionActionPanel selectedId={selected} attackable={attackable} onDone={() => setSelected(null)} />
       {duel && !intro && <DuelModal />}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Map as MapIcon, Music, Settings, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle } from 'lucide-react';
+import { Footprints, Map as MapIcon, Music, Settings, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle } from 'lucide-react';
 import { useGame } from '../store/useGame';
 import { TRACKS } from '../utils/music';
 import { BANNERS } from '../data/banners';
@@ -88,6 +88,13 @@ export function AudioSettingsButton() {
                   </div>
                 ))}
                 <p className="text-[11px] opacity-80">{t(lang, 'perfInfo')}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-2 text-sm font-bold"><Footprints size={16} className="shrink-0 text-amber-900" /> {t(lang, 'followRivals')}</span>
+                  <button onClick={() => { sfx.click(); setMapSettings({ follow: !view.follow }); }} aria-pressed={view.follow} aria-label={t(lang, 'followRivals')}
+                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${view.follow ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}>
+                    {view.follow ? t(lang, 'on') : t(lang, 'off')}
+                  </button>
+                </div>
                 {view.mode !== 'off' && (
                   <div className="pt-1" role="radiogroup" aria-label={t(lang, 'mapTheme')}>
                     <div className="mb-1 text-[11px] font-bold uppercase opacity-70">{t(lang, 'mapTheme')}</div>

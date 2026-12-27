@@ -37,6 +37,14 @@
                 <data android:scheme="@string/custom_url_scheme" android:host="giris" />
             </intent-filter>
 
+            <!-- Oda daveti: davet sayfasındaki düğme oyunu bu odada açar -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="@string/custom_url_scheme" android:host="katil" />
+            </intent-filter>
+
         </activity>
 
         <provider

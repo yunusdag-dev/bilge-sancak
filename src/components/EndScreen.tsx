@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Coins, Crown, List, Map as MapIcon, RotateCcw, Trophy, Skull } from 'lucide-react';
+import { ArrowRight, Coins, Crown, Hourglass, List, Map as MapIcon, RotateCcw, Trophy, Skull } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
+import { useNet } from '../multiplayer/net';
 import { matchEnded, maybeInterstitial } from '../ads';
 import { regionCount, scoreOf } from '../utils/engine';
 import { getBanner } from '../data/banners';
@@ -17,6 +18,8 @@ import { t } from '../utils/i18n';
 export function EndScreen() {
   const { game, lang, goMenu, myId } = useBoard();
   const { startChapter, openJourney } = useGame();
+  const earned = useNet((s) => s.earned);
+  const openRanks = useGame((s) => s.openRanks);
   const humanWon = !!game && game.winnerId === myId;
 
   useEffect(() => {
@@ -56,6 +59,18 @@ export function EndScreen() {
       {chapter && humanWon && <Stars n={starsOf(game)} size={34} label={t(lang, 'starsOf', { n: starsOf(game) })} />}
       <p className="max-w-xs text-sm text-amber-100/80">{sub}</p>
 
+      {earned && (
+        <div role="status" className="w-full max-w-sm rounded-xl border-2 border-yellow-300/50 bg-black/40 px-3 py-2.5 text-amber-100">
+          {earned === 'wait' ? <span className="flex items-center justify-center gap-2 text-sm font-bold"><Hourglass size={15} className="animate-spin" /> {t(lang, 'earnedWait')}</span>
+            : earned.points > 0 ? (
+              <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', damping: 10 }}>
+                <div className="text-2xl font-extrabold text-yellow-300">{t(lang, 'earned', { n: earned.points })}</div>
+                {earned.rank && <div className="text-xs font-semibold">{t(lang, 'earnedRank', { n: earned.rank, p: earned.week })}</div>}
+              </motion.div>
+            ) : <span className="text-xs font-semibold">{t(lang, 'earnedNone')}</span>}
+        </div>
+      )}
+
       <div className="w-full max-w-sm space-y-1.5">
         {ranked.map((p, i) => {
           const b = getBanner(p.bannerId);
@@ -84,9 +99,16 @@ export function EndScreen() {
             </button>
           </>
         ) : (
+          <>
+          {earned && (
+            <button onClick={() => leave(() => { goMenu(); openRanks(); })} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-sky-800 py-3 font-bold text-white shadow active:scale-95">
+              <Trophy size={18} /> {t(lang, 'ranks')}
+            </button>
+          )}
           <button onClick={() => leave(goMenu)} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 font-bold text-black shadow active:scale-95">
             <RotateCcw size={18} /> {t(lang, 'mainMenu')}
           </button>
+          </>
         )}
       </div>
     </div>

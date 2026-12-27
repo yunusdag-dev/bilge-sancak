@@ -7,29 +7,29 @@ import { create } from 'zustand';
 
 const KEY = 'bilge-sancak-harita';
 export type MapMode = 'new' | 'on' | 'off';
-export interface MapSettings { mode: MapMode; perf: boolean }
+export interface MapSettings { mode: MapMode; perf: boolean; follow: boolean } // follow: kamera rakip seferlerini de izler
 
 export function parseSettings(raw: string | null): MapSettings {
   try {
-    const v = JSON.parse(raw ?? 'null') as { mode?: string; perf?: unknown } | null;
+    const v = JSON.parse(raw ?? 'null') as { mode?: string; perf?: unknown; follow?: unknown } | null;
     const mode = v?.mode === 'on' ? 'on' : v?.mode === 'off' || v?.mode === 'trying' ? 'off' : 'new';
-    return { mode, perf: v?.perf === true };
-  } catch { return { mode: 'new', perf: false }; }
+    return { mode, perf: v?.perf === true, follow: v?.follow !== false };
+  } catch { return { mode: 'new', perf: false, follow: true }; }
 }
 
 const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-const write = (v: { mode: string; perf: boolean }) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* depolama kapalı */ } };
+const write = (v: { mode: string; perf: boolean; follow: boolean }) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* depolama kapalı */ } };
 
 export const useMapSettings = create<MapSettings>()(() => parseSettings(read()));
 export function setMapSettings(p: Partial<MapSettings>) {
   useMapSettings.setState(p);
-  const { mode, perf } = useMapSettings.getState();
-  write({ mode, perf });
+  const { mode, perf, follow } = useMapSettings.getState();
+  write({ mode, perf, follow });
 }
 /** 3D harita ilk kez açılırken çağrılır; oyuncu onaylayınca setMapSettings({ mode: 'on' }) bunu siler. */
 export function markTrying() {
-  const { mode, perf } = useMapSettings.getState();
-  if (mode === 'new') write({ mode: 'trying', perf });
+  const { mode, perf, follow } = useMapSettings.getState();
+  if (mode === 'new') write({ mode: 'trying', perf, follow });
 }
 
 /** Telefon ekran kartını geri aldı: harita yeniden mi kurulsun, düz haritaya mı geçilsin? Bir dakikada üçüncü kayıpta ısrar edilmez. */
