@@ -3,7 +3,7 @@
  * tamamen ayrıdır; bota karşı maç bu dosyaya hiç uğramaz.
  */
 import { create } from 'zustand';
-import type { DuelState, FxEvent, GameLength, Lang, PendingWatch, Tactic } from '../types';
+import type { DuelState, Exam, FxEvent, GameLength, Lang, PendingWatch, Tactic } from '../types';
 import { backend } from '../services';
 import { RoomError, type Packet, type RoomFailure, type RoomLink, type MatchPoints, type RoomView, type Profile } from '../services/types';
 import { OPEN_ROOM } from '../config/gameBalance';
@@ -45,12 +45,14 @@ interface NetStore {
   busy: boolean;
   error: NetError;
   startsAt: number | null; // açık oda bu anda kendiliğinden başlar
-  setup: { length: GameLength; bots: number }; // ev sahibinin seçimi
+  setup: { length: GameLength; bots: number; exam: Exam | null }; // ev sahibinin seçimi
+  hostExam: Exam | null; // lobide misafire gösterilen: ev sahibinin seçtiği sınav (null: genel)
   earned: MatchPoints | 'wait' | null; // biten maçın puanı
   create(profile: Profile, open: boolean): Promise<void>;
   quick(profile: Profile): Promise<void>;
   join(profile: Profile, code: string): Promise<void>;
   setBanner(profile: Profile): Promise<void>;
+  setExam(exam: Exam | null): void;
   start(): Promise<void>;
   resume(): Promise<void>;
   leave(): void;
@@ -73,6 +75,7 @@ let touchedAt = 0;
 let lastTick = 0;
 let watchId = 1;
 let autoTimer: ReturnType<typeof setTimeout> | null = null;
+let pledge: Exam | null = null; // ev sahibi: bu maça bildireceğim sınav
 let generation = 0; // ayrıldıktan sonra geç gelen cevaplar yok sayılır
 
 const lang = (): Lang => useGame.getState().lang;
@@ -142,6 +145,15 @@ export const useNet = create<NetStore>()((set, get) => {
     }
   };
 
+  const hosting = () => !!get().room?.players.find((p) => p.me)?.host;
+  /** Lobide misafirler ne oynayacağını önceden görsün. */
+  const tellKind = () => { if (hosting() && !get().match) send(['k', get().setup.exam]); };
+  /** Sınav seçimini maça hamle olarak yazar. Bağlantı o an yoksa açılınca ya da başkentimden hemen önce yinelenir. */
+  const declare = () => {
+    const { match, link } = get();
+    if (pledge && link === 'open' && match?.game.phase === 'pickCapital' && !match.game.exam) get().act(['e', pledge]);
+  };
+
   const count = (m: Match, seat: number) => m.log.reduce((n, e) => n + (e[0] === seat ? 1 : 0), 0);
 
   /** Karşı taraftan gelen tam liste: daha uzunsa benimsenir, kısaysa benimki yollanır. */
@@ -163,6 +175,11 @@ export const useNet = create<NetStore>()((set, get) => {
     if (p[0] === 'i') return;
     if (p[0] === 'u' || p[0] === 'g') {
       if (!match && room) void refresh(room.id);
+      if (p[0] === 'u') tellKind();
+      return;
+    }
+    if (p[0] === 'k') {
+      if (!match) set({ hostExam: p[1] });
       return;
     }
     if (p[0] === 'r') {
@@ -188,18 +205,24 @@ export const useNet = create<NetStore>()((set, get) => {
       if (gen !== generation) return;
       if (!room) return fail('closed');
       const seat = room.players.find((p) => p.me)!.seat;
+      const became = !hosting() && !!room.players.find((p) => p.me)!.host; // ev sahibi çıktı, sıra bana geçti
       const moved = seat !== get().seat; // aradan biri çıktı, koltuklar kaydı: kendi kanalıma yeniden bağlanmalıyım
       set({ room, seat });
       schedule(room);
+      if (became) tellKind();
       if (room.status === 'playing' && !get().match && room.seed) {
         const match = createMatch({
           seed: Number(room.seed), banners: room.players.map((p) => p.banner), bots: room.bots, length: room.length, qv: room.qv,
+          host: Math.max(0, room.players.findIndex((p) => p.host)),
         });
+        pledge = hosting() ? get().setup.exam : null;
         movedAt = Date.now();
         heard = Object.fromEntries(room.players.map((p) => [p.seat, Date.now()]));
         set({ match, shown: null, watch: null, fx: null, realmNotice: null, earned: null });
         persist();
         if (moved) await reconnect(room);
+        declare();
+        send(['r']); // ev sahibinin ilk hamlesi ben maçı kurmadan gelmiş olabilir
       }
     } catch { /* bir sonraki turda yeniden denenir */ }
   };
@@ -268,6 +291,8 @@ export const useNet = create<NetStore>()((set, get) => {
       if (s !== 'open') return;
       send(['u']);
       if (get().match) send(['r']);
+      declare();
+      tellKind();
     });
     timer = setInterval(tick, 5000);
   };
@@ -283,7 +308,7 @@ export const useNet = create<NetStore>()((set, get) => {
   /** Oda kurma ve katılma ortak akışı. */
   const enter = async (profile: Profile, get_: () => Promise<RoomView>) => {
     if (get().busy) return;
-    set({ busy: true, error: null, match: null, shown: null, watch: null });
+    set({ busy: true, error: null, match: null, shown: null, watch: null, hostExam: null });
     try {
       await backend().rooms.setProfile(profile);
       let room = await get_();
@@ -303,7 +328,7 @@ export const useNet = create<NetStore>()((set, get) => {
 
   return {
     room: null, seat: 0, match: null, shown: null, myChoice: null, watch: null, fx: null, realmNotice: null, link: 'lost', busy: false, error: null,
-    startsAt: null, setup: { length: 'normal', bots: 1 }, earned: null,
+    startsAt: null, setup: { length: 'normal', bots: 1, exam: null }, hostExam: null, earned: null,
 
     create: (profile, open) => enter(profile, () => {
       const length = open ? 'short' as const : get().setup.length; // tanımadığın biriyle ilk maç kısa olsun; ev sahibi değiştirebilir
@@ -312,7 +337,7 @@ export const useNet = create<NetStore>()((set, get) => {
     }),
     quick: (profile) => enter(profile, async () => {
       const room = await backend().rooms.quick({ proto: PROTO, qv: bankVersion() });
-      set({ setup: { length: room.length, bots: room.bots } });
+      set({ setup: { length: room.length, bots: room.bots, exam: null } }); // rastgele rakiple varsayılan: genel
       return room;
     }),
     join: (profile, code) => enter(profile, () => backend().rooms.join(code, { proto: PROTO, qv: bankVersion() })),
@@ -324,6 +349,10 @@ export const useNet = create<NetStore>()((set, get) => {
         send(['u']);
         await refresh(room.id);
       } catch { set({ error: 'offline' }); }
+    },
+    setExam(exam) {
+      set({ setup: { ...get().setup, exam } });
+      tellKind();
     },
     async start() {
       const room = get().room;
@@ -345,6 +374,7 @@ export const useNet = create<NetStore>()((set, get) => {
     async resume() {
       const saved = savedMatch();
       if (!saved || get().busy) return;
+      pledge = null; // yarım kalan maçın türü hamle listesinde yazılı
       set({ busy: true, error: null });
       try {
         const room = await backend().rooms.join(saved.code, { proto: PROTO, qv: saved.cfg.qv });
@@ -376,6 +406,7 @@ export const useNet = create<NetStore>()((set, get) => {
       set({ room: null, match: null, shown: null, watch: null, fx: null, realmNotice: null, busy: false, startsAt: null, earned: null, error: null });
     },
     act(mv) {
+      if (mv[0] === 'c') declare();
       const { match, seat, link } = get();
       if (!match || link !== 'open') return false;
       const n = count(match, seat);

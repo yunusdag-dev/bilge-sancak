@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Bot, Check, ChevronRight, Copy, Crown, DoorOpen, Globe, Hourglass, Lock, Plus, Send, Shuffle, Swords, Wrench } from 'lucide-react';
+import { ArrowLeft, Bot, Check, ChevronRight, Copy, Crown, DoorOpen, Globe, GraduationCap, Hourglass, Lock, Plus, Send, Shuffle, Swords, Wrench } from 'lucide-react';
 import { useGame } from '../store/useGame';
 import { savedMatch, useNet } from '../multiplayer/net';
 import { readMe, saveMe, sendInvite, useInvite } from '../multiplayer/invite';
@@ -10,9 +10,11 @@ import type { GameLength } from '../types';
 import { sfx } from '../utils/sound';
 import { haptic, useBack } from '../utils/native';
 import { useAuth } from '../utils/auth';
-import { t } from '../utils/i18n';
+import { EXAM_NAMES, t } from '../utils/i18n';
 import { ROUNDS } from '../config/gameBalance';
 import { BannerFlag } from './Banner';
+import { CallFriends } from './Friends';
+import { KindPicker } from './KindPicker';
 import { Seg } from './Seg';
 
 /** Tek başına bu kadar bekleyene bot maçı önerilir (sn). */
@@ -32,7 +34,7 @@ function useCountdown(at: number | null): number | null {
 /** Çok oyunculu: rastgele oda ara, oda kurup davet et ya da kodla katıl. */
 export function Lobby() {
   const { lang, goMenu } = useGame();
-  const { room, busy, error, setup, startsAt, create, quick, join, setBanner, start, resume, leave } = useNet();
+  const { room, busy, error, setup, hostExam, startsAt, create, quick, join, setBanner, setExam, start, resume, leave } = useNet();
   const invited = useInvite((s) => s.code);
   const [name, setName] = useState(() => readMe()?.name ?? useAuth.getState().name?.slice(0, 16) ?? '');
   const [code, setCode] = useState('');
@@ -154,6 +156,7 @@ export function Lobby() {
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 py-3 font-extrabold text-white shadow active:scale-95">
               {note === 'inviteCopied' ? <><Check size={18} /> {t(lang, 'inviteCopied')}</> : <><Send size={18} /> {t(lang, 'invite')}</>}
             </button>
+            <CallFriends roomId={room.id} />
             {note === 'inviteFailed' && <p role="alert" className="text-center text-xs font-bold text-red-800">{t(lang, 'inviteFailed')}</p>}
 
             <ul className="space-y-1.5">
@@ -194,6 +197,7 @@ export function Lobby() {
             )}
             {self.host ? (
               <>
+                <KindPicker value={setup.exam} onChange={setExam} />
                 <Seg label={t(lang, 'length')} value={setup.length} onChange={(v) => useNet.setState({ setup: { ...setup, length: v as GameLength } })}
                   items={(['short', 'normal', 'long'] as const).map((k) => [k, t(lang, 'lenRounds', { n: ROUNDS[k] })])} />
                 <Seg label={t(lang, 'mpBots')} value={String(bots)} onChange={(v) => useNet.setState({ setup: { ...setup, bots: Number(v) } })}
@@ -202,7 +206,14 @@ export function Lobby() {
                   className="w-full rounded-xl bg-red-800 py-3 font-extrabold text-white active:scale-95 disabled:opacity-40">{t(lang, left !== null ? 'mpStartNow' : 'start')}</button>
                 {crowd < 2 && !room.open && <p className="text-center text-xs font-semibold opacity-75">{t(lang, 'mpNeedTwo')}</p>}
               </>
-            ) : left === null && <p className="py-2 text-center text-sm font-bold">{t(lang, 'mpForHost')}</p>}
+            ) : (
+              <>
+                <p role="status" className="flex items-center justify-center gap-2 rounded-lg bg-amber-900/15 px-2 py-2 text-center text-sm font-bold">
+                  <GraduationCap size={16} className="shrink-0" /> {t(lang, 'mpKind', { k: hostExam ? `${t(lang, 'kindExam')} · ${EXAM_NAMES[hostExam]}` : t(lang, 'kindGeneral') })}
+                </p>
+                {left === null && <p className="py-2 text-center text-sm font-bold">{t(lang, 'mpForHost')}</p>}
+              </>
+            )}
             {lonely && (
               <button onClick={() => { sfx.click(); leave(); goMenu(); }} className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-amber-900 bg-amber-50/70 py-2.5 text-sm font-bold active:scale-95">
                 <Bot size={16} /> {t(lang, 'mpPlayBots')}

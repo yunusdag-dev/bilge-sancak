@@ -69,7 +69,7 @@ export function useBoard(): Board {
     online: true,
     link: net.link,
     // Kendi sonucumu kapatmadan başkasının sorusu başlamaz; o bitmeden de yeni düello açılmaz
-    game: net.watch?.before ?? match.game,
+    game: net.watch?.before ?? (match.game.exam && match.game.phase === 'ended' ? { ...match.game, report: match.reports[seat] } : match.game),
     duel: net.watch && !shown ? null : duelFor(match, shown, myId, net.myChoice),
     watch: shown ? null : net.watch ?? liveWatch(match, myId),
     fx: net.fx,

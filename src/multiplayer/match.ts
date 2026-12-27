@@ -2,19 +2,20 @@
  * Arkadaş maçı: ağdan ve ekrandan bağımsız. İki telefon aynı ayarla (seed) kurar, aynı hamleleri
  * uygular ve birebir aynı haritaya ulaşır. Sunucu haritayı hiç görmez.
  */
-import type { DuelJoker, DuelSide, DuelState, FxEvent, GameLength, GameState, JokerKind, Lang, Player, Tactic, Watch } from '../types';
+import type { DuelJoker, DuelSide, DuelState, Exam, FxEvent, GameLength, GameState, JokerKind, Lang, Player, Tactic, Watch } from '../types';
 import { botReply, botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
 import {
-  advance, applyResult, build, canBuild, canSettle, computeResult, duelSeconds, mkFx, newMatchState, pName, pushLog, raid, setCapital, spendJoker,
+  advance, applyResult, build, canBuild, canSettle, computeResult, duelSeconds, markReport, mkFx, newMatchState, pName, pushLog, raid, setCapital, spendJoker,
 } from '../utils/engine';
 import { BANNERS } from '../data/banners';
+import { EXAMS } from '../data/questions/exam';
 import { JOKER_PRICES, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { hash32, nextRandom, withRng, type Rng } from '../utils/rng';
 import { openStage, resolveBotAttack, startAttack, watchStep, type AttackBase } from '../utils/turn';
 import { t } from '../utils/i18n';
 
 /** Kurallar değişince artırılır; farklı sürümler aynı odaya giremez. */
-export const PROTO = 6;
+export const PROTO = 7;
 
 export interface MatchConfig {
   seed: number;
@@ -22,9 +23,11 @@ export interface MatchConfig {
   bots: number;
   length: GameLength;
   qv: number; // ortak soru paketi sürümü
+  host?: number; // soru türünü seçebilen koltuk
 }
 
 export type Move =
+  | ['e', Exam] // ev sahibi: sınav modu. Yalnızca başkent seçilirken; hangi başkent hamlesinden önce geldiği sonucu değiştirmez.
   | ['c', string] // başkent
   | ['a', string, 0 | 1] // saldır (1: mancınıkla)
   | ['b', string] // kale
@@ -45,6 +48,7 @@ export interface Match {
   pending: DuelState | null; // gedik açıldı, saldıran insanın taktik seçmesi bekleniyor
   rng: Rng;
   log: Entry[];
+  reports: Record<number, GameState['report']>; // koltuk -> sınav karnesi. Haritaya yazılmaz: herkes yalnız kendininkini görür
 }
 
 export interface Step {
@@ -71,7 +75,7 @@ export function createMatch(cfg: MatchConfig): Match {
   const banners = uniqueBanners(cfg.banners);
   const bots = Math.max(0, Math.min(cfg.bots, BANNERS.length - banners.length));
   const game = withRng(rng, () => newMatchState(banners, bots, 'medium', cfg.length));
-  return { cfg: { ...cfg, banners, bots }, game, duel: null, pending: null, rng, log: [] };
+  return { cfg: { ...cfg, banners, bots }, game, duel: null, pending: null, rng, log: [], reports: {} };
 }
 
 export const botPending = (m: Match) => !m.duel && !m.pending && m.game.phase === 'play' && m.game.players[m.game.currentPlayer].isBot;
@@ -185,6 +189,13 @@ function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
   }
   if (p.isBot || g.phase === 'ended') return null;
 
+  if (mv[0] === 'e') {
+    // Ev sahibi başkentini seçmeden oyun başlayamaz; bu yüzden seçim ilk sorudan önce herkese ulaşmış olur
+    if (seat !== (m.cfg.host ?? 0) || g.phase !== 'pickCapital' || g.exam || !EXAMS.includes(mv[1])) return null;
+    g.exam = mv[1];
+    return nothing();
+  }
+
   if (mv[0] === 'j' || mv[0] === 'q' || mv[0] === 'r') {
     const duel = m.duel;
     const side = duel?.sides?.[id];
@@ -195,6 +206,9 @@ function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
     if (mv[0] === 'q') {
       const timeMs = Math.max(0, Math.min(side.seconds * 1000, Number(mv[2]) || 0));
       put({ ...side, answer: { choice: null, timeMs, correct: mv[1] === 1 } });
+      const mine = { exam: g.exam, report: m.reports[seat] };
+      markReport(mine, duel.question, mv[1] === 1);
+      m.reports = { ...m.reports, [seat]: mine.report };
       return settle(m, lang);
     }
     // Geri çekilme de bir cevaptır: savunanın yolda olan cevabıyla hangi sırada gelirse gelsin sonuç aynı kalır
@@ -306,6 +320,6 @@ export function replay(cfg: MatchConfig, log: Entry[], lang: Lang): Match | null
 /** İki telefonun aynı yerde olup olmadığını anlamak için kısa özet (dile bağlı günlük hariç). */
 export function digest(m: Match): number {
   const g = m.game;
-  return hash32(JSON.stringify([!!m.pending, g.round, g.currentPlayer, g.phase, g.regions, g.usedQuestionIds,
+  return hash32(JSON.stringify([!!m.pending, g.exam ?? 0, g.round, g.currentPlayer, g.phase, g.regions, g.usedQuestionIds,
     g.players.map((p) => [p.gold, p.alive, p.isBot, p.streak, p.jokers, p.retreats])]));
 }

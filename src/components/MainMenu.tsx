@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Play, Swords, Languages, Map as MapIcon, Trophy, Users } from 'lucide-react';
+import { Play, Swords, Languages, Map as MapIcon, Trophy, UserRound, Users } from 'lucide-react';
 import { keptGame, useGame } from '../store/useGame';
 import { BANNERS, getBanner } from '../data/banners';
 import { REGION_MAP } from '../data/regions';
@@ -10,11 +10,12 @@ import { AudioSettingsButton } from './AudioSettings';
 import { AccountButton } from './Account';
 import { PrivacyButton } from './Privacy';
 import { ChestDialog } from './Ranks';
+import { KindPicker } from './KindPicker';
 import { Seg } from './Seg';
+import { useFriends } from '../multiplayer/friends';
 import { useRanks } from '../store/useRanks';
 import type { Difficulty, Exam, GameLength, GameMode } from '../types';
-import { EXAMS } from '../data/questions/exam';
-import { DIFFICULTY_NAMES, EXAM_NAMES, t } from '../utils/i18n';
+import { DIFFICULTY_NAMES, t } from '../utils/i18n';
 import { ROUNDS } from '../config/gameBalance';
 import { CHAPTER_MAP } from '../data/journey';
 import { vassalCount } from '../utils/engine';
@@ -25,7 +26,9 @@ const spring = { type: 'spring', stiffness: 400, damping: 15 } as const;
 
 export function MainMenu() {
   const s = useGame();
-  const { lang, setLang, resumeGame, startGame, openLobby, openJourney, openRanks } = s;
+  const { lang, setLang, resumeGame, startGame, openLobby, openJourney, openRanks, openFriends } = s;
+  const requests = useFriends((f) => f.view?.incoming.length ?? 0);
+  const online = useFriends((f) => f.view?.friends.filter((x) => x.status !== 'off').length ?? 0);
   useEffect(() => { void useRanks.getState().checkRewards(); }, []); // haftalık ödül; yalnızca çevrimiçi oynamış oyuncuda istek atar
   const [setup, setSetup] = useState(false);
   useBack(setup, () => setSetup(false));
@@ -34,9 +37,8 @@ export function MainMenu() {
   const [level, setLevel] = useState<Difficulty>('medium');
   const [length, setLength] = useState<GameLength>('normal');
   const lastExam = useGame((g) => g.lastExam);
-  const [kind, setKind] = useState<'general' | 'exam'>(lastExam ? 'exam' : 'general');
-  const [examPick, setExamPick] = useState<Exam>(lastExam ?? 'kpss');
-  const exam = kind === 'exam' ? examPick : undefined;
+  const [examPick, setExamPick] = useState<Exam | null>(lastExam);
+  const exam = examPick ?? undefined;
   const state = getBanner(bannerId);
   const keptDuel = keptGame(s, 'duel');
   const keptJourney = keptGame(s, 'journey');
@@ -116,10 +118,18 @@ export function MainMenu() {
               <span className="flex items-center gap-2 text-lg"><Users size={20} /> {t(lang, 'multiplayer')}</span>
               <span className="text-[11px] font-semibold text-sky-100/80">{t(lang, 'mpSub')}</span>
             </motion.button>
-            <button onClick={() => { sfx.click(); openRanks(); }}
-              className="mt-1 flex items-center justify-center gap-2 rounded-2xl border-2 border-amber-200/40 bg-black/40 py-3 font-bold text-amber-100 active:scale-95">
-              <Trophy size={18} className="text-yellow-300" /> {t(lang, 'ranks')}
-            </button>
+            <div className="mt-1 grid grid-cols-2 gap-2">
+              <button onClick={() => { sfx.click(); openFriends(); }}
+                className="relative flex items-center justify-center gap-2 rounded-2xl border-2 border-amber-200/40 bg-black/40 py-3 font-bold text-amber-100 active:scale-95">
+                <UserRound size={18} className="text-emerald-300" /> {t(lang, 'friends')}
+                {online > 0 && <span className="flex items-center gap-1 text-xs"><span className="size-2 rounded-full bg-emerald-400" aria-hidden />{online}</span>}
+                {requests > 0 && <span aria-label={t(lang, 'frIncoming')} className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-extrabold text-white">{requests}</span>}
+              </button>
+              <button onClick={() => { sfx.click(); openRanks(); }}
+                className="flex items-center justify-center gap-2 rounded-2xl border-2 border-amber-200/40 bg-black/40 py-3 font-bold text-amber-100 active:scale-95">
+                <Trophy size={18} className="text-yellow-300" /> {t(lang, 'ranks')}
+              </button>
+            </div>
           </div>
         ) : (
           <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
@@ -129,13 +139,7 @@ export function MainMenu() {
                 <Play size={15} fill="currentColor" /> {t(lang, 'resumeRound', { n: keptDuel.round, m: keptDuel.maxRounds })}
               </button>
             )}
-            <Seg label={t(lang, 'questionKind')} value={kind} onChange={(v) => setKind(v as 'general' | 'exam')} items={[['general', t(lang, 'kindGeneral')], ['exam', t(lang, 'kindExam')]]} />
-            {exam && (
-              <div>
-                <Seg label={t(lang, 'whichExam')} value={exam} onChange={(v) => setExamPick(v as Exam)} items={EXAMS.map((e) => [e, EXAM_NAMES[e]])} />
-                <p className="mt-1 text-xs font-semibold opacity-80">{t(lang, `exam_${exam}`)}</p>
-              </div>
-            )}
+            <KindPicker value={examPick} onChange={setExamPick} />
             <Seg label={t(lang, 'mode')} value={mode} onChange={(v) => setMode(v as GameMode)}
               items={(['1v1', '1v2', '1v3', '1v4', '1v5'] as GameMode[]).map((m) => [m, t(lang, `mode${m}`)])} />
             <Seg label={t(lang, 'length')} value={length} onChange={(v) => setLength(v as GameLength)}

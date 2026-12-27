@@ -2,7 +2,7 @@
  * Arka ucun oyundan göründüğü yüz. Oyunun geri kalanı yalnızca bunu bilir; Supabase'ten kendi
  * sunucumuza geçerken yeni bir adaptör yazıp index.ts'te seçmek yeterlidir.
  */
-import type { GameLength } from '../types';
+import type { Exam, GameLength } from '../types';
 import type { Entry, Move } from '../multiplayer/match';
 
 export interface RoomMember { seat: number; name: string; banner: string; host: boolean; me: boolean }
@@ -26,6 +26,7 @@ export type Packet =
   | ['l', Entry[]] // hamle listesi
   | ['u'] // oda listesi değişti
   | ['g'] // maç başladı
+  | ['k', Exam | null] // lobide: ev sahibinin seçtiği soru türü (null: genel)
   | ['i']; // buradayım
 
 export interface RoomLink {
@@ -36,7 +37,8 @@ export interface RoomLink {
   close(): void;
 }
 
-export type RoomFailure = 'notFound' | 'full' | 'started' | 'version' | 'serverFull' | 'rateLimited' | 'offline';
+export type RoomFailure = 'notFound' | 'full' | 'started' | 'version' | 'serverFull' | 'rateLimited' | 'offline'
+  | 'taken' | 'badHandle' | 'noUser' | 'self' | 'friendLimit'; // kullanıcı adı ve arkadaşlık
 export class RoomError extends Error {
   reason: RoomFailure;
   constructor(reason: RoomFailure) {
@@ -92,6 +94,33 @@ export interface RankService {
   claim(week: string): Promise<void>;
 }
 
+export interface Person { handle: string; banner: string }
+/** online: uygulaması açık, game: çok oyunculu maçta, off: kapalı ya da gizlemiş */
+export interface Friend extends Person { status: 'online' | 'game' | 'off' }
+export interface FriendsView {
+  handle: string | null; // benim kullanıcı adım; null: henüz almadım
+  visible: boolean; // arkadaşlarım çevrimiçi olduğumu görüyor mu?
+  friends: Friend[];
+  incoming: Person[];
+  outgoing: Person[];
+  invites: (Person & { code: string })[]; // beni odasına çağıranlar
+}
+
+export interface FriendService {
+  /** Bu telefonda çevrimiçi oyuncu kaydı var mı? Yoksa hiçbir istek atılmaz. */
+  joined(): boolean;
+  /** Listeyi getirir ve "uygulamam açık" bilgisini tazeler. */
+  view(): Promise<FriendsView>;
+  /** Alınan adı döner; hesap yoksa misafir hesabı açar. */
+  setHandle(handle: string): Promise<string>;
+  /** İstek gönderir; karşı taraf zaten istemişse arkadaşlık kurulur. */
+  add(handle: string): Promise<'sent' | 'friends'>;
+  remove(handle: string, block: boolean): Promise<void>;
+  setVisible(on: boolean): Promise<void>;
+  invite(roomId: string, handle: string): Promise<void>;
+  dropInvite(code: string): Promise<void>;
+}
+
 export interface SaveService {
   backup(payload: string, saveV: number): Promise<void>;
   restore(): Promise<{ payload: string; saveV: number } | null>;
@@ -104,5 +133,6 @@ export interface Backend {
   online: boolean;
   rooms: RoomService;
   ranks: RankService;
+  friends: FriendService;
   saves: SaveService;
 }

@@ -55,5 +55,5 @@ fs.readFileSync(file, 'utf8').split(/\r?\n/).forEach((line, i) => {
 console.log(`Eklenecek ${added}, atlanan ${bad.length}, toplam ${store.length}`);
 bad.forEach((b) => console.log('  atlandı', b));
 console.table(Object.fromEntries(EXAMS.map((e) => [e, Object.fromEntries(Object.values(LEVEL).map((d) => [d, store.filter((q) => q.exams.includes(e) && q.difficulty === d).length]))])));
-if (flags.includes('--yaz') && !bad.length) { fs.writeFileSync(new URL('sinav.json', DIR), JSON.stringify(store, null, 1) + '\n'); console.log('Yazıldı.'); }
+if (flags.includes('--yaz') && !bad.length) { fs.writeFileSync(new URL('sinav.json', DIR), JSON.stringify(store, null, 1) + '\n'); console.log('Yazıldı. Arkadaş maçı için: match.ts içindeki PROTO artırılmalı (exam.test.ts hatırlatır).'); }
 else console.log(bad.length ? 'Hata varken yazılmaz.' : 'Yalnızca rapor.');

@@ -1,9 +1,10 @@
 import type { RealtimeChannel } from '@supabase/supabase-js';
-import { RoomError, type Backend, type Packet, type RoomFailure, type RoomLink, type BoardView, type MatchPoints, type RoomView, type WeeklyReward } from '../types';
+import { RoomError, type Backend, type Packet, type FriendsView, type RoomFailure, type RoomLink, type BoardView, type MatchPoints, type RoomView, type WeeklyReward } from '../types';
 import { supabase } from './client';
 
 const FAIL: Record<string, RoomFailure> = {
   not_found: 'notFound', full: 'full', started: 'started', version: 'version', server_full: 'serverFull', rate_limited: 'rateLimited',
+  taken: 'taken', bad_handle: 'badHandle', no_user: 'noUser', self: 'self', friend_limit: 'friendLimit',
 };
 
 async function session() {
@@ -96,6 +97,16 @@ export const supabaseBackend: Backend = {
     report: (tag) => call<void>('report_name', { p_tag: tag }),
     rewards: () => call<WeeklyReward[]>('my_rewards', {}),
     claim: (week) => call<void>('claim_reward', { p_week: week }),
+  },
+  friends: {
+    joined,
+    view: () => call<FriendsView>('friends_view', {}),
+    setHandle: async (handle) => (await call<{ handle: string }>('set_handle', { p_handle: handle })).handle,
+    add: async (handle) => (await call<{ status: 'sent' | 'friends' }>('friend_add', { p_handle: handle })).status,
+    remove: (handle, block) => call<void>('friend_remove', { p_handle: handle, p_block: block }),
+    setVisible: (on) => call<void>('set_online_visible', { p_visible: on }),
+    invite: async (roomId, handle) => { await call('invite_friend', { p_room: roomId, p_handle: handle }); },
+    dropInvite: (code) => call<void>('drop_invite', { p_code: code }),
   },
   saves: {
     backup: (payload, saveV) => call<void>('backup_save', { p_payload: payload, p_save_v: saveV }),

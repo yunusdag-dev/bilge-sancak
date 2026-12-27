@@ -10,6 +10,10 @@ Oyuncuya gösterilen metin: `src/legal/texts.ts`. İşleme değişirse önce bur
 | Haftalık puan ve galibiyet | Supabase, Frankfurt | Haftalık sıralama | m. 5/2-c | 8 hafta |
 | Haftalık ödül kaydı (ilk üç) | Supabase, Frankfurt | Ödülün teslimi | m. 5/2-c | 13 hafta |
 | Ad bildirimi (bildiren ve bildirilen) | Supabase, Frankfurt | Uygunsuz adları gizleme | m. 5/2-f | Ad değişince ya da hesap silinince |
+| Kullanıcı adı, arkadaş listesi, engellenenler | Supabase, Frankfurt | Arkadaş ekleme ve oyuna çağırma | m. 5/2-c, engel: 5/2-f | Hesap silinince; misafirde 30 gün açılmazsa |
+| Son görülme anı, görünürlük seçimi | Supabase, Frankfurt | Arkadaşlara çevrimiçi bilgisi | m. 5/2-c | Kullanıcı adıyla birlikte |
+| Yanıtlanmamış arkadaşlık isteği | Supabase, Frankfurt | Arkadaş ekleme | m. 5/2-c | 90 gün |
+| Oda daveti | Supabase, Frankfurt | Oyuna çağırma | m. 5/2-c | Oda silinince |
 | Oda bilgisi | Supabase, Frankfurt | Çok oyunculu maç | m. 5/2-c | Son hareketten en geç 15 dk sonra |
 | Maç sonucu | Supabase, Frankfurt | Sonuç kaydı | m. 5/2-c | 90 gün |
 | Deneme sayaçları | Supabase, Frankfurt | Kötüye kullanımı önleme | m. 5/2-f | 2 saat |

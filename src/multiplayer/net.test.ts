@@ -68,7 +68,7 @@ it('ortadaki oyuncu çıkınca koltuklar kayar ve hamleler yine herkese ulaşır
   expect(c.getState().seat).toBe(2);
   b.getState().leave();
   await wait(100);
-  a.setState({ setup: { length: 'short', bots: 0 } });
+  a.setState({ setup: { length: 'short', bots: 0, exam: null } });
   await a.getState().start();
   await wait(3000);
   expect(c.getState().seat).toBe(1);
@@ -92,5 +92,64 @@ it('ev sahibi çıkınca oda kapanmaz; açık odada maçı sıradaki oyuncu baş
   await wait(40_000);
   expect(b.getState().match).not.toBeNull();
   expect(c.getState().match!.cfg).toEqual(b.getState().match!.cfg);
+  b.getState().leave(); c.getState().leave();
+});
+
+it('ev sahibi sınav seçince arkadaşı lobide görür ve maç iki telefonda da o sınavla açılır', async () => {
+  const [a, b, c] = [await client(), await client(), await client()];
+  await a.getState().create(me('Ali'), false);
+  a.getState().setExam('ayt'); // kimse yokken seçildi
+  await b.getState().join(me('Can'), a.getState().room!.code);
+  await wait(200);
+  expect(b.getState().hostExam).toBe('ayt');
+  a.getState().setExam('kpss');
+  await wait(50);
+  expect(b.getState().hostExam).toBe('kpss');
+  await c.getState().join(me('Ece'), a.getState().room!.code); // sonradan gelen de görür
+  await wait(200);
+  expect(c.getState().hostExam).toBe('kpss');
+  await a.getState().start();
+  await wait(3000);
+  for (const x of [a, b, c]) {
+    expect(x.getState().match!.game.exam).toBe('kpss');
+    expect(x.getState().match!.log).toEqual([[0, 'e', 'kpss']]);
+  }
+  for (const x of [a, b, c]) x.getState().leave();
+});
+
+it('seçim anında bağlantı yoksa ev sahibinin başkent hamlesiyle birlikte yine gider', async () => {
+  const [a, b] = [await client(), await client()];
+  await a.getState().create(me('Ali'), false);
+  await b.getState().join(me('Can'), a.getState().room!.code);
+  a.getState().setExam('tyt');
+  await wait(100);
+  a.setState({ link: 'lost' });
+  await a.getState().start();
+  await wait(100);
+  expect(a.getState().match!.game.exam).toBeUndefined();
+  a.setState({ link: 'open' });
+  const free = Object.keys(a.getState().match!.game.regions);
+  expect(free.some((id) => a.getState().act(['c', id] as never))).toBe(true);
+  await wait(100);
+  expect(b.getState().match!.game.exam).toBe('tyt');
+  expect(b.getState().match!.log).toEqual(a.getState().match!.log);
+  a.getState().leave(); b.getState().leave();
+});
+
+it('ev sahibi çıkınca yeni ev sahibinin seçimi geçer; genel seçilirse maç geneldir', async () => {
+  const [a, b, c] = [await client(), await client(), await client()];
+  await a.getState().create(me('Ali'), false);
+  const code = a.getState().room!.code;
+  a.getState().setExam('ayt');
+  await b.getState().join(me('Can'), code);
+  await c.getState().join(me('Ece'), code);
+  await wait(200);
+  expect(c.getState().hostExam).toBe('ayt');
+  a.getState().leave();
+  await wait(6000);
+  expect(c.getState().hostExam).toBeNull();
+  await b.getState().start();
+  await wait(3000);
+  for (const x of [b, c]) expect(x.getState().match!.game.exam).toBeUndefined();
   b.getState().leave(); c.getState().leave();
 });

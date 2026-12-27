@@ -283,7 +283,7 @@ export function outpaced(attacker: Player, defender: Player, attMs: number, defM
 }
 
 /** Sınav karnesi: oyuncunun cevapladığı (veya süresi dolan) her soru dersine yazılır; geri çekilme sayılmaz. */
-export function markReport(g: GameState, q: Question, correct: boolean) {
+export function markReport(g: Pick<GameState, 'exam' | 'report'>, q: Question, correct: boolean) {
   if (!g.exam || !q.subject) return;
   const [asked, right] = g.report?.[q.subject] ?? [0, 0];
   g.report = { ...g.report, [q.subject]: [asked + 1, right + (correct ? 1 : 0)] };

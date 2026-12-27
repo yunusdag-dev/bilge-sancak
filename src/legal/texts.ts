@@ -4,7 +4,7 @@
  * Metin değişirse NOTICE_V artırılır; oyuncular yeni metni bir kez daha görür.
  * Kurul'un 18/02/2026 tarihli 2026/347 sayılı ilke kararı: aydınlatma ile rıza ayrı metin ve ayrı beyan olmalı.
  */
-export const NOTICE_V = 2; // 2: açık odalar, sıralama ve haftalık ödül
+export const NOTICE_V = 3; // 2: açık odalar, sıralama ve haftalık ödül; 3: kullanıcı adı ve arkadaşlar
 export const NOTICE_DATE = '27.12.2026';
 
 export type LegalLang = 'tr' | 'en';
@@ -30,6 +30,11 @@ export function notice(lang: LegalLang, c: Controller): Section[] {
       'Sıralamayı bütün oyuncular görebilir. Sen "Görünsün" demedikçe takma adın yazılmaz; yalnızca sancağın, puanın ve galibiyet sayın "Gizli oyuncu" olarak görünür. Kararını sıralama ekranından her an değiştirebilirsin.',
       'Uygunsuz takma adlar bildirilebilir. Aynı adı üç oyuncu bildirirse ad gizlenir; bildirenlerin kaydı, ad değişince ya da hesap silinince silinir. Hukuki sebep: oyuncuları korumaktaki meşru menfaat (KVKK m. 5/2-f).',
     ] },
+    { h: 'Arkadaşlar', p: [
+      'Bu bölüm isteğe bağlıdır. Kullanıcı adı alırsan şunlar tutulur: kullanıcı adın, arkadaş listen, bekleyen isteklerin, engellediğin oyuncular, oda davetlerin ve uygulamanın en son açık olduğu an. Hukuki sebep: istediğin hizmetin sunulması için zorunlu olması (KVKK m. 5/2-c); engelleme ve istek sınırı için oyuncuları korumaktaki meşru menfaat (KVKK m. 5/2-f).',
+      'Kullanıcı adını tam olarak bilen herkes sana istek gönderebilir ve sancağını görür. Çevrimiçi ya da maçta olduğunu yalnızca kabul ettiğin arkadaşların görür; bunu Arkadaşlar ekranından kapatabilirsin.',
+      'Kullanıcı adı aldıktan sonra uygulama açıkken, bota karşı oynasan da, davetleri göstermek için sunucuya kısa aralıklarla bağlanılır. Maçın içeriği gönderilmez. Gerçek adını kullanıcı adı yapmaman önerilir.',
+    ] },
     { h: 'Reklamlar', p: [
       'Reklamları Google AdMob gösterir. Google; IP adresi, cihaz ve reklam kimliği bilgileri, reklam etkileşimi ve tanılama verilerini yurt dışında da işleyebilir.',
       'Kişiselleştirilmiş reklam yalnızca 18 yaşından büyüksen ve ayrıca açık rıza verirsen gösterilir (KVKK m. 5/1).',
@@ -38,6 +43,7 @@ export function notice(lang: LegalLang, c: Controller): Section[] {
     { h: 'Ne kadar saklanır?', p: [
       'Odalar: maç bitince ya da son hareketten en geç 15 dakika sonra silinir. Maç sonuçları: 90 gün. Haftalık puanlar: 8 hafta. Haftalık ödül kayıtları: 13 hafta. Kötüye kullanım sayaçları: yaklaşık 2 saat.',
       'Oyuncu numaran, takma adın, toplam puanın, madalyaların ve galibiyet sayın: 30 gün çevrimiçi oynamazsan silinir.',
+      'Kullanıcı adın ve arkadaş listen: hesabın silinene dek; giriş yapmadıysan uygulamayı 30 gün açmazsan silinir. Yanıtlanmayan istekler: 90 gün. Oda davetleri: oda silinince.',
       'IP adresini içeren bağlantı ve güvenlik günlükleri: en çok 30 gün. Verilerini kendin silsen de bu günlükler süre sonunda silinir.',
       'Google, reklam verilerini kendi politikasındaki sürelerle saklar.',
     ] },
@@ -64,6 +70,11 @@ export function notice(lang: LegalLang, c: Controller): Section[] {
       'All players can see the leaderboard. Your nickname is not shown unless you choose "Show it"; otherwise only your banner, points and wins appear as "Hidden player". You can change this anytime on the leaderboard screen.',
       'Inappropriate nicknames can be reported. A name reported by three players is hidden; the record of who reported it is deleted when the name changes or the account is deleted. Legal basis: legitimate interest in protecting players (KVKK art. 5/2-f).',
     ] },
+    { h: 'Friends', p: [
+      'This part is optional. If you pick a username we keep: your username, friend list, pending requests, players you blocked, room invitations and the last time the app was open. Legal basis: necessary to provide the service you asked for (KVKK art. 5/2-c); for blocking and request limits, legitimate interest in protecting players (KVKK art. 5/2-f).',
+      'Anyone who knows your exact username can send you a request and see your banner. Only friends you accepted can see that you are online or in a match; you can turn this off on the Friends screen.',
+      'After you pick a username, the app contacts the server at short intervals while it is open, even when you play against bots, to show invitations. The content of your match is not sent. We suggest not using your real name as a username.',
+    ] },
     { h: 'Ads', p: [
       'Ads are served by Google AdMob. Google may process IP address, device and advertising identifiers, ad interactions and diagnostics, including outside Türkiye.',
       'Personalised ads are shown only if you are 18 or older and give separate explicit consent (KVKK art. 5/1).',
@@ -72,6 +83,7 @@ export function notice(lang: LegalLang, c: Controller): Section[] {
     { h: 'How long is it kept?', p: [
       'Rooms: deleted when the match ends or at most 15 minutes after the last activity. Match results: 90 days. Weekly points: 8 weeks. Weekly reward records: 13 weeks. Abuse counters: about 2 hours.',
       'Player number, nickname, total points, medals and win counts: deleted if you do not play online for 30 days.',
+      'Username and friend list: until your account is deleted; if you have not signed in, they are deleted after 30 days without opening the app. Unanswered requests: 90 days. Room invitations: deleted with the room.',
       'Connection and security logs containing your IP address: up to 30 days. If you delete your data yourself, these logs still expire at the end of that period.',
       'Google keeps ad data for the periods in its own policy.',
     ] },

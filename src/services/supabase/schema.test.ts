@@ -1,4 +1,4 @@
-/** Sunucu kurallarını gerçek PostgreSQL'de (PGlite) sınar: önce ilk şema, sonra 0002 yükseltmesi. auth, realtime ve cron taklittir. */
+/** Sunucu kurallarını gerçek PostgreSQL'de (PGlite) sınar: önce ilk şema, sonra 0002 ve 0003 yükseltmeleri. auth, realtime ve cron taklittir. */
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { beforeAll, beforeEach, expect, it } from 'vitest';
@@ -25,6 +25,7 @@ beforeAll(async () => {
   await as(8, `select save_profile('Eski','russia')`);
   await as(8, `select create_room('normal',4,3)`);
   await db.exec(sql('0002-oda-ve-siralama.sql'));
+  await db.exec(sql('0003-arkadaslar.sql'));
 }, 60_000);
 
 beforeEach(async () => {
@@ -220,4 +221,120 @@ it('tablolara doğrudan erişim, oturumsuz çağrı ve iç işlevler kapalı; he
   await as(0, 'select delete_account()');
   expect(await one('select count(*)::int from weekly_scores')).toBe(1);
   expect(await one('select count(*)::int from match_results')).toBe(1);
+});
+
+// ---------- 0003: arkadaşlar ----------
+const names = ['ali', 'can', 'ece', 'mert'];
+const named = async () => { for (const [i, n] of names.entries()) expect(await as(i, 'select set_handle($1)', [n])).toEqual({ handle: n }); };
+const view = (i: number) => as(i, 'select friends_view()');
+const befriend = async (a: number, b: number) => { await as(a, 'select friend_add($1)', [names[b]]); expect(await as(b, 'select friend_add($1)', [names[a]])).toEqual({ status: 'friends' }); };
+
+it('kullanıcı adı tektir; büyük harf aynı addır; uygunsuz ve resmî görünen adlar alınamaz', async () => {
+  await named();
+  expect(await as(4, "select set_handle('ALI')")).toEqual({ error: 'taken' });
+  for (const bad of ['ab', '1ali', 'a b', 'çınar', 'x'.repeat(17), 'orospu1', 'admin_ali', 'yolgezer', 'a5551234567', 'got_x', null]) {
+    await reset();
+    expect(await as(4, 'select set_handle($1)', [bad]), String(bad)).toEqual({ error: 'bad_handle' });
+  }
+  expect(await as(0, "select set_handle('ali_2')")).toEqual({ handle: 'ali_2' }); // değiştirince eskisi boşa çıkar
+  expect(await as(4, "select set_handle('ali')")).toEqual({ handle: 'ali' });
+});
+
+it('arkadaşlık karşılıklı onayla kurulur; red ve çıkarma iki tarafta da siler', async () => {
+  await named();
+  expect(await as(0, "select friend_add(' Can ')")).toEqual({ status: 'sent' });
+  expect(await as(0, "select friend_add('can')")).toEqual({ status: 'sent' }); // yinelenen istek
+  expect(await view(0)).toMatchObject({ friends: [], outgoing: [{ handle: 'can' }] });
+  expect(await view(1)).toMatchObject({ friends: [], incoming: [{ handle: 'ali' }] });
+  expect(await as(1, "select friend_add('ali')")).toEqual({ status: 'friends' });
+  expect((await view(0)).friends).toEqual([{ handle: 'can', banner: 'ottoman', status: 'online' }]);
+  expect((await view(1)).friends[0].handle).toBe('ali');
+  await as(1, "select friend_remove('ali')");
+  expect((await view(0)).friends).toEqual([]);
+  await as(0, "select friend_add('can')");
+  await as(1, "select friend_remove('ali')"); // reddet
+  expect((await view(0)).outgoing).toEqual([]);
+  expect(await as(0, "select friend_add('ali')")).toEqual({ error: 'self' });
+  expect(await as(0, "select friend_add('kimse')")).toEqual({ error: 'no_user' });
+  expect(await as(5, "select friend_add('ali')")).toEqual({ error: 'bad_handle' }); // kullanıcı adı olmayan istek gönderemez
+});
+
+it('engelleyen kişi bulunamaz; engeli koyan isterse yeniden ekler', async () => {
+  await named();
+  await befriend(0, 1);
+  await as(1, "select friend_remove('ali', true)");
+  expect(await as(0, "select friend_add('can')")).toEqual({ error: 'no_user' });
+  expect(await as(1, "select friend_add('ali')")).toEqual({ status: 'sent' });
+  expect(await as(0, "select friend_add('can')")).toEqual({ status: 'friends' });
+});
+
+it('çevrimiçi bilgisi: açık, maçta, kapalı ve gizli; yanıtta hesap numarası yoktur', async () => {
+  await named();
+  await befriend(0, 1);
+  const status = async () => (await view(0)).friends[0].status;
+  expect(await status()).toBe('online');
+  await db.query("update profiles set seen_at = now() - interval '2 minutes' where id = $1", [U[1]]);
+  expect(await status()).toBe('off');
+  await play([1, 2], 0, 'short', []);
+  expect(await status()).toBe('game');
+  await as(1, 'select set_online_visible(false)');
+  expect(await status()).toBe('off');
+  expect((await view(1)).visible).toBe(false);
+  expect(JSON.stringify([await view(0), await view(1)])).not.toMatch(/00000000-0000/);
+});
+
+it('odaya yalnızca arkadaş, yalnızca odadaki kişi tarafından çağrılır; davet oda başlayınca ya da kabul edilince düşer', async () => {
+  await named();
+  await befriend(0, 1);
+  const room = await as(0, "select create_room('short',7,3)");
+  const call = (i: number, h: string) => as(i, 'select invite_friend($1,$2)', [room.id, h]);
+  expect(await call(0, 'ece')).toEqual({ error: 'no_user' }); // arkadaşı değil
+  expect(await call(1, 'ali')).toEqual({ error: 'not_found' }); // odada değil
+  expect(await call(0, 'can')).toEqual({ status: 'sent' });
+  expect(await call(0, 'can')).toEqual({ status: 'sent' });
+  expect((await view(1)).invites).toEqual([{ code: room.code, handle: 'ali', banner: 'ottoman' }]);
+  await as(2, 'select drop_invite($1)', [room.code]); // başkasının davetini düşüremez
+  expect((await view(1)).invites).toHaveLength(1);
+  await as(1, 'select join_room($1,7,3)', [room.code]);
+  expect((await view(1)).invites).toEqual([]);
+  await as(1, 'select leave_room($1)', [room.id]);
+  expect((await view(1)).invites).toHaveLength(1);
+  await as(1, 'select drop_invite($1)', [room.code]);
+  expect((await view(1)).invites).toEqual([]);
+  await call(0, 'can');
+  await as(0, 'select leave_room($1)', [room.id]); // oda silindi, davet de
+  expect((await view(1)).invites).toEqual([]);
+  expect(await one('select count(*)::int from room_invites')).toBe(0);
+});
+
+it('istek sayısı sınırlıdır; başarısız arama da sayılır', async () => {
+  await named();
+  for (let i = 0; i < 20; i++) await as(0, "select friend_add('kimse')");
+  await expect(as(0, "select friend_add('can')")).rejects.toThrow(/rate_limited/);
+});
+
+it('tablolar ve iç işlevler kapalı; hesap silinince arkadaşlık, engel ve davet de silinir', async () => {
+  await named();
+  await befriend(0, 1);
+  await as(0, "select friend_remove('ece', true)");
+  const room = await as(0, "select create_room('short',7,3)");
+  await as(0, 'select invite_friend($1,$2)', [room.id, 'can']);
+  for (const t of ['friendships', 'friend_blocks', 'room_invites']) await expect(as(0, `select * from ${t}`), t).rejects.toThrow(/permission/);
+  await expect(as(0, "update profiles set handle = 'x'")).rejects.toThrow(/permission/);
+  for (const f of ["by_handle('ali')", `presence('${U[0]}')`, `are_friends('${U[0]}','${U[1]}')`]) await expect(as(0, `select private.${f}`), f).rejects.toThrow(/permission/);
+  for (const f of ['friends_view()', "set_handle('ali')", "friend_add('ali')", "friend_remove('ali')", "drop_invite('ABC234')", 'set_online_visible(true)']) await expect(as(null, `select ${f}`), f).rejects.toThrow(/permission/);
+  await as(0, 'select delete_account()');
+  for (const t of ['friendships', 'friend_blocks', 'room_invites']) expect(await one(`select count(*)::int from ${t}`), t).toBe(0);
+  expect((await view(1)).friends).toEqual([]);
+});
+
+it('uygulamayı açan kullanıcı adlı misafir silinmez, 30 gün açmayan silinir; bekleyen eski istek düşer', async () => {
+  await named();
+  await as(0, "select friend_add('can')");
+  await as(2, "select friend_add('can')");
+  await db.exec(`update auth.users set is_anonymous = true, created_at = now() - interval '40 days';
+    update profiles set seen_at = now() - interval '31 days' where handle = 'mert';
+    update friendships set created_at = now() - interval '91 days' where from_id = '${U[0]}'; select private.cleanup_daily()`);
+  expect((await db.query('select handle from profiles order by handle')).rows.map((r: any) => r.handle)).toEqual(['ali', 'can', 'ece']);
+  expect((await view(1)).incoming.map((r: any) => r.handle)).toEqual(['ece']);
 });

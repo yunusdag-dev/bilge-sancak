@@ -59,7 +59,7 @@ flowchart LR
 
 ## 4. Veritabanı
 
-İlk şema: [sema.sql](sema.sql); üstüne [0002-oda-ve-siralama.sql](0002-oda-ve-siralama.sql) uygulanır (bölüm 10). Tablolar: `profiles`, `match_rooms`, `room_players`, `match_results`, `cloud_saves`, `rate_limits`. E-posta yalnızca Supabase'in kendi `auth.users` tablosundadır.
+İlk şema: [sema.sql](sema.sql); üstüne sırayla [0002-oda-ve-siralama.sql](0002-oda-ve-siralama.sql) (bölüm 10) ve [0003-arkadaslar.sql](0003-arkadaslar.sql) (bölüm 11) uygulanır. Tablolar: `profiles`, `match_rooms`, `room_players`, `match_results`, `cloud_saves`, `rate_limits`. E-posta yalnızca Supabase'in kendi `auth.users` tablosundadır.
 
 - Telefon tablolara doğrudan yazamaz; yalnızca izinli işlevleri çağırır.
 - Sonuç, odadaki herkes aynı kazananı bildirince yazılır. Yarım kalan maç istatistiğe işlenmez.
@@ -211,6 +211,14 @@ Arkadaş maçında ilk sürüm 2 insan (isteğe bağlı botlarla) olur; şema ve
 **Gizlilik:** Ad, oyuncu istemedikçe `null` döner. Hesap numarası hiçbir zaman gönderilmez; bildirim için rastgele üretilmiş `tag` kullanılır.
 **Bilinen sınır:** Doğru cevap ve süre telefonda ölçülür. Bu yüzden ödüller yalnızca oyun içidir ve bota karşı maçta kullanılır; paraya çevrilebilen ödül verilmemelidir.
 
+## 11. Arkadaşlar (0003)
+
+**Kullanıcı adı:** `profiles.handle`, 3-16 karakter, küçük harf. Misafir de alabilir; hesap yoksa o anda misafir hesabı açılır. Resmî görünen ve uygunsuz adlar reddedilir.
+**Arkadaşlık:** İki kişi arasında tek satır. Karşı taraf da eklerse (kabul) kurulur. Engelleyen kişi "bulunamadı" görünür.
+**Çevrimiçi:** Presence kullanılmaz. Uygulama açıkken `friends_view` çağrılır (panelde 10, menüde 20, bot maçında 25 saniyede bir); aynı çağrı `seen_at` alanını tazeler. 75 saniye sessiz kalan çevrimdışı sayılır. Realtime mesajı harcamaz. Kullanıcı adı almayan oyuncu hiç istek atmaz.
+**Davet:** `invite_friend` yalnızca bekleme odasındaki oyuncudan arkadaşına çalışır. Karşı taraf uygulaması açıksa en geç bir yoklama sonra görür. Uygulama kapalıyken bildirim gitmez (anlık bildirim altyapısı yok); o durumda kodla davet kullanılır.
+**Yük (hesap):** 100 kişi aynı anda menüdeyse saniyede 5 kısa sorgu.
+
 ## Kaynaklar
 - Supabase: [Realtime limitleri](https://supabase.com/docs/guides/realtime/limits), [mesaj ücreti](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-messages), [bağlantı ücreti](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-peak-connections), [harcama sınırı](https://supabase.com/docs/guides/platform/cost-control), [kanal yetkisi](https://supabase.com/docs/guides/realtime/authorization), [fiyatlar](https://supabase.com/pricing)
 - [GitHub Pages sınırları](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
@@ -219,6 +227,7 @@ Arkadaş maçında ilk sürüm 2 insan (isteğe bağlı botlarla) olur; şema ve
 ## Uygulamada değişenler
 
 - Paketler sayısal kodlama yerine kısa JSON dizileridir (`['m', n, koltuk, 'a', bölge, 1]`); bölgeler metin kimliğiyle gider. Ayrı bir `codec.ts` yoktur.
+- Sınav modu sunucuda tutulmaz: lobide `['k', sınav]` paketiyle gösterilir, maçta ev sahibinin ilk hamlesi (`['e', sınav]`) olarak hamle listesine yazılır. Sınav soruları uygulamanın içindedir; değişirse `PROTO` artırılır.
 - Oda ek bot sayısını ve sefer süresini de tutar (`match_rooms.bots`, `start_room`).
 
 ## Reklam düzeni

@@ -1,6 +1,7 @@
 /**
  * Sınav modunun soruları: kendi paketi (sinav.json) ve ana paketten sınava uyan sorular (sinav-etiket.json).
- * Ana pakete katılmaz: genel mod ve arkadaş maçı değişmesin, iki telefonun soru listesi birebir aynı kalsın.
+ * Ana pakete katılmaz: genel mod değişmesin. Arkadaş maçında iki telefonun listesi birebir aynı olmalı: soru veya
+ * etiket değişince multiplayer/match.ts içindeki PROTO artırılır (match.test.ts parmak iziyle denetler).
  * Yeni soru eklemek için: node scripts/import-exam.mjs parti.txt --yaz
  */
 import type { Category, Difficulty, Exam, Question, Subject } from '../../types';
@@ -27,8 +28,9 @@ const BORROWED = new Map(Object.entries(tags as Record<string, string[]>).flatMa
   return ids.map((id) => [id, { subject: subject as Subject, exams: exams.split(',') as Exam[] }] as const);
 }));
 
-export function examQuestions(exam: Exam): ExamQuestion[] {
-  const borrowed = questionsAt().filter((q) => BORROWED.has(q.id)).map((q) => ({ ...q, ...BORROWED.get(q.id)! }));
+/** qv: arkadaş maçında iki telefonun ortak ana paket sürümü. */
+export function examQuestions(exam: Exam, qv?: number): ExamQuestion[] {
+  const borrowed = questionsAt(qv).filter((q) => BORROWED.has(q.id)).map((q) => ({ ...q, ...BORROWED.get(q.id)! }));
   return [...OWN, ...borrowed].filter((q) => q.exams.includes(exam)).sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 
@@ -36,8 +38,8 @@ export function examQuestions(exam: Exam): ExamQuestion[] {
  * Sınavın sorusu: istenen zorlukta sorulmamışlardan, ders ağırlığına göre. Aynı ders art arda gelmez.
  * O zorluk biterse en eskiden sorulmuş yarısı yeniden karışıma girer; `back` listeden düşecek kimliklerdir.
  */
-export function pickExamQuestion(exam: Exam, difficulty: Difficulty, used: string[]): { question: ExamQuestion; back: Set<string> | null } {
-  const bank = examQuestions(exam);
+export function pickExamQuestion(exam: Exam, difficulty: Difficulty, used: string[], qv?: number): { question: ExamQuestion; back: Set<string> | null } {
+  const bank = examQuestions(exam, qv);
   const byId = new Map(bank.map((q) => [q.id, q]));
   const level = bank.filter((q) => q.difficulty === difficulty);
   const seen = new Set(used);

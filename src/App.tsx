@@ -6,6 +6,8 @@ import { EndScreen } from './components/EndScreen';
 import { JourneyScreen } from './components/JourneyScreen';
 import { Lobby } from './components/Lobby';
 import { RanksScreen } from './components/Ranks';
+import { FriendsScreen, InviteToast } from './components/Friends';
+import { initFriends } from './multiplayer/friends';
 import { initInvites } from './multiplayer/invite';
 import { useNet } from './multiplayer/net';
 import { checkForPack, loadPack } from './questions/pack';
@@ -48,6 +50,7 @@ export default function App() {
   const askAds = usePrivacy(needsAdChoice);
   useEffect(() => { void loadPack(); initInvites(); }, []);
   useEffect(() => { if (mayConnect) { void initAuth(); void checkForPack(); } }, [mayConnect]);
+  useEffect(() => initFriends(), []); // kullanıcı adı almamış oyuncuda istek atmaz
   useEffect(() => { if (mayConnect && !askAds) void initAds(); }, [mayConnect, askAds]);
 
   // Tarayıcı autoplay kuralı: ilk dokunuşta/tıklamada AudioContext'i aç ve Orta Çağ müziğini başlat
@@ -98,8 +101,9 @@ export default function App() {
   return (
     <div className="mx-auto h-[100dvh] w-full overflow-hidden bg-[#1b1410]">
       <ErrorBoundary>
-        {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'journey' ? <JourneyScreen /> : screen === 'ranks' ? <RanksScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
+        {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'journey' ? <JourneyScreen /> : screen === 'ranks' ? <RanksScreen /> : screen === 'friends' ? <FriendsScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
       </ErrorBoundary>
+      <InviteToast quiet={intro || !mayConnect || askAds || inDuel || !!netPhase} />
       <StudioIntro onDone={() => setIntro(false)} sound={introSound} />
     </div>
   );

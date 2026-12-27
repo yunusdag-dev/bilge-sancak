@@ -18,7 +18,7 @@ import { isPlayableDuel, isPlayableGame } from '../utils/save';
 import { isUnlocked, newChapterGame, newJourney, readJourney, recordChapter, type Journey } from '../utils/journey';
 import { REWARDED_PER_MATCH } from '../ads/policy';
 
-type Screen = 'menu' | 'game' | 'lobby' | 'journey' | 'ranks';
+type Screen = 'menu' | 'game' | 'lobby' | 'journey' | 'ranks' | 'friends';
 type Chest = Record<DuelJoker, number>;
 /** Yolculuğun sorulanları kendi kaydında tutulur (utils/journey.ts). */
 const remember = (g: GameState) => (g.chapter ? {} : g.exam ? { seenExam: g.usedQuestionIds } : { seenQuestions: g.usedQuestionIds });
@@ -69,6 +69,7 @@ interface Store {
   goMenu: () => void;
   openLobby: () => void;
   openRanks: () => void;
+  openFriends: () => void;
   addChest: (week: string, rank: 1 | 2 | 3) => void;
   takeFromChest: (kind: DuelJoker) => boolean;
   startGame: (cfg: { mode: GameMode; bannerId: string; botLevel: Difficulty; length: GameLength; exam?: Exam }) => void;
@@ -160,6 +161,7 @@ export const useGame = create<Store>()(
         goMenu: () => set({ screen: 'menu', fx: null, watch: null }),
         openLobby: () => set({ screen: 'lobby' }),
         openRanks: () => set({ screen: 'ranks', fx: null, watch: null }),
+        openFriends: () => set({ screen: 'friends', fx: null, watch: null }),
         addChest: (week, rank) => {
           const { chest, openedChests } = get();
           if (openedChests.includes(week)) return;

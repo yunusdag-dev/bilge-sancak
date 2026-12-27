@@ -3,7 +3,7 @@
  * Supabase anahtarı yokken ve testlerde kullanılır; kurallar sunucudakilerle aynıdır.
  */
 import { rankedPoints } from '../../config/gameBalance';
-import { RoomError, type Backend, type BoardRow, type Packet, type Profile, type RoomLink, type RoomView } from '../types';
+import { RoomError, type Backend, type BoardRow, type FriendsView, type Packet, type Profile, type RoomLink, type RoomView } from '../types';
 
 interface Row extends Omit<RoomView, 'players' | 'joinedAgo'> {
   proto: number;
@@ -13,7 +13,10 @@ interface Row extends Omit<RoomView, 'players' | 'joinedAgo'> {
 }
 /** Puan tablosu: kullanıcı -> toplam. Gerçek sunucudaki günlük sınırlar burada yoktur. */
 interface Score { name: string; banner: string; points: number; wins: number; listed: boolean | null; last: Record<string, number> }
+/** Arkadaşlık defteri. links: "isteyen>istenen" -> kabul edildi mi */
+interface Social { people: Record<string, { handle: string; banner: string; seen: number; visible: boolean }>; links: Record<string, boolean>; blocks: string[]; invites: { room: string; from: string; to: string }[] }
 const ROOMS = 'bilge-sancak-yerel-odalar';
+const SOCIAL = 'bilge-sancak-yerel-arkadas';
 const SCORES = 'bilge-sancak-yerel-puan';
 const REWARDS = 'bilge-sancak-yerel-odul';
 const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // karışan 0/O, 1/I yok
@@ -52,6 +55,11 @@ export function localBackend(
     const me = row?.players.find((p) => p.user === user);
     return me ? { rows, row, me } : null;
   };
+
+  const social = (): Social => JSON.parse(store.get(SOCIAL) ?? '{"people":{},"links":{},"blocks":[],"invites":[]}');
+  const keep = (s: Social) => store.set(SOCIAL, JSON.stringify(s));
+  const find = (s: Social, handle: string) => Object.keys(s.people).find((id) => s.people[id].handle === handle.trim().toLowerCase());
+  const linked = (s: Social, other: string) => s.links[`${user}>${other}`] ?? s.links[`${other}>${user}`];
 
   const claimKey = (roomId: string, who: string) => `${ROOMS}:${roomId}:${who}`;
   /** Herkes aynı kazananı bildirdiyse puanları yazar. İki sekme birbirinin kaydını ezmesin diye tek yazan ilk koltuktur. */
@@ -179,6 +187,84 @@ export function localBackend(
       async report() {},
       async rewards() { return JSON.parse(store.get(REWARDS) ?? '[]'); },
       async claim() { store.set(REWARDS, '[]'); },
+    },
+    friends: {
+      joined: () => true,
+      async view(): Promise<FriendsView> {
+        const s = social();
+        const me = s.people[user];
+        const empty: FriendsView = { handle: null, visible: true, friends: [], incoming: [], outgoing: [], invites: [] };
+        if (!me) return empty;
+        me.seen = Date.now();
+        me.banner = profile.banner;
+        keep(s);
+        const rooms = all();
+        const person = (id: string) => ({ handle: s.people[id].handle, banner: s.people[id].banner });
+        const out = { ...empty, handle: me.handle, visible: me.visible };
+        for (const [key, accepted] of Object.entries(s.links)) {
+          const [from, to] = key.split('>');
+          if (from !== user && to !== user) continue;
+          const other = from === user ? to : from;
+          if (!accepted) { (from === user ? out.outgoing : out.incoming).push(person(other)); continue; }
+          const p = s.people[other];
+          const playing = Object.values(rooms).some((r) => r.status === 'playing' && r.players.some((x) => x.user === other));
+          out.friends.push({ ...person(other), status: !p.visible ? 'off' : playing ? 'game' : Date.now() - p.seen < 75_000 ? 'online' : 'off' });
+        }
+        out.invites = s.invites.filter((i) => i.to === user && rooms[i.room]?.status === 'lobby' && !rooms[i.room].players.some((p) => p.user === user))
+          .map((i) => ({ code: rooms[i.room].code, ...person(i.from) }));
+        return out;
+      },
+      async setHandle(raw) {
+        const handle = raw.trim().toLowerCase();
+        if (!/^[a-z][a-z0-9_]{2,15}$/.test(handle)) throw new RoomError('badHandle');
+        const s = social();
+        const owner = find(s, handle);
+        if (owner && owner !== user) throw new RoomError('taken');
+        s.people[user] = { banner: profile.banner, visible: s.people[user]?.visible ?? true, handle, seen: Date.now() };
+        keep(s);
+        return handle;
+      },
+      async add(handle) {
+        const s = social();
+        const other = find(s, handle);
+        if (!s.people[user]) throw new RoomError('badHandle');
+        if (other === user) throw new RoomError('self');
+        if (!other || s.blocks.includes(`${other}>${user}`)) throw new RoomError('noUser');
+        s.blocks = s.blocks.filter((b) => b !== `${user}>${other}`);
+        if (`${other}>${user}` in s.links) s.links[`${other}>${user}`] = true;
+        else s.links[`${user}>${other}`] ??= false;
+        keep(s);
+        return linked(s, other) ? 'friends' : 'sent';
+      },
+      async remove(handle, block) {
+        const s = social();
+        const other = find(s, handle);
+        if (!other || other === user) return;
+        delete s.links[`${user}>${other}`];
+        delete s.links[`${other}>${user}`];
+        s.invites = s.invites.filter((i) => !(i.from === user && i.to === other) && !(i.from === other && i.to === user));
+        if (block) s.blocks.push(`${user}>${other}`);
+        keep(s);
+      },
+      async setVisible(on) {
+        const s = social();
+        if (s.people[user]) s.people[user].visible = on;
+        keep(s);
+      },
+      async invite(roomId, handle) {
+        const s = social();
+        const other = find(s, handle);
+        if (!other || !linked(s, other)) throw new RoomError('noUser');
+        if (mine(roomId)?.row.status !== 'lobby') throw new RoomError('notFound');
+        s.invites = [...s.invites.filter((i) => i.room !== roomId || i.to !== other), { room: roomId, from: user, to: other }];
+        keep(s);
+      },
+      async dropInvite(code) {
+        const s = social();
+        const rooms = all();
+        s.invites = s.invites.filter((i) => i.to !== user || rooms[i.room]?.code !== code);
+        keep(s);
+      },
     },
     saves: {
       async backup() {},

@@ -38,7 +38,7 @@ export function openStage(g: GameState, base: AttackBase, qv?: number): DuelStat
   const phase = siegePhase(g, base.attackerId, base.regionId);
   const chapter = CHAPTER_MAP[g.chapter ?? ''];
   const level = pickDifficulty(g, base.attackerId, base.regionId, phase, base.tactic);
-  const exam = g.exam ? pickExamQuestion(g.exam, level, g.usedQuestionIds) : null;
+  const exam = g.exam ? pickExamQuestion(g.exam, level, g.usedQuestionIds, qv) : null;
   const { question: picked, resetPool } = exam ? { question: exam.question, resetPool: false } : chapter ? pickChapterQuestion(chapter, level, g.usedQuestionIds) : pickQuestion(level, g.usedQuestionIds, qv);
   const question = shuffleOptions(picked);
   const att = g.players.find((p) => p.id === base.attackerId)!;
