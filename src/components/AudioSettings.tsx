@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Music, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle } from 'lucide-react';
+import { Map as MapIcon, Music, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle } from 'lucide-react';
 import { useGame } from '../store/useGame';
 import { TRACKS } from '../utils/music';
 import { BANNERS } from '../data/banners';
 import { BannerBadge } from './Banner';
 import { sfx } from '../utils/sound';
+import { setMapSettings, useMapSettings } from '../map3d/settings';
 import { useBack } from '../utils/native';
 import { t } from '../utils/i18n';
 
@@ -27,6 +28,7 @@ export function AudioSettingsButton() {
     setMusicTrack,
   } = useGame();
 
+  const view = useMapSettings();
   const anyOn = soundOn || musicOn;
 
   return (
@@ -56,7 +58,7 @@ export function AudioSettingsButton() {
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.9, y: 20, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="parchment w-full max-w-sm space-y-4 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl"
+              className="parchment max-h-[92dvh] w-full max-w-sm space-y-3 overflow-y-auto rounded-2xl border-4 border-amber-900 p-4 shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-amber-900/25 pb-2">
                 <h3 className="font-display text-lg font-extrabold">{t(lang, 'audioSettings')}</h3>
@@ -67,6 +69,21 @@ export function AudioSettingsButton() {
                 >
                   <X size={16} />
                 </button>
+              </div>
+
+              {/* Harita görünümü */}
+              <div className="space-y-2 rounded-xl border border-amber-900/25 bg-amber-50/50 p-3">
+                {([['mapView', view.mode !== 'off', () => setMapSettings({ mode: view.mode === 'off' ? 'new' : 'off' })],
+                  ['perfMode', view.perf, () => setMapSettings({ perf: !view.perf })]] as const).map(([key, on, flip]) => (
+                  <div key={key} className="flex items-center justify-between">
+                    <span className="flex items-center gap-2 text-sm font-bold"><MapIcon size={16} className="text-amber-900" /> {t(lang, key)}</span>
+                    <button onClick={() => { sfx.click(); flip(); }} aria-pressed={on} aria-label={t(lang, key)}
+                      className={`rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${on ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}>
+                      {on ? 'ON' : 'OFF'}
+                    </button>
+                  </div>
+                ))}
+                <p className="text-[11px] opacity-80">{t(lang, 'perfInfo')}</p>
               </div>
 
               {/* Orta Çağ Müziği */}

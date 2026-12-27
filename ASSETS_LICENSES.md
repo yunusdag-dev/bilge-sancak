@@ -1,0 +1,50 @@
+# Dış varlıklar ve lisansları
+
+Oyunda kullanılan, başkasının hazırladığı her dosya burada durur. Yeni bir model, ses veya görsel eklenmeden önce bu listeye yazılır.
+Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "İstisnalar" bölümünde gerekçesiyle durur.
+
+## 3D
+
+| Varlık | Kaynak | Yazar | Lisans |
+|---|---|---|---|
+| Harita, kaleler, evler, ağaçlar, dağlar, dokular | `src/map3d` (kodla üretilir) | Bu proje | Dış varlık değil |
+
+## Harita verisi
+
+| Varlık | Kaynak | Lisans |
+|---|---|---|
+| İl sınırları, göller, nehirler | [Natural Earth](https://www.naturalearthdata.com) | Kamu malı |
+
+## Görseller (`public/flags`)
+
+| Varlık | Kaynak | Yazar | Lisans |
+|---|---|---|---|
+| Osmanlı | Wikimedia Commons, "Sultan Selim I Tugra.svg" | Commons sayfasında | Kamu malı |
+| Memlük | Wikimedia Commons, "Mamluk banner removed from Damascus Citadel 1517 reconstruction.svg" | Commons sayfasında | CC0 |
+| Safevî | Wikimedia Commons, "Safavid Flag.svg" | Commons sayfasında | Kamu malı |
+| Habsburg | Wikimedia Commons, "Flag of Cross of Burgundy.svg" | Commons sayfasında | Kamu malı |
+| Rus | Wikimedia Commons, "Flag of Oryol ship (variant).svg" | Commons sayfasında | Kamu malı |
+| Fransa (zambak) | [game-icons.net](https://game-icons.net) | Lorc | CC BY 3.0 (renklendirildi) |
+
+## Sesler (`public/audio`)
+
+| Varlık | Kaynak | Yazar | Lisans |
+|---|---|---|---|
+| `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) | Kaynak sayfasında | CC0 |
+| `music/*.mp3` | `scripts/music` (bu oyun için bestelendi; `folya` anonim La Folia teması) | Bu proje | Beste dış varlık değil |
+
+## İstisnalar
+
+| Varlık | Kaynak | Yazar | Lisans | Neden kabul edildi |
+|---|---|---|---|---|
+| Müzikteki çalgı sesleri | [GeneralUser GS 2.0.3](https://github.com/mrbumpy409/GeneralUser-GS) | S. Christian Collins | Kendi lisansı | Müzik üretiminde özel ve ticari kullanım serbest; ses bankasının kendisi oyunla dağıtılmıyor |
+
+## Yazılım paketleri (3D)
+
+| Paket | Sürüm | Lisans |
+|---|---|---|
+| three | 0.187.0 | MIT |
+| @react-three/fiber | 9.8.2 | MIT |
+| @react-three/drei | 10.7.9 | MIT |
+| @react-three/postprocessing | 3.2.2 | MIT |
+| postprocessing | 6.39.6 | Zlib |

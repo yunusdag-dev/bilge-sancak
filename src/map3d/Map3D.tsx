@@ -1,0 +1,146 @@
+/** 3D harita ekranı. Düz haritayla (MapCanvas) aynı özellikleri alır; hangisinin açılacağına GameMap karar verir. */
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { Bloom, EffectComposer, SMAA } from '@react-three/postprocessing';
+import { Crown, LocateFixed, Minus, Plus } from 'lucide-react';
+import { REGIONS } from '../data/regions';
+import { GREAT_CITIES } from '../data/realms';
+import { getBanner } from '../data/banners';
+import { t } from '../utils/i18n';
+import type { MapProps } from '../components/MapCanvas';
+import type { GameState, Lang } from '../types';
+import { Battle, Route } from './Battle';
+import { regionAt } from './geometry';
+import { FOV, Rig, type FrameStats, type MapApi } from './Rig';
+import { Scene, SEA } from './Scene';
+
+const TRIAL = import.meta.env.DEV || import.meta.env.VITE_DENEME === '1';
+
+const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels }: {
+  game: GameState; lang: Lang; selectedId: string | null; highlight: string[]; labels: React.RefObject<(HTMLDivElement | null)[]>;
+}) {
+  const hl = new Set(highlight);
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {REGIONS.map((r, i) => {
+        const s = game.regions[r.id];
+        const owner = game.players.find((p) => p.id === s.owner);
+        const b = owner ? getBanner(owner.bannerId) : null;
+        const badge = s.shields > 1;
+        const name = r.name[lang];
+        return (
+          <div key={r.id} ref={(el) => { labels.current[i] = el; }} data-rid={r.id} data-hl={hl.has(r.id) ? 1 : undefined}
+            data-w={name.length * 6.6 + 8} data-h={badge || s.breach ? 36 : 17}
+            className="absolute left-0 top-0 h-0 w-0" style={{ visibility: 'hidden' }}>
+            <div className="absolute left-0 top-0 flex w-max -translate-x-1/2 flex-col items-center gap-0.5">
+              <span className="flex items-center gap-0.5 text-[11px] font-bold leading-none"
+                style={{ color: selectedId === r.id ? '#ffe27a' : '#fff8e7', textShadow: '0 0 3px #160f09, 0 0 2px #160f09, 0 1px 2px #160f09' }}>
+                {s.isCapital && <Crown size={12} fill={b?.accent ?? '#ffd24a'} color="#160f09" />}{name}
+              </span>
+              {(badge || s.breach) && (
+                <span className="flex gap-1">
+                  {badge && <b className="rounded-b-lg rounded-t border px-1.5 text-[11px] leading-4 text-white" style={{ background: b?.dark ?? '#3d3321', borderColor: b?.accent ?? '#e5d4a1' }}>{s.shields}</b>}
+                  {s.breach && (
+                    <svg width="16" height="16" viewBox="-8 -8 16 16"><circle r="7" fill="#7f1d1d" stroke="#ffd24a" strokeWidth="1.2" /><path d="M1,-5 L-2,-1 L2,1 L-1,5" fill="none" stroke="#fff" strokeWidth="1.6" /></svg>
+                  )}
+                </span>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+});
+
+export default function Map3D({ game, lang, selectedId, highlight, previewRoute, fx, focusId, onSelect, perf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  const api = useRef<MapApi | null>(null);
+  const labels = useRef<(HTMLDivElement | null)[]>([]);
+  const stats = useRef<FrameStats>({ fps: 0, calls: 0, triangles: 0 });
+
+  const priority = useCallback((id: string) => {
+    const s = game.regions[id];
+    return id === selectedId ? 0 : s.isCapital ? 1 : s.breach || s.hasFortress ? 2 : GREAT_CITIES.has(id) ? 3 : 4;
+  }, [game.regions, selectedId]);
+
+  // Telefon ekran kartını geri alırsa beklemeden düz haritaya geçilir
+  const fail = useRef(onFail);
+  fail.current = onFail;
+  useEffect(() => {
+    const el = box.current!;
+    const lost = () => { if (el.isConnected) fail.current(); };
+    el.addEventListener('webglcontextlost', lost, true);
+    return () => el.removeEventListener('webglcontextlost', lost, true);
+  }, []);
+
+  // Dokunma: kısa ve kaymayan tek parmak bölge seçer; kaydırma ve yakınlaştırma MapControls'ta
+  const press = useRef({ x: 0, y: 0, fingers: 0, moved: false });
+  const down = (e: React.PointerEvent) => {
+    const p = press.current;
+    if (e.isPrimary) Object.assign(p, { x: e.clientX, y: e.clientY, fingers: 1, moved: false });
+    else p.moved = true;
+  };
+  const movePointer = (e: React.PointerEvent) => {
+    const p = press.current;
+    if (e.isPrimary && Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y) > 9) p.moved = true;
+  };
+  const up = (e: React.PointerEvent) => {
+    const p = press.current;
+    if (!e.isPrimary || !p.fingers) return;
+    p.fingers = 0;
+    if (p.moved) return;
+    const at = api.current?.pick(e.clientX, e.clientY, box.current!.getBoundingClientRect());
+    onSelect(at ? regionAt(at.x, at.y) : null);
+  };
+
+  const gl = useMemo(() => ({ alpha: false, antialias: perf, stencil: false, powerPreference: 'high-performance' as const }), [perf]);
+
+  return (
+    <div className="relative h-full w-full overflow-hidden" style={{ background: SEA }}>
+      <div ref={box} className="absolute inset-0 touch-none" onPointerDown={down} onPointerMove={movePointer} onPointerUp={up} onPointerCancel={() => { press.current.fingers = 0; }}>
+        <Canvas resize={{ debounce: 0 }} key={perf ? 'p' : 'k'} flat frameloop="demand" dpr={perf ? 1 : [1, 1.5]} shadows={perf ? false : 'percentage'} gl={gl}
+          camera={{ fov: FOV, near: 20, far: 9000, position: [0, 900, 600] }}
+          onCreated={({ gl: r }) => { r.info.autoReset = false; }}>
+          <Scene game={game} selectedId={selectedId} highlight={highlight} shadows={!perf} />
+          {previewRoute && <Route fromId={previewRoute.fromId} toId={previewRoute.toId} />}
+          {fx && <Battle key={fx.id} fx={fx} />}
+          <Rig focusId={focusId} api={api} labels={labels} priority={priority} stats={stats} />
+          {!perf && <EffectComposer multisampling={0}><Bloom mipmapBlur intensity={0.35} luminanceThreshold={0.85} /><SMAA /></EffectComposer>}
+        </Canvas>
+      </div>
+      <Marks game={game} lang={lang} selectedId={selectedId} highlight={highlight} labels={labels} />
+      <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_60px_14px_rgba(8,18,24,.6)]" />
+      {TRIAL && <TrialInfo box={box} stats={stats} perf={perf} />}
+      <div className="absolute bottom-3 right-3 flex flex-col gap-2">
+        {[
+          { icon: <Plus size={18} />, f: () => api.current?.zoom(1.4), l: '+' },
+          { icon: <Minus size={18} />, f: () => api.current?.zoom(1 / 1.4), l: '-' },
+          { icon: <LocateFixed size={18} />, f: () => api.current?.overview(), l: t(lang, 'recenter') },
+        ].map((b) => (
+          <button key={b.l} aria-label={b.l} onClick={b.f}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-amber-200/40 bg-black/65 text-amber-100 shadow-lg active:scale-90">{b.icon}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Yalnızca deneme sürümünde: ekran görüntüsüyle bana ulaşacak ölçümler. */
+function TrialInfo({ box, stats, perf }: { box: React.RefObject<HTMLDivElement | null>; stats: React.RefObject<FrameStats>; perf: boolean }) {
+  const [text, setText] = useState('');
+  useEffect(() => {
+    let gpu = '';
+    const id = setInterval(() => {
+      if (!gpu) {
+        const g = box.current?.querySelector('canvas')?.getContext('webgl2');
+        const ext = g?.getExtension('WEBGL_debug_renderer_info');
+        if (g) gpu = String(g.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : g.RENDERER)).replace(/^ANGLE \(|\)$/g, '').slice(0, 40);
+      }
+      const s = stats.current;
+      setText(`${s.fps} kare/sn · ${s.calls} çizim · ${Math.round(s.triangles / 1000)}b üçgen${perf ? ' · performans' : ''}\n${gpu}`);
+    }, 700);
+    return () => clearInterval(id);
+  }, [box, stats, perf]);
+  return <div data-olcum className="pointer-events-none absolute bottom-2 left-2 whitespace-pre-line rounded bg-black/55 px-1.5 py-1 text-[10px] leading-tight text-amber-100">{text}</div>;
+}

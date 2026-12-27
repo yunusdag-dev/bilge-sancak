@@ -8,7 +8,7 @@ import { thinkDelay } from '../utils/botAI';
 import { conquestConfetti, grandConfetti } from '../utils/effects';
 import { sfx } from '../utils/sound';
 import { haptic, useBack } from '../utils/native';
-import { MapCanvas } from './MapCanvas';
+import { GameMap } from './GameMap';
 import { TopBar } from './TopBar';
 import { RegionActionPanel } from './RegionActionPanel';
 import { DuelModal } from './DuelModal';
@@ -119,7 +119,7 @@ export function MapScreen() {
       <TopBar />
       {online && link !== 'open' && <div role="status" className="bg-red-800 py-1 text-center text-xs font-bold text-white">{t(lang, 'mpReconnecting')}</div>}
       <div className="relative min-h-0 flex-1">
-        <MapCanvas
+        <GameMap
           game={game}
           lang={lang}
           selectedId={selected}

@@ -9,7 +9,7 @@ import { t } from '../utils/i18n';
 
 interface View { k: number; x: number; y: number }
 
-interface Props {
+export interface MapProps {
   game: GameState;
   lang: Lang;
   selectedId: string | null;
@@ -180,7 +180,7 @@ function arcPath(ax: number, ay: number, bx: number, by: number) {
 }
 
 /** Haritanın tüm katmanları. Kaydırma ve yakınlaştırma bunu yeniden çalıştırmaz, yalnızca dıştaki <g> taşınır. */
-const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, previewRoute, fx, mark }: Omit<Props, 'focusId' | 'onSelect'> & { mark: number }) {
+const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, previewRoute, fx, mark }: Omit<MapProps, 'focusId' | 'onSelect'> & { mark: number }) {
   const hl = new Set(highlight);
   const from = fx?.fromId ? REGION_MAP[fx.fromId] : null;
   const to = fx?.regionId ? REGION_MAP[fx.regionId] : null;
@@ -339,7 +339,7 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
   );
 });
 
-export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, onSelect }: Props) {
+export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, onSelect }: MapProps) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 360, h: 560 });
   const [view, setView] = useState<View>({ k: 0.5, x: 0, y: 0 });
