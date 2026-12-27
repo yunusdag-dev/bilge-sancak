@@ -35,6 +35,8 @@ export interface StatePerk {
   gold?: number; // her tur ek altın
   seconds?: number; // sorularda ek süre
   fortDiscount?: number; // kale indirimi
+  /** İlk bu kadar fethinde komşu bir boş bölge de katılır: [az oyunculu maç, kalabalık maç] */
+  vassals?: [few: number, crowd: number];
   defenceSeconds?: number; // savunurken bu kadar saniye önde sayılır
 }
 

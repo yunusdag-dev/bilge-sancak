@@ -3,7 +3,7 @@
  * Verilen GameState kopyasını değiştirir; kopyayı almak çağıranın işidir.
  */
 import type {
-  AnswerResult, Difficulty, DuelResult, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player, SiegePhase, Tactic,
+  AnswerResult, Difficulty, DuelResult, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player, SiegePhase, StatePerk, Tactic,
 } from '../types';
 import { BANNERS, getBanner } from '../data/banners';
 import { GREAT_CITIES, REALMS, REALM_MAP, type Realm } from '../data/realms';
@@ -13,6 +13,7 @@ import { random, shuffle } from './rng';
 import {
   CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, GARRISON_SHIELDS, INCOME_PER_REGION,
   JOKER_EVERY, PHASE_PAY, QUESTION_MIX, RAID_GOLD, REALM_SCORE, RETREATS, REWARDS, ROUNDS, START_GOLD, START_JOKERS,
+  VASSAL_FEW_PLAYERS,
 } from '../config/gameBalance';
 import { fortLimit, speedBonus, streakMultiplier } from './rules';
 
@@ -241,6 +242,20 @@ export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, 
   return { outcome, attackerWins, gold, bonus };
 }
 
+/** Kaç fethe komşu bölge de katılır; az oyunculu maçta toprak yarışı öne çıktığı için sayı ayrıdır. */
+export const vassalCount = (perk: StatePerk, players: number) => perk.vassals?.[players <= VASSAL_FEW_PLAYERS ? 0 : 1] ?? 0;
+
+/** Devletin "gönüllü katılım" üstünlüğü: yeni alınan bölgeye komşu, tamamlanmaya en yakın diyardaki boş bölge de katılır. */
+function joinVassal(g: GameState, p: Player, regionId: string): string | null {
+  if (p.conquests > vassalCount(perkOf(p), g.players.length)) return null;
+  const left = (id: string) => { const { owned, total } = realmProgress(g, p.id, REGION_MAP[id].realm); return total - owned; };
+  const free = REGION_MAP[regionId].neighbors.filter((n) => !g.regions[n].owner);
+  const pick = free.sort((a, b) => left(a) - left(b) || (a < b ? -1 : 1))[0];
+  if (!pick) return null;
+  Object.assign(g.regions[pick], { owner: p.id, shields: 1, hasFortress: false, breach: null });
+  return pick;
+}
+
 /**
  * Sonucu haritaya işler. `continues` true ise kale yıkılmış ya da gedik açılmıştır ve saldıran aynı
  * hamlede bir soru daha çözer; false ise sırayı ilerletmek (advance) çağırana kalır.
@@ -297,10 +312,14 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
       fx = mkFx('repel', duel.regionId, def?.bannerId ?? att.bannerId, duel.fromId);
   }
 
+  const vassal = res.outcome === 'captured' ? joinVassal(g, att, duel.regionId) : null;
+
   const names = { a: pName(lang, att), r: rName(lang, duel.regionId) };
   pushLog(g, res.attackerWins
     ? t(lang, 'log_attackWin', { ...names, o: t(lang, outcomeKey(res.outcome)) })
     : t(lang, res.outcome === 'retreated' ? 'log_retreat' : 'log_attackFail', names));
+
+  if (vassal) pushLog(g, t(lang, 'log_vassal', { a: pName(lang, att), r: rName(lang, duel.regionId), v: rName(lang, vassal) }));
 
   const gained = heldRealms(g, att.id).find((r) => !before.has(r.id)) ?? null;
   if (gained) pushLog(g, t(lang, 'log_realm', { a: pName(lang, att), m: REALM_MAP[gained.id].name[lang] }));

@@ -14,7 +14,7 @@ import { openStage, resolveBotAttack, startAttack, watchStep, type AttackBase } 
 import { t } from '../utils/i18n';
 
 /** Kurallar değişince artırılır; farklı sürümler aynı odaya giremez. */
-export const PROTO = 3;
+export const PROTO = 4;
 
 export interface MatchConfig {
   seed: number;

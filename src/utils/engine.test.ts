@@ -276,4 +276,26 @@ describe('devletler', () => {
     expect(late(right.timeMs + head - 100)).toBe(false);
     expect(late(right.timeMs + head + 100)).toBe(true);
   });
+  it('ilk fetihlerde komşu boş bölge de katılır; sahipli bölge asla, hak bitince hiçbiri', () => {
+    const s = newGameState('1v1', 'russia', 'medium', 'normal');
+    s.players[1].bannerId = 'mamluk';
+    setCapital(s, 'p0', 'moscow', 'tr');
+    s.phase = 'play';
+    const [target, ...others] = REGION_MAP.moscow.neighbors;
+    for (const n of REGION_MAP[target].neighbors) if (n !== 'moscow') s.regions[n].owner = 'p1';
+    const free = REGION_MAP[target].neighbors.find((n) => n !== 'moscow')!;
+    s.regions[free].owner = null;
+    Object.assign(s.regions[target], { shields: 1, breach: 'p0' });
+    const first = fight(s, target, right);
+    expect(first.res.outcome).toBe('captured');
+    expect(s.regions[free].owner).toBe('p0');
+    expect(regionCount(s, 'p0')).toBe(3); // başkent + fethedilen + katılan; rakibin toprağı durur
+    s.players[0].conquests = 99;
+    s.currentPlayer = 0;
+    const next = others.find((n) => s.regions[n].owner !== 'p0')!;
+    Object.assign(s.regions[next], { shields: 1, breach: 'p0' });
+    const before = regionCount(s, 'p0');
+    fight(s, next, right);
+    expect(regionCount(s, 'p0')).toBe(before + 1);
+  });
 });

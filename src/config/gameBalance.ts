@@ -128,3 +128,10 @@ export const WATCH = {
 };
 /** Kendi düellomda cevabımdan sonra rakibin cevabını bekleme (ms): sonuç hiç bir zaman anında gelmez, ama uzamaz da. */
 export const DUEL_WAIT = { minMs: 800, maxMs: 2800 };
+
+/**
+ * Bu sayıya kadar oyuncusu olan maç "az oyunculu" sayılır (devletlerin `vassals` üstünlüğü için).
+ * Az oyunculu maç bir toprak yarışıdır: 1 bölgeyle başlayan Rusya, 5 bölgeyle başlayan Osmanlı'ya yetişemiyordu.
+ * Kalabalık maçta ise rakipler birbirini durdurur ve arkası boş olan devletler kendiliğinden toparlanır.
+ */
+export const VASSAL_FEW_PLAYERS = 3;

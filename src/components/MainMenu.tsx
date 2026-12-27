@@ -119,7 +119,7 @@ export function MainMenu() {
               </div>
               <div className="mt-2 min-h-[5.25rem] rounded-lg bg-amber-900/10 px-3 py-2 text-xs leading-snug">
                 <div className="flex justify-between gap-2 text-sm font-extrabold"><span>{state.perk.name[lang]}</span><span className="tabular-nums opacity-70">{state.years}</span></div>
-                {statePerks(lang, state).map((line) => <div key={line} className="font-semibold">{line}</div>)}
+                {statePerks(lang, state, Number(mode[2]) + 1).map((line) => <div key={line} className="font-semibold">{line}</div>)}
                 <div className="opacity-80">{t(lang, state.lands.length ? 'historicLands' : 'historicCapital', { r: REGION_MAP[state.home].name[lang], n: state.lands.length + 1 })}</div>
               </div>
             </div>
