@@ -5,7 +5,7 @@ import { t } from '../utils/i18n';
 import { sfx } from '../utils/sound';
 import { MapCanvas, type MapProps } from './MapCanvas';
 
-const Map3D = lazy(() => import('../map3d/Map3D'));
+const Map3DCanvas = lazy(() => import('./Map3DCanvas'));
 
 class Guard extends Component<{ onFail: () => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -40,7 +40,7 @@ export function GameMap(props: MapProps) {
   return (
     <Guard onFail={() => setFailed(true)}>
       <Suspense fallback={<div className="sea h-full w-full" />}>
-        <Map3D {...props} perf={perf} onFail={() => setFailed(true)} />
+        <Map3DCanvas {...props} perf={perf} onFail={() => setFailed(true)} />
       </Suspense>
       {mode === 'new' && (
         <div role="dialog" aria-label={t(props.lang, 'map3dAsk')} className="parchment absolute inset-x-3 bottom-14 mx-auto max-w-sm rounded-xl border-2 border-amber-900 p-3 text-center shadow-2xl">

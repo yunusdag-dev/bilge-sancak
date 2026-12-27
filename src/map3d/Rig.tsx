@@ -2,10 +2,14 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { MapControls } from '@react-three/drei';
-import { Raycaster, Vector2, Vector3, type PerspectiveCamera } from 'three';
+import { Raycaster, Vector2, Vector3, type Fog, type PerspectiveCamera } from 'three';
 import type { MapControls as Controls } from 'three-stdlib';
 import { MAP_HEIGHT, MAP_WIDTH, REGIONS, REGION_MAP } from '../data/regions';
+import type { MapTheme } from '../themes/mapThemes';
+import type { FxEvent } from '../types';
+import { reduced } from './Battle';
 import { BOUNDS, toX, toZ } from './geometry';
+import { FLIGHT, marches, MOTION, plantAt, TRAVEL } from './timing';
 
 export const FOV = 35;
 const SPAN = 2 * Math.tan((FOV * Math.PI) / 360); // 1 birim uzaktan görünen yükseklik
@@ -18,6 +22,8 @@ export interface MapApi {
   overview: () => void;
   pick: (clientX: number, clientY: number, box: DOMRect) => { x: number; y: number } | null;
 }
+/** Olay sırasında kameranın yolu: çıkış yerinden hedefe. */
+interface Shot { at: number; x0: number; z0: number; x1: number; z1: number; walk: boolean; slam: number; calm: boolean }
 export interface FrameStats { fps: number; calls: number; triangles: number }
 
 const ray = new Raycaster();
@@ -25,8 +31,10 @@ const ndc = new Vector2();
 const v = new Vector3();
 const shift = new Vector3();
 
-export function Rig({ focusId, api, labels, priority, stats }: {
+export function Rig({ focusId, fx, theme, api, labels, priority, stats }: {
   focusId: string | null;
+  fx: FxEvent | null;
+  theme: MapTheme;
   api: RefObject<MapApi | null>;
   labels: RefObject<(HTMLDivElement | null)[]>;
   priority: (id: string) => number;
@@ -60,7 +68,33 @@ export function Rig({ focusId, api, labels, priority, stats }: {
   };
 
   // Sabit kalmalı: her çizimde değişirse MapControls parmak ekrandayken kendini söküp takar ve harita kilitlenir
-  const onStart = useCallback(() => { goal.current.on = false; }, []);
+  const shot = useRef<Shot | null>(null);
+  const back = useRef(0); // olay bitince dönülecek uzaklık; 0 ise dönülmez
+  const onStart = useCallback(() => { goal.current.on = false; shot.current = null; back.current = 0; }, []);
+
+  // Savaş anı: kamera birliğin peşinden hedefe süzülür, olay bitince eski uzaklığına çekilir
+  useEffect(() => {
+    const c = controls.current;
+    if (!c || !inited.current) return;
+    if (!fx) {
+      if (back.current) go(goal.current.on ? goal.current.x : c.target.x, goal.current.on ? goal.current.z : c.target.z, back.current);
+      back.current = 0;
+      return;
+    }
+    const to = REGION_MAP[fx.regionId];
+    const from = fx.fromId && fx.fromId !== fx.regionId ? REGION_MAP[fx.fromId] : null;
+    const walk = !!from && marches(fx);
+    const calm = reduced();
+    const [x, z] = [toX(to.cx), toZ(to.cy)];
+    shot.current = {
+      at: performance.now(), calm, walk: walk && !calm, x1: x, z1: z, x0: walk ? toX(from!.cx) : x, z0: walk ? toZ(from!.cy) : z,
+      slam: fx.kind === 'breach' ? FLIGHT : plantAt(fx),
+    };
+    const now = goal.current.on ? goal.current.d : c.getDistance();
+    if (!back.current) back.current = now;
+    const length = walk ? Math.hypot(to.cx - from!.cx, to.cy - from!.cy) : 0;
+    go(shot.current.x0, shot.current.z0, Math.min(now, Math.max(NEAR_D * 1.3, length * 2.1)));
+  }, [fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const inited = useRef(false);
   useEffect(() => {
@@ -83,6 +117,7 @@ export function Rig({ focusId, api, labels, priority, stats }: {
   }, [size.height, camera, invalidate]);
 
   useEffect(() => {
+    if (shot.current) return; // kamera savaşı izliyor, zaten oraya gidiyor
     const r = focusId && REGION_MAP[focusId];
     if (r && controls.current) go(toX(r.cx), toZ(r.cy), Math.min(controls.current.getDistance(), homeD));
   }, [focusId]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -107,7 +142,7 @@ export function Rig({ focusId, api, labels, priority, stats }: {
     invalidate();
   }, [priority, invalidate]);
 
-  useFrame(({ gl }) => {
+  useFrame(({ gl, scene }) => {
     const c = controls.current;
     if (!c) return;
     // Denemede ölçüm: yalnızca art arda gelen kareler sayılır (dururken çizim yoktur)
@@ -121,6 +156,32 @@ export function Rig({ focusId, api, labels, priority, stats }: {
     gl.info.reset();
 
     const g = goal.current;
+    const film = shot.current;
+    let [bobX, bobY] = [0, 0];
+    if (film) {
+      const at = (now - film.at) / 1000;
+      const k = Math.min(1, at / TRAVEL);
+      if (film.walk && k < 1) {
+        g.x = film.x0 + (film.x1 - film.x0) * k;
+        g.z = film.z0 + (film.z1 - film.z0) * k;
+        g.on = true;
+        const step = at * Math.PI * MOTION.stepsPerSecond;
+        const ease = Math.min(1, at * 4, (1 - k) * 5);
+        bobY = Math.abs(Math.sin(step)) * MOTION.stepBobAmplitude * ease;
+        bobX = Math.sin(step) * MOTION.stepBobAmplitude * 0.45 * ease;
+      }
+      const hit = at - film.slam;
+      if (film.slam >= 0 && hit > 0 && hit < 0.6 && !film.calm) {
+        const power = Math.exp(-hit * 8) * 13 * MOTION.conquerSlamForce;
+        bobY += Math.sin(hit * 62) * power;
+        bobX += Math.sin(hit * 47 + 1) * power * 0.6;
+      }
+      if (at > 3.4) shot.current = null;
+      else invalidate();
+    }
+    // Adım ve sarsıntı görüntüyü kaydırır, kameranın yerini değiştirmez: birikip haritayı kaydıramaz
+    if (bobX || bobY) camera.setViewOffset(size.width, size.height, bobX, bobY, size.width, size.height);
+    else if (camera.view?.enabled) camera.clearViewOffset();
     if (g.on) {
       const k = 1 - Math.exp(-Math.min(ms, 50) / 110);
       shift.set((g.x - c.target.x) * k, 0, (g.z - c.target.z) * k);
@@ -140,6 +201,8 @@ export function Rig({ focusId, api, labels, priority, stats }: {
     c.minPolarAngle = c.maxPolarAngle = tilt;
     if (Math.abs(c.getPolarAngle() - tilt) > 0.002) invalidate();
     camera.updateMatrixWorld();
+    // Yakında, eğik bakışta uzak topraklar temanın sisine karışır
+    if (scene.fog) { const f = scene.fog as Fog; const d = c.getDistance(); f.near = d * 1.18; f.far = d * (theme.table ? 4.2 : 3.1); }
 
     // Yazılar: önemliden önemsize yerleştirilir, üst üste binen gizlenir
     const els = labels.current;

@@ -7,6 +7,7 @@ import type { GameState } from '../types';
 import { toX, toZ } from './geometry';
 import { buildings, heights, place, SELECT_LIFT, UNIT, woods, type Built, type Piece } from './layout';
 import { join, modelMaterial, paint } from './paint';
+import { Garrison } from './Pawns';
 import { SimpleBuildings, SimpleNature } from './Simple';
 
 export { SELECT_LIFT };
@@ -127,7 +128,7 @@ const Nature = memo(function Nature({ detail }: { detail: boolean }) {
   );
 });
 
-class Safe extends Component<{ fallback: ReactNode; children: ReactNode }, { bad: boolean }> {
+export class Safe extends Component<{ fallback: ReactNode; children: ReactNode }, { bad: boolean }> {
   state = { bad: false };
   static getDerivedStateFromError() { return { bad: true }; }
   render() { return this.state.bad ? this.props.fallback : this.props.children; }
@@ -144,3 +145,5 @@ export function Models({ game, selectedId, detail }: { game: GameState; selected
     </Safe>
   );
 }
+/** Asker dosyası açılamazsa yalnızca nöbetçiler eksik kalır. */
+export const Guards = ({ game }: { game: GameState }) => <Safe fallback={null}><Suspense fallback={null}><Garrison players={game.players} far={FAR} /></Suspense></Safe>;

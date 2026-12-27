@@ -16,6 +16,9 @@ export const SOUNDS = {
   wall: ['wall-break'],
   rubble: ['stones1', 'stones2'],
   crowd: ['crowd'],
+  plant: ['plant'],
+  cloth: ['cloth'],
+  step: ['step1', 'step2'],
 } as const;
 
 export type SoundName = keyof typeof SOUNDS;

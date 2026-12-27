@@ -18,6 +18,7 @@ export interface MapProps {
   previewRoute?: { fromId: string; toId: string; color: string } | null;
   fx: FxEvent | null;
   focusId: string | null;
+  myBannerId?: string;
   onSelect: (id: string | null) => void;
 }
 

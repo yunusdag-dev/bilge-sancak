@@ -4,6 +4,7 @@
  * - Katmanlı kılıç çarpışması, savaş borazanı, kale çanı, lavta, savaş davulu ve mancınık efektleri
  * - Ayrı SFX ses seviyesi ve sessize alma kontrolü
  */
+import { MOTION, TRAVEL } from '../map3d/timing';
 import { loadSamples, playSample, type SoundName } from './samples';
 
 let ctx: AudioContext | null = null;
@@ -390,10 +391,21 @@ export const sfx = {
     warDrum(65, 0.32, 0.35);
   },
 
-  /** Birliğin yürüyüşü: adım davulu ve zırh */
+  /** Birliğin yürüyüşü: haritadaki adımlarla aynı anda zırh şakırtısı ve davul */
   march: () => {
-    sample('armor', 0, 0.35);
-    for (let i = 0; i < 5; i++) warDrum(i % 2 ? 120 : 95, i * 0.16, i % 2 ? 0.16 : 0.26);
+    const beat = 1 / MOTION.stepsPerSecond;
+    for (let i = 0; i * beat < TRAVEL; i++) {
+      sample('step', i * beat, i % 2 ? 0.2 : 0.28);
+      warDrum(i % 2 ? 120 : 95, i * beat, i % 2 ? 0.16 : 0.26);
+    }
+  },
+
+  /** Sancak yere saplanır: gümleme, dökülen taş ve dalgalanan bez */
+  plant: () => {
+    warDrum(70, 0, 0.6);
+    if (!sample('plant', 0, 0.9)) noiseBurst(0.12, 0, 0.3, 500, 120, 'lowpass');
+    sample('rubble', 0.05, 0.4);
+    sample('cloth', 0.16, 0.55);
   },
 
   /** Mancınığın kolu boşalır, gülle havayı yarar */

@@ -1,20 +1,21 @@
-/** 3D haritanın durağan parçaları: deniz, topraklar, ağaçlar ve kaleler. Yalnızca veri değişince yeniden çizilir. */
-import { memo, useLayoutEffect } from 'react';
+/** 3D haritanın durağan parçaları: deniz, topraklar, ağaçlar ve kaleler. Yalnızca veri ya da tema değişince yeniden çizilir. */
+import { memo, useLayoutEffect, useMemo } from 'react';
 import {
   BufferGeometry, Color, DataTexture, DoubleSide,
-  LinearFilter, LinearMipmapLinearFilter, MeshBasicMaterial, MeshLambertMaterial, RepeatWrapping, RGBAFormat, ShaderMaterial, SRGBColorSpace,
+  LinearFilter, LinearMipmapLinearFilter, MeshBasicMaterial, MeshLambertMaterial, RepeatWrapping, RGBAFormat, ShaderMaterial, SRGBColorSpace, UniformsLib, UniformsUtils,
 } from 'three';
 import { useThree } from '@react-three/fiber';
 import type { GameState } from '../types';
+import type { MapTheme } from '../themes/mapThemes';
+import { BOARD, Decor } from './Decor';
 import { inPlay } from '../utils/engine';
 import { MAP_BACKDROP, MAP_HEIGHT, MAP_LAKES, MAP_RIVERS, MAP_WIDTH, REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { REALM_MAP } from '../data/realms';
 import { LANDS, parsePath, ribbon, solid, type Land } from './geometry';
-import { Models, SELECT_LIFT } from './Models';
+import { Guards, Models, SELECT_LIFT } from './Models';
 
 const DEPTH = 9;
-export const SEA = '#17404f';
 
 /** Parşömen dokusu: kodla üretilir, indirilen dosya yoktur. */
 function grain(): DataTexture {
@@ -39,14 +40,22 @@ function grain(): DataTexture {
   return t;
 }
 
-/** Oynanmayan topraklar, harita kenarına doğru denize karışır. */
-const fading = (color: string) => new ShaderMaterial({
-  uniforms: { land: { value: new Color(color) }, sea: { value: new Color(SEA) } },
-  vertexShader: 'varying vec3 w; void main(){ w=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }',
-  fragmentShader: `varying vec3 w; uniform vec3 land; uniform vec3 sea;
-    void main(){ float r=length(w.xz-vec2(0.,${(MAP_HEIGHT * 0.08).toFixed(1)}))/${(MAP_WIDTH * 0.76).toFixed(1)};
+/** Oynanmayan topraklar, harita kenarına doğru denize karışır; masadaki haritada çerçevede kesilir. */
+const fading = (t: MapTheme) => new ShaderMaterial({
+  fog: true,
+  uniforms: UniformsUtils.merge([UniformsLib.fog, { land: { value: new Color(t.outside) }, sea: { value: new Color(t.sea) }, edge: { value: t.table ? [...BOARD] : [1e6, 1e6] } }]),
+  vertexShader: `varying vec3 w;
+    #include <fog_pars_vertex>
+    void main(){ w=(modelMatrix*vec4(position,1.)).xyz; vec4 mvPosition=viewMatrix*vec4(w,1.); gl_Position=projectionMatrix*mvPosition;
+    #include <fog_vertex>
+    }`,
+  fragmentShader: `varying vec3 w; uniform vec3 land; uniform vec3 sea; uniform vec2 edge;
+    #include <fog_pars_fragment>
+    void main(){ if(abs(w.x)>edge.x||abs(w.z)>edge.y) discard;
+    float r=length(w.xz-vec2(0.,${(MAP_HEIGHT * 0.08).toFixed(1)}))/${(MAP_WIDTH * 0.76).toFixed(1)};
     gl_FragColor=vec4(mix(land,sea,smoothstep(.66,.98,r)),1.);
     #include <colorspace_fragment>
+    #include <fog_fragment>
     }`,
 });
 
@@ -79,32 +88,41 @@ function thickBorder(l: Land) {
   return thick.get(l.id)!;
 }
 
-/** Bölümde oynanmayan topraklar, haritanın dışındaki topraklar gibi sönük durur. */
-const CLOSED = '#5b513e';
+const mixed = new Color();
+const tone = new Color();
+/** Sahipsiz toprağın rengi: diyarın rengi, temanın genel tonuna karışır. */
+const washed = (tint: string, t: MapTheme) => `#${mixed.set(tint).lerp(tone.set(t.wash[0]), t.wash[1]).getHexString()}`;
 
-const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selected, closed }: { land: Land; bannerId: string | null; highlighted: boolean; selected: boolean; closed: boolean }) {
+const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selected, closed, theme }: { land: Land; bannerId: string | null; highlighted: boolean; selected: boolean; closed: boolean; theme: MapTheme }) {
   const a = assets();
   const b = bannerId ? getBanner(bannerId) : null;
   const strong = highlighted || selected;
   return (
     <group position-y={selected ? SELECT_LIFT : 0}>
-      <mesh geometry={a.land.get(land.id)} castShadow receiveShadow>
-        <meshLambertMaterial color={closed ? CLOSED : b ? b.color : REALM_MAP[REGION_MAP[land.id].realm].tint} map={a.map} />
+      <mesh geometry={a.land.get(land.id)} scale-y={theme.tile} castShadow receiveShadow>
+        <meshLambertMaterial color={closed ? theme.closed : b ? b.color : washed(REALM_MAP[REGION_MAP[land.id].realm].tint, theme)} map={a.map} />
       </mesh>
       <mesh geometry={strong ? thickBorder(land) : a.thin.get(land.id)} position-y={0.5}>
-        <meshBasicMaterial color={selected ? '#ffffff' : highlighted ? '#ffd24a' : closed ? '#3a3223' : b ? b.accent : '#5d4d32'} side={DoubleSide} />
+        <meshBasicMaterial color={selected ? theme.border.selected : highlighted ? theme.border.target : !closed && b ? b.accent : theme.border.idle} side={DoubleSide} />
       </mesh>
     </group>
   );
 });
 
-const seaMaterial = new MeshLambertMaterial({ color: SEA });
 const flat = (color: string) => new MeshBasicMaterial({ color, side: DoubleSide });
-const mats = { backdrop: fading('#4a4231'), lake: flat('#2b6478'), river: flat('#3a7f96'), wide: flat('#1c4b5c'), near: flat('#2a6377') };
+const skins = new Map<string, ReturnType<typeof makeSkin>>();
+const makeSkin = (t: MapTheme) => ({ sea: new MeshLambertMaterial({ color: t.sea, map: assets().map }), backdrop: fading(t), lake: flat(t.water[0]), river: flat(t.water[1]), wide: flat(t.shore[0]), near: flat(t.shore[1]) });
+/** Temanın malzemeleri bir kez üretilir; tema değişip geri gelince beklemez. */
+function skin(t: MapTheme) {
+  if (!skins.has(t.id)) skins.set(t.id, makeSkin(t));
+  return skins.get(t.id)!;
+}
 
-export const Scene = memo(function Scene({ game, selectedId, highlight, shadows }: { game: GameState; selectedId: string | null; highlight: string[]; shadows: boolean }) {
+export const Scene = memo(function Scene({ game, selectedId, highlight, shadows, theme }: { game: GameState; selectedId: string | null; highlight: string[]; shadows: boolean; theme: MapTheme }) {
   const a = assets();
   const hl = new Set(highlight);
+  const mats = useMemo(() => skin(theme), [theme]);
+  const floor = -DEPTH * theme.tile; // levhaların alt yüzü: deniz seviyesi
   // Güneş ve arazi sabit: gölge haritası kaydırırken değil, yalnızca kale ya da seçim değişince yenilenir
   const gl = useThree((s) => s.gl);
   const invalidate = useThree((s) => s.invalidate);
@@ -112,25 +130,28 @@ export const Scene = memo(function Scene({ game, selectedId, highlight, shadows 
     gl.shadowMap.autoUpdate = false;
     gl.shadowMap.needsUpdate = true;
     invalidate();
-  }, [gl, invalidate, shadows, game.regions, selectedId]);
+  }, [gl, invalidate, shadows, game.regions, selectedId, theme]);
   return (
     <>
-      <color attach="background" args={[SEA]} />
-      <hemisphereLight args={['#fff3dc', '#8f7f66', 2]} />
-      <directionalLight position={[-700, 1100, -500]} intensity={2} castShadow={shadows}
+      <color attach="background" args={[theme.table ? '#2a1a10' : theme.sea]} />
+      <fog attach="fog" args={[theme.haze, 5000, 9000]} />
+      <hemisphereLight args={theme.sky} />
+      <directionalLight color={theme.sun.color} position={theme.sun.from} intensity={theme.sun.power} castShadow={shadows}
         shadow-mapSize={[1024, 1024]} shadow-bias={-0.0006} shadow-normalBias={1.5}
         shadow-camera-left={-1150} shadow-camera-right={1150} shadow-camera-top={1150} shadow-camera-bottom={-1150} shadow-camera-near={100} shadow-camera-far={3200} />
-      <mesh rotation-x={-Math.PI / 2} position-y={-DEPTH - 1.5} material={seaMaterial} receiveShadow><planeGeometry args={[12000, 12000]} /></mesh>
-      <mesh geometry={a.shoreWide} material={mats.wide} position-y={-DEPTH - 1} />
-      <mesh geometry={a.shoreNear} material={mats.near} position-y={-DEPTH - 0.5} />
-      <mesh geometry={a.backdrop} material={mats.backdrop} position-y={-4} />
+      <mesh rotation-x={-Math.PI / 2} position-y={floor - 1.5} material={mats.sea} receiveShadow><planeGeometry args={theme.table ? [BOARD[0] * 2, BOARD[1] * 2] : [12000, 12000]} /></mesh>
+      <mesh geometry={a.shoreWide} material={mats.wide} position-y={floor - 1} />
+      <mesh geometry={a.shoreNear} material={mats.near} position-y={floor - 0.5} />
+      <mesh geometry={a.backdrop} material={mats.backdrop} position-y={floor * 0.45} />
       {LANDS.map((l) => (
         <RegionMesh key={l.id} land={l} bannerId={game.players.find((p) => p.id === game.regions[l.id].owner)?.bannerId ?? null}
-          highlighted={hl.has(l.id)} selected={selectedId === l.id} closed={!inPlay(game, l.id)} />
+          highlighted={hl.has(l.id)} selected={selectedId === l.id} closed={!inPlay(game, l.id)} theme={theme} />
       ))}
       <mesh geometry={a.rivers} material={mats.river} position-y={0.8} />
       <mesh geometry={a.lakes} material={mats.lake} position-y={0.9} />
+      <Decor theme={theme} game={game} level={floor} shadows={shadows} />
       <Models game={game} selectedId={selectedId} detail={shadows} />
+      {shadows && <Guards game={game} />}
     </>
   );
 });

@@ -1,0 +1,120 @@
+/** Devletlerin askerleri: public/models/piyonlar.glb (scripts/piyonlar.mjs üretir). Aynı iskelet ve hareketleri paylaşırlar. */
+import { memo, useEffect, useMemo, useRef, type RefObject } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { useGLTF } from '@react-three/drei';
+import { AnimationMixer, Color, MeshBasicMaterial, MeshLambertMaterial, type AnimationAction, type Group, type Object3D, type SkinnedMesh } from 'three';
+import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import type { GameState } from '../types';
+import { BANNERS, getBanner } from '../data/banners';
+import { REGION_MAP } from '../data/regions';
+import { toX, toZ } from './geometry';
+import { MOTION } from './timing';
+
+const FILE = `${import.meta.env.BASE_URL}models/piyonlar.glb`;
+useGLTF.preload(FILE, false, false);
+
+export type Pose = 'yuru' | 'dur' | 'vur' | 'sevin';
+const POSES: Pose[] = ['yuru', 'dur', 'vur', 'sevin'];
+/** Yürüme hareketi 1,067 saniyede iki adım atar; kameranın adımıyla aynı tempoya getirilir. */
+const SPEED: Record<Pose, number> = { yuru: (MOTION.stepsPerSecond * 1.0667) / 2, dur: 1, vur: 1.25, sevin: 1.35 };
+
+const materials = new Map<string, MeshLambertMaterial>();
+/** Köşe rengi; alfası 1 olan köşeler devletin rengini alır. Devlet başına bir malzeme yeter. */
+function teamMaterial(bannerId: string) {
+  let m = materials.get(bannerId);
+  if (!m) {
+    const team = { value: new Color(getBanner(bannerId).color) };
+    m = new MeshLambertMaterial({ vertexColors: true });
+    m.onBeforeCompile = (s) => {
+      s.uniforms.team = team;
+      s.vertexShader = `uniform vec3 team;\n${s.vertexShader.replace('#include <color_vertex>', 'vColor = vec4(color.rgb * mix(vec3(1.), team, color.a), 1.);')}`;
+    };
+    m.customProgramCacheKey = () => 'piyon';
+    materials.set(bannerId, m);
+  }
+  return m;
+}
+
+interface Unit { root: Object3D; mesh: SkinnedMesh; mixer: AnimationMixer; acts: Record<Pose, AnimationAction>; now: Pose }
+
+function useUnits(bannerId: string, count: number, first: Pose): Unit[] {
+  const { scene, animations } = useGLTF(FILE, false, false);
+  const units = useMemo(() => Array.from({ length: count }, (_, i): Unit => {
+    const root = clone(scene);
+    for (const b of BANNERS) if (b.id !== bannerId) root.getObjectByName(b.id)?.removeFromParent();
+    const mesh = root.getObjectByName(bannerId) as SkinnedMesh | undefined;
+    if (!mesh?.isSkinnedMesh) throw new Error(`asker modeli eksik: ${bannerId}`);
+    mesh.material = teamMaterial(bannerId);
+    mesh.frustumCulled = false; // iskelet hareket edince ölçülen kutu geçersizleşir
+    const mixer = new AnimationMixer(root);
+    const acts = Object.fromEntries(POSES.map((p) => {
+      const clip = animations.find((a) => a.name === p);
+      if (!clip) throw new Error(`hareket eksik: ${p}`);
+      return [p, mixer.clipAction(clip).setEffectiveTimeScale(SPEED[p])];
+    })) as Record<Pose, AnimationAction>;
+    acts[first].play();
+    mixer.setTime(i * 0.19); // herkes aynı anda aynı ayağı basmasın
+    return { root, mesh, mixer, acts, now: first };
+  }), [scene, animations, bannerId, count]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => units.forEach((u) => { u.mixer.stopAllAction(); u.mesh.skeleton.dispose(); }), [units]);
+  return units;
+}
+
+const shade = new MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.3, depthWrite: false });
+/** Ayak dibindeki temas gölgesi. Performans modunda çizilmez. */
+const Contact = ({ size }: { size: number }) => (
+  <mesh rotation-x={-Math.PI / 2} position-y={0.12} material={shade}><circleGeometry args={[size, 14]} /></mesh>
+);
+
+/** [sağ, ileri, ölçek]: önde komutan, arkada askerleri. */
+const RANKS: [number, number, number][] = [[0, 9, 5.6], [-8.5, 0, 4.1], [8.5, 0, 4.1], [-4.5, -9, 4.1], [5, -9, 4.1]];
+const CIRCLE: [number, number, number][] = [[-15, 13, 5], [15, 12, 4.6], [1, 20, 4.4]];
+
+/** Hareketini her karede `pose` belirler; React'i yeniden çalıştırmaz. */
+export function Squad({ bannerId, pose, ring = false, few }: { bannerId: string; pose: RefObject<Pose>; ring?: boolean; few: boolean }) {
+  const spots = ring ? CIRCLE.slice(0, few ? 2 : 3) : RANKS.slice(0, few ? 3 : 5);
+  const units = useUnits(bannerId, spots.length, pose.current);
+  useFrame((_, dt) => {
+    for (const u of units) {
+      if (u.now !== pose.current) {
+        u.acts[pose.current].reset().setEffectiveTimeScale(SPEED[pose.current]).play();
+        u.acts[u.now].crossFadeTo(u.acts[pose.current], 0.15, false);
+        u.now = pose.current;
+      }
+      u.mixer.update(Math.min(dt, 0.05));
+    }
+  });
+  return (
+    <>
+      {units.map((u, i) => (
+        <group key={i} position={[spots[i][0], 0, spots[i][1]]} rotation-y={ring ? Math.atan2(spots[i][0], spots[i][1]) * 0.5 : 0} scale={spots[i][2]}>
+          <primitive object={u.root} />
+          {!few && <Contact size={0.62} />}
+        </group>
+      ))}
+    </>
+  );
+}
+
+const GuardUnit = memo(function GuardUnit({ bannerId, regionId }: { bannerId: string; regionId: string }) {
+  const [u] = useUnits(bannerId, 1, 'dur');
+  useFrame((_, dt) => { u.mixer.update(Math.min(dt, 0.05)); });
+  const r = REGION_MAP[regionId];
+  return (
+    <group position={[toX(r.cx) + 19, 0, toZ(r.cy) + 9]} rotation-y={0.25} scale={6.6}>
+      <primitive object={u.root} />
+      <Contact size={0.62} />
+    </group>
+  );
+});
+
+/** Her başkentin önünde o devletin askeri nöbet tutar; uzaktan bakınca çizilmez. */
+export const Garrison = memo(function Garrison({ players, far }: { players: GameState['players']; far: number }) {
+  const ref = useRef<Group>(null);
+  useFrame(({ camera }) => { if (ref.current) ref.current.visible = camera.position.y < far; }, -1);
+  return (
+    <group ref={ref}>
+      {players.filter((p) => p.alive && p.capitalId).map((p) => <GuardUnit key={`${p.id}${p.bannerId}`} bannerId={p.bannerId} regionId={p.capitalId!} />)}
+    </group>
+  );
+});

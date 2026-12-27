@@ -1,0 +1,79 @@
+/**
+ * 3D haritanın temaları: ışık, deniz, toprak ve sahne süsleri. Yalnızca veridir, üç boyut kitaplığını yüklemez;
+ * bir sayıyı değiştirmek yeterlidir. Oyuncunun seçimi useGame içinde `activeTheme` olarak saklanır.
+ */
+import type { Lang } from '../types';
+
+export type MapThemeId = 'war_room' | 'imperial_campaign' | 'night_siege';
+
+export interface MapTheme {
+  id: MapThemeId;
+  name: Record<Lang, string>;
+  info: Record<Lang, string>;
+  swatch: [string, string, string]; // seçicideki küçük resim: deniz, toprak, ışık
+  sea: string;
+  shore: [wide: string, near: string];
+  water: [lake: string, river: string];
+  outside: string; // oynanmayan komşu topraklar
+  closed: string; // bölümde kapalı bölgeler
+  /** Sahipsiz bölgenin diyar rengi bu renge şu oranda karışır. */
+  wash: [color: string, amount: number];
+  border: { idle: string; target: string; selected: string };
+  sky: [top: string, ground: string, power: number];
+  sun: { color: string; power: number; from: [number, number, number] };
+  /** Yakın bakışta uzağın karıştığı renk. */
+  haze: string;
+  bloom: { power: number; threshold: number };
+  vignette: { offset: number; darkness: number };
+  /** Bölge levhalarının kalınlığı (1 = 9 birim). */
+  tile: number;
+  /** Savaş odası: harita tahta çerçeveli bir masanın üstünde durur. */
+  table: boolean;
+  /** Dalga izleri, bulutlar, yelkenliler. */
+  lively: boolean;
+  /** Şehirlerde yanan meşalelerin gücü; 0 ise gündüz. */
+  torches: number;
+}
+
+export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
+  war_room: {
+    id: 'war_room',
+    name: { tr: 'Savaş Odası', en: 'War Room' },
+    info: { tr: 'Mum ışığında, masadaki ahşap harita', en: 'A wooden campaign table by candlelight' },
+    swatch: ['#3f6a68', '#c9a86a', '#6b3f1f'],
+    sea: '#3d6764', shore: ['#4b7873', '#6a938a'], water: ['#4d7d7a', '#5b8c86'],
+    outside: '#8a7650', closed: '#7a6a49', wash: ['#d8bd86', 0.35],
+    border: { idle: '#5a3f22', target: '#ffcf4a', selected: '#fffaf0' },
+    sky: ['#ffe3b8', '#6e4a2c', 1.75], sun: { color: '#ffd9a0', power: 2.2, from: [-800, 900, -350] },
+    haze: '#5a4a35', bloom: { power: 0.45, threshold: 0.86 }, vignette: { offset: 0.22, darkness: 0.72 },
+    tile: 1.2, table: true, lively: false, torches: 0,
+  },
+  imperial_campaign: {
+    id: 'imperial_campaign',
+    name: { tr: 'Sefere Çıkış', en: 'Imperial Campaign' },
+    info: { tr: 'Gün ışığı, açık deniz, yelkenliler', en: 'Daylight, open seas and sails' },
+    swatch: ['#2291a6', '#8fc05a', '#ffe9b0'],
+    sea: '#1c7a90', shore: ['#2c96a8', '#5cc4c4'], water: ['#3aa0b4', '#4cb2c4'],
+    outside: '#74844f', closed: '#6f7358', wash: ['#86bd55', 0.55],
+    border: { idle: '#4f5a33', target: '#ffd24a', selected: '#ffffff' },
+    sky: ['#f3f9ff', '#8c9070', 2.1], sun: { color: '#fff1d2', power: 2.5, from: [-700, 1100, -500] },
+    haze: '#a9cfd0', bloom: { power: 0.35, threshold: 0.88 }, vignette: { offset: 0.28, darkness: 0.5 },
+    tile: 0.8, table: false, lively: true, torches: 0,
+  },
+  night_siege: {
+    id: 'night_siege',
+    name: { tr: 'Gece Kuşatması', en: 'Night Siege' },
+    info: { tr: 'Ay ışığı, meşaleler, yanan ordugâhlar', en: 'Moonlight, torches and campfires' },
+    swatch: ['#0c1a30', '#33405c', '#ffa23f'],
+    sea: '#122b4c', shore: ['#183860', '#2a558a'], water: ['#1c3f66', '#25507c'],
+    outside: '#232a3b', closed: '#1f2432', wash: ['#5a6684', 0.45],
+    border: { idle: '#20283c', target: '#ffb93d', selected: '#ffffff' },
+    sky: ['#a9bdf0', '#3b3a55', 1.75], sun: { color: '#bccfff', power: 1.7, from: [650, 1000, -650] },
+    haze: '#0e1a2e', bloom: { power: 0.7, threshold: 0.76 }, vignette: { offset: 0.18, darkness: 0.8 },
+    tile: 0.8, table: false, lively: false, torches: 1,
+  },
+};
+export const THEME_IDS = Object.keys(MAP_THEMES) as MapThemeId[];
+export const DEFAULT_THEME: MapThemeId = 'imperial_campaign';
+/** Kayıttan bozuk ya da eski bir ad gelirse varsayılana döner. */
+export const mapTheme = (id: unknown): MapTheme => MAP_THEMES[id as MapThemeId] ?? MAP_THEMES[DEFAULT_THEME];

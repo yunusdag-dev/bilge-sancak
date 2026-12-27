@@ -9,7 +9,10 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 |---|---|---|---|
 | Harita, dokular, yedek basit binalar | `src/map3d` (kodla üretilir) | Bu proje | Dış varlık değil |
 | Kale, kule, ev, kilise, pazar, değirmen, yıkıntı, çadır, mancınık kulesi, ağaç, dağ, kaya (`public/models/harita.glb`) | [KayKit Medieval Hexagon Pack 1.0](https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0) (sürüm `84fa4e9`), `scripts/modeller.mjs` ile küçültüldü ve renklendirildi | Kay Lousberg | CC0 |
-| Cami, askerler, sancak, gemi | `src/map3d` (kodla üretilir) | Bu proje | Dış varlık değil |
+| Altı devletin askeri: gövde, zırh, silah ve hareketler (`public/models/piyonlar.glb`) | [KayKit Adventurers Character Pack 1.0](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) (sürüm `672074b`), `scripts/piyonlar.mjs` ile küçültüldü, renklendirildi ve birleştirildi | Kay Lousberg | CC0 |
+| Börk, kavuk, sarık, tüylü şapka, kürk kalpak, kılıç, mızrak ve balta eklemeleri | `scripts/piyonlar.mjs` (kodla üretilir) | Bu proje | Dış varlık değil |
+| Cami, yedek basit asker, sancaklar, gemi | `src/map3d` (kodla üretilir) | Bu proje | Dış varlık değil |
+| Tema süsleri: masa, mum, parşömen, pusula, bulut, dalga, yelkenli, meşale | `src/map3d/Decor.tsx` (kodla üretilir) | Bu proje | Dış varlık değil |
 
 ## Harita verisi
 
@@ -34,7 +37,8 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 |---|---|---|---|
 | `sfx/wall-break.wav` | [OpenGameArt, Cannon hit wall](https://opengameart.org/content/cannon-hit-wall) (kesildi) | Thimras | CC0 |
 | `sfx/crowd.wav` | [OpenGameArt, Crowd Shouting](https://opengameart.org/content/crowd-shoutingspeaking-ambience) (kesildi) | StarNinjas | CC0 |
-| `sfx/stones1`, `stones2`, `catapult`, `steel1`, `steel2` | [OpenGameArt, 80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) (kesildi) | rubberduck | CC0 |
+| `sfx/stones1`, `stones2`, `catapult`, `steel1`, `steel2`, `plant` (sancağın saplanması), `cloth` (bez), `step1`, `step2` (yürüyüş) | [OpenGameArt, 80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) (kesildi) | rubberduck | CC0 |
+| Borazan, savaş davulu, kale çanı, lavta, doğru/yanlış ezgileri | `src/utils/sound.ts` (kodla üretilir) | Bu proje | Dış varlık değil |
 | Diğer `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) | Kaynak sayfasında | CC0 |
 | `music/*.mp3` | `scripts/music` (bu oyun için bestelendi; `folya` anonim La Folia teması) | Bu proje | Beste dış varlık değil |
 

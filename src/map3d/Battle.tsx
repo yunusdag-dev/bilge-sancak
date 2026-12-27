@@ -1,20 +1,23 @@
-/** Yürüyen birlik ve gemi, mancınık gülleleri, yıkılan sur, toz ve fetih halkası. Yalnızca olay sürerken kare çizdirir. */
-import { useEffect, useMemo, useRef } from 'react';
+/** Yürüyen asker ve gemi, mancınık gülleleri, yıkılan sur, toz, saplanan sancak ve kıvılcımlar. Yalnızca olay sürerken kare çizdirir. */
+import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
-  BoxGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, Object3D, QuadraticBezierCurve3, SphereGeometry, Vector3,
-  type BufferGeometry, type Group, type InstancedMesh, type Mesh, type MeshBasicMaterial, type MeshLambertMaterial,
+  Color, DoubleSide, Object3D, QuadraticBezierCurve3, Vector3, type Group, type InstancedMesh, type Mesh, type MeshBasicMaterial, type MeshLambertMaterial,
 } from 'three';
 import type { FxEvent } from '../types';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { regionAt, toX, toZ } from './geometry';
-import { join, modelMaterial, paint } from './paint';
-import { FLIGHT, TRAVEL } from './timing';
+import { Safe } from './Models';
+import { modelMaterial } from './paint';
+import { Squad, type Pose } from './Pawns';
+import { flagShape, shipShape, soldierShape, standardShape } from './shapes';
+import { DROP, FLIGHT, lifeOf, marches, MOTION, plantAt, TRAVEL } from './timing';
 
 const SHARDS = 16;
+const SPARKS = 30;
 const temp = new Object3D();
-const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+export const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 function arc(fromId: string, toId: string) {
   const [a, b] = [REGION_MAP[fromId], REGION_MAP[toId]];
@@ -57,32 +60,12 @@ const STONES = 3;
 const PUFFS = 9;
 const STEPS = 24;
 
-/** Küçük asker: tuniği ve kalkanı sancağın renginde. */
-const soldier = () => join([
-  paint(new ConeGeometry(1.5, 4.4, 7).translate(0, 2.2, 0), 'team'),
-  paint(new SphereGeometry(0.95, 8, 6).translate(0, 4.9, 0), '#e0b48c'),
-  paint(new ConeGeometry(1.05, 1.3, 8).translate(0, 5.9, 0), '#8f959c'),
-  paint(new CylinderGeometry(0.14, 0.14, 8, 4).translate(1.6, 4.2, 0.4), '#6b4a2b'),
-  paint(new ConeGeometry(0.38, 1.1, 4).translate(1.6, 8.6, 0.4), '#c9ced4'),
-  paint(new BoxGeometry(1.9, 2.4, 0.35).translate(-0.7, 2.9, 1.5), 'team'),
-]);
-const flag = () => join([
-  paint(new CylinderGeometry(0.28, 0.28, 17, 5).translate(0, 8.5, 0), '#5a3b20'),
-  paint(new BoxGeometry(0.3, 5.4, 8.4).translate(0, 13.8, -4.3), 'team'),
-  paint(new SphereGeometry(0.6, 6, 5).translate(0, 17.2, 0), '#f3c94b'),
-]);
-const ship = () => join([
-  paint(new BoxGeometry(6, 3, 14).translate(0, 0.5, 0), '#7a4f2a'),
-  paint(new ConeGeometry(4.2, 6, 4, 1).rotateY(Math.PI / 4).rotateX(Math.PI / 2).scale(1, 0.5, 1).translate(0, 0.5, 10), '#7a4f2a'),
-  paint(new CylinderGeometry(0.4, 0.4, 16, 5).translate(0, 9, 0), '#5a3b20'),
-  paint(new BoxGeometry(11, 8.5, 0.4).translate(0, 11, 0.4), 'team'),
-]);
-let shapes: { soldier: BufferGeometry; flag: BufferGeometry; ship: BufferGeometry } | null = null;
 const tint = new Color();
 
-export function Battle({ fx }: { fx: FxEvent }) {
+export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
   const invalidate = useThree((s) => s.invalidate);
   const army = useRef<Group>(null);
+  const troop = useRef<Group>(null);
   const men = useRef<InstancedMesh>(null);
   const flagRef = useRef<InstancedMesh>(null);
   const boat = useRef<InstancedMesh>(null);
@@ -90,16 +73,23 @@ export function Battle({ fx }: { fx: FxEvent }) {
   const stones = useRef<InstancedMesh>(null);
   const shards = useRef<InstancedMesh>(null);
   const dust = useRef<InstancedMesh>(null);
+  const standard = useRef<InstancedMesh>(null);
+  const sparks = useRef<InstancedMesh>(null);
+  const winners = useRef<Group>(null);
+  const march = useRef<Pose>('yuru');
+  const cheer = useRef<Pose>('sevin');
   const start = useRef(0);
   const target = REGION_MAP[fx.regionId];
   const banner = fx.bannerId ? getBanner(fx.bannerId) : null;
   const calm = reduced();
   const from = fx.fromId && fx.fromId !== fx.regionId ? REGION_MAP[fx.fromId] : null;
   const siege = fx.kind === 'breach'; // ordu zaten surun önünde: mancınık konuşur
-  const marching = !!from && !siege;
-  const hit = from ? (siege ? FLIGHT : TRAVEL) : 0;
+  const marching = !!from && marches(fx);
+  const hit = marching ? TRAVEL : from && siege ? FLIGHT : 0;
   const color = fx.kind === 'defend' ? '#f87171' : banner?.accent ?? '#ffd24a';
-  shapes ??= { soldier: soldier(), flag: flag(), ship: ship() };
+  const land = plantAt(fx); // sancağın yere değdiği an
+  const plants = !!banner && land >= 0;
+  const parade = plants || (fx.kind === 'repel' && !!banner);
 
   const { curve, wet, dirs, heading, length } = useMemo(() => {
     const at = (k: number) => regionAt(from!.cx + (target.cx - from!.cx) * k, from!.cy + (target.cy - from!.cy) * k);
@@ -108,17 +98,24 @@ export function Battle({ fx }: { fx: FxEvent }) {
       wet: marching ? Array.from({ length: STEPS + 1 }, (_, i) => at(i / STEPS) === null) : [],
       heading: from ? Math.atan2(target.cx - from.cx, target.cy - from.cy) : 0,
       length: from ? Math.hypot(target.cx - from.cx, target.cy - from.cy) : 0,
-      dirs: Array.from({ length: SHARDS }, (_, i) => ({ x: Math.cos(i * 2.4), z: Math.sin(i * 2.4), v: 14 + ((i * 7) % 11) * 1.6, up: 26 + ((i * 5) % 9) * 3 })),
+      dirs: Array.from({ length: SPARKS }, (_, i) => ({ x: Math.cos(i * 2.4), z: Math.sin(i * 2.4), v: 14 + ((i * 7) % 11) * 1.6, up: 26 + ((i * 5) % 9) * 3 })),
     };
   }, [from, target, siege, marching]);
 
   useEffect(() => {
     start.current = performance.now();
-    tint.set(banner?.color ?? color);
-    for (const m of [men.current, flagRef.current, boat.current]) {
+    for (const m of [men.current, flagRef.current, boat.current, standard.current]) {
       if (!m) continue;
+      // Dik duran bez güneşi yandan alır; rengi seçilsin diye biraz aydınlatılır
+      tint.set(banner?.color ?? color).multiplyScalar(m === men.current ? 1 : 1.6);
       for (let i = 0; i < m.count; i++) m.setColorAt(i, tint);
       m.instanceColor!.needsUpdate = true;
+    }
+    const s = sparks.current;
+    if (s) {
+      // 1'den parlak renk: ışıma etkisi yalnızca kıvılcımları yakalar
+      for (let i = 0; i < SPARKS; i++) s.setColorAt(i, tint.set(i % 3 ? '#ffc44a' : color).multiplyScalar(i % 3 ? 1.9 : 1.2));
+      s.instanceColor!.needsUpdate = true;
     }
     invalidate();
   }, [banner, color, invalidate]);
@@ -130,19 +127,21 @@ export function Battle({ fx }: { fx: FxEvent }) {
   useFrame(({ camera }) => {
     const big = Math.min(2.6, Math.max(1, camera.position.y / 380)); // uzaktan da seçilsin
     const t = (performance.now() - start.current) / 1000;
-    if (t > 2.4) return;
+    if (t > lifeOf(fx.kind)) return;
     const after = t - hit; // çarpışmadan beri geçen süre
 
-    if (from && army.current && men.current && flagRef.current && boat.current) {
+    if (from && army.current && flagRef.current && boat.current) {
       const go = Math.min(1, t / TRAVEL);
-      const k = go * (1 - (14 * big) / Math.max(28 * big, length)); // hedefin önünde durur
+      march.current = go < 1 ? 'yuru' : 'vur'; // varınca kılıçlar iner
+      const k = go * (1 - (16 * big) / Math.max(28 * big, length)); // hedefin önünde durur
       army.current.position.set(toX(from.cx + (target.cx - from.cx) * k), 0, toZ(from.cy + (target.cy - from.cy) * k));
-      const fade = Math.max(0, Math.min(1, t * 8, 1 - (after - 0.35) * 4));
+      const fade = Math.max(0, Math.min(1, t * 8, 1 - (after - 0.45) * 5));
       const sail = wet[Math.round(k * STEPS)] === true;
       boat.current.visible = sail;
-      men.current.visible = flagRef.current.visible = !sail;
+      flagRef.current.visible = !sail;
+      if (troop.current) troop.current.visible = !sail;
       army.current.scale.setScalar(Math.max(0.001, fade * big));
-      for (let i = 0; i < SOLDIERS; i++) {
+      if (men.current) for (let i = 0; i < SOLDIERS; i++) {
         const step = calm || go >= 1 ? 0 : Math.abs(Math.sin(t * 15 + i * 1.9));
         temp.position.set((i % FILES - (FILES - 1) / 2) * 4.6, step * 1.5, -Math.floor(i / FILES) * 5.4);
         temp.rotation.set(0, 0, calm || go >= 1 ? 0 : Math.sin(t * 15 + i * 1.9) * 0.1);
@@ -150,7 +149,7 @@ export function Battle({ fx }: { fx: FxEvent }) {
         temp.updateMatrix();
         men.current.setMatrixAt(i, temp.matrix);
       }
-      men.current.instanceMatrix.needsUpdate = true;
+      if (men.current) men.current.instanceMatrix.needsUpdate = true;
       boat.current.position.y = -6 + Math.sin(t * 9) * 0.7;
     }
     if (stones.current && curve) {
@@ -166,8 +165,8 @@ export function Battle({ fx }: { fx: FxEvent }) {
       stones.current.instanceMatrix.needsUpdate = true;
     }
     if (ring.current) {
-      const k = Math.min(1, Math.max(0, after / 0.8));
-      ring.current.visible = after > 0;
+      const k = Math.min(1, Math.max(0, (after - (plants ? DROP : 0)) / 0.8));
+      ring.current.visible = after > 0 && k < 1;
       ring.current.scale.setScalar(4 + k * size);
       (ring.current.material as MeshBasicMaterial).opacity = 0.95 * (1 - k);
     }
@@ -190,22 +189,61 @@ export function Battle({ fx }: { fx: FxEvent }) {
       dust.current.instanceMatrix.needsUpdate = true;
       (dust.current.material as MeshLambertMaterial).opacity = Math.max(0, 0.6 - a * 0.6);
     }
+    if (standard.current && sparks.current) {
+      const force = MOTION.conquerSlamForce;
+      const s = t - land; // yere değdiğinden beri
+      const fall = Math.min(1, Math.max(0, after / DROP));
+      const end = Math.max(0, Math.min(1, (lifeOf(fx.kind) - t) * 5));
+      // Hızlanarak iner; çarpınca ezilip esneyerek doğrulur
+      const squash = s < 0 || calm ? 0 : Math.exp(-s * 7) * Math.cos(s * 26) * 0.3 * force;
+      standard.current.visible = after > 0;
+      standard.current.position.set(toX(target.cx), calm ? 0 : 230 * force * (1 - fall * fall) * big, toZ(target.cy) + 5);
+      standard.current.rotation.set(0, 0.25, calm ? 0 : (1 - fall) * 0.35 + (s > 0 ? Math.sin(s * 5) * 0.02 : 0));
+      standard.current.scale.set((1 + squash) * big * 0.95 * end, (1 - squash) * big * 0.95 * end, (1 + squash) * big * 0.95 * end);
+      const a = Math.max(0, s);
+      for (let i = 0; i < SPARKS; i++) {
+        const d = dirs[i];
+        temp.position.set(toX(target.cx) + d.x * d.v * a * 2 * big, Math.max(0.5, 3 + d.up * 1.5 * force * a - 62 * a * a) * big, toZ(target.cy) + 5 + d.z * d.v * a * 2 * big);
+        temp.rotation.set(a * 9 + i, a * 7, 0);
+        temp.scale.setScalar(s > 0 && !calm ? Math.max(0, 1 - a / 1.15) * big : 0);
+        temp.updateMatrix();
+        sparks.current.setMatrixAt(i, temp.matrix);
+      }
+      sparks.current.instanceMatrix.needsUpdate = true;
+    }
+    if (winners.current) winners.current.scale.setScalar(Math.max(0.001, Math.min(1, (after - 0.1) * 5, (lifeOf(fx.kind) - t) * 5) * big));
     invalidate();
   });
 
+  const crowd = <instancedMesh ref={men} args={[soldierShape(), modelMaterial, SOLDIERS]} frustumCulled={false} />;
   return (
     <>
       {marching && (
         <group ref={army} rotation-y={heading} scale={0.001}>
-          <instancedMesh ref={men} args={[shapes.soldier, modelMaterial, SOLDIERS]} frustumCulled={false} />
-          <instancedMesh ref={flagRef} args={[shapes.flag, modelMaterial, 1]} position={[0, 0, 5]} frustumCulled={false} />
-          <instancedMesh ref={boat} args={[shapes.ship, modelMaterial, 1]} frustumCulled={false} visible={false} />
+          <group ref={troop}>
+            {banner ? <Safe fallback={crowd}><Suspense fallback={crowd}><Squad bannerId={banner.id} pose={march} few={perf} /></Suspense></Safe> : crowd}
+          </group>
+          <instancedMesh ref={flagRef} args={[flagShape(), modelMaterial, 1]} position={[0, 0, -4]} frustumCulled={false} />
+          <instancedMesh ref={boat} args={[shipShape(), modelMaterial, 1]} scale={1.35} frustumCulled={false} visible={false} />
         </group>
       )}
       {curve && (
         <instancedMesh ref={stones} args={[undefined, undefined, STONES]} frustumCulled={false}>
           <icosahedronGeometry args={[4, 0]} /><meshLambertMaterial color="#8b8578" flatShading />
         </instancedMesh>
+      )}
+      {plants && (
+        <>
+          <instancedMesh ref={standard} args={[standardShape(), modelMaterial, 1]} frustumCulled={false} visible={false} />
+          <instancedMesh ref={sparks} args={[undefined, undefined, SPARKS]} frustumCulled={false}>
+            <octahedronGeometry args={[1.35, 0]} /><meshBasicMaterial />
+          </instancedMesh>
+        </>
+      )}
+      {parade && (
+        <group ref={winners} position={[toX(target.cx), 0, toZ(target.cy) + 5]} scale={0.001}>
+          <Safe fallback={null}><Suspense fallback={null}><Squad bannerId={banner!.id} pose={cheer} ring few={perf} /></Suspense></Safe>
+        </group>
       )}
       {rings && (
         <mesh ref={ring} position={[toX(target.cx), 3.5, toZ(target.cy)]} rotation-x={-Math.PI / 2} visible={false}>

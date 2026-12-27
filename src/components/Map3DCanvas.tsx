@@ -1,19 +1,21 @@
 /** 3D harita ekranı. Düz haritayla (MapCanvas) aynı özellikleri alır; hangisinin açılacağına GameMap karar verir. */
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Bloom, EffectComposer, SMAA } from '@react-three/postprocessing';
+import { Bloom, EffectComposer, SMAA, Vignette } from '@react-three/postprocessing';
 import { Crown, LocateFixed, Minus, Plus } from 'lucide-react';
 import { REGIONS } from '../data/regions';
 import { GREAT_CITIES } from '../data/realms';
 import { getBanner } from '../data/banners';
 import { inPlay } from '../utils/engine';
 import { t } from '../utils/i18n';
-import type { MapProps } from '../components/MapCanvas';
+import type { MapProps } from './MapCanvas';
 import type { GameState, Lang } from '../types';
-import { Battle, Route } from './Battle';
-import { regionAt } from './geometry';
-import { FOV, Rig, type FrameStats, type MapApi } from './Rig';
-import { Scene, SEA } from './Scene';
+import { mapTheme } from '../themes/mapThemes';
+import { useGame } from '../store/useGame';
+import { Battle, Route } from '../map3d/Battle';
+import { regionAt } from '../map3d/geometry';
+import { FOV, Rig, type FrameStats, type MapApi } from '../map3d/Rig';
+import { Scene } from '../map3d/Scene';
 
 const TRIAL = import.meta.env.DEV || import.meta.env.VITE_DENEME === '1';
 
@@ -54,7 +56,10 @@ const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels }:
   );
 });
 
-export default function Map3D({ game, lang, selectedId, highlight, previewRoute, fx, focusId, onSelect, perf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
+export default function Map3DCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, myBannerId, onSelect, perf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
+  // Kamera yalnızca oyuncuyu ilgilendiren savaşın peşinden gider; rakipler kendi aralarında savaşırken harita yerinde durur
+  const followed = fx && (fx.bannerId === myBannerId || fx.kind === 'defend' || fx.regionId === focusId) ? fx : null;
+  const theme = mapTheme(useGame((s) => s.activeTheme));
   const box = useRef<HTMLDivElement>(null);
   const api = useRef<MapApi | null>(null);
   const labels = useRef<(HTMLDivElement | null)[]>([]);
@@ -99,20 +104,25 @@ export default function Map3D({ game, lang, selectedId, highlight, previewRoute,
   const gl = useMemo(() => ({ alpha: false, antialias: perf, stencil: false, powerPreference: 'high-performance' as const }), [perf]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden" style={{ background: SEA }}>
+    <div className="relative h-full w-full overflow-hidden" style={{ background: theme.sea }}>
       <div ref={box} className="absolute inset-0 touch-none" onPointerDown={down} onPointerMove={movePointer} onPointerUp={up} onPointerCancel={() => { press.current.fingers = 0; }}>
         <Canvas resize={{ debounce: 0 }} key={perf ? 'p' : 'k'} flat frameloop="demand" dpr={perf ? 1 : [1, 1.5]} shadows={perf ? false : 'percentage'} gl={gl}
           camera={{ fov: FOV, near: 20, far: 9000, position: [0, 900, 600] }}
           onCreated={({ gl: r }) => { r.info.autoReset = false; }}>
-          <Scene game={game} selectedId={selectedId} highlight={highlight} shadows={!perf} />
+          <Scene game={game} selectedId={selectedId} highlight={highlight} shadows={!perf} theme={theme} />
           {previewRoute && <Route fromId={previewRoute.fromId} toId={previewRoute.toId} />}
-          {fx && <Battle key={fx.id} fx={fx} />}
-          <Rig focusId={focusId} api={api} labels={labels} priority={priority} stats={stats} />
-          {!perf && <EffectComposer multisampling={0}><Bloom mipmapBlur intensity={0.35} luminanceThreshold={0.85} /><SMAA /></EffectComposer>}
+          {fx && <Battle key={fx.id} fx={fx} perf={perf} />}
+          <Rig focusId={focusId} fx={followed} theme={theme} api={api} labels={labels} priority={priority} stats={stats} />
+          {!perf && (
+            <EffectComposer multisampling={0}>
+              <Bloom mipmapBlur intensity={theme.bloom.power} luminanceThreshold={theme.bloom.threshold} />
+              <Vignette offset={theme.vignette.offset} darkness={theme.vignette.darkness} />
+              <SMAA />
+            </EffectComposer>
+          )}
         </Canvas>
       </div>
       <Marks game={game} lang={lang} selectedId={selectedId} highlight={highlight} labels={labels} />
-      <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_60px_14px_rgba(8,18,24,.6)]" />
       {TRIAL && <TrialInfo box={box} stats={stats} perf={perf} />}
       <div className="absolute bottom-3 right-3 flex flex-col gap-2">
         {[

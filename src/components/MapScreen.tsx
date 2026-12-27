@@ -6,7 +6,7 @@ import { REALM_MAP } from '../data/realms';
 import { getBanner } from '../data/banners';
 import { thinkDelay } from '../utils/botAI';
 import { conquestConfetti, grandConfetti } from '../utils/effects';
-import { INTRO, FLIGHT, TRAVEL } from '../map3d/timing';
+import { FLIGHT, INTRO, lifeOf, plantAt, TRAVEL } from '../map3d/timing';
 import { sfx } from '../utils/sound';
 import { haptic, useBack } from '../utils/native';
 import { GameMap } from './GameMap';
@@ -63,11 +63,13 @@ export function MapScreen() {
   }, [intro, fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const cur = game?.players[game.currentPlayer];
+  // Kendi fethimin sancağı dikilirken sıradaki rakip bekler
+  const celebrating = !!fx && plantAt(fx) >= 0 && fx.bannerId === me?.bannerId;
   useEffect(() => {
-    if (!game || game.phase !== 'play' || duel || watch || !cur?.isBot) return;
+    if (!game || game.phase !== 'play' || duel || watch || celebrating || !cur?.isBot) return;
     const id = setTimeout(botAct, thinkDelay(cur.botLevel ?? 'medium', game.players.filter((p) => p.alive && p.isBot).length));
     return () => clearTimeout(id);
-  }, [game?.currentPlayer, game?.round, game?.phase, !!duel, !!watch]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [game?.currentPlayer, game?.round, game?.phase, !!duel, !!watch, celebrating]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Orta Çağ ses efektleri ve konfeti (Saldırı vs Savunma ayrı sesler)
   useEffect(() => {
@@ -89,14 +91,19 @@ export function MapScreen() {
         setTimeout(() => { haptic('heavy'); sfx.wallBreak(); }, FLIGHT * 1000);
         break;
       case 'capture':
-        sfx.conquer();
-        if (mine) { sfx.cheer(); haptic('heavy'); conquestConfetti(colors); }
+        // Sancak yere saplandığı anda
+        setTimeout(() => {
+          sfx.plant();
+          sfx.conquer();
+          haptic('heavy');
+          if (mine) { sfx.cheer(); conquestConfetti(colors); }
+        }, plantAt(fx) * 1000);
         break;
       case 'capital':
         sfx.march();
         setTimeout(() => { haptic('heavy'); sfx.wallBreak(); if (mine) sfx.cheer(); }, TRAVEL * 1000);
-        setTimeout(sfx.fanfare, TRAVEL * 1000 + 320);
-        if (mine) grandConfetti(colors);
+        setTimeout(() => { sfx.plant(); haptic('heavy'); if (mine) grandConfetti(colors); }, plantAt(fx) * 1000);
+        setTimeout(sfx.fanfare, plantAt(fx) * 1000 + 250);
         break;
       case 'build':
         if (!mine) sfx.build();
@@ -107,7 +114,7 @@ export function MapScreen() {
         else sfx.sword();
         break;
     }
-    const id = setTimeout(clearFx, fx.kind === 'capital' ? 2300 : 1700);
+    const id = setTimeout(clearFx, lifeOf(fx.kind) * 1000);
     return () => clearTimeout(id);
   }, [fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -147,6 +154,7 @@ export function MapScreen() {
           previewRoute={previewRoute}
           fx={fx}
           focusId={focus}
+          myBannerId={me?.bannerId}
           onSelect={(id) => { if (id) sfx.click(); setSelected(id); }}
         />
         <AnimatePresence mode="wait">

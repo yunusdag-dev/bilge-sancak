@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { DEFAULT_THEME, type MapThemeId } from '../themes/mapThemes';
 import type {
   AnswerResult, Difficulty, DuelJoker, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, PendingWatch, Tactic,
 } from '../types';
@@ -39,6 +40,7 @@ interface Store {
   musicOn: boolean; // Orta Çağ müziği açık/kapalı
   musicVolume: number; // 0..1
   musicTrack: number; // music.ts içindeki TRACKS sırası
+  activeTheme: MapThemeId; // 3D haritanın teması
   game: GameState | null;
   screen: Screen;
   parked: Kept | null; // diğer modun yarım kalan maçı
@@ -54,6 +56,7 @@ interface Store {
   toggleMusic: () => void;
   setMusicVolume: (v: number) => void;
   setMusicTrack: (idx: number) => void;
+  setActiveTheme: (id: MapThemeId) => void;
   goMenu: () => void;
   openLobby: () => void;
   startGame: (cfg: { mode: GameMode; bannerId: string; botLevel: Difficulty; length: GameLength }) => void;
@@ -95,6 +98,7 @@ export const useGame = create<Store>()(
         musicOn: true,
         musicVolume: 0.45,
         musicTrack: 0,
+        activeTheme: DEFAULT_THEME,
         game: null,
         screen: 'menu',
         parked: null,
@@ -131,6 +135,7 @@ export const useGame = create<Store>()(
           if (musicVolume <= 0) music.stop();
           set({ musicVolume, musicOn: musicVolume > 0 });
         },
+        setActiveTheme: (activeTheme) => set({ activeTheme }),
         setMusicTrack: (musicTrack) => {
           music.setTrack(musicTrack);
           set({ musicTrack });
@@ -345,6 +350,7 @@ export const useGame = create<Store>()(
         musicOn: s.musicOn,
         musicVolume: s.musicVolume,
         musicTrack: s.musicTrack,
+        activeTheme: s.activeTheme,
         game: s.game,
         duel: s.duel,
         parked: s.parked,
