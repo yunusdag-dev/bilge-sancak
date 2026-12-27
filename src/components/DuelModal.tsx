@@ -4,10 +4,10 @@ import { Castle, Check, Coins, Crown, DoorOpen, Flag, Flame, Hammer, Swords, Shi
 import { useBoard } from '../multiplayer/board';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { CATEGORY_NAMES, DIFFICULTY_NAMES, outcomeKey, t } from '../utils/i18n';
+import { DIFFICULTY_NAMES, EXAM_NAMES, outcomeKey, t, topicName } from '../utils/i18n';
 import { PHASE_PAY, RAID_GOLD, REWARDS, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { duelWait } from '../utils/botAI';
-import { frontRunner } from '../utils/engine';
+import { expertCategory, frontRunner } from '../utils/engine';
 import type { DuelJoker, Lang, SiegePhase, Tactic } from '../types';
 import { JOKER_ICONS } from './jokerIcons';
 import { sfx } from '../utils/sound';
@@ -200,10 +200,10 @@ export function DuelModal() {
 
           {/* rozetler */}
           <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-            <span className="rounded-full bg-stone-800 px-2.5 py-1 text-amber-100">{CATEGORY_NAMES[q.category][lang]}</span>
+            <span className="rounded-full bg-stone-800 px-2.5 py-1 text-amber-100">{game.exam ? `${EXAM_NAMES[game.exam]} · ` : ''}{topicName(lang, q)}</span>
             <span className={`rounded-full px-2.5 py-1 ${DIFF_STYLE[q.difficulty]}`}>{DIFFICULTY_NAMES[q.difficulty][lang]}</span>
             <span className="flex items-center gap-1 rounded-full bg-yellow-500 px-2.5 py-1 text-black"><Coins size={12} />{REWARDS[q.difficulty] * PHASE_PAY[duel.phase]}</span>
-            {q.category === myPerk.category && <span className="rounded-full bg-emerald-800 px-2.5 py-1 text-white">{t(lang, 'perkExpert', { n: Math.round(myPerk.categoryBonus * 100) })}</span>}
+            {q.category === expertCategory(myPerk, game.exam) && <span className="rounded-full bg-emerald-800 px-2.5 py-1 text-white">{t(lang, 'perkExpert', { n: Math.round(myPerk.categoryBonus * 100) })}</span>}
             {youAttack && !game.chapter && frontRunner(game)?.id === me.id && <span className="rounded-full bg-orange-800 px-2.5 py-1 text-white">{t(lang, 'frontRunner')}</span>}
             {defPerk?.perk.defenceSeconds && <span className="rounded-full bg-sky-900 px-2.5 py-1 text-white">{t(lang, 'perkRivalDefence', { a: defPerk.name[lang], n: defPerk.perk.defenceSeconds.toLocaleString(lang) })}</span>}
           </div>
@@ -293,7 +293,7 @@ export function DuelModal() {
                   )}
                 </motion.div>
               )}
-              {q.explanation && (youAttack || choice === q.correctIndex) && <div className="mt-1 text-xs italic opacity-80">{q.explanation}</div>}
+              {q.explanation && (youAttack || choice === q.correctIndex) && <div className={game.exam ? 'mt-1.5 rounded-lg bg-amber-900/10 px-2 py-1.5 text-sm font-semibold' : 'mt-1 text-xs italic opacity-80'}>{q.explanation}</div>}
               {youAttack && res.outcome === 'breached' ? (
                 <div className="mt-2.5 grid gap-1.5">
                   {TACTICS.map(({ id, icon: Icon, style }) => (

@@ -6,7 +6,7 @@ import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { WATCH } from '../config/gameBalance';
 import { watchDelay } from '../utils/botAI';
-import { CATEGORY_NAMES, DIFFICULTY_NAMES, t } from '../utils/i18n';
+import { DIFFICULTY_NAMES, t, topicName } from '../utils/i18n';
 import type { Watch } from '../types';
 import { BannerBadge } from './Banner';
 
@@ -71,7 +71,7 @@ export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrives
       </div>
       {!walking && <>
       <div className="mb-1 text-xs font-bold text-amber-900">
-        {t(lang, `step_${step.phase}`)} · {CATEGORY_NAMES[q.category][lang]} · {DIFFICULTY_NAMES[q.difficulty][lang]}
+        {t(lang, `step_${step.phase}`)} · {topicName(lang, q)} · {DIFFICULTY_NAMES[q.difficulty][lang]}
       </div>
       <p className="text-[15px] font-bold leading-snug">{q.question}</p>
       <ul className="mt-2 grid grid-cols-2 gap-1.5 text-xs font-semibold">

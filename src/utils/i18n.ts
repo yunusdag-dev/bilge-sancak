@@ -1,4 +1,4 @@
-import type { Category, Difficulty, DuelOutcome, Lang } from '../types';
+import type { Category, Difficulty, DuelOutcome, Exam, Lang, Subject } from '../types';
 
 const tr = {
   title: 'Bilge Sancak',
@@ -33,6 +33,16 @@ const tr = {
   mode1v2: '1v2',
   banner: 'Devletini Seç',
   botLevel: 'Bot Zorluğu',
+  questionKind: 'Soru Türü',
+  kindGeneral: 'Genel',
+  kindExam: 'Sınav',
+  whichExam: 'Hangi Sınav',
+  exam_kpss: 'Tarih, coğrafya, vatandaşlık ve güncel bilgiler',
+  exam_tyt: 'Tarih, coğrafya, felsefe, din kültürü ve temel fen',
+  exam_ayt: 'Edebiyat, tarih, coğrafya, felsefe grubu ve fen',
+  report: '{e} Karnen',
+  reportSum: '{n} soruda {d} doğru',
+  reportNone: 'Bu maçta sınav sorusu cevaplamadın.',
   start: 'Seferi Başlat',
   back: 'Geri',
   language: 'Dil',
@@ -364,6 +374,16 @@ const en: typeof tr = {
   mode1v2: '1v2',
   banner: 'Choose Your State',
   botLevel: 'Bot Difficulty',
+  questionKind: 'Question Type',
+  kindGeneral: 'General',
+  kindExam: 'Exam',
+  whichExam: 'Which Exam',
+  exam_kpss: 'History, geography, civics and current affairs (questions in Turkish)',
+  exam_tyt: 'History, geography, philosophy, religion and basic science (questions in Turkish)',
+  exam_ayt: 'Literature, history, geography, philosophy and science (questions in Turkish)',
+  report: 'Your {e} Report',
+  reportSum: '{d} correct out of {n}',
+  reportNone: 'You did not answer any exam question in this match.',
   start: 'Begin Campaign',
   back: 'Back',
   language: 'Language',
@@ -679,6 +699,24 @@ export const CATEGORY_NAMES: Record<Category, Record<Lang, string>> = {
   sports: { tr: 'Futbol & Spor', en: 'Football & Sports' },
   art: { tr: 'Kültür & Sanat', en: 'Culture & Arts' },
 };
+
+export const EXAM_NAMES: Record<Exam, string> = { kpss: 'KPSS', tyt: 'TYT', ayt: 'AYT' };
+
+export const SUBJECT_NAMES: Record<Subject, Record<Lang, string>> = {
+  tarih: { tr: 'Tarih', en: 'History' },
+  cografya: { tr: 'Coğrafya', en: 'Geography' },
+  vatandaslik: { tr: 'Vatandaşlık', en: 'Civics' },
+  guncel: { tr: 'Güncel Bilgiler', en: 'Current Affairs' },
+  felsefe: { tr: 'Felsefe', en: 'Philosophy' },
+  din: { tr: 'Din Kültürü', en: 'Religious Culture' },
+  edebiyat: { tr: 'Edebiyat', en: 'Literature' },
+  fizik: { tr: 'Fizik', en: 'Physics' },
+  kimya: { tr: 'Kimya', en: 'Chemistry' },
+  biyoloji: { tr: 'Biyoloji', en: 'Biology' },
+};
+
+/** Sorunun başlığı: sınav modunda dersi, genel modda kategorisi. */
+export const topicName = (lang: Lang, q: { category: Category; subject?: Subject }) => (q.subject ? SUBJECT_NAMES[q.subject] : CATEGORY_NAMES[q.category])[lang];
 
 export const DIFFICULTY_NAMES: Record<Difficulty, Record<Lang, string>> = {
   easy: { tr: 'Kolay', en: 'Easy' },

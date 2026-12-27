@@ -3,7 +3,7 @@
  * Verilen GameState kopyasını değiştirir; kopyayı almak çağıranın işidir.
  */
 import type {
-  AnswerResult, Difficulty, DuelResult, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player, SiegePhase, StatePerk, Tactic,
+  AnswerResult, Difficulty, DuelResult, DuelState, Exam, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player, Question, SiegePhase, StatePerk, Tactic,
 } from '../types';
 import { BANNERS, getBanner } from '../data/banners';
 import { CHAPTER_MAP } from '../data/journey';
@@ -12,7 +12,7 @@ import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { outcomeKey, t } from './i18n';
 import { random, shuffle } from './rng';
 import {
-  BOT_GUARD_HARDER, CAPITAL_GAP, CAPITAL_LOOT, CAPITAL_SHIELDS, CAPITAL_SIEGE, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION,
+  BOT_GUARD_HARDER, CAPITAL_GAP, CAPITAL_LOOT, CAPITAL_SHIELDS, CAPITAL_SIEGE, CITY_INCOME, DUEL_SECONDS, EXAM_SECONDS, EXAM_SPORTS_AS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION,
   JOKER_EVERY, PHASE_PAY, QUESTION_MIX, RAID_GOLD, REALM_SCORE, RETREATS, REWARDS, ROUNDS, START_GOLD, START_JOKERS,
   JOURNEY_LEVELS, VASSAL_FEW_PLAYERS,
 } from '../config/gameBalance';
@@ -63,8 +63,11 @@ export const isStrategic = (g: GameState, pid: string, regionId: string): boolea
   g.regions[regionId].isCapital || GREAT_CITIES.has(regionId)
   || REGION_MAP[regionId].neighbors.some((n) => g.regions[n].owner && g.regions[n].owner !== pid);
 
+/** Devletin uzman olduğu kategori; sınav modunda spor sorusu çıkmadığı için yerine başka bir kategori geçer. */
+export const expertCategory = (perk: StatePerk, exam?: Exam) => (exam && perk.category === 'sports' ? EXAM_SPORTS_AS : perk.category);
+
 export const duelSeconds = (g: GameState, pid: string) =>
-  DUEL_SECONDS + heldRealms(g, pid).filter((r) => r.extraTime).length * EXTRA_TIME_PERK
+  DUEL_SECONDS + (g.exam ? EXAM_SECONDS : 0) + heldRealms(g, pid).filter((r) => r.extraTime).length * EXTRA_TIME_PERK
   + (perkOf(player(g, pid)!).seconds ?? 0);
 
 export const scoreOf = (g: GameState, p: Player) => {
@@ -145,8 +148,8 @@ export function pickDifficulty(g: GameState, attackerId: string, regionId: strin
 
 // ---------- kurulum ----------
 
-export function newGameState(mode: GameMode, bannerId: string, botLevel: Difficulty, length: GameLength): GameState {
-  return { ...newMatchState([bannerId], Number(mode[2]), botLevel, length), mode };
+export function newGameState(mode: GameMode, bannerId: string, botLevel: Difficulty, length: GameLength, exam?: Exam): GameState {
+  return { ...newMatchState([bannerId], Number(mode[2]), botLevel, length), mode, ...(exam ? { exam } : {}) };
 }
 
 /** İnsanlar verilen sırayla p0, p1…; ardından kalan sancaklardan rastgele botlar (`rivals` verilirse o sırayla). */
@@ -279,6 +282,13 @@ export function outpaced(attacker: Player, defender: Player, attMs: number, defM
   return attMs >= defMs - (perkOf(defender).defenceSeconds ?? 0) * 1000;
 }
 
+/** Sınav karnesi: oyuncunun cevapladığı (veya süresi dolan) her soru dersine yazılır; geri çekilme sayılmaz. */
+export function markReport(g: GameState, q: Question, correct: boolean) {
+  if (!g.exam || !q.subject) return;
+  const [asked, right] = g.report?.[q.subject] ?? [0, 0];
+  g.report = { ...g.report, [q.subject]: [asked + 1, right + (correct ? 1 : 0)] };
+}
+
 export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, def: AnswerResult | null): DuelResult {
   const q = duel.question;
   const defender = player(g, duel.defenderId);
@@ -292,7 +302,7 @@ export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, 
     const own = duel.sides?.[p.id] ?? duel; // iki insanlı düelloda süre ve jokerler kişiye özeldir
     const mult = streakMultiplier(p.streak + 1);
     const perk = perkOf(p);
-    const expert = q.category === perk.category ? 1 + perk.categoryBonus : 1;
+    const expert = q.category === expertCategory(perk, g.exam) ? 1 + perk.categoryBonus : 1;
     const base = Math.round(((REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, own.seconds)) * PHASE_PAY[duel.phase] * expert) / 5) * 5;
     const total = Math.round((base * mult) / 5) * 5;
     if (!p.isBot && mult > 1) bonus[p.id] = total - base;

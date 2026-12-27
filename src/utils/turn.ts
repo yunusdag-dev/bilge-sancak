@@ -2,6 +2,7 @@
 import type { DuelState, FxEvent, GameState, Lang, Question, Tactic, WatchStep } from '../types';
 import { oldest, pickQuestion, difficultyOf } from '../data/questions';
 import { levelOf, pickChapterQuestion } from '../data/questions/journey';
+import { pickExamQuestion } from '../data/questions/exam';
 import { CHAPTER_MAP } from '../data/journey';
 import { botReply } from './botAI';
 import { shuffle } from './rng';
@@ -23,7 +24,7 @@ export function startAttack(g: GameState, attackerId: string, regionId: string, 
 
 /** Biten bir sorunun izleyene gösterilecek hali. Doğru şık ve seçilen şık buradan dışarı çıkmaz. */
 export function watchStep({ question: q, phase }: DuelState, timeMs: number, verdict: WatchStep['verdict']): WatchStep {
-  return { question: { category: q.category, difficulty: q.difficulty, question: q.question, options: q.options }, phase, timeMs, verdict };
+  return { question: { category: q.category, ...(q.subject ? { subject: q.subject } : {}), difficulty: q.difficulty, question: q.question, options: q.options }, phase, timeMs, verdict };
 }
 
 /** Şıkların yeri her sorulduğunda değişir: oyuncu yeri değil cevabı bilsin. */
@@ -37,14 +38,15 @@ export function openStage(g: GameState, base: AttackBase, qv?: number): DuelStat
   const phase = siegePhase(g, base.attackerId, base.regionId);
   const chapter = CHAPTER_MAP[g.chapter ?? ''];
   const level = pickDifficulty(g, base.attackerId, base.regionId, phase, base.tactic);
-  const { question: picked, resetPool } = chapter ? pickChapterQuestion(chapter, level, g.usedQuestionIds) : pickQuestion(level, g.usedQuestionIds, qv);
+  const exam = g.exam ? pickExamQuestion(g.exam, level, g.usedQuestionIds) : null;
+  const { question: picked, resetPool } = exam ? { question: exam.question, resetPool: false } : chapter ? pickChapterQuestion(chapter, level, g.usedQuestionIds) : pickQuestion(level, g.usedQuestionIds, qv);
   const question = shuffleOptions(picked);
   const att = g.players.find((p) => p.id === base.attackerId)!;
   const def = g.players.find((p) => p.id === g.regions[base.regionId].owner) ?? null;
   const human = [att, def].find((p) => p && !p.isBot) ?? null;
   // Botların kendi savaşları soru havuzunu tüketmez; bir zorluk bitince en eski sorulan yarısı yeniden karışıma girer.
   if (human) {
-    const back = resetPool ? oldest(g.usedQuestionIds, question.difficulty, chapter ? levelOf : difficultyOf) : null;
+    const back = exam ? exam.back : resetPool ? oldest(g.usedQuestionIds, question.difficulty, chapter ? levelOf : difficultyOf) : null;
     const kept = back ? g.usedQuestionIds.filter((id) => !back.has(id)) : g.usedQuestionIds;
     g.usedQuestionIds = [...kept, question.id];
   }

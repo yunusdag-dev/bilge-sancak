@@ -12,8 +12,9 @@ import { PrivacyButton } from './Privacy';
 import { ChestDialog } from './Ranks';
 import { Seg } from './Seg';
 import { useRanks } from '../store/useRanks';
-import type { Difficulty, GameLength, GameMode } from '../types';
-import { DIFFICULTY_NAMES, t } from '../utils/i18n';
+import type { Difficulty, Exam, GameLength, GameMode } from '../types';
+import { EXAMS } from '../data/questions/exam';
+import { DIFFICULTY_NAMES, EXAM_NAMES, t } from '../utils/i18n';
 import { ROUNDS } from '../config/gameBalance';
 import { CHAPTER_MAP } from '../data/journey';
 import { vassalCount } from '../utils/engine';
@@ -32,6 +33,10 @@ export function MainMenu() {
   const [bannerId, setBannerId] = useState(BANNERS[0].id);
   const [level, setLevel] = useState<Difficulty>('medium');
   const [length, setLength] = useState<GameLength>('normal');
+  const lastExam = useGame((g) => g.lastExam);
+  const [kind, setKind] = useState<'general' | 'exam'>(lastExam ? 'exam' : 'general');
+  const [examPick, setExamPick] = useState<Exam>(lastExam ?? 'kpss');
+  const exam = kind === 'exam' ? examPick : undefined;
   const state = getBanner(bannerId);
   const keptDuel = keptGame(s, 'duel');
   const keptJourney = keptGame(s, 'journey');
@@ -70,7 +75,7 @@ export function MainMenu() {
         <AudioSettingsButton />
       </div>
 
-      <div className="relative z-[1] flex h-full flex-col items-center justify-center-safe gap-5 overflow-y-auto px-5 py-10">
+      <div className={`relative z-[1] flex h-full flex-col items-center justify-center-safe gap-5 overflow-y-auto px-5 pb-10 ${setup ? 'pt-[calc(max(env(safe-area-inset-top),0.75rem)+3.5rem)]' : 'pt-10'}`}>
         {/* sancak sırası (hazırlık ekranında sancaklar zaten listelenir) */}
         {!setup && <div className="flex items-end gap-2">
           {BANNERS.map((b, i) => (
@@ -82,13 +87,13 @@ export function MainMenu() {
           ))}
         </div>}
 
-        <div className="text-center">
+        {!setup && <div className="text-center">
           <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
-            className={`${setup ? 'text-3xl' : 'text-5xl'} font-display bg-gradient-to-b from-yellow-200 to-amber-500 bg-clip-text font-extrabold tracking-wider text-transparent drop-shadow-[0_3px_0_rgba(0,0,0,.6)]`}>
+            className="font-display bg-gradient-to-b from-yellow-200 to-amber-500 bg-clip-text text-5xl font-extrabold tracking-wider text-transparent drop-shadow-[0_3px_0_rgba(0,0,0,.6)]">
             {t(lang, 'title')}
           </motion.h1>
           <p className="mt-1 text-sm text-amber-100/80">{t(lang, 'tagline')}</p>
-        </div>
+        </div>}
 
         {!setup ? (
           <div className="flex w-full max-w-xs flex-col gap-3">
@@ -124,6 +129,13 @@ export function MainMenu() {
                 <Play size={15} fill="currentColor" /> {t(lang, 'resumeRound', { n: keptDuel.round, m: keptDuel.maxRounds })}
               </button>
             )}
+            <Seg label={t(lang, 'questionKind')} value={kind} onChange={(v) => setKind(v as 'general' | 'exam')} items={[['general', t(lang, 'kindGeneral')], ['exam', t(lang, 'kindExam')]]} />
+            {exam && (
+              <div>
+                <Seg label={t(lang, 'whichExam')} value={exam} onChange={(v) => setExamPick(v as Exam)} items={EXAMS.map((e) => [e, EXAM_NAMES[e]])} />
+                <p className="mt-1 text-xs font-semibold opacity-80">{t(lang, `exam_${exam}`)}</p>
+              </div>
+            )}
             <Seg label={t(lang, 'mode')} value={mode} onChange={(v) => setMode(v as GameMode)}
               items={(['1v1', '1v2', '1v3', '1v4', '1v5'] as GameMode[]).map((m) => [m, t(lang, `mode${m}`)])} />
             <Seg label={t(lang, 'length')} value={length} onChange={(v) => setLength(v as GameLength)}
@@ -143,13 +155,13 @@ export function MainMenu() {
               </div>
               <div className="mt-2 min-h-[5.25rem] rounded-lg bg-amber-900/10 px-3 py-2 text-xs leading-snug">
                 <div className="flex justify-between gap-2 text-sm font-extrabold"><span>{state.perk.name[lang]}</span><span className="tabular-nums opacity-70">{state.years}</span></div>
-                {statePerks(lang, state, vassalCount(state.perk, Number(mode[2]) + 1)).map((line) => <div key={line} className="font-semibold">{line}</div>)}
+                {statePerks(lang, state, vassalCount(state.perk, Number(mode[2]) + 1), exam).map((line) => <div key={line} className="font-semibold">{line}</div>)}
                 <div className="opacity-80">{t(lang, state.lands.length ? 'historicLands' : 'historicCapital', { r: REGION_MAP[state.home].name[lang], n: state.lands.length + 1 })}</div>
               </div>
             </div>
             <div className="flex gap-2 pt-1">
               <button onClick={() => { sfx.click(); setSetup(false); }} className="flex-1 rounded-xl bg-stone-600 py-3 font-bold text-white active:scale-95">{t(lang, 'back')}</button>
-              <button onClick={() => { sfx.conquer(); startGame({ mode, bannerId, botLevel: level, length }); }} className="flex-[2] rounded-xl bg-red-800 py-3 font-extrabold text-white shadow active:scale-95">
+              <button onClick={() => { sfx.conquer(); startGame({ mode, bannerId, botLevel: level, length, exam }); }} className="flex-[2] rounded-xl bg-red-800 py-3 font-extrabold text-white shadow active:scale-95">
                 {t(lang, 'start')}
               </button>
             </div>

@@ -13,6 +13,7 @@ import { CHAPTER_MAP } from '../data/journey';
 import { nextChapter, starsOf } from '../utils/journey';
 import { grandConfetti } from '../utils/effects';
 import { sfx } from '../utils/sound';
+import { ExamReport } from './ExamReport';
 import { t } from '../utils/i18n';
 
 export function EndScreen() {
@@ -58,6 +59,8 @@ export function EndScreen() {
       )}
       {chapter && humanWon && <Stars n={starsOf(game)} size={34} label={t(lang, 'starsOf', { n: starsOf(game) })} />}
       <p className="max-w-xs text-sm text-amber-100/80">{sub}</p>
+
+      {game.exam && <ExamReport exam={game.exam} report={game.report ?? {}} />}
 
       {earned && (
         <div role="status" className="w-full max-w-sm rounded-xl border-2 border-yellow-300/50 bg-black/40 px-3 py-2.5 text-amber-100">

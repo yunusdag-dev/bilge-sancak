@@ -8,12 +8,12 @@ import { useBoard } from '../multiplayer/board';
 import { REALMS, type Realm } from '../data/realms';
 import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { fortCount, fortQuota, incomeOf, realmProgress, inPlay, vassalsIn } from '../utils/engine';
+import { expertCategory, fortCount, fortQuota, incomeOf, realmProgress, inPlay, vassalsIn } from '../utils/engine';
 import { CHEST_PER_MATCH, EXTRA_TIME_PERK, FORTRESS_DISCOUNT, JOKERS, JOKER_EVERY, JOKER_PRICES, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
 import { CATEGORY_NAMES, t } from '../utils/i18n';
-import type { Banner, Lang } from '../types';
+import type { Banner, Exam, Lang } from '../types';
 import { BannerBadge } from './Banner';
 import { JOKER_ICONS } from './jokerIcons';
 
@@ -26,8 +26,8 @@ export function perkText(lang: Lang, r: Realm): string {
 }
 
 /** Devletin uzmanlığı ve üstünlüğü, satır satır; `joins`: kaç fethe komşu bölge de katılır. */
-export function statePerks(lang: Lang, { perk }: Banner, joins: number): string[] {
-  const out = [t(lang, 'perkCategory', { c: CATEGORY_NAMES[perk.category][lang], n: Math.round(perk.categoryBonus * 100) })];
+export function statePerks(lang: Lang, { perk }: Banner, joins: number, exam?: Exam): string[] {
+  const out = [t(lang, 'perkCategory', { c: CATEGORY_NAMES[expertCategory(perk, exam)][lang], n: Math.round(perk.categoryBonus * 100) })];
   if (perk.joker) out.push(t(lang, 'perkStart', { j: t(lang, `joker_${perk.joker}`), n: perk.jokerEvery! }));
   if (joins) out.push(t(lang, 'perkVassals', { n: joins }));
   if (perk.gold) out.push(t(lang, 'perkGold', { n: perk.gold }));
@@ -79,7 +79,7 @@ export function Council({ onClose }: { onClose: () => void }) {
 
         <div className="flex items-center gap-2 px-4 pb-2">
           <BannerBadge bannerId={state.id} size={30} />
-          <p className="text-xs font-semibold"><b>{state.perk.name[lang]}:</b> {statePerks(lang, state, vassalsIn(game, me)).join(' · ')}</p>
+          <p className="text-xs font-semibold"><b>{state.perk.name[lang]}:</b> {statePerks(lang, state, vassalsIn(game, me), game.exam).join(' · ')}</p>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto border-t border-amber-900/25 p-3">

@@ -4,7 +4,7 @@ import { getBanner } from '../data/banners';
 import { attackableRegions, canBuild, canSettle, distance, duelSeconds, fortressCost, isStrategic, realmProgress, resting, scoreOf, spendJoker } from './engine';
 import {
   BOT_ACCURACY, BOT_ANSWER_SECONDS, BOT_BUILD_CHANCE, BOT_DECIDE_FULL_SPEED, BOT_DECIDE_MS, BOT_EXTRA_SECOND_ACCURACY, BOT_RETREAT_CHANCE,
-  BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
+  BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, EXAM_SECONDS, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
 } from '../config/gameBalance';
 import { random } from './rng';
 
@@ -41,7 +41,7 @@ export function botAnswer(level: Difficulty, q: Question, extraSeconds = 0, know
  */
 export function botReply(g: GameState, bot: Player, q: Question, attacking: SiegePhase | null = null): AnswerResult {
   const level = bot.botLevel ?? 'medium';
-  const extra = duelSeconds(g, bot.id) - DUEL_SECONDS - (attacking === 'storm' ? BOT_STORM_SECONDS : 0);
+  const extra = duelSeconds(g, bot.id) - DUEL_SECONDS - (g.exam ? EXAM_SECONDS : 0) - (attacking === 'storm' ? BOT_STORM_SECONDS : 0);
   // Yolculukta botun bilgisi bölümle artar (p0 oyuncudur; denge ölçümünde onu da bot oynatır)
   const knows = g.chapter && bot.id !== 'p0' ? JOURNEY_LEVELS[g.chapter].knows : undefined;
   let reply = botAnswer(level, q, extra, knows);

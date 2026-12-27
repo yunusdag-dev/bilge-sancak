@@ -1,6 +1,9 @@
 export type Lang = 'tr' | 'en';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type Category = 'history' | 'geography' | 'general' | 'science' | 'sports' | 'art';
+/** Sınav modu: sorular yalnızca bu sınavın derslerinden gelir. Yoksa genel mod. */
+export type Exam = 'kpss' | 'tyt' | 'ayt';
+export type Subject = 'tarih' | 'cografya' | 'vatandaslik' | 'guncel' | 'felsefe' | 'din' | 'edebiyat' | 'fizik' | 'kimya' | 'biyoloji';
 export type GameMode = '1v1' | '1v2' | '1v3' | '1v4' | '1v5';
 export type GameLength = 'short' | 'normal' | 'long';
 /** fifty, time, swap, double düelloda; catapult kaleye saldırırken kullanılır. */
@@ -24,6 +27,8 @@ export interface Question {
   region?: QuestionRegion; // sorunun ait olduğu bölge; yolculuk bölümleri buna göre soru seçer
   source?: string; // cevabın denetlendiği ansiklopedi maddesi
   v?: number; // pakete eklendiği sürüm (yoksa 1)
+  subject?: Subject; // yalnızca sınav modunda: dersi
+  exams?: Exam[]; // yalnızca sınav modunda: çıktığı sınavlar
   x?: number; // emekliye ayrıldığı sürüm; eski sürümle oynanan maç için dosyada kalır
 }
 
@@ -95,6 +100,8 @@ export type GamePhase = 'pickCapital' | 'play' | 'ended';
 export interface GameState {
   mode: GameMode;
   chapter?: string; // Fetih Yolculuğu bölümü; yoksa düello ya da arkadaş maçı
+  exam?: Exam; // sınav modu; yoksa genel sorular
+  report?: Partial<Record<Subject, [asked: number, correct: number]>>; // sınav modunda oyuncunun ders karnesi
   players: Player[];
   regions: Record<string, RegionState>;
   currentPlayer: number;
@@ -164,7 +171,7 @@ export interface DuelState {
 
 /** Rakibin sorusu benim ekranımda. Doğru şık, açıklama ve rakibin seçimi bilerek yok. */
 export interface WatchStep {
-  question: Pick<Question, 'category' | 'difficulty' | 'question' | 'options'>;
+  question: Pick<Question, 'category' | 'subject' | 'difficulty' | 'question' | 'options'>;
   phase: SiegePhase;
   timeMs: number; // rakibin cevap süresi
   verdict: 'right' | 'late' | 'wrong' | 'retreat' | null; // late: bildi ama savunan daha hızlıydı; null: henüz cevaplamadı

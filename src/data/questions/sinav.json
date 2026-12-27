@@ -1,0 +1,6128 @@
+[
+ {
+  "id": "sinav-tarih-001",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "TBMM hangi tarihte açılmıştır?",
+  "options": [
+   "23 Nisan 1920",
+   "19 Mayıs 1919",
+   "29 Ekim 1923",
+   "30 Ağustos 1922"
+  ],
+  "correctIndex": 0,
+  "explanation": "Meclis, işgal altındaki İstanbul yerine Ankara'da toplandı.",
+  "source": "Vikipedi: Türkiye Büyük Millet Meclisi"
+ },
+ {
+  "id": "sinav-tarih-002",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Osmanlı Devleti'ni I. Dünya Savaşı'ndan çekilmek zorunda bırakan ateşkes hangisidir?",
+  "options": [
+   "Mudanya",
+   "Mondros",
+   "Sevr",
+   "Moskova"
+  ],
+  "correctIndex": 1,
+  "explanation": "30 Ekim 1918'de Limni Adası'nın Mondros Limanı'nda imzalandı.",
+  "source": "Vikipedi: Mondros Mütarekesi"
+ },
+ {
+  "id": "sinav-tarih-003",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Saltanat hangi yıl kaldırılmıştır?",
+  "options": [
+   "1920",
+   "1924",
+   "1922",
+   "1928"
+  ],
+  "correctIndex": 2,
+  "explanation": "1 Kasım 1922'de kaldırıldı; halifelik ise 1924'e kadar sürdü.",
+  "source": "Vikipedi: Saltanatın kaldırılması"
+ },
+ {
+  "id": "sinav-tarih-004",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Türk kadınlarına milletvekili seçme ve seçilme hakkı hangi yıl tanınmıştır?",
+  "options": [
+   "1924",
+   "1930",
+   "1945",
+   "1934"
+  ],
+  "correctIndex": 3,
+  "explanation": "1930'da belediye, 1933'te muhtarlık, 1934'te milletvekilliği hakkı verildi.",
+  "source": "Vikipedi: Türkiye'de kadınlara seçme ve seçilme hakkının tanınması"
+ },
+ {
+  "id": "sinav-tarih-005",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "\"Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır\" ifadesi ilk kez nerede yer almıştır?",
+  "options": [
+   "Amasya Genelgesi",
+   "Havza Genelgesi",
+   "Erzurum Kongresi",
+   "Misakımillî"
+  ],
+  "correctIndex": 0,
+  "explanation": "Genelge, Millî Mücadele'nin amacını, gerekçesini ve yöntemini belirtir.",
+  "source": "Vikipedi: Amasya Genelgesi"
+ },
+ {
+  "id": "sinav-tarih-006",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Manda ve himayenin ilk kez reddedildiği kongre hangisidir?",
+  "options": [
+   "Balıkesir Kongresi",
+   "Erzurum Kongresi",
+   "Alaşehir Kongresi",
+   "Sivas Kongresi"
+  ],
+  "correctIndex": 1,
+  "explanation": "Toplanışı bölgesel, aldığı kararlar bakımından ulusal bir kongredir.",
+  "source": "Vikipedi: Erzurum Kongresi"
+ },
+ {
+  "id": "sinav-tarih-007",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Tüm millî cemiyetler hangi kongrede tek çatı altında birleştirilmiştir?",
+  "options": [
+   "Erzurum Kongresi",
+   "Alaşehir Kongresi",
+   "Sivas Kongresi",
+   "Nazilli Kongresi"
+  ],
+  "correctIndex": 2,
+  "explanation": "Cemiyetler Anadolu ve Rumeli Müdafaa-i Hukuk Cemiyeti adını aldı.",
+  "source": "Vikipedi: Sivas Kongresi"
+ },
+ {
+  "id": "sinav-tarih-008",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "TBMM'nin uluslararası alanda imzaladığı ilk antlaşma hangisidir?",
+  "options": [
+   "Moskova Antlaşması",
+   "Kars Antlaşması",
+   "Ankara Antlaşması",
+   "Gümrü Antlaşması"
+  ],
+  "correctIndex": 3,
+  "explanation": "Aralık 1920'de Ermenistan ile imzalandı.",
+  "source": "Vikipedi: Gümrü Antlaşması"
+ },
+ {
+  "id": "sinav-tarih-009",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Mustafa Kemal'e \"Gazi\" unvanı ve \"Mareşal\" rütbesi hangi savaştan sonra verilmiştir?",
+  "options": [
+   "Sakarya Meydan Muharebesi",
+   "Büyük Taarruz",
+   "I. İnönü Muharebesi",
+   "Conkbayırı Muharebesi"
+  ],
+  "correctIndex": 0,
+  "explanation": "TBMM, 19 Eylül 1921'de çıkardığı kanunla bu unvan ve rütbeyi verdi.",
+  "source": "Vikipedi: Sakarya Meydan Muharebesi"
+ },
+ {
+  "id": "sinav-tarih-010",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Doğu Trakya hangi belgeyle savaş yapılmadan kurtarılmıştır?",
+  "options": [
+   "Lozan Antlaşması",
+   "Mudanya Ateşkes Antlaşması",
+   "Mondros Mütarekesi",
+   "Ankara Antlaşması"
+  ],
+  "correctIndex": 1,
+  "explanation": "Ateşkes 11 Ekim 1922'de imzalandı.",
+  "source": "Vikipedi: Mudanya Mütarekesi"
+ },
+ {
+  "id": "sinav-tarih-011",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Eğitim ve öğretimi tek çatı altında toplayan 1924 tarihli kanun hangisidir?",
+  "options": [
+   "Teşvik-i Sanayi Kanunu",
+   "Takrir-i Sükûn Kanunu",
+   "Tevhid-i Tedrisat Kanunu",
+   "Kabotaj Kanunu"
+  ],
+  "correctIndex": 2,
+  "explanation": "Bütün okullar Maarif Vekâletine bağlandı.",
+  "source": "Vikipedi: Tevhid-i Tedrisat Kanunu"
+ },
+ {
+  "id": "sinav-tarih-012",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türkiye'nin Boğazlar üzerindeki egemenlik haklarını yeniden kazandığı sözleşme hangisidir?",
+  "options": [
+   "Lozan Boğazlar Sözleşmesi",
+   "Londra Boğazlar Sözleşmesi",
+   "Balkan Antantı",
+   "Montrö Boğazlar Sözleşmesi"
+  ],
+  "correctIndex": 3,
+  "explanation": "1936'da imzalandı; Boğazlar Komisyonu kaldırıldı.",
+  "source": "Vikipedi: Montrö Boğazlar Sözleşmesi"
+ },
+ {
+  "id": "sinav-tarih-013",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Türkiye, İran, Irak ve Afganistan arasında 1937'de imzalanan antlaşma hangisidir?",
+  "options": [
+   "Sadabat Paktı",
+   "Balkan Antantı",
+   "Bağdat Paktı",
+   "Briand-Kellogg Paktı"
+  ],
+  "correctIndex": 0,
+  "explanation": "Tahran'daki Sadabat Sarayı'nda imzalandı.",
+  "source": "Vikipedi: Sadabat Paktı"
+ },
+ {
+  "id": "sinav-tarih-014",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Atatürk döneminde çok partili hayata geçiş için kurulan ilk muhalefet partisi hangisidir?",
+  "options": [
+   "Serbest Cumhuriyet Fırkası",
+   "Terakkiperver Cumhuriyet Fırkası",
+   "Demokrat Parti",
+   "Millî Kalkınma Partisi"
+  ],
+  "correctIndex": 1,
+  "explanation": "1924'te Kâzım Karabekir başkanlığında kuruldu, 1925'te kapatıldı.",
+  "source": "Vikipedi: Terakkiperver Cumhuriyet Fırkası"
+ },
+ {
+  "id": "sinav-tarih-015",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Türk denizlerinde yük ve yolcu taşıma hakkını Türk gemilerine bırakan kanun hangisidir?",
+  "options": [
+   "Teşvik-i Sanayi Kanunu",
+   "İskân Kanunu",
+   "Kabotaj Kanunu",
+   "Aşar Kanunu"
+  ],
+  "correctIndex": 2,
+  "explanation": "1 Temmuz 1926'da yürürlüğe girdi; bu gün bayram olarak kutlanır.",
+  "source": "Vikipedi: Kabotaj"
+ },
+ {
+  "id": "sinav-tarih-016",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Osmanlı'da toprağın vergi gelirinin hizmet karşılığı asker ve memurlara bırakıldığı sistem hangisidir?",
+  "options": [
+   "İltizam sistemi",
+   "Müsadere usulü",
+   "Devşirme sistemi",
+   "Tımar sistemi"
+  ],
+  "correctIndex": 3,
+  "explanation": "Devlet, hazineden para harcamadan atlı asker de yetiştirmiş olurdu.",
+  "source": "Vikipedi: Tımar"
+ },
+ {
+  "id": "sinav-tarih-017",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Osmanlı Devleti'nin toprak kaybettiği ilk büyük antlaşma hangisidir?",
+  "options": [
+   "Karlofça Antlaşması",
+   "Zitvatorok Antlaşması",
+   "Pasarofça Antlaşması",
+   "Küçük Kaynarca Antlaşması"
+  ],
+  "correctIndex": 0,
+  "explanation": "1699'da imzalandı; gerileme döneminin başlangıcı sayılır.",
+  "source": "Vikipedi: Karlofça Antlaşması"
+ },
+ {
+  "id": "sinav-tarih-018",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Osmanlı'da halkın ilk kez yönetime katıldığı, Kanunuesasi'nin ilan edildiği dönem hangisidir?",
+  "options": [
+   "II. Meşrutiyet",
+   "I. Meşrutiyet",
+   "Tanzimat Dönemi",
+   "Lale Devri"
+  ],
+  "correctIndex": 1,
+  "explanation": "1876'da II. Abdülhamid döneminde ilan edildi.",
+  "source": "Vikipedi: Birinci Meşrutiyet"
+ },
+ {
+  "id": "sinav-tarih-019",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Türkçeyi resmî dil ilan ettiği kabul edilen Anadolu beyi kimdir?",
+  "options": [
+   "Osman Bey",
+   "Aydınoğlu Umur Bey",
+   "Karamanoğlu Mehmet Bey",
+   "Saltuk Bey"
+  ],
+  "correctIndex": 2,
+  "explanation": "1277 tarihli fermanla divanda ve çarşıda Türkçe konuşulmasını istedi.",
+  "source": "Vikipedi: Karamanoğlu Mehmet Bey"
+ },
+ {
+  "id": "sinav-tarih-020",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Büyük Selçuklularda şehzadeleri devlet yönetimine hazırlayan görevlilere ne ad verilir?",
+  "options": [
+   "Subaşı",
+   "Kadıasker",
+   "Nişancı",
+   "Atabey"
+  ],
+  "correctIndex": 3,
+  "explanation": "Osmanlı'da bu görevi yapanlara lala denirdi.",
+  "source": "Vikipedi: Atabey"
+ },
+ {
+  "id": "sinav-cografya-001",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Türkiye'nin yüz ölçümü en büyük coğrafi bölgesi hangisidir?",
+  "options": [
+   "Doğu Anadolu",
+   "İç Anadolu",
+   "Akdeniz",
+   "Karadeniz"
+  ],
+  "correctIndex": 0,
+  "explanation": "En küçük bölge ise Güneydoğu Anadolu'dur.",
+  "source": "Vikipedi: Doğu Anadolu Bölgesi"
+ },
+ {
+  "id": "sinav-cografya-002",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Türkiye'de çay tarımının neredeyse tamamı hangi yörede yapılır?",
+  "options": [
+   "Çukurova",
+   "Doğu Karadeniz kıyıları",
+   "Ege kıyıları",
+   "Konya Ovası"
+  ],
+  "correctIndex": 1,
+  "explanation": "Çay bol yağış, ılıman kış ve kireçsiz toprak ister.",
+  "source": "Vikipedi: Çay (bitki)"
+ },
+ {
+  "id": "sinav-cografya-003",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Peribacaları ağırlıklı olarak hangi yörede görülür?",
+  "options": [
+   "Teke Yöresi",
+   "Çukurova",
+   "Kapadokya",
+   "Ergene Havzası"
+  ],
+  "correctIndex": 2,
+  "explanation": "Tüf arazinin sel suları ve rüzgârla aşınmasıyla oluşur.",
+  "source": "Vikipedi: Peribacası"
+ },
+ {
+  "id": "sinav-cografya-004",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Kaynağını Türkiye'den alıp başka ülkede denize dökülen akarsu hangisidir?",
+  "options": [
+   "Kızılırmak",
+   "Sakarya",
+   "Gediz",
+   "Çoruh"
+  ],
+  "correctIndex": 3,
+  "explanation": "Gürcistan'ın Batum kenti yakınında Karadeniz'e dökülür.",
+  "source": "Vikipedi: Çoruh"
+ },
+ {
+  "id": "sinav-cografya-005",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türkiye'nin en uzun akarsuyu hangisidir?",
+  "options": [
+   "Kızılırmak",
+   "Yeşilırmak",
+   "Sakarya",
+   "Büyük Menderes"
+  ],
+  "correctIndex": 0,
+  "explanation": "1.355 km uzunluğundadır ve bütünüyle Türkiye topraklarındadır.",
+  "source": "Vikipedi: Kızılırmak"
+ },
+ {
+  "id": "sinav-cografya-006",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Bafra Ovası hangi akarsuyun taşıdığı alüvyonlarla oluşmuştur?",
+  "options": [
+   "Yeşilırmak",
+   "Kızılırmak",
+   "Sakarya",
+   "Seyhan"
+  ],
+  "correctIndex": 1,
+  "explanation": "Çarşamba Ovası'nı ise Yeşilırmak oluşturmuştur.",
+  "source": "Vikipedi: Bafra Ovası"
+ },
+ {
+  "id": "sinav-cografya-007",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türkiye'nin en yüksek volkanik dağı hangisidir?",
+  "options": [
+   "Erciyes Dağı",
+   "Süphan Dağı",
+   "Ağrı Dağı",
+   "Hasan Dağı"
+  ],
+  "correctIndex": 2,
+  "explanation": "5.137 metreyle ülkenin de en yüksek noktasıdır.",
+  "source": "Vikipedi: Ağrı Dağı"
+ },
+ {
+  "id": "sinav-cografya-008",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türkiye'de petrol üretiminin tarihî merkezi hangi ildir?",
+  "options": [
+   "Zonguldak",
+   "Kütahya",
+   "Elazığ",
+   "Batman"
+  ],
+  "correctIndex": 3,
+  "explanation": "Raman Dağı'nda 1940'ta petrol bulundu; ilk rafineri de Batman'dadır.",
+  "source": "Vikipedi: Batman (il)"
+ },
+ {
+  "id": "sinav-cografya-009",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Karstik alanlarda birden fazla dolinin birleşmesiyle oluşan çukurluklara ne denir?",
+  "options": [
+   "Uvala",
+   "Obruk",
+   "Lapya",
+   "Traverten"
+  ],
+  "correctIndex": 0,
+  "explanation": "Büyüklük sırası lapya, dolin, uvala ve polyedir.",
+  "source": "Vikipedi: Uvala"
+ },
+ {
+  "id": "sinav-cografya-010",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Kışın soğuk havanın çukurlarda birikmesiyle, yükseldikçe sıcaklığın artmasına ne denir?",
+  "options": [
+   "Föhn",
+   "Sıcaklık terselmesi",
+   "Konveksiyon",
+   "Bakı"
+  ],
+  "correctIndex": 1,
+  "explanation": "Normalde sıcaklık her 200 metrede yaklaşık 1 °C azalır.",
+  "source": "Vikipedi: Sıcaklık terselmesi"
+ },
+ {
+  "id": "sinav-cografya-011",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Akdeniz ikliminin tahrip edilen kızılçam ormanları yerinde yetişen çalı topluluğu hangisidir?",
+  "options": [
+   "Bozkır",
+   "Garig",
+   "Maki",
+   "Psödomaki"
+  ],
+  "correctIndex": 2,
+  "explanation": "Makinin de yok edildiği yerlerde garig görülür.",
+  "source": "Vikipedi: Maki"
+ },
+ {
+  "id": "sinav-cografya-012",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Dağların kıyıya paralel uzandığı yerlerde görülen, Türkiye'de Antalya kıyılarına özgü kıyı tipi hangisidir?",
+  "options": [
+   "Ria tipi",
+   "Limanlı kıyı",
+   "Haliçli kıyı",
+   "Dalmaçya tipi"
+  ],
+  "correctIndex": 3,
+  "explanation": "Kaş ve Kekova çevresinde kıyıya paralel adalar görülür.",
+  "source": "Vikipedi: Dalmaçya kıyı tipi"
+ },
+ {
+  "id": "sinav-cografya-013",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Türkiye'nin en büyük sulama ve enerji projesi olan GAP'ın en büyük barajı hangisidir?",
+  "options": [
+   "Atatürk Barajı",
+   "Keban Barajı",
+   "Ilısu Barajı",
+   "Karakaya Barajı"
+  ],
+  "correctIndex": 0,
+  "explanation": "Fırat Nehri üzerinde, Şanlıurfa ile Adıyaman arasındadır.",
+  "source": "Vikipedi: Atatürk Barajı"
+ },
+ {
+  "id": "sinav-cografya-014",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Türkiye'de bor minerallerinin çıkarıldığı illerin başında hangisi gelir?",
+  "options": [
+   "Artvin",
+   "Eskişehir",
+   "Zonguldak",
+   "Mardin"
+  ],
+  "correctIndex": 1,
+  "explanation": "Seyitgazi'deki Kırka yatağı dünyanın en büyüklerindendir.",
+  "source": "Vikipedi: Kırka, Seyitgazi"
+ },
+ {
+  "id": "sinav-vatandaslik-001",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Türkiye'de milletvekili seçimleri kaç yılda bir yapılır?",
+  "options": [
+   "4",
+   "6",
+   "5",
+   "7"
+  ],
+  "correctIndex": 2,
+  "explanation": "Cumhurbaşkanı ve milletvekili seçimleri aynı gün yapılır.",
+  "source": "Vikipedi: Türkiye'de seçimler"
+ },
+ {
+  "id": "sinav-vatandaslik-002",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "TBMM kaç milletvekilinden oluşur?",
+  "options": [
+   "550",
+   "450",
+   "500",
+   "600"
+  ],
+  "correctIndex": 3,
+  "explanation": "2017 anayasa değişikliğiyle 550'den 600'e çıkarıldı.",
+  "source": "Vikipedi: Türkiye Büyük Millet Meclisi"
+ },
+ {
+  "id": "sinav-vatandaslik-003",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Türkiye'de milletvekili seçilebilmek için en az kaç yaşında olmak gerekir?",
+  "options": [
+   "18",
+   "21",
+   "25",
+   "30"
+  ],
+  "correctIndex": 0,
+  "explanation": "Seçilme yaşı 2017 anayasa değişikliğiyle 18'e indirildi.",
+  "source": "Vikipedi: 2017 Türkiye anayasa değişikliği referandumu"
+ },
+ {
+  "id": "sinav-vatandaslik-004",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Bir kanunun iptali istemiyle açılan davaya hangi yüksek mahkeme bakar?",
+  "options": [
+   "Yargıtay",
+   "Anayasa Mahkemesi",
+   "Danıştay",
+   "Sayıştay"
+  ],
+  "correctIndex": 1,
+  "explanation": "1961 Anayasası ile kurulmuştur.",
+  "source": "Vikipedi: Anayasa Mahkemesi (Türkiye)"
+ },
+ {
+  "id": "sinav-vatandaslik-005",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "İdari davaların son inceleme mercii olan yüksek mahkeme hangisidir?",
+  "options": [
+   "Yargıtay",
+   "Uyuşmazlık Mahkemesi",
+   "Danıştay",
+   "Anayasa Mahkemesi"
+  ],
+  "correctIndex": 2,
+  "explanation": "Adli yargıda aynı görevi Yargıtay yapar.",
+  "source": "Vikipedi: Danıştay (Türkiye)"
+ },
+ {
+  "id": "sinav-vatandaslik-006",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Seçimlerin genel yönetim ve denetimini hangi kurum yapar?",
+  "options": [
+   "Sayıştay",
+   "İçişleri Bakanlığı",
+   "Danıştay",
+   "Yüksek Seçim Kurulu"
+  ],
+  "correctIndex": 3,
+  "explanation": "Kararlarına karşı başka bir mercie başvurulamaz.",
+  "source": "Vikipedi: Yüksek Seçim Kurulu"
+ },
+ {
+  "id": "sinav-vatandaslik-007",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Hangi konu Cumhurbaşkanlığı kararnamesiyle düzenlenemez?",
+  "options": [
+   "Kişi hakları ve ödevleri",
+   "Bakanlıkların kurulması",
+   "Üst kademe yöneticilerin atanma usulü",
+   "Bakanlıkların teşkilat yapısı"
+  ],
+  "correctIndex": 0,
+  "explanation": "Temel haklar, kişi hakları ve siyasi haklar kararnameyle düzenlenemez.",
+  "source": "Vikipedi: Cumhurbaşkanlığı kararnamesi"
+ },
+ {
+  "id": "sinav-vatandaslik-008",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Devletin gelir ve giderlerini TBMM adına hangi kurum denetler?",
+  "options": [
+   "Danıştay",
+   "Sayıştay",
+   "Merkez Bankası",
+   "Devlet Denetleme Kurulu"
+  ],
+  "correctIndex": 1,
+  "explanation": "Kökeni 1862'de kurulan Divan-ı Muhasebat'a dayanır.",
+  "source": "Vikipedi: Sayıştay (Türkiye)"
+ },
+ {
+  "id": "sinav-vatandaslik-009",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "İdarenin işleyişiyle ilgili şikâyetleri inceleyen, TBMM'ye bağlı kurum hangisidir?",
+  "options": [
+   "Rekabet Kurumu",
+   "Sayıştay",
+   "Kamu Denetçiliği Kurumu",
+   "Devlet Denetleme Kurulu"
+  ],
+  "correctIndex": 2,
+  "explanation": "Halk arasında ombudsmanlık diye de bilinir.",
+  "source": "Vikipedi: Kamu Denetçiliği Kurumu"
+ },
+ {
+  "id": "sinav-vatandaslik-010",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "2017 anayasa değişikliğinden sonra Anayasa Mahkemesi kaç üyeden oluşur?",
+  "options": [
+   "11",
+   "17",
+   "13",
+   "15"
+  ],
+  "correctIndex": 3,
+  "explanation": "Askerî yargıdan gelen iki üyelik kalkınca sayı 17'den 15'e indi.",
+  "source": "Vikipedi: Anayasa Mahkemesi (Türkiye)"
+ },
+ {
+  "id": "sinav-guncel-001",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "2024'te Uluslararası Uzay İstasyonu'na giden ilk Türk astronot kimdir?",
+  "options": [
+   "Alper Gezeravcı",
+   "Tuva Cihangir Atasever",
+   "Umut Yıldız",
+   "Selçuk Bayraktar"
+  ],
+  "correctIndex": 0,
+  "explanation": "Axiom-3 göreviyle 18 Ocak 2024'te uçtu.",
+  "source": "https://en.wikipedia.org/wiki/Alper_Gezeravc%C4%B1"
+ },
+ {
+  "id": "sinav-guncel-002",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Temmuz 2026'daki NATO zirvesine hangi şehir ev sahipliği yapmıştır?",
+  "options": [
+   "İstanbul",
+   "Ankara",
+   "Antalya",
+   "İzmir"
+  ],
+  "correctIndex": 1,
+  "explanation": "Türkiye'deki ilk NATO zirvesi 2004'te İstanbul'da yapılmıştı.",
+  "source": "https://en.wikipedia.org/wiki/2026_Ankara_NATO_summit"
+ },
+ {
+  "id": "sinav-guncel-003",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Birleşmiş Milletler İklim Değişikliği Konferansı COP31, Kasım 2026'da hangi şehirde yapılmıştır?",
+  "options": [
+   "İstanbul",
+   "Belem",
+   "Antalya",
+   "Bakü"
+  ],
+  "correctIndex": 2,
+  "explanation": "Bir önceki konferans COP30, Brezilya'nın Belem kentindeydi.",
+  "source": "https://en.wikipedia.org/wiki/2026_United_Nations_Climate_Change_Conference"
+ },
+ {
+  "id": "sinav-guncel-004",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Temmuz 2024'te uzaya fırlatılan ilk yerli haberleşme uydumuz hangisidir?",
+  "options": [
+   "İMECE",
+   "GÖKTÜRK-2",
+   "RASAT",
+   "TÜRKSAT 6A"
+  ],
+  "correctIndex": 3,
+  "explanation": "İMECE ve GÖKTÜRK-2 haberleşme değil, gözlem uydusudur.",
+  "source": "https://en.wikipedia.org/wiki/T%C3%BCrksat_6A"
+ },
+ {
+  "id": "sinav-guncel-005",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "2025'te UNESCO Dünya Miras Listesi'ne eklenen \"Sardes ve Bin Tepe Lidya Tümülüsleri\" hangi ildedir?",
+  "options": [
+   "Manisa",
+   "İzmir",
+   "Uşak",
+   "Denizli"
+  ],
+  "correctIndex": 0,
+  "explanation": "Sardes, Lidya Krallığı'nın başkentiydi ve Salihli ilçesindedir.",
+  "source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Turkey"
+ },
+ {
+  "id": "sinav-guncel-006",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "2024 Nobel Ekonomi Ödülü'nü paylaşan Türk iktisatçı kimdir?",
+  "options": [
+   "Dani Rodrik",
+   "Daron Acemoğlu",
+   "Aziz Sancar",
+   "Selçuk Şirin"
+  ],
+  "correctIndex": 1,
+  "explanation": "Ödülü Simon Johnson ve James A. Robinson ile paylaştı.",
+  "source": "https://en.wikipedia.org/wiki/Daron_Acemoglu"
+ },
+ {
+  "id": "sinav-tarih-021",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Atatürk ilkelerinden hangisi din ve devlet işlerinin ayrılmasını ifade eder?",
+  "options": [
+   "Halkçılık",
+   "Devletçilik",
+   "Laiklik",
+   "Milliyetçilik"
+  ],
+  "correctIndex": 2,
+  "explanation": "1937'de diğer ilkelerle birlikte Anayasa'ya girdi.",
+  "source": "Vikipedi: Laiklik"
+ },
+ {
+  "id": "sinav-tarih-022",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Türkiye'nin NATO'ya üye olduğu yıl hangisidir?",
+  "options": [
+   "1945",
+   "1949",
+   "1960",
+   "1952"
+  ],
+  "correctIndex": 3,
+  "explanation": "Kore Savaşı'na asker göndermesi üyelik sürecini hızlandırdı.",
+  "source": "Vikipedi: NATO"
+ },
+ {
+  "id": "sinav-tarih-023",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Türk adının geçtiği ilk Türkçe yazılı belgeler hangileridir?",
+  "options": [
+   "Orhun Yazıtları",
+   "Kutadgu Bilig nüshaları",
+   "Uygur fermanları",
+   "Dede Korkut Hikâyeleri"
+  ],
+  "correctIndex": 0,
+  "explanation": "VIII. yüzyılda II. Göktürk Kağanlığı döneminde dikildi.",
+  "source": "Vikipedi: Orhun Yazıtları"
+ },
+ {
+  "id": "sinav-tarih-024",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Türk tarihinde bilinen ilk düzenli orduyu onlu sisteme göre kuran hükümdar kimdir?",
+  "options": [
+   "Bilge Kağan",
+   "Mete Han",
+   "Attila",
+   "Bumin Kağan"
+  ],
+  "correctIndex": 1,
+  "explanation": "Asya Hun hükümdarı Mete'nin tahta çıkışı (MÖ 209) Kara Kuvvetleri'nin kuruluşu sayılır.",
+  "source": "Vikipedi: Mete Han"
+ },
+ {
+  "id": "sinav-tarih-025",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "İlk Müslüman Türk devletlerinden olan ve Türkçeyi resmî dil olarak kullanan devlet hangisidir?",
+  "options": [
+   "Gazneliler",
+   "Büyük Selçuklular",
+   "Karahanlılar",
+   "Tolunoğulları"
+  ],
+  "correctIndex": 2,
+  "explanation": "Satuk Buğra Han döneminde İslamiyet'i kabul ettiler.",
+  "source": "Vikipedi: Karahanlılar"
+ },
+ {
+  "id": "sinav-tarih-026",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Selçukluların Horasan'da devlet olmasını sağlayan 1040 tarihli savaş hangisidir?",
+  "options": [
+   "Pasinler",
+   "Malazgirt",
+   "Katvan",
+   "Dandanakan"
+  ],
+  "correctIndex": 3,
+  "explanation": "Gazneliler yenildi ve Büyük Selçuklu Devleti kuruldu.",
+  "source": "Vikipedi: Dandanakan Muharebesi"
+ },
+ {
+  "id": "sinav-tarih-027",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Anadolu Selçuklularının Moğol egemenliğine girmesine yol açan 1243 tarihli savaş hangisidir?",
+  "options": [
+   "Kösedağ",
+   "Yassıçemen",
+   "Miryokefalon",
+   "Ankara"
+  ],
+  "correctIndex": 0,
+  "explanation": "Savaşın ardından Anadolu'da ikinci beylikler dönemi başladı.",
+  "source": "Vikipedi: Kösedağ Muharebesi"
+ },
+ {
+  "id": "sinav-tarih-028",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Halifeliğin Osmanlılara geçtiği kabul edilen Mısır Seferi'ni hangi padişah düzenlemiştir?",
+  "options": [
+   "Kanuni Sultan Süleyman",
+   "Yavuz Sultan Selim",
+   "II. Bayezid",
+   "Fatih Sultan Mehmed"
+  ],
+  "correctIndex": 1,
+  "explanation": "1516-1517'de Mercidabık ve Ridaniye savaşlarıyla Memlûk Devleti'ne son verdi.",
+  "source": "Vikipedi: I. Selim"
+ },
+ {
+  "id": "sinav-tarih-029",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "1839'da ilan edilen ve padişahın kendi yetkisini kanunla sınırladığı belge hangisidir?",
+  "options": [
+   "Islahat Fermanı",
+   "Sened-i İttifak",
+   "Tanzimat Fermanı",
+   "Kanunuesasi"
+  ],
+  "correctIndex": 2,
+  "explanation": "Gülhane Parkı'nda Mustafa Reşid Paşa okudu.",
+  "source": "Vikipedi: Tanzimat Fermanı"
+ },
+ {
+  "id": "sinav-tarih-030",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Yeniçeri Ocağı'nı kaldıran padişah kimdir?",
+  "options": [
+   "III. Selim",
+   "Abdülmecid",
+   "Abdülaziz",
+   "II. Mahmud"
+  ],
+  "correctIndex": 3,
+  "explanation": "1826'daki olaya Vaka-i Hayriye denir.",
+  "source": "Vikipedi: II. Mahmud"
+ },
+ {
+  "id": "sinav-tarih-031",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "\"Nizam-ı Cedid\" adıyla yeni bir ordu kuran padişah kimdir?",
+  "options": [
+   "III. Selim",
+   "II. Mahmud",
+   "I. Abdülhamid",
+   "III. Ahmed"
+  ],
+  "correctIndex": 0,
+  "explanation": "Giderler için İrad-ı Cedid adlı ayrı bir hazine kuruldu.",
+  "source": "Vikipedi: III. Selim"
+ },
+ {
+  "id": "sinav-tarih-032",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türkiye'de iktidarın seçimle ilk kez el değiştirdiği seçim hangi yıl yapılmıştır?",
+  "options": [
+   "1946",
+   "1950",
+   "1954",
+   "1961"
+  ],
+  "correctIndex": 1,
+  "explanation": "Demokrat Parti kazandı; Celâl Bayar cumhurbaşkanı seçildi.",
+  "source": "Vikipedi: 1950 Türkiye genel seçimleri"
+ },
+ {
+  "id": "sinav-tarih-033",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "II. Abdülhamid döneminde Osmanlı borçlarını toplamak üzere 1881'de kurulan idare hangisidir?",
+  "options": [
+   "Bank-ı Osmanî",
+   "Reji İdaresi",
+   "Düyun-ı Umumiye",
+   "Divan-ı Muhasebat"
+  ],
+  "correctIndex": 2,
+  "explanation": "Muharrem Kararnamesi ile alacaklı devletlerin temsilcilerinden oluştu.",
+  "source": "Vikipedi: Düyûn-ı Umûmiye"
+ },
+ {
+  "id": "sinav-tarih-034",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Osmanlı'da âyanların varlığını padişahın resmen tanıdığı 1808 tarihli belge hangisidir?",
+  "options": [
+   "Tanzimat Fermanı",
+   "Islahat Fermanı",
+   "Adaletname",
+   "Sened-i İttifak"
+  ],
+  "correctIndex": 3,
+  "explanation": "Padişahın yetkilerini sınırlayan ilk belge sayılır.",
+  "source": "Vikipedi: Sened-i İttifak"
+ },
+ {
+  "id": "sinav-tarih-035",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Sakarya Savaşı öncesinde ordunun ihtiyaçları için halktan malzeme istenen emirler hangisidir?",
+  "options": [
+   "Tekâlif-i Milliye",
+   "Takrir-i Sükûn",
+   "Hıyanet-i Vataniye",
+   "Teşkilat-ı Esasiye"
+  ],
+  "correctIndex": 0,
+  "explanation": "Başkomutan Mustafa Kemal'in yayımladığı on emirdir.",
+  "source": "Vikipedi: Tekâlif-i Milliye Emirleri"
+ },
+ {
+  "id": "sinav-tarih-036",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "1921'de Güney Cephesi'nin kapanmasını sağlayan Ankara Antlaşması hangi devletle imzalanmıştır?",
+  "options": [
+   "İtalya",
+   "Fransa",
+   "İngiltere",
+   "Yunanistan"
+  ],
+  "correctIndex": 1,
+  "explanation": "Hatay dışında bugünkü Suriye sınırı büyük ölçüde belirlendi.",
+  "source": "Vikipedi: Ankara Antlaşması (1921)"
+ },
+ {
+  "id": "sinav-tarih-037",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Musul sorununu çözen 1926 tarihli Ankara Antlaşması hangi devletle imzalanmıştır?",
+  "options": [
+   "Fransa",
+   "İtalya",
+   "İngiltere",
+   "İran"
+  ],
+  "correctIndex": 2,
+  "explanation": "Musul, İngiliz mandasındaki Irak'a bırakıldı.",
+  "source": "Vikipedi: Ankara Antlaşması (1926)"
+ },
+ {
+  "id": "sinav-tarih-038",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Karahanlılar döneminde Yusuf Has Hacib'in yazdığı siyasetname niteliğindeki eser hangisidir?",
+  "options": [
+   "Atabetü'l-Hakayık",
+   "Divan-ı Hikmet",
+   "Siyasetname",
+   "Kutadgu Bilig"
+  ],
+  "correctIndex": 3,
+  "explanation": "Adı \"mutluluk veren bilgi\" anlamına gelir.",
+  "source": "Vikipedi: Kutadgu Bilig"
+ },
+ {
+  "id": "sinav-tarih-039",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Anadolu Selçuklularında ticaret kervanlarının konakladığı yapılara ne ad verilir?",
+  "options": [
+   "Kervansaray",
+   "Bedesten",
+   "Arasta",
+   "İmaret"
+  ],
+  "correctIndex": 0,
+  "explanation": "Yolcular üç gün ücretsiz kalabilirdi.",
+  "source": "Vikipedi: Kervansaray"
+ },
+ {
+  "id": "sinav-tarih-040",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "1939'da Türkiye'ye katılan son toprak parçası neresidir?",
+  "options": [
+   "Kars",
+   "Hatay",
+   "Ardahan",
+   "Bozcaada"
+  ],
+  "correctIndex": 1,
+  "explanation": "Önce 1938'de bağımsız Hatay Devleti kuruldu.",
+  "source": "Vikipedi: Hatay Devleti"
+ },
+ {
+  "id": "sinav-cografya-015",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Türkiye'nin en güney noktası hangi ildedir?",
+  "options": [
+   "Mersin",
+   "Antalya",
+   "Hatay",
+   "Şanlıurfa"
+  ],
+  "correctIndex": 2,
+  "explanation": "Hatay'ın Yayladağı ilçesindedir.",
+  "source": "Vikipedi: Hatay"
+ },
+ {
+  "id": "sinav-cografya-016",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Türkiye'de taş kömürü hangi ilde çıkarılır?",
+  "options": [
+   "Manisa",
+   "Kahramanmaraş",
+   "Batman",
+   "Zonguldak"
+  ],
+  "correctIndex": 3,
+  "explanation": "Afşin-Elbistan ve Soma'da ise linyit çıkarılır.",
+  "source": "Vikipedi: Zonguldak"
+ },
+ {
+  "id": "sinav-cografya-017",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Karadeniz ile Marmara Denizi'ni birbirine bağlayan su yolu hangisidir?",
+  "options": [
+   "İstanbul Boğazı",
+   "Çanakkale Boğazı",
+   "Kerç Boğazı",
+   "Hürmüz Boğazı"
+  ],
+  "correctIndex": 0,
+  "explanation": "Çanakkale Boğazı ise Marmara ile Ege'yi bağlar.",
+  "source": "Vikipedi: İstanbul Boğazı"
+ },
+ {
+  "id": "sinav-cografya-018",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türkiye'nin nüfusu en az olan ili hangisidir?",
+  "options": [
+   "Tunceli",
+   "Bayburt",
+   "Ardahan",
+   "Gümüşhane"
+  ],
+  "correctIndex": 1,
+  "explanation": "Tunceli ve Ardahan da nüfusu en az iller arasındadır.",
+  "source": "Vikipedi: Bayburt (il)"
+ },
+ {
+  "id": "sinav-cografya-019",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Van Gölü hangi yolla oluşmuş bir göldür?",
+  "options": [
+   "Tektonik",
+   "Karstik",
+   "Volkanik set",
+   "Heyelan set"
+  ],
+  "correctIndex": 2,
+  "explanation": "Nemrut Dağı'ndan çıkan lavlar vadinin önünü kapattı.",
+  "source": "Vikipedi: Van Gölü"
+ },
+ {
+  "id": "sinav-cografya-020",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türkiye'nin en tuzlu gölü hangisidir?",
+  "options": [
+   "Beyşehir Gölü",
+   "Eğirdir Gölü",
+   "İznik Gölü",
+   "Tuz Gölü"
+  ],
+  "correctIndex": 3,
+  "explanation": "Kapalı havzada ve az yağışlı bir yerdedir; tuz ihtiyacının önemli bölümünü karşılar.",
+  "source": "Vikipedi: Tuz Gölü"
+ },
+ {
+  "id": "sinav-cografya-021",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Doğu Karadeniz'de mevsime göre hayvanlarla yaylaya çıkılıp inilmesine ne denir?",
+  "options": [
+   "Yaylacılık",
+   "Ahır hayvancılığı",
+   "Göçebelik",
+   "Nöbetleşe tarım"
+  ],
+  "correctIndex": 0,
+  "explanation": "Yaylada kalma süresi otların durumuna göre değişir.",
+  "source": "Vikipedi: Yayla"
+ },
+ {
+  "id": "sinav-cografya-022",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss",
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türkiye'de fay hatlarının yaygın olması, aşağıdakilerden hangisini de artırır?",
+  "options": [
+   "Bağıl nem",
+   "Sıcak su kaynakları",
+   "Orman alanı",
+   "Tuzluluk"
+  ],
+  "correctIndex": 1,
+  "explanation": "Kaplıca ve jeotermal alanlar kırık hatlarını izler.",
+  "source": "Vikipedi: Jeotermal enerji"
+ },
+ {
+  "id": "sinav-cografya-023",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Türkiye'nin ilk nükleer güç santrali hangi ilde yapılmaktadır?",
+  "options": [
+   "Sinop",
+   "Kırklareli",
+   "Mersin",
+   "Adana"
+  ],
+  "correctIndex": 2,
+  "explanation": "Gülnar ilçesinin Akkuyu mevkisindedir.",
+  "source": "Vikipedi: Akkuyu Nükleer Santrali"
+ },
+ {
+  "id": "sinav-cografya-024",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Akarsuyun denize döküldüğü yerde gelgit etkisiyle oluşan huni biçimli ağza ne denir?",
+  "options": [
+   "Delta",
+   "Menderes",
+   "Lagün",
+   "Haliç"
+  ],
+  "correctIndex": 3,
+  "explanation": "Türkiye'de gelgit zayıf olduğundan bu şekle pek rastlanmaz.",
+  "source": "Vikipedi: Haliç"
+ },
+ {
+  "id": "sinav-cografya-025",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Türkiye'de Mersin'in Silifke ilçesinde oluşmuş, kuşlarıyla ünlü delta hangisidir?",
+  "options": [
+   "Göksu Deltası",
+   "Gediz Deltası",
+   "Bafra Deltası",
+   "Meriç Deltası"
+  ],
+  "correctIndex": 0,
+  "explanation": "Göksu Nehri'nin taşıdığı alüvyonlarla oluşmuştur.",
+  "source": "Vikipedi: Göksu Deltası"
+ },
+ {
+  "id": "sinav-cografya-026",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Türkiye'de krom, demir ve bakır gibi madenlerin aranmasından sorumlu kurum hangisidir?",
+  "options": [
+   "TPAO",
+   "MTA",
+   "TKİ",
+   "DSİ"
+  ],
+  "correctIndex": 1,
+  "explanation": "1935'te kurulan Maden Tetkik ve Arama Genel Müdürlüğü'dür.",
+  "source": "Vikipedi: Maden Tetkik ve Arama Genel Müdürlüğü"
+ },
+ {
+  "id": "sinav-cografya-027",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Kuzey Anadolu Fay Hattı doğuda hangi ilçe yakınında Doğu Anadolu Fay Hattı ile birleşir?",
+  "options": [
+   "Erbaa",
+   "Pazarcık",
+   "Karlıova",
+   "Varto"
+  ],
+  "correctIndex": 2,
+  "explanation": "Bingöl'e bağlıdır; buradaki kesişime üçlü eklem denir.",
+  "source": "Vikipedi: Karlıova"
+ },
+ {
+  "id": "sinav-cografya-028",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Ege Bölgesi'nde kırılma sonucu çöken alanlara (graben) örnek hangisidir?",
+  "options": [
+   "Konya Ovası",
+   "Harran Ovası",
+   "Çukurova",
+   "Büyük Menderes Ovası"
+  ],
+  "correctIndex": 3,
+  "explanation": "Aydın Dağları gibi yükselen bloklara ise horst denir.",
+  "source": "Vikipedi: Graben"
+ },
+ {
+  "id": "sinav-vatandaslik-011",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Hukuk kurallarına uyulmadığında devletin uyguladığı zorlamaya ne denir?",
+  "options": [
+   "Yaptırım",
+   "Teamül",
+   "İçtihat",
+   "Kıyas"
+  ],
+  "correctIndex": 0,
+  "explanation": "Hukuku ahlak ve görgü kurallarından ayıran temel özelliktir.",
+  "source": "Vikipedi: Yaptırım"
+ },
+ {
+  "id": "sinav-vatandaslik-012",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Türkiye Cumhuriyeti'nin yürürlükteki Anayasası hangi yıl kabul edilmiştir?",
+  "options": [
+   "1961",
+   "1982",
+   "1924",
+   "1971"
+  ],
+  "correctIndex": 1,
+  "explanation": "7 Kasım 1982'de halk oylamasıyla kabul edildi.",
+  "source": "Vikipedi: 1982 Anayasası"
+ },
+ {
+  "id": "sinav-vatandaslik-013",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Yasama yetkisi hangi organa aittir?",
+  "options": [
+   "Cumhurbaşkanı",
+   "Bağımsız mahkemeler",
+   "TBMM",
+   "Anayasa Mahkemesi"
+  ],
+  "correctIndex": 2,
+  "explanation": "Anayasa'nın 7. maddesine göre bu yetki devredilemez.",
+  "source": "Vikipedi: Türkiye Büyük Millet Meclisi"
+ },
+ {
+  "id": "sinav-vatandaslik-014",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Bir Cumhurbaşkanlığı kararnamesi, içinde başka tarih yazmıyorsa ne zaman yürürlüğe girer?",
+  "options": [
+   "Yayımlandığı gün",
+   "Yayımı izleyen 45. günde",
+   "TBMM onayladığı gün",
+   "Yayımı izleyen yılbaşında"
+  ],
+  "correctIndex": 0,
+  "explanation": "Anayasa'nın 104. maddesine göre Resmî Gazete'de yayımlandığı gün yürürlüğe girer.",
+  "source": "Vikipedi: Cumhurbaşkanlığı kararnamesi"
+ },
+ {
+  "id": "sinav-vatandaslik-015",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türk hukukunda kişilik ne zaman başlar?",
+  "options": [
+   "Tam ve sağ doğumla",
+   "18 yaşın dolmasıyla",
+   "Nüfusa kayıtla",
+   "Ana rahmine düşmeyle"
+  ],
+  "correctIndex": 0,
+  "explanation": "Çocuk, sağ doğmak koşuluyla hak ehliyetini ana rahmine düştüğü andan itibaren kazanır.",
+  "source": "Vikipedi: Hak ehliyeti"
+ },
+ {
+  "id": "sinav-vatandaslik-016",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türkiye'de ilin genel idaresinden sorumlu, devleti temsil eden yönetici kimdir?",
+  "options": [
+   "Belediye başkanı",
+   "Vali",
+   "Kaymakam",
+   "Muhtar"
+  ],
+  "correctIndex": 1,
+  "explanation": "Vali atanır; belediye başkanı ise seçilir.",
+  "source": "Vikipedi: Vali"
+ },
+ {
+  "id": "sinav-vatandaslik-017",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Olağanüstü hâl ilanına karar verme yetkisi kime aittir?",
+  "options": [
+   "TBMM Başkanı",
+   "Genelkurmay Başkanı",
+   "Cumhurbaşkanı",
+   "İçişleri Bakanı"
+  ],
+  "correctIndex": 2,
+  "explanation": "Karar aynı gün TBMM'nin onayına sunulur ve ilk ilan 6 ayı geçemez.",
+  "source": "Vikipedi: Olağanüstü hâl"
+ },
+ {
+  "id": "sinav-vatandaslik-018",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Hâkimler ve Savcılar Kurulu kaç üyeden oluşur?",
+  "options": [
+   "22",
+   "15",
+   "11",
+   "13"
+  ],
+  "correctIndex": 3,
+  "explanation": "2017 değişikliğiyle 22'den 13'e indirildi; başkanı Adalet Bakanı'dır.",
+  "source": "Vikipedi: Hâkimler ve Savcılar Kurulu"
+ },
+ {
+  "id": "sinav-vatandaslik-019",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Anayasa Mahkemesine bireysel başvuru hakkı hangi yılki anayasa değişikliğiyle tanınmıştır?",
+  "options": [
+   "2010",
+   "2001",
+   "2004",
+   "2017"
+  ],
+  "correctIndex": 0,
+  "explanation": "Başvurular Eylül 2012'de alınmaya başlandı.",
+  "source": "Vikipedi: Bireysel başvuru"
+ },
+ {
+  "id": "sinav-vatandaslik-020",
+  "category": "general",
+  "subject": "vatandaslik",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Milletvekili seçimlerinde partilerin aşması gereken ülke barajı 2022'den beri yüzde kaçtır?",
+  "options": [
+   "10",
+   "7",
+   "5",
+   "3"
+  ],
+  "correctIndex": 1,
+  "explanation": "2022'de kanun değişikliğiyle yüzde 10'dan yüzde 7'ye indirildi.",
+  "source": "Vikipedi: Seçim barajı"
+ },
+ {
+  "id": "sinav-guncel-007",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "2026 FIFA Dünya Kupası'nı kazanan ülke hangisidir?",
+  "options": [
+   "Arjantin",
+   "Fransa",
+   "İspanya",
+   "Brezilya"
+  ],
+  "correctIndex": 2,
+  "explanation": "Finalde Arjantin'i uzatmada 1-0 yendi; ikinci şampiyonluğudur.",
+  "source": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final"
+ },
+ {
+  "id": "sinav-guncel-008",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "1 Ocak 2026'da avroya geçerek avro bölgesinin 21. üyesi olan ülke hangisidir?",
+  "options": [
+   "Romanya",
+   "Macaristan",
+   "Polonya",
+   "Bulgaristan"
+  ],
+  "correctIndex": 3,
+  "explanation": "Bulgaristan'ın eski para birimi levaydı.",
+  "source": "https://en.wikipedia.org/wiki/Bulgaria_and_the_euro"
+ },
+ {
+  "id": "sinav-guncel-009",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "2026 Nobel Edebiyat Ödülü'nü kazanan Kanadalı şair kimdir?",
+  "options": [
+   "Anne Carson",
+   "Margaret Atwood",
+   "Alice Munro",
+   "Han Kang"
+  ],
+  "correctIndex": 0,
+  "explanation": "Bir önceki yıl ödülü Macar yazar László Krasznahorkai almıştı.",
+  "source": "https://en.wikipedia.org/wiki/2026_Nobel_Prize_in_Literature"
+ },
+ {
+  "id": "sinav-guncel-010",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "2024'te NATO'nun 32. üyesi olan ülke hangisidir?",
+  "options": [
+   "Finlandiya",
+   "İsveç",
+   "Ukrayna",
+   "Karadağ"
+  ],
+  "correctIndex": 1,
+  "explanation": "Finlandiya bir yıl önce, 2023'te üye olmuştu.",
+  "source": "https://en.wikipedia.org/wiki/Member_states_of_NATO"
+ },
+ {
+  "id": "sinav-guncel-011",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "İlk uçuşunu 21 Şubat 2024'te yapan yerli savaş uçağımız hangisidir?",
+  "options": [
+   "HÜRJET",
+   "KIZILELMA",
+   "KAAN",
+   "ANKA-3"
+  ],
+  "correctIndex": 2,
+  "explanation": "Uçağı Türk Havacılık ve Uzay Sanayii (TUSAŞ) geliştiriyor.",
+  "source": "https://en.wikipedia.org/wiki/TAI_TF_Kaan"
+ },
+ {
+  "id": "sinav-guncel-012",
+  "category": "general",
+  "subject": "guncel",
+  "exams": [
+   "kpss"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "2026 Nobel Barış Ödülü'nü kazanan Güney Afrikalı hukukçu kimdir?",
+  "options": [
+   "Maria Corina Machado",
+   "Narges Muhammedi",
+   "Desmond Tutu",
+   "Navi Pillay"
+  ],
+  "correctIndex": 3,
+  "explanation": "2025'te ödülü Venezuelalı Maria Corina Machado almıştı.",
+  "source": "https://en.wikipedia.org/wiki/2026_Nobel_Peace_Prize"
+ },
+ {
+  "id": "sinav-tarih-041",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Yazıyı ilk kullanan uygarlık hangisidir?",
+  "options": [
+   "Sümerler",
+   "Hititler",
+   "Lidyalılar",
+   "Urartular"
+  ],
+  "correctIndex": 0,
+  "explanation": "MÖ 3200 dolaylarında kullanılan çivi yazısı, tarih çağlarını başlattı.",
+  "source": "Vikipedi: Sümerler"
+ },
+ {
+  "id": "sinav-tarih-042",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Parayı ilk kez basan Anadolu uygarlığı hangisidir?",
+  "options": [
+   "Frigler",
+   "Lidyalılar",
+   "Urartular",
+   "İyonlar"
+  ],
+  "correctIndex": 1,
+  "explanation": "Böylece takas usulünün yerini alışverişte para almaya başladı.",
+  "source": "Vikipedi: Lidya"
+ },
+ {
+  "id": "sinav-tarih-043",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "İslam takviminin (hicri takvim) başlangıcı hangi olaydır?",
+  "options": [
+   "Mekke'nin fethi",
+   "Bedir Savaşı",
+   "Hicret",
+   "Veda Haccı"
+  ],
+  "correctIndex": 2,
+  "explanation": "Hz. Muhammed'in 622'de Mekke'den Medine'ye göçüdür.",
+  "source": "Vikipedi: Hicrî takvim"
+ },
+ {
+  "id": "sinav-tarih-044",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Talas Savaşı'nın (751) kâğıt tarihi açısından önemi nedir?",
+  "options": [
+   "Kâğıt ilk kez bulundu",
+   "Matbaa Avrupa'ya ulaştı",
+   "Papirüs kullanımı başladı",
+   "Müslümanlar kâğıt yapımını öğrendi"
+  ],
+  "correctIndex": 3,
+  "explanation": "Çinli esirler sayesinde Semerkant'ta kâğıt üretimi başladı.",
+  "source": "Vikipedi: Talas Muharebesi"
+ },
+ {
+  "id": "sinav-tarih-045",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Frigler Anadolu'da daha çok hangi alanda gelişmiş bir uygarlıktır?",
+  "options": [
+   "Tarım ve hayvancılık",
+   "Deniz ticareti",
+   "Demir ihracatı",
+   "Kâğıt üretimi"
+  ],
+  "correctIndex": 0,
+  "explanation": "Başkentleri Gordion'du; tarımı korumak için sert kanunlar koydular.",
+  "source": "Vikipedi: Frigler"
+ },
+ {
+  "id": "sinav-tarih-046",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Avrupa'da Orta Çağ'ın siyasi yapısı olan, toprak sahibi beylere dayalı düzene ne denir?",
+  "options": [
+   "Mutlakiyet",
+   "Feodalite",
+   "Meşrutiyet",
+   "Merkantilizm"
+  ],
+  "correctIndex": 1,
+  "explanation": "Barutun top yapımında kullanılması bu düzenin zayıflamasında etkili oldu.",
+  "source": "Vikipedi: Feodalizm"
+ },
+ {
+  "id": "sinav-tarih-047",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Hititlerde kralın yetkilerini soylularla paylaştığı meclisin adı nedir?",
+  "options": [
+   "Tavananna",
+   "Satraplık",
+   "Pankuş",
+   "Ensi"
+  ],
+  "correctIndex": 2,
+  "explanation": "Tavananna ise yönetimde söz sahibi olan kraliçeye verilen addır.",
+  "source": "Vikipedi: Pankuş"
+ },
+ {
+  "id": "sinav-tarih-048",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Emeviler döneminde Müslümanların Avrupa'daki ilerleyişi hangi savaşla durmuştur?",
+  "options": [
+   "Kadisiye",
+   "Nihavend",
+   "Yermük",
+   "Puvatya"
+  ],
+  "correctIndex": 3,
+  "explanation": "732'de Frank komutanı Charles Martel'e yenildiler.",
+  "source": "Vikipedi: Puvatya Muharebesi"
+ },
+ {
+  "id": "sinav-tarih-049",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Coğrafi Keşifler sonrasında Baharat ve İpek Yolu ile Akdeniz limanlarının durumu ne olmuştur?",
+  "options": [
+   "Önemini kaybetti",
+   "Önemi arttı",
+   "Değişmedi",
+   "Tümüyle kapatıldı"
+  ],
+  "correctIndex": 0,
+  "explanation": "Ticaret okyanus yollarına ve Atlas Okyanusu limanlarına kaydı.",
+  "source": "Vikipedi: Coğrafi Keşifler"
+ },
+ {
+  "id": "sinav-tarih-050",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Osmanlı'da fethedilen yerlere Anadolu'dan Türkmenlerin yerleştirilmesi politikasına ne denir?",
+  "options": [
+   "İltizam",
+   "İskân",
+   "Müsadere",
+   "Cizye"
+  ],
+  "correctIndex": 1,
+  "explanation": "Yeni alınan yerlerin Türkleşmesini ve kalıcı olmasını sağladı.",
+  "source": "Vikipedi: İskân politikası"
+ },
+ {
+  "id": "sinav-tarih-051",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "İlk Türk devletlerinde ülkenin hanedanın ortak malı sayılması neye yol açmıştır?",
+  "options": [
+   "Yazının yayılmasına",
+   "Yerleşik hayata",
+   "Taht kavgalarına",
+   "Donanma kurulmasına"
+  ],
+  "correctIndex": 2,
+  "explanation": "Hanedanın her erkek üyesi tahtta hak iddia edebiliyordu.",
+  "source": "Vikipedi: Kut"
+ },
+ {
+  "id": "sinav-cografya-029",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Dünya'nın kendi ekseni etrafında dönmesinin sonucu hangisidir?",
+  "options": [
+   "Mevsimlerin oluşması",
+   "Yılın 365 gün sürmesi",
+   "Kutuplarda altı ay gündüz olması",
+   "Gece ile gündüzün art arda gelmesi"
+  ],
+  "correctIndex": 3,
+  "explanation": "Mevsimleri ise eksen eğikliği ve yıllık hareket oluşturur.",
+  "source": "Vikipedi: Dünya'nın dönüşü"
+ },
+ {
+  "id": "sinav-cografya-030",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Bir haritada eş yükselti eğrilerinin sık geçtiği yer nasıl bir yerdir?",
+  "options": [
+   "Eğimi fazla",
+   "Eğimi az",
+   "Düz ova",
+   "Deniz seviyesi"
+  ],
+  "correctIndex": 0,
+  "explanation": "Eğriler seyrekleştikçe eğim azalır.",
+  "source": "Vikipedi: Eş yükselti eğrisi"
+ },
+ {
+  "id": "sinav-cografya-031",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Kuzey Yarım Küre'de en uzun gündüz hangi tarihte yaşanır?",
+  "options": [
+   "21 Mart",
+   "21 Haziran",
+   "23 Eylül",
+   "21 Aralık"
+  ],
+  "correctIndex": 1,
+  "explanation": "Bu tarihte Güneş ışınları Yengeç Dönencesi'ne dik gelir.",
+  "source": "Vikipedi: Gündönümü"
+ },
+ {
+  "id": "sinav-cografya-032",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "İki meridyen arasındaki yerel saat farkı kaç dakikadır?",
+  "options": [
+   "1",
+   "15",
+   "4",
+   "60"
+  ],
+  "correctIndex": 2,
+  "explanation": "Dünya 360 derecelik dönüşünü 1440 dakikada tamamlar.",
+  "source": "Vikipedi: Meridyen (coğrafya)"
+ },
+ {
+  "id": "sinav-cografya-033",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Her mevsimi yağışlı, yıl boyu sıcak olan iklim hangisidir?",
+  "options": [
+   "Muson iklimi",
+   "Savan iklimi",
+   "Akdeniz iklimi",
+   "Ekvatoral iklim"
+  ],
+  "correctIndex": 3,
+  "explanation": "Doğal bitki örtüsü geniş yapraklı, gür yağmur ormanlarıdır.",
+  "source": "Vikipedi: Ekvatoral iklim"
+ },
+ {
+  "id": "sinav-cografya-034",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Kimyasal çözünmenin en kolay olduğu, karst şekillerinin oluştuğu kayaç hangisidir?",
+  "options": [
+   "Kireç taşı",
+   "Granit",
+   "Bazalt",
+   "Gnays"
+  ],
+  "correctIndex": 0,
+  "explanation": "Kalker de denir; su, karbondioksit yardımıyla çözer.",
+  "source": "Vikipedi: Kireçtaşı"
+ },
+ {
+  "id": "sinav-cografya-035",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Ekvator'dan kutuplara gidildikçe hangisi artar?",
+  "options": [
+   "Çizgisel dönüş hızı",
+   "Gece ile gündüz süreleri arasındaki fark",
+   "Paralellerin çevre uzunluğu",
+   "Güneş ışınlarının geliş açısı"
+  ],
+  "correctIndex": 1,
+  "explanation": "Ekvator'da gece ile gündüz yıl boyunca eşittir.",
+  "source": "Vikipedi: Gündüz"
+ },
+ {
+  "id": "sinav-cografya-036",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "1/200.000 ölçekli haritada 5 cm olan uzaklık gerçekte kaç kilometredir?",
+  "options": [
+   "1",
+   "100",
+   "10",
+   "4"
+  ],
+  "correctIndex": 2,
+  "explanation": "5 × 200.000 = 1.000.000 cm, yani 10 km eder.",
+  "source": "Vikipedi: Harita"
+ },
+ {
+  "id": "sinav-cografya-037",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Mercatör gibi silindirik harita projeksiyonlarında bozulma en çok nerede olur?",
+  "options": [
+   "Ekvator'da",
+   "Yengeç Dönencesi'nde",
+   "Oğlak Dönencesi'nde",
+   "Kutuplarda"
+  ],
+  "correctIndex": 3,
+  "explanation": "Grönland bu yüzden olduğundan çok büyük görünür.",
+  "source": "Vikipedi: Mercator projeksiyonu"
+ },
+ {
+  "id": "sinav-cografya-038",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Nüfus piramidinin tabanı geniş ve tavanı dar olan bir ülkede hangisi yüksektir?",
+  "options": [
+   "Doğum oranı",
+   "Ortalama yaşam süresi",
+   "Yaşlı nüfus oranı",
+   "Kişi başına düşen gelir"
+  ],
+  "correctIndex": 0,
+  "explanation": "Bu biçim daha çok az gelişmiş ülkelerde görülür.",
+  "source": "Vikipedi: Nüfus piramidi"
+ },
+ {
+  "id": "sinav-felsefe-001",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "\"Felsefe\" sözcüğü hangi anlama gelir?",
+  "options": [
+   "Doğa bilimi",
+   "Bilgelik sevgisi",
+   "Güzel konuşma",
+   "Tanrı bilgisi"
+  ],
+  "correctIndex": 1,
+  "explanation": "Yunanca philo (sevgi) ve sophia (bilgelik) sözcüklerinden gelir.",
+  "source": "Vikipedi: Felsefe"
+ },
+ {
+  "id": "sinav-felsefe-002",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Ahlak felsefesinin diğer adı nedir?",
+  "options": [
+   "Estetik",
+   "Ontoloji",
+   "Etik",
+   "Epistemoloji"
+  ],
+  "correctIndex": 2,
+  "explanation": "Estetik güzeli, etik ise iyiyi ve doğru eylemi inceler.",
+  "source": "Vikipedi: Etik"
+ },
+ {
+  "id": "sinav-felsefe-003",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "\"Bildiğim tek şey, hiçbir şey bilmediğimdir\" sözü hangi filozofa atfedilir?",
+  "options": [
+   "Platon",
+   "Aristoteles",
+   "Thales",
+   "Sokrates"
+  ],
+  "correctIndex": 3,
+  "explanation": "Sokrates soru sorarak düşündürme (diyalog) yöntemiyle tanınır.",
+  "source": "Vikipedi: Sokrates"
+ },
+ {
+  "id": "sinav-felsefe-004",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Varlığı inceleyen felsefe dalı hangisidir?",
+  "options": [
+   "Ontoloji",
+   "Epistemoloji",
+   "Etik",
+   "Estetik"
+  ],
+  "correctIndex": 0,
+  "explanation": "\"Varlık var mıdır?\" ontolojinin temel sorusudur.",
+  "source": "Vikipedi: Ontoloji"
+ },
+ {
+  "id": "sinav-felsefe-005",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Bilginin kaynağının deneyim olduğunu savunan görüş hangisidir?",
+  "options": [
+   "Rasyonalizm",
+   "Empirizm",
+   "Kritisizm",
+   "Entüisyonizm"
+  ],
+  "correctIndex": 1,
+  "explanation": "John Locke zihni doğuştan boş bir levhaya (tabula rasa) benzetir.",
+  "source": "Vikipedi: Deneycilik"
+ },
+ {
+  "id": "sinav-felsefe-006",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "\"İdealar kuramı\" ve \"mağara alegorisi\" hangi filozofa aittir?",
+  "options": [
+   "Aristoteles",
+   "Epikuros",
+   "Platon",
+   "Zenon"
+  ],
+  "correctIndex": 2,
+  "explanation": "Gerçek bilginin duyularla değil akılla kavranan idealarda olduğunu savunur.",
+  "source": "Vikipedi: Platon"
+ },
+ {
+  "id": "sinav-felsefe-007",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "\"Öyle davran ki eyleminin ilkesi herkes için geçerli bir yasa olsun\" anlayışı kime aittir?",
+  "options": [
+   "Jeremy Bentham",
+   "John Stuart Mill",
+   "Friedrich Nietzsche",
+   "Immanuel Kant"
+  ],
+  "correctIndex": 3,
+  "explanation": "Buna ödev ahlakının \"kategorik buyruğu\" denir.",
+  "source": "Vikipedi: Immanuel Kant"
+ },
+ {
+  "id": "sinav-felsefe-008",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "\"İnsan her şeyin ölçüsüdür\" diyerek bilginin kişiden kişiye değiştiğini savunan sofist kimdir?",
+  "options": [
+   "Protagoras",
+   "Gorgias",
+   "Parmenides",
+   "Demokritos"
+  ],
+  "correctIndex": 0,
+  "explanation": "Bu görüşe görecilik (rölativizm) denir.",
+  "source": "Vikipedi: Protagoras"
+ },
+ {
+  "id": "sinav-felsefe-009",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "\"Varoluş özden önce gelir\" sözü hangi filozofun varoluşçu görüşünü özetler?",
+  "options": [
+   "René Descartes",
+   "Jean-Paul Sartre",
+   "Baruch Spinoza",
+   "Auguste Comte"
+  ],
+  "correctIndex": 1,
+  "explanation": "İnsan önce var olur, kendini seçimleriyle tanımlar.",
+  "source": "Vikipedi: Jean-Paul Sartre"
+ },
+ {
+  "id": "sinav-din-001",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "İslam'da yılda bir kez belirli bir maldan verilen farz ibadet hangisidir?",
+  "options": [
+   "Sadaka",
+   "Fitre",
+   "Zekât",
+   "Kurban"
+  ],
+  "correctIndex": 2,
+  "explanation": "İslam'ın beş şartından biridir.",
+  "source": "Vikipedi: Zekât"
+ },
+ {
+  "id": "sinav-din-002",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Kur'an-ı Kerim kaç sureden oluşur?",
+  "options": [
+   "99",
+   "124",
+   "66",
+   "114"
+  ],
+  "correctIndex": 3,
+  "explanation": "İlk sure Fatiha, son sure Nâs'tır.",
+  "source": "Vikipedi: Sure"
+ },
+ {
+  "id": "sinav-din-003",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Hz. Muhammed'in söz, fiil ve onaylarına ne ad verilir?",
+  "options": [
+   "Sünnet",
+   "İcma",
+   "Kıyas",
+   "Tefsir"
+  ],
+  "correctIndex": 0,
+  "explanation": "İslam'da Kur'an'dan sonra ikinci temel kaynaktır.",
+  "source": "Vikipedi: Sünnet"
+ },
+ {
+  "id": "sinav-din-004",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Kur'an ayetlerini açıklayan ve yorumlayan ilim dalı hangisidir?",
+  "options": [
+   "Fıkıh",
+   "Tefsir",
+   "Kelam",
+   "Hadis"
+  ],
+  "correctIndex": 1,
+  "explanation": "Bu ilimle uğraşan kişiye müfessir denir.",
+  "source": "Vikipedi: Tefsir"
+ },
+ {
+  "id": "sinav-din-005",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "İslam âlimlerinin dinî bir konuda görüş birliğine varmasına ne denir?",
+  "options": [
+   "Kıyas",
+   "İçtihat",
+   "İcma",
+   "Fetva"
+  ],
+  "correctIndex": 2,
+  "explanation": "Kitap ve sünnetten sonra gelen delildir; dördüncüsü kıyastır.",
+  "source": "Vikipedi: İcma"
+ },
+ {
+  "id": "sinav-din-006",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "İslam düşüncesinde inançla ilgili konularda akla geniş yer veren, Vâsıl bin Atâ'nın kurduğu mezhep hangisidir?",
+  "options": [
+   "Eşarilik",
+   "Maturidilik",
+   "Selefilik",
+   "Mutezile"
+  ],
+  "correctIndex": 3,
+  "explanation": "Adı \"ayrılanlar, uzaklaşanlar\" anlamına gelir.",
+  "source": "Vikipedi: Mutezile"
+ },
+ {
+  "id": "sinav-din-007",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Türklerin çoğunluğunun benimsediği itikadi (inançla ilgili) mezhep hangisidir?",
+  "options": [
+   "Maturidilik",
+   "Eşarilik",
+   "Mutezile",
+   "Cebriye"
+  ],
+  "correctIndex": 0,
+  "explanation": "İmam Maturidi, Semerkant yakınlarında doğmuştur.",
+  "source": "Vikipedi: Maturidilik"
+ },
+ {
+  "id": "sinav-fizik-001",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Kuvvetin birimi hangisidir?",
+  "options": [
+   "Joule",
+   "Newton",
+   "Watt",
+   "Pascal"
+  ],
+  "correctIndex": 1,
+  "explanation": "Joule enerjinin, watt gücün, pascal basıncın birimidir.",
+  "source": "Vikipedi: Newton (birim)"
+ },
+ {
+  "id": "sinav-fizik-002",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Hangisi vektörel bir büyüklüktür?",
+  "options": [
+   "Kütle",
+   "Sıcaklık",
+   "Hız",
+   "Enerji"
+  ],
+  "correctIndex": 2,
+  "explanation": "Vektörel büyüklüklerin değeri yanında yönü de vardır.",
+  "source": "Vikipedi: Vektör"
+ },
+ {
+  "id": "sinav-fizik-003",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Sıvıya batan cismin yer değiştirdiği sıvının ağırlığı kadar itildiğini söyleyen ilke hangisidir?",
+  "options": [
+   "Pascal ilkesi",
+   "Bernoulli ilkesi",
+   "Hooke yasası",
+   "Arşimet ilkesi"
+  ],
+  "correctIndex": 3,
+  "explanation": "Gemilerin yüzmesi bu ilkeyle açıklanır.",
+  "source": "Vikipedi: Arşimet prensibi"
+ },
+ {
+  "id": "sinav-fizik-004",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Sürtünmesiz yolda sabit hızla giden bir cisme etki eden net kuvvet için ne söylenir?",
+  "options": [
+   "Sıfırdır",
+   "Hızla aynı yöndedir",
+   "Hıza ters yöndedir",
+   "Ağırlığına eşittir"
+  ],
+  "correctIndex": 0,
+  "explanation": "Bu, Newton'un birinci yasası olan eylemsizliktir.",
+  "source": "Vikipedi: Newton'un hareket yasaları"
+ },
+ {
+  "id": "sinav-kimya-001",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Atom numarası neyi gösterir?",
+  "options": [
+   "Nötron sayısını",
+   "Proton sayısını",
+   "Kütle numarasını",
+   "Molekül sayısını"
+  ],
+  "correctIndex": 1,
+  "explanation": "Bir elementi başka elementlerden ayıran kimliğidir.",
+  "source": "Vikipedi: Atom numarası"
+ },
+ {
+  "id": "sinav-kimya-002",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Tuzlu su ne tür bir karışımdır?",
+  "options": [
+   "Heterojen",
+   "Süspansiyon",
+   "Homojen",
+   "Emülsiyon"
+  ],
+  "correctIndex": 2,
+  "explanation": "Her yerinde aynı özelliği gösterir; çözelti de denir.",
+  "source": "Vikipedi: Çözelti"
+ },
+ {
+  "id": "sinav-kimya-003",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Kimyasal türler arası güçlü etkileşim (bağ) türü olmayan hangisidir?",
+  "options": [
+   "İyonik bağ",
+   "Kovalent bağ",
+   "Metalik bağ",
+   "Hidrojen bağı"
+  ],
+  "correctIndex": 3,
+  "explanation": "Hidrojen bağı, moleküller arası zayıf etkileşimler arasında sayılır.",
+  "source": "Vikipedi: Hidrojen bağı"
+ },
+ {
+  "id": "sinav-kimya-004",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "pH değeri 3 olan bir çözelti için hangisi doğrudur?",
+  "options": [
+   "Asidiktir",
+   "Baziktir",
+   "Nötrdür",
+   "Kırmızı turnusolü maviye çevirir"
+  ],
+  "correctIndex": 0,
+  "explanation": "Asitler mavi turnusolü kırmızıya çevirir.",
+  "source": "Vikipedi: PH"
+ },
+ {
+  "id": "sinav-biyoloji-001",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Bitki hücresinde bulunup hayvan hücresinde bulunmayan yapı hangisidir?",
+  "options": [
+   "Mitokondri",
+   "Kloroplast",
+   "Ribozom",
+   "Çekirdek"
+  ],
+  "correctIndex": 1,
+  "explanation": "Kloroplast fotosentezin yapıldığı organeldir.",
+  "source": "Vikipedi: Kloroplast"
+ },
+ {
+  "id": "sinav-biyoloji-002",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Protein sentezinin yapıldığı organel hangisidir?",
+  "options": [
+   "Lizozom",
+   "Koful",
+   "Ribozom",
+   "Sentrozom"
+  ],
+  "correctIndex": 2,
+  "explanation": "Zarsızdır ve bütün hücrelerde bulunur.",
+  "source": "Vikipedi: Ribozom"
+ },
+ {
+  "id": "sinav-biyoloji-003",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Kalıtımda, yalnızca iki tanesi bir araya geldiğinde etkisini gösteren özelliğe ne denir?",
+  "options": [
+   "Baskın",
+   "Eş baskın",
+   "Homolog",
+   "Çekinik"
+  ],
+  "correctIndex": 3,
+  "explanation": "Mavi göz ve düz saç sık verilen örneklerdir.",
+  "source": "Vikipedi: Baskınlık (genetik)"
+ },
+ {
+  "id": "sinav-biyoloji-004",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "İnsanda mayoz bölünme sonucu oluşan üreme hücresinde kaç kromozom bulunur?",
+  "options": [
+   "23",
+   "46",
+   "22",
+   "92"
+  ],
+  "correctIndex": 0,
+  "explanation": "Döllenmeyle sayı yeniden 46 olur.",
+  "source": "Vikipedi: Mayoz bölünme"
+ },
+ {
+  "id": "sinav-biyoloji-005",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Besin zincirinde bir basamaktan ötekine geçen enerji için ne söylenir?",
+  "options": [
+   "Tamamı aktarılır",
+   "Yaklaşık yüzde 10'u aktarılır",
+   "Yarısı aktarılır",
+   "Her basamakta artar"
+  ],
+  "correctIndex": 1,
+  "explanation": "Kalanı yaşamsal olaylarda harcanır ve ısı olarak yayılır.",
+  "source": "Vikipedi: Besin zinciri"
+ },
+ {
+  "id": "sinav-tarih-052",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "İstanbul'un fethiyle hangi devlet sona ermiştir?",
+  "options": [
+   "Batı Roma İmparatorluğu",
+   "Trabzon Rum İmparatorluğu",
+   "Bizans İmparatorluğu",
+   "Sırp Despotluğu"
+  ],
+  "correctIndex": 2,
+  "explanation": "1453'teki fetih Orta Çağ'ın sonu sayılır.",
+  "source": "Vikipedi: İstanbul'un Fethi"
+ },
+ {
+  "id": "sinav-tarih-053",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Haçlı Seferleri'nin görünürdeki dinî amacı hangi şehri almaktı?",
+  "options": [
+   "İstanbul",
+   "Mekke",
+   "Antakya",
+   "Kudüs"
+  ],
+  "correctIndex": 3,
+  "explanation": "İlk sefer 1096'da başladı ve şehir 1099'da alındı.",
+  "source": "Vikipedi: Haçlı Seferleri"
+ },
+ {
+  "id": "sinav-tarih-054",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Sanayi Devrimi ilk olarak hangi ülkede başlamıştır?",
+  "options": [
+   "İngiltere",
+   "Fransa",
+   "Almanya",
+   "ABD"
+  ],
+  "correctIndex": 0,
+  "explanation": "Buhar gücünün üretimde kullanılması dönüm noktası oldu.",
+  "source": "Vikipedi: Sanayi Devrimi"
+ },
+ {
+  "id": "sinav-tarih-055",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Osmanlı'da divanda para ve bütçe işlerinden sorumlu görevli kimdir?",
+  "options": [
+   "Nişancı",
+   "Defterdar",
+   "Kadıasker",
+   "Reisülküttap"
+  ],
+  "correctIndex": 1,
+  "explanation": "Kadıasker adalet ve eğitim, nişancı yazışma işlerine bakardı.",
+  "source": "Vikipedi: Defterdar"
+ },
+ {
+  "id": "sinav-tarih-056",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Osmanlı'da Avrupa tarzı yeniliklerin ve ilk Türk matbaasının başladığı dönem hangisidir?",
+  "options": [
+   "Tanzimat Dönemi",
+   "Fetret Devri",
+   "Lale Devri",
+   "Duraklama Dönemi"
+  ],
+  "correctIndex": 2,
+  "explanation": "1718 Pasarofça Antlaşması ile başlar, 1730 Patrona Halil İsyanı ile biter.",
+  "source": "Vikipedi: Lale Devri"
+ },
+ {
+  "id": "sinav-tarih-057",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "1402 Ankara Savaşı'ndan sonra Osmanlı'da yaşanan taht kavgaları dönemine ne denir?",
+  "options": [
+   "Lale Devri",
+   "Kuruluş Dönemi",
+   "İstibdat Dönemi",
+   "Fetret Devri"
+  ],
+  "correctIndex": 3,
+  "explanation": "1413'te Çelebi Mehmed birliği yeniden sağladı.",
+  "source": "Vikipedi: Fetret Devri"
+ },
+ {
+  "id": "sinav-tarih-058",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Osmanlı Devleti'nin Rumeli'de kazandığı ilk toprak hangisidir?",
+  "options": [
+   "Çimpe Kalesi",
+   "Edirne",
+   "Gelibolu Kalesi",
+   "Filibe"
+  ],
+  "correctIndex": 0,
+  "explanation": "Bizans, yardımları karşılığında Orhan Bey döneminde verdi.",
+  "source": "Vikipedi: Çimpe Kalesi"
+ },
+ {
+  "id": "sinav-tarih-059",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Osmanlı'nın Fransa'ya ilk kapitülasyonları vermesi hangi padişah döneminde kabul edilir?",
+  "options": [
+   "Fatih Sultan Mehmed",
+   "Kanuni Sultan Süleyman",
+   "II. Selim",
+   "III. Ahmed"
+  ],
+  "correctIndex": 1,
+  "explanation": "1740'ta I. Mahmud döneminde sürekli hâle getirildi.",
+  "source": "Vikipedi: Kapitülasyon"
+ },
+ {
+  "id": "sinav-tarih-060",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Türk-İslam devletlerinde görülen \"ikta\" sistemi hangi uygulamanın temelini oluşturmuştur?",
+  "options": [
+   "İltizam",
+   "Devşirme",
+   "Tımar",
+   "Lonca"
+  ],
+  "correctIndex": 2,
+  "explanation": "Nizamülmülk, Büyük Selçuklularda sistemi yaygınlaştırdı.",
+  "source": "Vikipedi: İkta"
+ },
+ {
+  "id": "sinav-tarih-061",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Osmanlı'nın Trablusgarp Savaşı'nı Uşi Antlaşması ile bitirmesini hızlandıran gelişme hangisidir?",
+  "options": [
+   "Çanakkale'nin geçilmesi",
+   "31 Mart Olayı",
+   "Mondros'un imzalanması",
+   "Balkan Savaşları'nın başlaması"
+  ],
+  "correctIndex": 3,
+  "explanation": "1912'de Balkan devletleri saldırınca İtalya ile barış yapıldı.",
+  "source": "Vikipedi: Uşi Antlaşması"
+ },
+ {
+  "id": "sinav-tarih-062",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "I. Dünya Savaşı'nda Osmanlı'nın İngilizleri Süveyş'ten uzaklaştırmak için açtığı cephe hangisidir?",
+  "options": [
+   "Kanal Cephesi",
+   "Irak Cephesi",
+   "Çanakkale Cephesi",
+   "Kafkas Cephesi"
+  ],
+  "correctIndex": 0,
+  "explanation": "Kanal, İngiltere'nin sömürgeleriyle bağlantı yoluydu.",
+  "source": "Vikipedi: Sina ve Filistin Cephesi"
+ },
+ {
+  "id": "sinav-cografya-039",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Atmosferde canlı yaşamı ultraviyole ışınlardan koruyan gaz hangisidir?",
+  "options": [
+   "Azot",
+   "Ozon",
+   "Argon",
+   "Karbonmonoksit"
+  ],
+  "correctIndex": 1,
+  "explanation": "Ozon gazı en çok stratosferde yoğunlaşır.",
+  "source": "Vikipedi: Ozon tabakası"
+ },
+ {
+  "id": "sinav-cografya-040",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Doğal nüfus artışı nasıl hesaplanır?",
+  "options": [
+   "Doğumlara göçler eklenir",
+   "Göçlerden ölümler çıkarılır",
+   "Doğumlardan ölümler çıkarılır",
+   "Doğumlarla ölümler toplanır"
+  ],
+  "correctIndex": 2,
+  "explanation": "Göçler de katılınca gerçek nüfus artışı bulunur.",
+  "source": "Vikipedi: Nüfus artış hızı"
+ },
+ {
+  "id": "sinav-cografya-041",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Hava olaylarının neredeyse tamamının görüldüğü atmosfer katmanı hangisidir?",
+  "options": [
+   "Stratosfer",
+   "Mezosfer",
+   "Termosfer",
+   "Troposfer"
+  ],
+  "correctIndex": 3,
+  "explanation": "Su buharının neredeyse tamamı bu katmandadır.",
+  "source": "Vikipedi: Troposfer"
+ },
+ {
+  "id": "sinav-cografya-042",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Deprem dalgalarını kaydeden alete ne ad verilir?",
+  "options": [
+   "Sismograf",
+   "Barometre",
+   "Higrometre",
+   "Anemometre"
+  ],
+  "correctIndex": 0,
+  "explanation": "Barometre basıncı, higrometre nemi, anemometre rüzgârı ölçer.",
+  "source": "Vikipedi: Sismometre"
+ },
+ {
+  "id": "sinav-cografya-043",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Yazları yağışlı, kışları kurak geçen, Güney ve Güneydoğu Asya'da etkili iklim hangisidir?",
+  "options": [
+   "Akdeniz iklimi",
+   "Muson iklimi",
+   "Karasal iklim",
+   "Okyanusal iklim"
+  ],
+  "correctIndex": 1,
+  "explanation": "Yağışı, yazın okyanustan karaya esen nemli rüzgârlar getirir.",
+  "source": "Vikipedi: Muson"
+ },
+ {
+  "id": "sinav-cografya-044",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Levha hareketlerine yol açan konveksiyon akımları Dünya'nın hangi katmanında oluşur?",
+  "options": [
+   "İç çekirdek",
+   "Atmosfer",
+   "Manto",
+   "Hidrosfer"
+  ],
+  "correctIndex": 2,
+  "explanation": "Yükselen ve alçalan malzeme üstteki levhaları sürükler.",
+  "source": "Vikipedi: Levha tektoniği"
+ },
+ {
+  "id": "sinav-cografya-045",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Kuzey Yarım Küre'de Coriolis etkisi rüzgârları hangi yöne saptırır?",
+  "options": [
+   "Sola",
+   "Yukarıya",
+   "Saptırmaz",
+   "Sağa"
+  ],
+  "correctIndex": 3,
+  "explanation": "Güney Yarım Küre'de sapma sola doğrudur.",
+  "source": "Vikipedi: Coriolis etkisi"
+ },
+ {
+  "id": "sinav-cografya-046",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Bir yamaçtan aşağı inen havanın ısınıp kuruyarak esmesine ne denir?",
+  "options": [
+   "Föhn rüzgârı",
+   "Meltem",
+   "Muson",
+   "Alize"
+  ],
+  "correctIndex": 0,
+  "explanation": "Türkiye'de en çok Doğu Karadeniz ve Toros yamaçlarında görülür.",
+  "source": "Vikipedi: Fön rüzgârı"
+ },
+ {
+  "id": "sinav-cografya-047",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Dağların Güneş'e dönük yamaçlarının daha sıcak olması hangi kavramla açıklanır?",
+  "options": [
+   "Yükselti",
+   "Bakı",
+   "Karasallık",
+   "Enlem"
+  ],
+  "correctIndex": 1,
+  "explanation": "Türkiye'de güney yamaçlar daha sıcaktır.",
+  "source": "Vikipedi: Bakı"
+ },
+ {
+  "id": "sinav-cografya-048",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Akarsuların taşıdığı maddeleri deniz kıyısında biriktirmesiyle oluşan yer şekli hangisidir?",
+  "options": [
+   "Peneplen",
+   "Menderes",
+   "Delta ovası",
+   "Kanyon"
+  ],
+  "correctIndex": 2,
+  "explanation": "Oluşması için kıyının sığ, gelgitin zayıf olması gerekir.",
+  "source": "Vikipedi: Delta"
+ },
+ {
+  "id": "sinav-felsefe-010",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Güzelliği ve sanatı inceleyen felsefe dalı hangisidir?",
+  "options": [
+   "Etik",
+   "Ontoloji",
+   "Mantık",
+   "Estetik"
+  ],
+  "correctIndex": 3,
+  "explanation": "\"Güzel nedir?\" temel sorularından biridir.",
+  "source": "Vikipedi: Estetik"
+ },
+ {
+  "id": "sinav-felsefe-011",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "\"Düşünüyorum, öyleyse varım\" sonucuna şüpheyi yöntem olarak kullanıp ulaşan filozof kimdir?",
+  "options": [
+   "Descartes",
+   "Locke",
+   "Hume",
+   "Marx"
+  ],
+  "correctIndex": 0,
+  "explanation": "Her şeyden şüphe etse de şüphe ettiğinden şüphe edemez.",
+  "source": "Vikipedi: René Descartes"
+ },
+ {
+  "id": "sinav-felsefe-012",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Evrenin ana maddesinin (arkhe) su olduğunu savunan ilk filozof kimdir?",
+  "options": [
+   "Herakleitos",
+   "Thales",
+   "Anaksimenes",
+   "Pythagoras"
+  ],
+  "correctIndex": 1,
+  "explanation": "Miletli Thales, felsefenin başlatıcısı kabul edilir.",
+  "source": "Vikipedi: Thales"
+ },
+ {
+  "id": "sinav-felsefe-013",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Bilginin kaynağını, sınırlarını ve doğruluğunu inceleyen felsefe dalı hangisidir?",
+  "options": [
+   "Ontoloji",
+   "Estetik",
+   "Epistemoloji",
+   "Etik"
+  ],
+  "correctIndex": 2,
+  "explanation": "Türkçede bilgi felsefesi diye adlandırılır.",
+  "source": "Vikipedi: Epistemoloji"
+ },
+ {
+  "id": "sinav-felsefe-014",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "\"Aynı nehirde iki kez yıkanılmaz\" düşüncesiyle değişimi vurgulayan filozof kimdir?",
+  "options": [
+   "Parmenides",
+   "Platon",
+   "Zenon",
+   "Herakleitos"
+  ],
+  "correctIndex": 3,
+  "explanation": "Parmenides ise tam tersine değişimin görünüş olduğunu savundu.",
+  "source": "Vikipedi: Herakleitos"
+ },
+ {
+  "id": "sinav-felsefe-015",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Bilgiyi yalnızca gözlenebilir olgulara dayandıran, Auguste Comte'un kurduğu akım hangisidir?",
+  "options": [
+   "Pozitivizm",
+   "Pragmatizm",
+   "İdealizm",
+   "Nihilizm"
+  ],
+  "correctIndex": 0,
+  "explanation": "Comte sosyolojinin de isim babasıdır.",
+  "source": "Vikipedi: Pozitivizm"
+ },
+ {
+  "id": "sinav-felsefe-016",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Sağladığı yarara göre bir düşünceyi doğru sayan, William James'in temsil ettiği akım hangisidir?",
+  "options": [
+   "Pozitivizm",
+   "Pragmatizm",
+   "Rasyonalizm",
+   "Nihilizm"
+  ],
+  "correctIndex": 1,
+  "explanation": "John Dewey de bu akımın önemli temsilcisidir.",
+  "source": "Vikipedi: Pragmatizm"
+ },
+ {
+  "id": "sinav-felsefe-017",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Bilimin \"paradigma\" değişimleriyle, devrimlerle ilerlediğini savunan düşünür kimdir?",
+  "options": [
+   "Karl Popper",
+   "Francis Bacon",
+   "Thomas Kuhn",
+   "Rudolf Carnap"
+  ],
+  "correctIndex": 2,
+  "explanation": "Popper ise yanlışlanabilirlik ilkesini öne sürdü.",
+  "source": "Vikipedi: Thomas Kuhn"
+ },
+ {
+  "id": "sinav-felsefe-018",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Devletin, insanların güvenlik için yaptığı sözleşmeyle doğduğunu \"Leviathan\"da savunan kimdir?",
+  "options": [
+   "Jean-Jacques Rousseau",
+   "Montesquieu",
+   "Niccolò Machiavelli",
+   "Thomas Hobbes"
+  ],
+  "correctIndex": 3,
+  "explanation": "Doğa durumunu \"herkesin herkesle savaşı\" diye tanımlar.",
+  "source": "Vikipedi: Thomas Hobbes"
+ },
+ {
+  "id": "sinav-din-008",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Oruç ibadeti hicri takvimin hangi ayında tutulur?",
+  "options": [
+   "Ramazan",
+   "Recep",
+   "Şaban",
+   "Muharrem"
+  ],
+  "correctIndex": 0,
+  "explanation": "Kur'an bu ayda indirilmeye başlanmıştır.",
+  "source": "Vikipedi: Ramazan"
+ },
+ {
+  "id": "sinav-din-009",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Hristiyanlığın kutsal kitabına ne ad verilir?",
+  "options": [
+   "Tevrat",
+   "İncil",
+   "Zebur",
+   "Avesta"
+  ],
+  "correctIndex": 1,
+  "explanation": "Tevrat Yahudiliğin, Avesta Zerdüştlüğün kutsal kitabıdır.",
+  "source": "Vikipedi: İncil"
+ },
+ {
+  "id": "sinav-din-010",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Hz. Muhammed'in hicretten sonra farklı inanç gruplarıyla yaptığı ortak yaşama belgesi hangisidir?",
+  "options": [
+   "Hudeybiye Antlaşması",
+   "Akabe Biatı",
+   "Medine Sözleşmesi",
+   "Veda Hutbesi"
+  ],
+  "correctIndex": 2,
+  "explanation": "Müslümanlar ve Yahudiler şehri birlikte savunmayı kabul etti.",
+  "source": "Vikipedi: Medine Sözleşmesi"
+ },
+ {
+  "id": "sinav-din-011",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Dinen yapılması kesin olarak emredilen davranışlara ne denir?",
+  "options": [
+   "Mübah",
+   "Mekruh",
+   "Müstehap",
+   "Farz"
+  ],
+  "correctIndex": 3,
+  "explanation": "Cenaze namazı gibi, bir kısım insanın yapmasıyla yerine gelenine farzıkifaye denir.",
+  "source": "Vikipedi: Farz"
+ },
+ {
+  "id": "sinav-din-012",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "İslam'ın kulun davranışlarıyla ilgili uygulama (amel) kurallarını inceleyen ilim dalı hangisidir?",
+  "options": [
+   "Fıkıh",
+   "Kelam",
+   "Tefsir",
+   "Siyer"
+  ],
+  "correctIndex": 0,
+  "explanation": "İnanç konularını kelam, Peygamber'in hayatını siyer inceler.",
+  "source": "Vikipedi: Fıkıh"
+ },
+ {
+  "id": "sinav-din-013",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Tasavvufta \"eline, diline, beline sahip ol\" öğüdüyle bilinen, Nevşehir'de türbesi bulunan mutasavvıf kimdir?",
+  "options": [
+   "Mevlana",
+   "Hacı Bektaş Veli",
+   "Ahmed Yesevi",
+   "Hacı Bayram Veli"
+  ],
+  "correctIndex": 1,
+  "explanation": "Makalat adlı eseri \"dört kapı kırk makam\" anlayışını anlatır.",
+  "source": "Vikipedi: Hacı Bektaş-ı Veli"
+ },
+ {
+  "id": "sinav-din-014",
+  "category": "general",
+  "subject": "din",
+  "exams": [
+   "tyt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "İslam inancında Allah'ın olacak her şeyi önceden bilip takdir etmesine ne denir?",
+  "options": [
+   "Tevekkül",
+   "Rızık",
+   "Kader",
+   "Ecel"
+  ],
+  "correctIndex": 2,
+  "explanation": "Takdir edilenin zamanı gelince gerçekleşmesine kaza denir.",
+  "source": "Vikipedi: Kader"
+ },
+ {
+  "id": "sinav-fizik-005",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Elektrik akımını ölçen alet hangisidir?",
+  "options": [
+   "Voltmetre",
+   "Barometre",
+   "Dinamometre",
+   "Ampermetre"
+  ],
+  "correctIndex": 3,
+  "explanation": "Devreye seri bağlanır; voltmetre ise paralel bağlanır.",
+  "source": "Vikipedi: Ampermetre"
+ },
+ {
+  "id": "sinav-fizik-006",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Isının, maddenin akışkan hareketiyle taşınması yoluna ne denir?",
+  "options": [
+   "Konveksiyon",
+   "İletim",
+   "Işıma",
+   "Genleşme"
+  ],
+  "correctIndex": 0,
+  "explanation": "Kalorifer peteğinin odayı ısıtmasında bu yol etkilidir.",
+  "source": "Vikipedi: Konveksiyon"
+ },
+ {
+  "id": "sinav-fizik-007",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Bir sesin tiz ya da pes duyulmasını belirleyen dalga özelliği hangisidir?",
+  "options": [
+   "Genlik",
+   "Frekans",
+   "Yayılma hızı",
+   "Ortamın türü"
+  ],
+  "correctIndex": 1,
+  "explanation": "Frekans arttıkça ses tizleşir; genlik ise sesin şiddetini belirler.",
+  "source": "Vikipedi: Frekans"
+ },
+ {
+  "id": "sinav-fizik-008",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Aynı maddeden, aynı uzunlukta iki telden kalın olanının direnci için ne söylenir?",
+  "options": [
+   "Daha büyüktür",
+   "Eşittir",
+   "Daha küçüktür",
+   "Sıfırdır"
+  ],
+  "correctIndex": 2,
+  "explanation": "Direnç, telin kesit alanıyla ters orantılıdır.",
+  "source": "Vikipedi: Elektriksel direnç ve kondüktans"
+ },
+ {
+  "id": "sinav-fizik-009",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Durgun bir sıvıya uygulanan basıncın her yöne aynen iletilmesi hangi ilkedir?",
+  "options": [
+   "Arşimet ilkesi",
+   "Bernoulli ilkesi",
+   "Ohm yasası",
+   "Pascal ilkesi"
+  ],
+  "correctIndex": 3,
+  "explanation": "Hidrolik fren ve krikolar bu ilkeyle çalışır.",
+  "source": "Vikipedi: Pascal ilkesi"
+ },
+ {
+  "id": "sinav-kimya-005",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Suyun kimyasal formülü hangisidir?",
+  "options": [
+   "H2O",
+   "CO2",
+   "NaCl",
+   "H2O2"
+  ],
+  "correctIndex": 0,
+  "explanation": "H2O2 hidrojen peroksit, yani oksijenli sudur.",
+  "source": "Vikipedi: Su"
+ },
+ {
+  "id": "sinav-kimya-006",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Katı bir maddenin sıvılaşmadan gaz hâline geçmesine ne denir?",
+  "options": [
+   "Yoğuşma",
+   "Süblimleşme",
+   "Buharlaşma",
+   "Kırağılaşma"
+  ],
+  "correctIndex": 1,
+  "explanation": "Kuru buz ve naftalin buna örnektir.",
+  "source": "Vikipedi: Süblimleşme"
+ },
+ {
+  "id": "sinav-kimya-007",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Periyodik tabloda 8A grubunda yer alan, kararlı elementlere ne denir?",
+  "options": [
+   "Halojenler",
+   "Alkali metaller",
+   "Soy gazlar",
+   "Geçiş metalleri"
+  ],
+  "correctIndex": 2,
+  "explanation": "Helyum, neon ve argon bu gruptadır.",
+  "source": "Vikipedi: Soygaz"
+ },
+ {
+  "id": "sinav-kimya-008",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Atom numaraları aynı, kütle numaraları farklı atomlara ne denir?",
+  "options": [
+   "İzobar",
+   "İzoton",
+   "Allotrop",
+   "İzotop"
+  ],
+  "correctIndex": 3,
+  "explanation": "Karbon-12 ve karbon-14 buna örnektir.",
+  "source": "Vikipedi: İzotop"
+ },
+ {
+  "id": "sinav-biyoloji-006",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Hücrenin enerji santrali olarak bilinen organel hangisidir?",
+  "options": [
+   "Mitokondri",
+   "Ribozom",
+   "Golgi cisimciği",
+   "Koful"
+  ],
+  "correctIndex": 0,
+  "explanation": "Oksijenli solunumla ATP üretir.",
+  "source": "Vikipedi: Mitokondri"
+ },
+ {
+  "id": "sinav-biyoloji-007",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Su moleküllerinin yarı geçirgen zardan çok olduğu yerden az olduğu yere geçişine ne denir?",
+  "options": [
+   "Aktif taşıma",
+   "Osmoz",
+   "Endositoz",
+   "Fagositoz"
+  ],
+  "correctIndex": 1,
+  "explanation": "Bitki kökleri suyu bu yolla alır, enerji harcanmaz.",
+  "source": "Vikipedi: Osmoz"
+ },
+ {
+  "id": "sinav-biyoloji-008",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Canlıların bilimsel adlandırılmasında kullanılan ikili adlandırmayı yaygınlaştıran bilim insanı kimdir?",
+  "options": [
+   "Charles Darwin",
+   "Aristoteles",
+   "Carl Linnaeus",
+   "Gregor Mendel"
+  ],
+  "correctIndex": 2,
+  "explanation": "İlk ad cinsi gösterir, iki ad birlikte türü belirtir.",
+  "source": "Vikipedi: Carl Linnaeus"
+ },
+ {
+  "id": "sinav-biyoloji-009",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "tyt",
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "DNA'da adenin bazının karşısına hangi baz gelir?",
+  "options": [
+   "Guanin",
+   "Sitozin",
+   "Urasil",
+   "Timin"
+  ],
+  "correctIndex": 3,
+  "explanation": "RNA'da timin yerine urasil bulunur.",
+  "source": "Vikipedi: DNA"
+ },
+ {
+  "id": "sinav-edebiyat-001",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Divan şiirinde iki dizeden oluşan nazım birimine ne ad verilir?",
+  "options": [
+   "Beyit",
+   "Dörtlük",
+   "Bent",
+   "Kıta"
+  ],
+  "correctIndex": 0,
+  "explanation": "Gazel ve kaside beyitlerle yazılır.",
+  "source": "Vikipedi: Beyit"
+ },
+ {
+  "id": "sinav-edebiyat-002",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Mehmet Âkif Ersoy'un şiirlerini topladığı eserin adı nedir?",
+  "options": [
+   "Çile",
+   "Safahat",
+   "Han Duvarları",
+   "Rübab-ı Şikeste"
+  ],
+  "correctIndex": 1,
+  "explanation": "Şair, İstiklal Marşı'nı millete ait saydığı için Safahat'a almamıştır.",
+  "source": "Vikipedi: Safahat"
+ },
+ {
+  "id": "sinav-edebiyat-003",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "\"Sinekli Bakkal\" romanının yazarı kimdir?",
+  "options": [
+   "Reşat Nuri Güntekin",
+   "Yakup Kadri Karaosmanoğlu",
+   "Halide Edib Adıvar",
+   "Peyami Safa"
+  ],
+  "correctIndex": 2,
+  "explanation": "Roman, II. Abdülhamid dönemi İstanbul'unda geçer.",
+  "source": "Vikipedi: Sinekli Bakkal"
+ },
+ {
+  "id": "sinav-edebiyat-004",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Garip (Birinci Yeni) akımının öncüsü olan şair kimdir?",
+  "options": [
+   "Cemal Süreya",
+   "Necip Fazıl Kısakürek",
+   "Yahya Kemal Beyatlı",
+   "Orhan Veli Kanık"
+  ],
+  "correctIndex": 3,
+  "explanation": "Melih Cevdet Anday ve Oktay Rifat ile ölçü ve uyağı reddettiler.",
+  "source": "Vikipedi: Garip akımı"
+ },
+ {
+  "id": "sinav-edebiyat-005",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türk edebiyatının ilk yerli romanı hangisidir?",
+  "options": [
+   "Taaşşuk-ı Talat ve Fitnat",
+   "İntibah",
+   "Araba Sevdası",
+   "Telemak"
+  ],
+  "correctIndex": 0,
+  "explanation": "Şemsettin Sami yazdı; İntibah ise ilk edebî roman sayılır.",
+  "source": "Vikipedi: Taaşşuk-ı Talat ve Fitnat"
+ },
+ {
+  "id": "sinav-edebiyat-006",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Batılı anlamda yazılmış ilk Türk tiyatro eseri hangisidir?",
+  "options": [
+   "Vatan yahut Silistre",
+   "Şair Evlenmesi",
+   "Zavallı Çocuk",
+   "Çok Bilen Çok Yanılır"
+  ],
+  "correctIndex": 1,
+  "explanation": "Şinasi'nin tek perdelik komedisi görücü usulü evliliği eleştirir.",
+  "source": "Vikipedi: Şair Evlenmesi"
+ },
+ {
+  "id": "sinav-edebiyat-007",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "\"Mai ve Siyah\" ile \"Aşk-ı Memnu\" romanlarının yazarı kimdir?",
+  "options": [
+   "Mehmet Rauf",
+   "Recaizade Mahmut Ekrem",
+   "Halit Ziya Uşaklıgil",
+   "Hüseyin Rahmi Gürpınar"
+  ],
+  "correctIndex": 2,
+  "explanation": "Servetifünun edebiyatının en önemli romancısıdır.",
+  "source": "Vikipedi: Halit Ziya Uşaklıgil"
+ },
+ {
+  "id": "sinav-edebiyat-008",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Dilde sadeleşmeyi savunan \"Yeni Lisan\" makalesi hangi dergide yayımlanmıştır?",
+  "options": [
+   "Servetifünun",
+   "Varlık",
+   "Dergâh",
+   "Genç Kalemler"
+  ],
+  "correctIndex": 3,
+  "explanation": "Ömer Seyfettin yazdı; Millî Edebiyat akımını başlattı (1911).",
+  "source": "Vikipedi: Genç Kalemler"
+ },
+ {
+  "id": "sinav-edebiyat-009",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "\"Leyla ile Mecnun\" mesnevisi ve \"Şikâyetname\" adlı mektubuyla tanınan divan şairi kimdir?",
+  "options": [
+   "Fuzuli",
+   "Baki",
+   "Nedim",
+   "Nef'î"
+  ],
+  "correctIndex": 0,
+  "explanation": "Şiirlerini Azerbaycan Türkçesiyle yazmıştır.",
+  "source": "Vikipedi: Fuzûlî"
+ },
+ {
+  "id": "sinav-edebiyat-010",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Mevlana, \"Mesnevi\" adlı eserini hangi dilde yazmıştır?",
+  "options": [
+   "Türkçe",
+   "Farsça",
+   "Arapça",
+   "Urduca"
+  ],
+  "correctIndex": 1,
+  "explanation": "Eser yaklaşık 25.700 beyitten oluşur.",
+  "source": "Vikipedi: Mesnevi"
+ },
+ {
+  "id": "sinav-edebiyat-011",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "\"Sanat şahsi ve muhteremdir\" diyen ve kendini bildiriyle tanıtan ilk edebî topluluk hangisidir?",
+  "options": [
+   "Garip",
+   "Yedi Meşaleciler",
+   "Fecriati",
+   "Beş Hececiler"
+  ],
+  "correctIndex": 2,
+  "explanation": "1909'da kuruldu; en önemli şairi Ahmet Haşim'dir.",
+  "source": "Vikipedi: Fecr-i Âtî"
+ },
+ {
+  "id": "sinav-edebiyat-012",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "\"Aylak Adam\" ve \"Anayurt Oteli\" romanlarının yazarı kimdir?",
+  "options": [
+   "Oğuz Atay",
+   "Orhan Kemal",
+   "Kemal Tahir",
+   "Yusuf Atılgan"
+  ],
+  "correctIndex": 3,
+  "explanation": "Şehirli bireyin yalnızlığını ve yabancılaşmasını işler.",
+  "source": "Vikipedi: Yusuf Atılgan"
+ },
+ {
+  "id": "sinav-edebiyat-013",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Divan edebiyatında sevilen bir kişinin ölümü üzerine yazılan şiirlere ne denir?",
+  "options": [
+   "Mersiye",
+   "Methiye",
+   "Naat",
+   "Hicviye"
+  ],
+  "correctIndex": 0,
+  "explanation": "Halk edebiyatındaki karşılığı ağıttır.",
+  "source": "Vikipedi: Mersiye"
+ },
+ {
+  "id": "sinav-edebiyat-014",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Şeyhî'nin, bir eşeğin başından geçenlerle toplumu eleştirdiği hiciv eseri hangisidir?",
+  "options": [
+   "Siham-ı Kaza",
+   "Harname",
+   "Garipname",
+   "Hayriyye"
+  ],
+  "correctIndex": 1,
+  "explanation": "Edebiyatımızın ilk fabl örneklerinden sayılır.",
+  "source": "Vikipedi: Harnâme"
+ },
+ {
+  "id": "sinav-edebiyat-015",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Türkçenin Farsçadan üstün olduğunu göstermek için \"Muhakemetü'l-Lugateyn\"i yazan kimdir?",
+  "options": [
+   "Kaşgarlı Mahmud",
+   "Yusuf Has Hacib",
+   "Ali Şir Nevai",
+   "Babür Şah"
+  ],
+  "correctIndex": 2,
+  "explanation": "Eser Çağatay Türkçesiyle 1499'da yazılmıştır.",
+  "source": "Vikipedi: Ali Şîr Nevaî"
+ },
+ {
+  "id": "sinav-edebiyat-016",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Bir olayın gerçek nedeni yerine daha güzel, hayalî bir neden gösterme sanatı hangisidir?",
+  "options": [
+   "Tecahüliarif",
+   "Tevriye",
+   "Tezat",
+   "Hüsnütalil"
+  ],
+  "correctIndex": 3,
+  "explanation": "Tecahüliarif, bilinen bir şeyi bilmez görünmektir.",
+  "source": "Vikipedi: Hüsn-i talil"
+ },
+ {
+  "id": "sinav-edebiyat-017",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Epik tiyatronun Türk edebiyatındaki ilk örneği sayılan \"Keşanlı Ali Destanı\"nı kim yazmıştır?",
+  "options": [
+   "Haldun Taner",
+   "Turan Oflazoğlu",
+   "Güngör Dilmen",
+   "Orhan Asena"
+  ],
+  "correctIndex": 0,
+  "explanation": "İlk kez 1964'te sahnelendi.",
+  "source": "Vikipedi: Keşanlı Ali Destanı"
+ },
+ {
+  "id": "sinav-edebiyat-018",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "İki dörtlük ve iki üçlükten oluşan, Batı'dan alınan nazım biçimi hangisidir?",
+  "options": [
+   "Terzarima",
+   "Sone",
+   "Triyole",
+   "Balad"
+  ],
+  "correctIndex": 1,
+  "explanation": "Türk edebiyatında Servetifünun şairleri yaygınlaştırdı.",
+  "source": "Vikipedi: Sone"
+ },
+ {
+  "id": "sinav-tarih-063",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "İkinci Dünya Savaşı'ndan sonra dünya barışını korumak için 1945'te kurulan örgüt hangisidir?",
+  "options": [
+   "Milletler Cemiyeti",
+   "NATO",
+   "Birleşmiş Milletler",
+   "Varşova Paktı"
+  ],
+  "correctIndex": 2,
+  "explanation": "Merkezi New York'tadır; Türkiye kurucu üyelerdendir.",
+  "source": "Vikipedi: Birleşmiş Milletler"
+ },
+ {
+  "id": "sinav-tarih-064",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "1789'da başlayan ve milliyetçilik akımını yayan olay hangisidir?",
+  "options": [
+   "Sanayi Devrimi",
+   "Rönesans",
+   "Amerikan İç Savaşı",
+   "Fransız İhtilali"
+  ],
+  "correctIndex": 3,
+  "explanation": "Çok uluslu imparatorlukların dağılmasında etkili oldu.",
+  "source": "Vikipedi: Fransız Devrimi"
+ },
+ {
+  "id": "sinav-tarih-065",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Türkiye, Kıbrıs Barış Harekâtı'nı hangi yıl gerçekleştirmiştir?",
+  "options": [
+   "1974",
+   "1964",
+   "1983",
+   "1960"
+  ],
+  "correctIndex": 0,
+  "explanation": "Harekât, garantörlük hakkına dayanarak yapıldı.",
+  "source": "Vikipedi: Kıbrıs Harekâtı"
+ },
+ {
+  "id": "sinav-tarih-066",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "SSCB'nin NATO'ya karşı 1955'te kurduğu askerî ittifak hangisidir?",
+  "options": [
+   "Comecon",
+   "Varşova Paktı",
+   "Kominform",
+   "SEATO"
+  ],
+  "correctIndex": 1,
+  "explanation": "1991'de dağıldı; Comecon ise ekonomik örgüttü.",
+  "source": "Vikipedi: Varşova Paktı"
+ },
+ {
+  "id": "sinav-tarih-067",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "ABD'nin II. Dünya Savaşı'ndan sonra Avrupa'ya yaptığı ekonomik yardım programı hangisidir?",
+  "options": [
+   "Truman Doktrini",
+   "Dawes Planı",
+   "Marshall Planı",
+   "Eisenhower Doktrini"
+  ],
+  "correctIndex": 2,
+  "explanation": "Türkiye de bu yardımdan yararlandı.",
+  "source": "Vikipedi: Marshall Planı"
+ },
+ {
+  "id": "sinav-tarih-068",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Osmanlı Devleti'nin Avrupa devleti sayıldığı, Kırım Savaşı'nı bitiren 1856 tarihli antlaşma hangisidir?",
+  "options": [
+   "Berlin Antlaşması",
+   "Edirne Antlaşması",
+   "Londra Antlaşması",
+   "Paris Antlaşması"
+  ],
+  "correctIndex": 3,
+  "explanation": "Osmanlı toprak bütünlüğü Avrupa devletlerinin güvencesine alındı.",
+  "source": "Vikipedi: Paris Antlaşması (1856)"
+ },
+ {
+  "id": "sinav-tarih-069",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Osmanlı'nın ilk kez dış borç aldığı savaş hangisidir?",
+  "options": [
+   "Kırım Savaşı",
+   "93 Harbi",
+   "Trablusgarp Savaşı",
+   "Balkan Savaşları"
+  ],
+  "correctIndex": 0,
+  "explanation": "1854'te İngiltere ve Fransa'daki bankerlerden alındı.",
+  "source": "Vikipedi: Kırım Savaşı"
+ },
+ {
+  "id": "sinav-tarih-070",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "SSCB'de Gorbaçov'un \"açıklık\" politikasına ne ad verilmiştir?",
+  "options": [
+   "Perestroyka",
+   "Glasnost",
+   "Detant",
+   "Kolhoz"
+  ],
+  "correctIndex": 1,
+  "explanation": "Perestroyka ise yeniden yapılanma demektir.",
+  "source": "Vikipedi: Glasnost"
+ },
+ {
+  "id": "sinav-tarih-071",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Avrupa'da Otuz Yıl Savaşları'nı bitiren ve modern devletler sistemini başlatan 1648 barışı hangisidir?",
+  "options": [
+   "Utrecht",
+   "Viyana",
+   "Vestfalya",
+   "Augsburg"
+  ],
+  "correctIndex": 2,
+  "explanation": "Devletlerin egemen eşitliği anlayışını güçlendirdi.",
+  "source": "Vikipedi: Vestfalya Barışı"
+ },
+ {
+  "id": "sinav-cografya-049",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Kızıldeniz ile Akdeniz'i birbirine bağlayan kanal hangisidir?",
+  "options": [
+   "Panama Kanalı",
+   "Korint Kanalı",
+   "Kiel Kanalı",
+   "Süveyş Kanalı"
+  ],
+  "correctIndex": 3,
+  "explanation": "1869'da açıldı; Avrupa-Asya deniz yolunu kısalttı.",
+  "source": "Vikipedi: Süveyş Kanalı"
+ },
+ {
+  "id": "sinav-cografya-050",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Kuzey yarım kürenin soğuk bölgelerindeki geniş iğne yapraklı orman kuşağına ne denir?",
+  "options": [
+   "Tayga",
+   "Tundra",
+   "Savan",
+   "Bozkır"
+  ],
+  "correctIndex": 0,
+  "explanation": "Sibirya ve Kanada'da geniş yer kaplar.",
+  "source": "Vikipedi: Tayga"
+ },
+ {
+  "id": "sinav-cografya-051",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Petrol ihraç eden ülkelerin 1960'ta kurduğu örgüt hangisidir?",
+  "options": [
+   "OECD",
+   "OPEC",
+   "ASEAN",
+   "EFTA"
+  ],
+  "correctIndex": 1,
+  "explanation": "Bağdat'ta kuruldu; merkezi Viyana'dadır.",
+  "source": "Vikipedi: OPEC"
+ },
+ {
+  "id": "sinav-cografya-052",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Sulak alanların korunması için 1971'de İran'da imzalanan sözleşme hangisidir?",
+  "options": [
+   "Kyoto",
+   "Bern",
+   "Ramsar",
+   "Montreal"
+  ],
+  "correctIndex": 2,
+  "explanation": "Türkiye'den Manyas (Kuş) Gölü ve Göksu Deltası da listededir.",
+  "source": "Vikipedi: Ramsar Sözleşmesi"
+ },
+ {
+  "id": "sinav-cografya-053",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Yenilenemez enerji kaynağı hangisidir?",
+  "options": [
+   "Jeotermal",
+   "Biyokütle",
+   "Dalga",
+   "Doğal gaz"
+  ],
+  "correctIndex": 3,
+  "explanation": "Fosil yakıtlar ve uranyum yenilenemez kaynaklardır.",
+  "source": "Vikipedi: Yenilenemez kaynaklar"
+ },
+ {
+  "id": "sinav-cografya-054",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Demir-çelik fabrikasının Karabük'te kurulmasında en etkili etken hangisidir?",
+  "options": [
+   "Taş kömürüne yakınlık",
+   "Demir yatağına yakınlık",
+   "Deniz kıyısında olması",
+   "Ucuz iş gücü"
+  ],
+  "correctIndex": 0,
+  "explanation": "Zonguldak kömür havzası yakındır; demir Divriği'den getirilir.",
+  "source": "Vikipedi: Karabük Demir Çelik Fabrikaları"
+ },
+ {
+  "id": "sinav-cografya-055",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Doğadaki azotu bitkilerin kullanabileceği hâle getiren canlılar hangileridir?",
+  "options": [
+   "Mantarlar",
+   "Bakteriler",
+   "Algler",
+   "Solucanlar"
+  ],
+  "correctIndex": 1,
+  "explanation": "Baklagillerin köklerinde yaşayan türler havadaki azotu bağlar.",
+  "source": "Vikipedi: Azot döngüsü"
+ },
+ {
+  "id": "sinav-felsefe-019",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Köpeklerle yaptığı deneylerle klasik koşullanmayı bulan bilim insanı kimdir?",
+  "options": [
+   "B. F. Skinner",
+   "Sigmund Freud",
+   "İvan Pavlov",
+   "Wilhelm Wundt"
+  ],
+  "correctIndex": 2,
+  "explanation": "Skinner ise edimsel koşullanmayı incelemiştir.",
+  "source": "Vikipedi: Klasik koşullanma"
+ },
+ {
+  "id": "sinav-felsefe-020",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Freud'a göre kişiliğin, haz ilkesiyle çalışan ilkel bölümü hangisidir?",
+  "options": [
+   "Ego",
+   "Süperego",
+   "Persona",
+   "İd"
+  ],
+  "correctIndex": 3,
+  "explanation": "Ego gerçeklik ilkesine göre çalışır.",
+  "source": "Vikipedi: İd, ego ve süperego"
+ },
+ {
+  "id": "sinav-felsefe-021",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Toplumsal kuralların zayıflamasıyla oluşan kuralsızlık durumuna Durkheim ne ad vermiştir?",
+  "options": [
+   "Anomi",
+   "Yabancılaşma",
+   "Asimilasyon",
+   "Statü"
+  ],
+  "correctIndex": 0,
+  "explanation": "Durkheim kavramı \"İntihar\" adlı eserinde de kullanır.",
+  "source": "Vikipedi: Anomi"
+ },
+ {
+  "id": "sinav-felsefe-022",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "\"Bütün insanlar ölümlüdür; Sokrates insandır; öyleyse Sokrates ölümlüdür\" akıl yürütmesi hangisidir?",
+  "options": [
+   "Tümevarım",
+   "Tümdengelim",
+   "Analoji",
+   "Varsayım"
+  ],
+  "correctIndex": 1,
+  "explanation": "Genel yargıdan özel yargıya gidilir.",
+  "source": "Vikipedi: Tümdengelim"
+ },
+ {
+  "id": "sinav-fizik-010",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Kütlesi 2 kg olan cisme 10 N net kuvvet uygulanırsa ivmesi kaç m/s² olur?",
+  "options": [
+   "20",
+   "12",
+   "5",
+   "0,2"
+  ],
+  "correctIndex": 2,
+  "explanation": "Newton'un ikinci yasası: F = m × a.",
+  "source": "Vikipedi: Newton'un hareket yasaları"
+ },
+ {
+  "id": "sinav-fizik-011",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Manyetik alan değişimiyle elektrik akımı elde edilmesini (indüksiyon) bulan bilim insanı kimdir?",
+  "options": [
+   "Isaac Newton",
+   "James Watt",
+   "Alessandro Volta",
+   "Michael Faraday"
+  ],
+  "correctIndex": 3,
+  "explanation": "Jeneratör ve transformatörler bu ilkeyle çalışır.",
+  "source": "Vikipedi: Michael Faraday"
+ },
+ {
+  "id": "sinav-fizik-012",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Einstein'a Nobel Fizik Ödülü'nü kazandıran çalışma hangisidir?",
+  "options": [
+   "Fotoelektrik etki",
+   "Genel görelilik",
+   "Özel görelilik",
+   "Brown hareketi"
+  ],
+  "correctIndex": 0,
+  "explanation": "Işığın enerji paketleri (foton) taşıdığını gösterdi.",
+  "source": "Vikipedi: Fotoelektrik etki"
+ },
+ {
+  "id": "sinav-fizik-013",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Yarı ömrü 5 yıl olan 80 gram radyoaktif maddeden 15 yıl sonra kaç gram kalır?",
+  "options": [
+   "20",
+   "10",
+   "40",
+   "5"
+  ],
+  "correctIndex": 1,
+  "explanation": "Üç yarı ömür geçer: 80, 40, 20, 10.",
+  "source": "Vikipedi: Yarı ömür"
+ },
+ {
+  "id": "sinav-kimya-009",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Bir mol maddedeki tanecik sayısını (6,02 × 10²³) gösteren sayı kimin adıyla anılır?",
+  "options": [
+   "Dalton",
+   "Bohr",
+   "Avogadro",
+   "Lavoisier"
+  ],
+  "correctIndex": 2,
+  "explanation": "Bir mol karbon-12 tam 12 gramdır.",
+  "source": "Vikipedi: Avogadro sabiti"
+ },
+ {
+  "id": "sinav-kimya-010",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Tepkimeyi hızlandıran ama tepkime sonunda harcanmadan çıkan maddeye ne denir?",
+  "options": [
+   "Çözücü",
+   "İndikatör",
+   "Elektrolit",
+   "Katalizör"
+  ],
+  "correctIndex": 3,
+  "explanation": "Aktivasyon enerjisini düşürür; canlılardaki örneği enzimlerdir.",
+  "source": "Vikipedi: Katalizör"
+ },
+ {
+  "id": "sinav-kimya-011",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Sabit sıcaklıkta bir gazın basıncı ile hacminin ters orantılı olduğunu söyleyen yasa hangisidir?",
+  "options": [
+   "Boyle yasası",
+   "Charles yasası",
+   "Dalton yasası",
+   "Graham yasası"
+  ],
+  "correctIndex": 0,
+  "explanation": "Pistonu sıkıştırınca basınç bu yüzden artar.",
+  "source": "Vikipedi: Boyle yasası"
+ },
+ {
+  "id": "sinav-kimya-012",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Genel formülü CnH2n+2 olan hidrokarbonlar hangileridir?",
+  "options": [
+   "Alkenler",
+   "Alkanlar",
+   "Alkinler",
+   "Aromatikler"
+  ],
+  "correctIndex": 1,
+  "explanation": "İlk üyesi metan, yani CH4'tür.",
+  "source": "Vikipedi: Alkan"
+ },
+ {
+  "id": "sinav-biyoloji-010",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Kandaki şekeri düşüren insülin hormonunu hangi organ salgılar?",
+  "options": [
+   "Böbrek",
+   "Tiroit",
+   "Pankreas",
+   "Dalak"
+  ],
+  "correctIndex": 2,
+  "explanation": "Aynı organın salgıladığı glukagon ise kan şekerini yükseltir.",
+  "source": "Vikipedi: İnsülin"
+ },
+ {
+  "id": "sinav-biyoloji-011",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Böbreğin süzme işini yapan en küçük birimi hangisidir?",
+  "options": [
+   "Nöron",
+   "Alveol",
+   "Villus",
+   "Nefron"
+  ],
+  "correctIndex": 3,
+  "explanation": "Her böbrekte yaklaşık bir milyon nefron bulunur.",
+  "source": "Vikipedi: Nefron"
+ },
+ {
+  "id": "sinav-biyoloji-012",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "DNA'daki bilgiye göre RNA üretilmesine ne ad verilir?",
+  "options": [
+   "Transkripsiyon",
+   "Translasyon",
+   "Replikasyon",
+   "Mutasyon"
+  ],
+  "correctIndex": 0,
+  "explanation": "Translasyon ise RNA'daki bilgiyle protein üretilmesidir.",
+  "source": "Vikipedi: Transkripsiyon (genetik)"
+ },
+ {
+  "id": "sinav-biyoloji-013",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "İki canlının da birlikte yaşamaktan yarar sağladığı ilişki hangisidir?",
+  "options": [
+   "Kommensalizm",
+   "Mutualizm",
+   "Parazitlik",
+   "Amensalizm"
+  ],
+  "correctIndex": 1,
+  "explanation": "Likenlerdeki mantar ve alg birlikteliği örnektir.",
+  "source": "Vikipedi: Mutualizm"
+ },
+ {
+  "id": "sinav-edebiyat-019",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "\"Kuyucaklı Yusuf\" ve \"İçimizdeki Şeytan\" romanlarının yazarı kimdir?",
+  "options": [
+   "Sait Faik Abasıyanık",
+   "Yaşar Kemal",
+   "Sabahattin Ali",
+   "Orhan Kemal"
+  ],
+  "correctIndex": 2,
+  "explanation": "Yazarın çok okunan bir başka romanı Kürk Mantolu Madonna'dır.",
+  "source": "Vikipedi: Sabahattin Ali"
+ },
+ {
+  "id": "sinav-edebiyat-020",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Halk edebiyatında genellikle 11'li hece ölçüsüyle aşk ve doğa konulu söylenen nazım biçimi hangisidir?",
+  "options": [
+   "Gazel",
+   "Kaside",
+   "Rubai",
+   "Koşma"
+  ],
+  "correctIndex": 3,
+  "explanation": "Güzelleme, koçaklama, taşlama ve ağıt türleri vardır.",
+  "source": "Vikipedi: Koşma"
+ },
+ {
+  "id": "sinav-edebiyat-021",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "\"Memleketimden İnsan Manzaraları\" adlı eserin şairi kimdir?",
+  "options": [
+   "Nâzım Hikmet",
+   "Attilâ İlhan",
+   "Ahmed Arif",
+   "Can Yücel"
+  ],
+  "correctIndex": 0,
+  "explanation": "Türk şiirinde serbest ölçünün öncüsüdür.",
+  "source": "Vikipedi: Memleketimden İnsan Manzaraları"
+ },
+ {
+  "id": "sinav-edebiyat-022",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "\"Çile\" adlı şiir kitabıyla tanınan şair kimdir?",
+  "options": [
+   "Ahmet Haşim",
+   "Necip Fazıl Kısakürek",
+   "Cahit Sıtkı Tarancı",
+   "Ziya Osman Saba"
+  ],
+  "correctIndex": 1,
+  "explanation": "Kaldırımlar şiirinin de şairidir; Büyük Doğu dergisini çıkarmıştır.",
+  "source": "Vikipedi: Necip Fazıl Kısakürek"
+ },
+ {
+  "id": "sinav-edebiyat-023",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Edebiyatımızın ilk edebî romanı sayılan \"İntibah\"ın yazarı kimdir?",
+  "options": [
+   "Şinasi",
+   "Ziya Paşa",
+   "Namık Kemal",
+   "Ahmet Mithat Efendi"
+  ],
+  "correctIndex": 2,
+  "explanation": "Yazarın \"Vatan yahut Silistre\" oyunu da ünlüdür.",
+  "source": "Vikipedi: İntibah"
+ },
+ {
+  "id": "sinav-edebiyat-024",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Batı edebiyatından Türkçeye çevrilen ilk roman hangisidir?",
+  "options": [
+   "Sefiller",
+   "Robinson Crusoe",
+   "Monte Kristo",
+   "Telemak"
+  ],
+  "correctIndex": 3,
+  "explanation": "Yusuf Kâmil Paşa, Fénelon'dan çevirdi.",
+  "source": "Vikipedi: Yusuf Kâmil Paşa"
+ },
+ {
+  "id": "sinav-edebiyat-025",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "\"Araba Sevdası\" romanında hangi konu işlenir?",
+  "options": [
+   "Yanlış Batılılaşma",
+   "Köyden kente göç",
+   "Kurtuluş Savaşı",
+   "Töre cinayetleri"
+  ],
+  "correctIndex": 0,
+  "explanation": "Kahramanı Bihruz Bey'dir; yazarı Recaizade Mahmut Ekrem'dir.",
+  "source": "Vikipedi: Araba Sevdası"
+ },
+ {
+  "id": "sinav-edebiyat-026",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "\"Saatleri Ayarlama Enstitüsü\" romanının yazarı kimdir?",
+  "options": [
+   "Peyami Safa",
+   "Ahmet Hamdi Tanpınar",
+   "Abdülhak Şinasi Hisar",
+   "Refik Halit Karay"
+  ],
+  "correctIndex": 1,
+  "explanation": "Kahramanı Hayri İrdal'dır; Doğu-Batı ikilemini mizahla anlatır.",
+  "source": "Vikipedi: Saatleri Ayarlama Enstitüsü"
+ },
+ {
+  "id": "sinav-edebiyat-027",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Beş Hececiler arasında yer almayan şair hangisidir?",
+  "options": [
+   "Faruk Nafiz Çamlıbel",
+   "Orhan Seyfi Orhon",
+   "Ahmet Haşim",
+   "Yusuf Ziya Ortaç"
+  ],
+  "correctIndex": 2,
+  "explanation": "Diğer iki üye Enis Behiç Koryürek ve Halit Fahri Ozansoy'dur.",
+  "source": "Vikipedi: Beş Hececiler"
+ },
+ {
+  "id": "sinav-edebiyat-028",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Beşeri ve ilahi aşkı anlatan \"Hüsn ü Aşk\" mesnevisinin şairi kimdir?",
+  "options": [
+   "Fuzuli",
+   "Nabi",
+   "Nedim",
+   "Şeyh Galip"
+  ],
+  "correctIndex": 3,
+  "explanation": "Divan şiirinin son büyük ustası sayılır.",
+  "source": "Vikipedi: Hüsn ü Aşk"
+ },
+ {
+  "id": "sinav-edebiyat-029",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Lale Devri'nde yaşayan ve \"şarkı\" türüyle ünlenen divan şairi kimdir?",
+  "options": [
+   "Nedim",
+   "Baki",
+   "Nabi",
+   "Şeyh Galip"
+  ],
+  "correctIndex": 0,
+  "explanation": "İstanbul yaşamını ve eğlencelerini şiire taşımıştır.",
+  "source": "Vikipedi: Nedîm"
+ },
+ {
+  "id": "sinav-edebiyat-030",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Didaktik nitelikteki \"Risaletü'n-Nushiyye\" adlı mesnevi kime aittir?",
+  "options": [
+   "Hacı Bektaş Veli",
+   "Yunus Emre",
+   "Kaygusuz Abdal",
+   "Pir Sultan Abdal"
+  ],
+  "correctIndex": 1,
+  "explanation": "Şairin öteki eseri Divan'dır.",
+  "source": "Vikipedi: Yunus Emre"
+ },
+ {
+  "id": "sinav-edebiyat-031",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "\"Yaş otuz beş! Yolun yarısı eder\" dizesiyle tanınan şair kimdir?",
+  "options": [
+   "Orhan Veli Kanık",
+   "Yahya Kemal Beyatlı",
+   "Cahit Sıtkı Tarancı",
+   "Behçet Necatigil"
+  ],
+  "correctIndex": 2,
+  "explanation": "Otuz Beş Yaş şiiri 1946'da bir yarışmada birinci oldu.",
+  "source": "Vikipedi: Cahit Sıtkı Tarancı"
+ },
+ {
+  "id": "sinav-edebiyat-032",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Yergileriyle ünlü Nef'î'nin hicivlerini topladığı eser hangisidir?",
+  "options": [
+   "Harname",
+   "Hayrabad",
+   "Hüsn ü Aşk",
+   "Siham-ı Kaza"
+  ],
+  "correctIndex": 3,
+  "explanation": "Adı \"kaza okları\" anlamına gelir.",
+  "source": "Vikipedi: Nef'î"
+ },
+ {
+  "id": "sinav-edebiyat-033",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Kahramanlarını kalıtım ve çevrenin ürünü sayan, Émile Zola'nın öncüsü olduğu akım hangisidir?",
+  "options": [
+   "Natüralizm",
+   "Realizm",
+   "Romantizm",
+   "Sembolizm"
+  ],
+  "correctIndex": 0,
+  "explanation": "Yazar, bir bilim insanı gibi gözlem ve deney yapar.",
+  "source": "Vikipedi: Natüralizm (edebiyat)"
+ },
+ {
+  "id": "sinav-edebiyat-034",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Oğluna öğütler verdiği \"Hayriyye\" ile tanınan, hikemî (düşünceye dayalı) şiirin öncüsü kimdir?",
+  "options": [
+   "Nef'î",
+   "Nabi",
+   "Nedim",
+   "Naili"
+  ],
+  "correctIndex": 1,
+  "explanation": "Asıl adı Yusuf'tur, Urfalıdır.",
+  "source": "Vikipedi: Nâbî"
+ },
+ {
+  "id": "sinav-edebiyat-035",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Düzyazıda cümle içinde yapılan uyağa ne ad verilir?",
+  "options": [
+   "Redif",
+   "Aliterasyon",
+   "Seci",
+   "Cinas"
+  ],
+  "correctIndex": 2,
+  "explanation": "Süslü nesirde sık kullanılır; Sinan Paşa'nın Tazarruname'si örnektir.",
+  "source": "Vikipedi: Seci"
+ },
+ {
+  "id": "sinav-edebiyat-036",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "\"Yılanların Öcü\" ve \"Kaplumbağalar\" gibi köy romanlarının yazarı kimdir?",
+  "options": [
+   "Kemal Bilbaşar",
+   "Mahmut Makal",
+   "Talip Apaydın",
+   "Fakir Baykurt"
+  ],
+  "correctIndex": 3,
+  "explanation": "Yazar, köy enstitüsünden yetişmiştir.",
+  "source": "Vikipedi: Fakir Baykurt"
+ },
+ {
+  "id": "sinav-edebiyat-037",
+  "category": "art",
+  "subject": "edebiyat",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "\"Göğe Bakma Durağı\" ile tanınan İkinci Yeni şairi kimdir?",
+  "options": [
+   "Turgut Uyar",
+   "Edip Cansever",
+   "Ece Ayhan",
+   "İlhan Berk"
+  ],
+  "correctIndex": 0,
+  "explanation": "İkinci Yeni, kapalı anlatım ve imgeye önem verir.",
+  "source": "Vikipedi: Turgut Uyar"
+ },
+ {
+  "id": "sinav-tarih-072",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Berlin Duvarı hangi yıl yıkılmıştır?",
+  "options": [
+   "1979",
+   "1989",
+   "1995",
+   "1961"
+  ],
+  "correctIndex": 1,
+  "explanation": "Duvar 1961'de yapılmıştı; ertesi yıl iki Almanya birleşti.",
+  "source": "Vikipedi: Berlin Duvarı"
+ },
+ {
+  "id": "sinav-tarih-073",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Birinci Dünya Savaşı'nı sonlandıran ve Almanya'ya ağır koşullar getiren antlaşma hangisidir?",
+  "options": [
+   "Trianon Antlaşması",
+   "Nöyyi Antlaşması",
+   "Versay Antlaşması",
+   "Sen Jermen Antlaşması"
+  ],
+  "correctIndex": 2,
+  "explanation": "Ağır koşullar II. Dünya Savaşı'nın nedenlerinden biri oldu.",
+  "source": "Vikipedi: Versay Antlaşması"
+ },
+ {
+  "id": "sinav-tarih-074",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "1929 Dünya Ekonomik Buhranı hangi ülkede başlamıştır?",
+  "options": [
+   "İngiltere",
+   "Almanya",
+   "Japonya",
+   "ABD"
+  ],
+  "correctIndex": 3,
+  "explanation": "New York Borsası'nın çöküşüyle başladı.",
+  "source": "Vikipedi: Büyük Buhran"
+ },
+ {
+  "id": "sinav-tarih-075",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "1955'te Asya ve Afrika ülkelerinin bir araya geldiği, Bağlantısızlar Hareketi'ne zemin hazırlayan konferans hangisidir?",
+  "options": [
+   "Bandung",
+   "Yalta",
+   "Potsdam",
+   "Helsinki"
+  ],
+  "correctIndex": 0,
+  "explanation": "Endonezya'da toplandı; sömürgeciliğe karşı dayanışma vurgulandı.",
+  "source": "Vikipedi: Bandung Konferansı"
+ },
+ {
+  "id": "sinav-tarih-076",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "1947'de Türkiye ve Yunanistan'a askerî ve ekonomik yardım öngören ABD politikası hangisidir?",
+  "options": [
+   "Monroe Doktrini",
+   "Truman Doktrini",
+   "Nixon Doktrini",
+   "Wilson İlkeleri"
+  ],
+  "correctIndex": 1,
+  "explanation": "Amaç, Sovyet yayılmasını önlemekti.",
+  "source": "Vikipedi: Truman Doktrini"
+ },
+ {
+  "id": "sinav-tarih-077",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Avrupa'yı Napolyon Savaşları'ndan sonra yeniden düzenleyen 1815 tarihli toplantı hangisidir?",
+  "options": [
+   "Berlin Kongresi",
+   "Paris Konferansı",
+   "Viyana Kongresi",
+   "Londra Konferansı"
+  ],
+  "correctIndex": 2,
+  "explanation": "Avusturya Başbakanı Metternich öncülük etti.",
+  "source": "Vikipedi: Viyana Kongresi"
+ },
+ {
+  "id": "sinav-tarih-078",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Avrupa Birliği'nin adını alarak kurulmasını sağlayan antlaşma hangisidir?",
+  "options": [
+   "Roma",
+   "Lizbon",
+   "Schengen",
+   "Maastricht"
+  ],
+  "correctIndex": 3,
+  "explanation": "1992'de imzalandı, 1993'te yürürlüğe girdi.",
+  "source": "Vikipedi: Maastricht Antlaşması"
+ },
+ {
+  "id": "sinav-tarih-079",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "II. Dünya Savaşı'nda Türkiye'yi savaşa sokmak için Churchill'in 1943'te İnönü ile yaptığı görüşme hangisidir?",
+  "options": [
+   "Adana Görüşmesi",
+   "Yalta Konferansı",
+   "Potsdam Konferansı",
+   "Casablanca Konferansı"
+  ],
+  "correctIndex": 0,
+  "explanation": "Yenice'de, bir tren vagonunda yapıldı.",
+  "source": "Vikipedi: Adana Görüşmesi"
+ },
+ {
+  "id": "sinav-tarih-080",
+  "category": "history",
+  "subject": "tarih",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Osmanlı'nın dağılmasını önlemek için, din ve dil ayrımı yapmadan herkesi \"Osmanlı\" sayan akım hangisidir?",
+  "options": [
+   "İslamcılık",
+   "Osmanlıcılık",
+   "Türkçülük",
+   "Batıcılık"
+  ],
+  "correctIndex": 1,
+  "explanation": "Balkan Savaşları'ndan sonra etkisini yitirdi.",
+  "source": "Vikipedi: Osmanlıcılık"
+ },
+ {
+  "id": "sinav-cografya-056",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Atlas Okyanusu ile Büyük Okyanus'u Orta Amerika'da birbirine bağlayan kanal hangisidir?",
+  "options": [
+   "Süveyş Kanalı",
+   "Kiel Kanalı",
+   "Panama Kanalı",
+   "Volga-Don Kanalı"
+  ],
+  "correctIndex": 2,
+  "explanation": "1914'te açıldı; gemiler havuz sistemiyle geçer.",
+  "source": "Vikipedi: Panama Kanalı"
+ },
+ {
+  "id": "sinav-cografya-057",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Belirli bir iklim bölgesinde benzer bitki ve hayvanların oluşturduğu büyük yaşam birliğine ne denir?",
+  "options": [
+   "Habitat",
+   "Popülasyon",
+   "Niş",
+   "Biyom"
+  ],
+  "correctIndex": 3,
+  "explanation": "Tundra, çöl ve savan birer karasal biyomdur.",
+  "source": "Vikipedi: Biyom"
+ },
+ {
+  "id": "sinav-cografya-058",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Karabük ve Batman gibi illerin kısa sürede büyümesinde ağır basan şehir fonksiyonu hangisidir?",
+  "options": [
+   "Sanayi ve madencilik",
+   "Turizm",
+   "Üniversite",
+   "Askerî"
+  ],
+  "correctIndex": 0,
+  "explanation": "Karabük demir-çelik, Batman petrol sayesinde büyüdü.",
+  "source": "Vikipedi: Karabük"
+ },
+ {
+  "id": "sinav-cografya-059",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Sera etkisini artırarak küresel ısınmada en büyük payı alan insan kaynaklı gaz hangisidir?",
+  "options": [
+   "Oksijen",
+   "Karbondioksit",
+   "Azot",
+   "Helyum"
+  ],
+  "correctIndex": 1,
+  "explanation": "Fosil yakıtların yakılması bu gazın artışındaki ana nedendir.",
+  "source": "Vikipedi: Sera gazı"
+ },
+ {
+  "id": "sinav-cografya-060",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Bir ülkenin dış satımının dış alımından fazla olmasına ne denir?",
+  "options": [
+   "Dış ticaret açığı",
+   "Enflasyon",
+   "Dış ticaret fazlası",
+   "Bütçe açığı"
+  ],
+  "correctIndex": 2,
+  "explanation": "Tersi durumda dış ticaret açığı oluşur.",
+  "source": "Vikipedi: Dış ticaret"
+ },
+ {
+  "id": "sinav-cografya-061",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Doğal afetlerden hangisinin oluşumu hidrometeorolojiktir?",
+  "options": [
+   "Deprem",
+   "Volkan patlaması",
+   "Tsunami",
+   "Sel"
+  ],
+  "correctIndex": 3,
+  "explanation": "Diğer üçü yerin iç kuvvetlerinden kaynaklanır.",
+  "source": "Vikipedi: Doğal afet"
+ },
+ {
+  "id": "sinav-cografya-062",
+  "category": "geography",
+  "subject": "cografya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Azerbaycan petrolünü Akdeniz'e ulaştıran boru hattı Türkiye'nin hangi ilçesinde sona erer?",
+  "options": [
+   "Ceyhan",
+   "Dörtyol",
+   "Silifke",
+   "Erdemli"
+  ],
+  "correctIndex": 0,
+  "explanation": "Bakü-Tiflis-Ceyhan hattı 2006'da açıldı.",
+  "source": "Vikipedi: Bakü-Tiflis-Ceyhan Petrol Boru Hattı"
+ },
+ {
+  "id": "sinav-felsefe-023",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "İhtiyaçları fizyolojikten kendini gerçekleştirmeye doğru beş basamakta sıralayan psikolog kimdir?",
+  "options": [
+   "Carl Jung",
+   "Abraham Maslow",
+   "Alfred Adler",
+   "Jean Piaget"
+  ],
+  "correctIndex": 1,
+  "explanation": "En alttaki ihtiyaçlar karşılanmadan üsttekiler öne çıkmaz.",
+  "source": "Vikipedi: Maslow teorisi"
+ },
+ {
+  "id": "sinav-felsefe-024",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Bireyin toplumun değer ve kurallarını öğrenerek toplumun üyesi olması sürecine ne denir?",
+  "options": [
+   "Tabakalaşma",
+   "Kentleşme",
+   "Sosyalleşme",
+   "Yabancılaşma"
+  ],
+  "correctIndex": 2,
+  "explanation": "İlk ve en etkili ortamı ailedir.",
+  "source": "Vikipedi: Sosyalleşme"
+ },
+ {
+  "id": "sinav-felsefe-025",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "İki kültürün uzun süreli etkileşimle birbirinden etkilenip değişmesine ne denir?",
+  "options": [
+   "Kültürel gecikme",
+   "Etnosantrizm",
+   "Alt kültür",
+   "Kültürleşme"
+  ],
+  "correctIndex": 3,
+  "explanation": "Kendi kültürünü üstün görmeye ise etnosantrizm denir.",
+  "source": "Vikipedi: Kültürleşme"
+ },
+ {
+  "id": "sinav-felsefe-026",
+  "category": "general",
+  "subject": "felsefe",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Mantıkta her durumda doğru olan önermeye ne ad verilir?",
+  "options": [
+   "Totoloji",
+   "Çelişki",
+   "Eşdeğerlik",
+   "Kıyas"
+  ],
+  "correctIndex": 0,
+  "explanation": "\"p veya p değil\" buna örnektir; her durumda yanlış olan ise çelişkidir.",
+  "source": "Vikipedi: Totoloji (mantık)"
+ },
+ {
+  "id": "sinav-fizik-014",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Işığın bir ortamdan diğerine geçerken doğrultu değiştirmesine ne denir?",
+  "options": [
+   "Yansıma",
+   "Kırılma",
+   "Girişim",
+   "Kutuplanma"
+  ],
+  "correctIndex": 1,
+  "explanation": "Su dolu bardaktaki kaşığın kırık görünmesinin nedenidir.",
+  "source": "Vikipedi: Kırılma"
+ },
+ {
+  "id": "sinav-fizik-015",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Momentum hangi iki büyüklüğün çarpımıdır?",
+  "options": [
+   "Kuvvet ve yol",
+   "Kütle ve ivme",
+   "Kütle ve hız",
+   "Güç ve zaman"
+  ],
+  "correctIndex": 2,
+  "explanation": "Kuvvet ile yolun çarpımı iş, kütle ile ivmenin çarpımı kuvvettir.",
+  "source": "Vikipedi: Momentum"
+ },
+ {
+  "id": "sinav-fizik-016",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Alternatif gerilimi yükseltmeye ya da düşürmeye yarayan alet hangisidir?",
+  "options": [
+   "Kondansatör",
+   "Diyot",
+   "Reosta",
+   "Transformatör"
+  ],
+  "correctIndex": 3,
+  "explanation": "Elektriğin uzağa az kayıpla taşınmasını sağlar.",
+  "source": "Vikipedi: Transformatör"
+ },
+ {
+  "id": "sinav-fizik-017",
+  "category": "science",
+  "subject": "fizik",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Bir kuvvetin cismi döndürme etkisine ne ad verilir?",
+  "options": [
+   "Tork",
+   "İtme",
+   "Güç",
+   "Eylemsizlik"
+  ],
+  "correctIndex": 0,
+  "explanation": "Kapı kolunun menteşeden uzağa takılması bu etkiyi artırır.",
+  "source": "Vikipedi: Tork"
+ },
+ {
+  "id": "sinav-kimya-013",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Çevresine ısı vererek gerçekleşen tepkimelere ne denir?",
+  "options": [
+   "Endotermik",
+   "Ekzotermik",
+   "Nötrleşme",
+   "Elektroliz"
+  ],
+  "correctIndex": 1,
+  "explanation": "Yanma tepkimelerinin çoğu bu türdendir.",
+  "source": "Vikipedi: Ekzotermik reaksiyon"
+ },
+ {
+  "id": "sinav-kimya-014",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "Bir atomun elektron vermesine ne denir?",
+  "options": [
+   "İndirgenme",
+   "Hibritleşme",
+   "Yükseltgenme",
+   "Nötrleşme"
+  ],
+  "correctIndex": 2,
+  "explanation": "Elektron alması ise indirgenmedir; ikisi birlikte gerçekleşir.",
+  "source": "Vikipedi: Redoks"
+ },
+ {
+  "id": "sinav-kimya-015",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Dengedeki sisteme dış etki yapılınca, etkiyi azaltacak yönde kayacağını söyleyen ilke kime aittir?",
+  "options": [
+   "Hess",
+   "Pauli",
+   "Hund",
+   "Le Chatelier"
+  ],
+  "correctIndex": 3,
+  "explanation": "Amonyak üretiminde yüksek basınç bu nedenle kullanılır.",
+  "source": "Vikipedi: Le Chatelier ilkesi"
+ },
+ {
+  "id": "sinav-kimya-016",
+  "category": "science",
+  "subject": "kimya",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Yapısında -OH grubu bulunan organik bileşik sınıfı hangisidir?",
+  "options": [
+   "Alkoller",
+   "Alkanlar",
+   "Eterler",
+   "Ketonlar"
+  ],
+  "correctIndex": 0,
+  "explanation": "Etanol bu sınıftadır.",
+  "source": "Vikipedi: Alkol"
+ },
+ {
+  "id": "sinav-biyoloji-014",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "easy",
+  "lang": "tr",
+  "question": "Vücudu mikroplara karşı savunan kan hücreleri hangileridir?",
+  "options": [
+   "Alyuvarlar",
+   "Akyuvarlar",
+   "Trombositler",
+   "Yağ hücreleri"
+  ],
+  "correctIndex": 1,
+  "explanation": "Trombositler kanın pıhtılaşmasında görev alır.",
+  "source": "Vikipedi: Akyuvar"
+ },
+ {
+  "id": "sinav-biyoloji-015",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "medium",
+  "lang": "tr",
+  "question": "İki sinir hücresi arasında uyarının iletildiği bağlantı bölgesine ne denir?",
+  "options": [
+   "Akson",
+   "Dendrit",
+   "Sinaps",
+   "Miyelin"
+  ],
+  "correctIndex": 2,
+  "explanation": "İletim, nörotransmitter denen maddelerle olur.",
+  "source": "Vikipedi: Sinaps"
+ },
+ {
+  "id": "sinav-biyoloji-016",
+  "category": "science",
+  "subject": "biyoloji",
+  "exams": [
+   "ayt"
+  ],
+  "difficulty": "hard",
+  "lang": "tr",
+  "question": "Büyüme hormonunu salgılayan ve diğer bezleri denetleyen iç salgı bezi hangisidir?",
+  "options": [
+   "Tiroit",
+   "Böbrek üstü bezi",
+   "Epifiz",
+   "Hipofiz"
+  ],
+  "correctIndex": 3,
+  "explanation": "Beynin alt kısmında, nohut büyüklüğündedir.",
+  "source": "Vikipedi: Hipofiz"
+ }
+]

@@ -5,7 +5,7 @@
  * farklı kurallı iki telefon aynı odada oynayamaz.
  * Diyarların altın ve jokerleri data/realms.ts, devletlerin üstünlükleri data/banners.ts içindedir.
  */
-import type { Category, Difficulty, GameLength, JokerKind, SiegePhase } from '../types';
+import type { Category, Difficulty, Exam, GameLength, JokerKind, SiegePhase, Subject } from '../types';
 
 type ByLevel<T> = Record<Difficulty, T>;
 
@@ -234,3 +234,16 @@ export const CHEST_PER_MATCH = 3;
  * takeover: ev sahibi başlatmadıysa sıradaki oyuncu başlatır (sunucu 30 saniyeden önce izin vermez).
  */
 export const OPEN_ROOM = { autoStart: 20, takeover: 34 };
+
+// ---------- sınav modu ----------
+
+/** Sınav soruları daha uzundur: herkese bu kadar saniye fazla. Botun bilgisini artırmaz (botAI.ts). */
+export const EXAM_SECONDS = 5;
+/** Derslerin gelme ağırlığı; gerçek sınavdaki soru sayılarına yakındır. Güncel bilgiler ve küçük dersler oyunda biraz daha sık gelir. */
+export const EXAM_WEIGHTS: Record<Exam, Partial<Record<Subject, number>>> = {
+  kpss: { tarih: 27, cografya: 18, vatandaslik: 10, guncel: 8 },
+  tyt: { tarih: 6, cografya: 6, felsefe: 5, din: 4, fizik: 6, kimya: 6, biyoloji: 6 },
+  ayt: { edebiyat: 24, tarih: 16, cografya: 14, felsefe: 7, fizik: 9, kimya: 9, biyoloji: 9 },
+};
+/** Sınavda spor dersi yoktur: spor uzmanı devletin bonusu bu kategoride işler. */
+export const EXAM_SPORTS_AS: Category = 'general';
