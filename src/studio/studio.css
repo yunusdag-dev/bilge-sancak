@@ -1,0 +1,16 @@
+/* Yolgezer Yazılım açılışı. Yazı tipi oyundan gelir: --studio-font ile değiştirilebilir. */
+.studio { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #060d1c; color: #ffe9c9; transition: opacity 0.5s ease; touch-action: none; }
+.studio[data-studio='out'] { opacity: 0; }
+.studio-road, .studio-road canvas { position: absolute; inset: 0; display: block; }
+.studio-mark { position: absolute; left: 50%; top: 40%; width: min(38vw, 24vh); transform: translate(-50%, -50%); fill: none; stroke: #ffb45e; stroke-width: 5; stroke-linecap: round; }
+.studio-text { position: absolute; inset-inline: 0; top: 62%; isolation: isolate; padding-inline: 1rem; text-align: center; font-family: var(--studio-font, 'Cinzel', serif); visibility: hidden; }
+.studio:not([data-studio='road']) .studio-text { visibility: visible; }
+.studio-text::before { content: ''; position: absolute; inset: -5rem -10vw -8rem; z-index: -1; background: radial-gradient(closest-side, #060d1ccc, #060d1c00); }
+.studio-name { font-size: min(12.4vw, 9.5vh); font-weight: 800; line-height: 1; letter-spacing: 0.06em; margin-right: -0.06em; text-shadow: 0 0 1.1em #ff9a3c88; }
+.studio-name span { display: inline-block; animation: studio-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 0.07s); }
+.studio-kind { margin-top: 0.7em; font-size: min(5vw, 3.6vh); font-weight: 600; color: #ffb45e; animation: studio-rise 0.8s ease-out 0.5s both; }
+.studio-by { margin-top: 2.4em; font-family: 'Inter', system-ui, sans-serif; font-size: min(4.2vw, 2.7vh); color: #c3d3e2; animation: studio-rise 0.8s ease-out 0.95s both; }
+.studio-by b { color: #fff4e0; font-weight: 700; }
+@keyframes studio-in { from { opacity: 0; filter: blur(12px); transform: scale(1.35); } }
+@keyframes studio-rise { from { opacity: 0; transform: translateY(0.8em); } }
+@media (prefers-reduced-motion: reduce) { .studio-name span, .studio-kind, .studio-by { animation: none; } }

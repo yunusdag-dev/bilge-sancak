@@ -7,7 +7,7 @@ import type { Difficulty, Question, QuestionRegion } from '../../types';
 import type { Chapter } from '../journey';
 import { JOURNEY_LEVELS } from '../../config/gameBalance';
 import { random } from '../../utils/rng';
-import { difficultyOf, isValid, pickQuestion, questionsAt } from './index';
+import { difficultyOf, isValid, pickQuestion, questionsAt, varied } from './index';
 import extra from './yolculuk.json';
 
 export type RegionTag = Exclude<QuestionRegion, 'dunya'>;
@@ -56,6 +56,6 @@ export function pickChapterQuestion(chapter: Chapter, difficulty: Difficulty, us
   const seen = new Set(used);
   const fits = (q: Question) => q.difficulty === difficulty && !seen.has(q.id);
   const local = chapter.tag && random() < localShare ? localQuestions(chapter.tag, categories).filter(fits) : [];
-  const pool = local.length ? local : questionsAt().filter((q) => fits(q) && categories.includes(q.category));
+  const pool = varied(local.length ? local : questionsAt().filter((q) => fits(q) && categories.includes(q.category)), used);
   return pool.length ? { question: pool[Math.floor(random() * pool.length)], resetPool: false } : pickQuestion(difficulty, used);
 }

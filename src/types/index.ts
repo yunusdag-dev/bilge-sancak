@@ -87,6 +87,7 @@ export interface Player {
   streak: number; // üst üste doğru cevap serisi
   conquests: number; // toplam fethedilen bölge
   retreats: number; // kalan geri çekilme hakkı
+  restUntil?: number; // başkent alan ordu bu turun sonuna dek saldıramaz
 }
 
 export type GamePhase = 'pickCapital' | 'play' | 'ended';

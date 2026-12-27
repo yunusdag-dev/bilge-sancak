@@ -2,6 +2,7 @@
  * Soru paketini denetler ve src/data/questions altına dağıtır.
  *   node scripts/import-questions.mjs sorular.json            -> yalnızca rapor
  *   node scripts/import-questions.mjs sorular.json --yaz      -> dosyalara ekler
+ *   ... --surum=3   -> soruların paket sürümü; arkadaş maçında eski sürümlü telefonla ortak küme bozulmasın diye her yeni pakette artar
  * Dizi, { questions: [...] } / { sorular: [...] } veya { kategori: [...] } biçimlerini,
  * Türkçe ve İngilizce alan adlarını tanır. Hatalı soruyu atlar ve nedenini yazar.
  */
@@ -9,7 +10,8 @@ import fs from 'node:fs';
 
 const FILES = { history: 'tarih', geography: 'cografya', general: 'genel-kultur', science: 'bilim-teknoloji', sports: 'futbol-spor', art: 'kultur-sanat' };
 const DIR = new URL('../src/data/questions/', import.meta.url);
-const [file, flag] = process.argv.slice(2);
+const [file, ...flags] = process.argv.slice(2);
+const v = Number(flags.find((f) => f.startsWith('--surum='))?.slice(8) ?? 0);
 if (!file) { console.error('Kullanım: node scripts/import-questions.mjs <dosya.json> [--yaz]'); process.exit(1); }
 
 const REGIONS = ['ortadogu', 'horasan', 'anadolu', 'kuzey', 'avrupa', 'dunya'];
@@ -66,7 +68,7 @@ list.forEach((item, i) => {
   seen.add(norm(r.q.question));
   const target = store[r.q.category], prefix = `${r.q.category}-${r.q.difficulty[0]}-`;
   const n = Math.max(0, ...target.filter((x) => x.id.startsWith(prefix)).map((x) => +x.id.slice(prefix.length))) + 1;
-  target.push({ id: prefix + String(n).padStart(3, '0'), ...r.q });
+  target.push({ id: prefix + String(n).padStart(3, '0'), ...r.q, ...(v > 1 ? { v } : {}) });
   answers[r.q.correctIndex]++; added++;
 });
 
@@ -75,7 +77,7 @@ console.table(Object.fromEntries(Object.entries(store).map(([c, qs]) => [c, Obje
 console.log(`Doğru cevap dağılımı A-D: ${answers.join(' / ')}`);
 skipped.slice(0, 40).forEach((s) => console.log('  atlandı', s));
 if (skipped.length > 40) console.log(`  ... ve ${skipped.length - 40} soru daha`);
-if (flag === '--yaz') {
+if (flags.includes('--yaz')) {
   for (const [c, f] of Object.entries(FILES)) fs.writeFileSync(new URL(`${f}.json`, DIR), JSON.stringify(store[c], null, 2) + '\n');
   console.log('Dosyalar güncellendi.');
 } else console.log('Yalnızca rapor. Eklemek için sona --yaz ekle.');

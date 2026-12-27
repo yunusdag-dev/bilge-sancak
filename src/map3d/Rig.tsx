@@ -24,7 +24,6 @@ export interface MapApi {
 }
 /** Olay sırasında kameranın yolu: çıkış yerinden hedefe. */
 interface Shot { at: number; x0: number; z0: number; x1: number; z1: number; walk: boolean; slam: number; calm: boolean }
-export interface FrameStats { fps: number; calls: number; triangles: number }
 
 const ray = new Raycaster();
 const ndc = new Vector2();
@@ -34,7 +33,7 @@ const shift = new Vector3();
 /** Oyuncu haritayı elledikten sonra bu süre rakip seferleri kamerayı çekmez. */
 const HANDS_OFF_MS = 6000;
 
-export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority, stats }: {
+export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: {
   focusId: string | null;
   fx: FxEvent | null;
   rival: boolean; // izlenen olay rakibin seferi: bitince oyuncunun baktığı yere dönülür
@@ -43,7 +42,6 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority, st
   api: RefObject<MapApi | null>;
   labels: RefObject<(HTMLDivElement | null)[]>;
   priority: (id: string) => number;
-  stats: RefObject<FrameStats>;
 }) {
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   const size = useThree((s) => s.size);
@@ -52,7 +50,6 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority, st
   const goal = useRef({ on: false, x: 0, z: 0, d: 0 });
   const placed = useRef(REGIONS.map(() => ({ x: 0, y: 0, w: 0, h: 0 })));
   const order = useRef<number[]>([]);
-  const last = useRef({ at: 0, avg: 0 });
 
   const aspect = size.width / Math.max(1, size.height);
   /** Tüm haritayı gösteren uzaklık ve oyunun açıldığı uzaklık (ekranda 1 birim ≈ 0,9 piksel). */
@@ -165,18 +162,10 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority, st
     invalidate();
   }, [priority, invalidate]);
 
-  useFrame(({ gl, scene }) => {
+  useFrame(({ scene }, delta) => {
     const c = controls.current;
     if (!c) return;
-    // Denemede ölçüm: yalnızca art arda gelen kareler sayılır (dururken çizim yoktur)
     const now = performance.now();
-    const ms = now - last.current.at;
-    last.current.at = now;
-    if (ms < 120) last.current.avg = last.current.avg ? last.current.avg * 0.92 + ms * 0.08 : ms;
-    stats.current.fps = last.current.avg ? Math.round(1000 / last.current.avg) : 0;
-    stats.current.calls = gl.info.render.calls;
-    stats.current.triangles = gl.info.render.triangles;
-    gl.info.reset();
 
     const g = goal.current;
     const film = shot.current;
@@ -206,7 +195,7 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority, st
     if (bobX || bobY) camera.setViewOffset(size.width, size.height, bobX, bobY, size.width, size.height);
     else if (camera.view?.enabled) camera.clearViewOffset();
     if (g.on) {
-      const k = 1 - Math.exp(-Math.min(ms, 50) / 110);
+      const k = 1 - Math.exp(-Math.min(delta * 1000, 50) / 110);
       shift.set((g.x - c.target.x) * k, 0, (g.z - c.target.z) * k);
       const d0 = c.getDistance();
       const d = d0 + (g.d - d0) * k;

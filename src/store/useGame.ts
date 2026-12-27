@@ -6,7 +6,7 @@ import type {
 } from '../types';
 import { openStage, resolveBotAttack, startAttack } from '../utils/turn';
 import {
-  advance, applyResult, build, canBuild, computeResult, duelSeconds, mkFx, newGameState, pName, pushLog, setCapital, raid, spendJoker,
+  advance, applyResult, build, canBuild, canSettle, computeResult, duelSeconds, mkFx, newGameState, pName, pushLog, setCapital, raid, spendJoker,
 } from '../utils/engine';
 import { CHEST_PER_MATCH, JOKER_PRICES, RETREATS, ROUNDS, TIME_JOKER_SECONDS, WEEKLY_CHEST } from '../config/gameBalance';
 import { botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
@@ -20,6 +20,8 @@ import { REWARDED_PER_MATCH } from '../ads/policy';
 
 type Screen = 'menu' | 'game' | 'lobby' | 'journey' | 'ranks';
 type Chest = Record<DuelJoker, number>;
+/** Yolculuğun sorulanları kendi kaydında tutulur (utils/journey.ts). */
+const remember = (g: GameState) => (g.chapter ? {} : { seenQuestions: g.usedQuestionIds });
 const EMPTY_CHEST: Chest = { fifty: 0, time: 0, swap: 0, double: 0 };
 /** Yarım kalan maç: düello ve yolculuk birbirinin kaydını silmez. */
 type Kept = Pick<Store, 'game' | 'duel'>;
@@ -53,6 +55,7 @@ interface Store {
   watch: PendingWatch | null; // rakibin saldırısı ekranda oynuyor
   chest: Chest; // haftalık ödül jokerleri; yalnızca bota karşı maçta kullanılır
   openedChests: string[]; // açılmış ödüllerin haftaları
+  seenQuestions: string[]; // düellolarda sorulanlar, eskiden yeniye; yeni maç aynı soruları baştan sormaz
 
   setLang: (l: Lang) => void;
   toggleSound: () => void;
@@ -116,6 +119,7 @@ export const useGame = create<Store>()(
         watch: null,
         chest: EMPTY_CHEST,
         openedChests: [],
+        seenQuestions: [],
 
         setLang: (lang) => {
           set({ lang });
@@ -173,7 +177,7 @@ export const useGame = create<Store>()(
         },
         startGame: ({ mode, bannerId, botLevel, length }) => {
           get().setMusicTrack(getBanner(bannerId).track); // sefer, seçilen devletin ezgisiyle başlar
-          set({ parked: parkFor(get(), 'duel'), game: newGameState(mode, bannerId, botLevel, length), screen: 'game', duel: null, fx: null, realmNotice: null, watch: null });
+          set({ parked: parkFor(get(), 'duel'), game: { ...newGameState(mode, bannerId, botLevel, length), usedQuestionIds: get().seenQuestions }, screen: 'game', duel: null, fx: null, realmNotice: null, watch: null });
         },
         resumeGame: (mode) => {
           const s = get();
@@ -198,7 +202,7 @@ export const useGame = create<Store>()(
         pickCapital: (regionId) => {
           const lang = get().lang;
           mutate((g) => {
-            if (g.phase !== 'pickCapital' || g.regions[regionId]?.owner !== null) return;
+            if (g.phase !== 'pickCapital' || !canSettle(g, 'p0', regionId)) return;
             setCapital(g, 'p0', regionId, lang);
             for (const bot of g.players.filter((p) => p.isBot)) setCapital(g, bot.id, chooseBotCapital(g, bot), lang);
             g.phase = 'play';
@@ -233,7 +237,7 @@ export const useGame = create<Store>()(
           const owner = g.players.find((p) => p.id === g.regions[regionId].owner);
           if (!att.isBot || (owner && !owner.isBot)) {
             const duel = openStage(g, base);
-            set({ game: g, duel, fx: mkFx(att.isBot ? 'defend' : 'attack', regionId, att.bannerId, base.fromId) });
+            set({ game: g, duel, ...remember(g), fx: mkFx(att.isBot ? 'defend' : 'attack', regionId, att.bannerId, base.fromId) });
             return true;
           }
 
@@ -264,7 +268,7 @@ export const useGame = create<Store>()(
             next = { ...next, question, botResult, removed: [], used: next.used.filter((k) => k === 'swap' || k === 'double') };
             next.seconds = duelSeconds(g, me.id);
           }
-          set({ game: g, duel: next });
+          set({ game: g, duel: next, ...remember(g) });
           return true;
         },
 
@@ -324,7 +328,7 @@ export const useGame = create<Store>()(
           }
           const next = continues ? openStage(g, { ...duel, stage: duel.stage + 1, tactic: mine ? tactic : duel.tactic }) : null;
           if (!continues) advance(g);
-          set({ game: g, duel: next, fx, ...(gained ? { realmNotice: { playerId: duel.attackerId, realmId: gained } } : {}) });
+          set({ game: g, duel: next, fx, ...remember(g), ...(gained ? { realmNotice: { playerId: duel.attackerId, realmId: gained } } : {}) });
         },
 
         botAct: () => {
@@ -370,7 +374,7 @@ export const useGame = create<Store>()(
         const side = keep(s.parked);
         // Kenarda yalnızca süren ve masadakinden başka moddan bir maç durabilir
         const parked = unfinished(side.game) && !(main.game && modeOf(main.game) === modeOf(side.game)) ? side : null;
-        return { ...s, ...main, parked, journey: readJourney(s.journey) };
+        return { ...s, ...main, parked, journey: readJourney(s.journey), seenQuestions: Array.isArray(s.seenQuestions) ? s.seenQuestions : [] };
       },
       partialize: (s) => ({
         lang: s.lang,
@@ -386,6 +390,7 @@ export const useGame = create<Store>()(
         journey: s.journey,
         chest: s.chest,
         openedChests: s.openedChests,
+        seenQuestions: s.seenQuestions,
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {

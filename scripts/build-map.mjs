@@ -12,6 +12,7 @@ import { presimplify, simplify } from 'topojson-simplify';
 import { merge, mergeArcs, neighbors } from 'topojson-client';
 import polylabel from 'polylabel';
 import { REGION_DEFS, SEA_LINKS } from './map-regions.mjs';
+import { seaRoutes } from './sea-routes.mjs';
 
 const WIDTH = 1600;
 const PAD = 40;
@@ -169,6 +170,7 @@ const out = {
   lakes: pathOf(lakePaths, 25),
   rivers: riverPaths.join(''),
   links: [...links].map((l) => l.split('|')),
+  sea: seaRoutes(regions, SEA_LINKS),
   regions,
 };
 fs.writeFileSync('src/data/mapPaths.json', JSON.stringify(out));

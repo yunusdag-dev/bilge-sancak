@@ -2716,5 +2716,345 @@
     "region": "kuzey",
     "source": "Wikipedia: First Partition of Poland",
     "v": 2
+  },
+  {
+    "id": "history-h-039",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1455-1487 arasındaki Güller Savaşı İngiltere'de hangi iki hanedan arasında yaşandı?",
+    "options": [
+      "Tudor ve Stuart",
+      "Lancaster ve York",
+      "Plantagenet ve Valois",
+      "Windsor ve Hannover"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Wars of the Roses",
+    "v": 3
+  },
+  {
+    "id": "history-h-040",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "15. yüzyılda dev filolarla Hint Okyanusu'na seferler düzenleyen Ming amirali kimdir?",
+    "options": [
+      "Zheng He",
+      "Sun Tzu",
+      "Kubilay Han",
+      "Yi Sun-sin"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Zheng He",
+    "v": 3
+  },
+  {
+    "id": "history-m-070",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "MÖ 480'de Thermopylai Geçidi'ni Perslere karşı savunan Sparta kralı kimdir?",
+    "options": [
+      "Perikles",
+      "Agamemnon",
+      "Leonidas",
+      "Themistokles"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Leonidas I",
+    "v": 3
+  },
+  {
+    "id": "history-m-071",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1826'da Vaka-i Hayriye ile hangi kurum kaldırıldı?",
+    "options": [
+      "Divan-ı Hümayun",
+      "Yeniçeri Ocağı",
+      "Enderun",
+      "Tımar sistemi"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Wikipedia: Auspicious Incident",
+    "v": 3
+  },
+  {
+    "id": "history-e-056",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye Büyük Millet Meclisi hangi yıl açıldı?",
+    "options": [
+      "1920",
+      "1919",
+      "1923",
+      "1921"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: Grand National Assembly of Turkey",
+    "v": 3
+  },
+  {
+    "id": "history-h-041",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Ögeday Han'ın Moğol İmparatorluğu'na başkent yaptığı şehir hangisidir?",
+    "options": [
+      "Karakurum",
+      "Semerkant",
+      "Hanbalık",
+      "Saray"
+    ],
+    "correctIndex": 0,
+    "region": "horasan",
+    "source": "Wikipedia: Karakorum",
+    "v": 3
+  },
+  {
+    "id": "history-h-042",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Protestanlara ibadet hakkı tanıyan 1598 tarihli Nantes Fermanı'nı hangi Fransız kralı çıkardı?",
+    "options": [
+      "XIII. Louis",
+      "I. François",
+      "IV. Henri",
+      "IX. Charles"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Edict of Nantes",
+    "v": 3
+  },
+  {
+    "id": "history-m-072",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "MÖ 218'de filleriyle Alpler'i aşan Kartacalı komutan kimdir?",
+    "options": [
+      "Hamilkar Barka",
+      "Hannibal",
+      "Scipio",
+      "Pyrrhos"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Hannibal",
+    "v": 3
+  },
+  {
+    "id": "history-m-073",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'de kadınlar milletvekili seçme ve seçilme hakkını hangi yıl kazandı?",
+    "options": [
+      "1934",
+      "1923",
+      "1930",
+      "1946"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: Women's suffrage",
+    "v": 3
+  },
+  {
+    "id": "history-e-057",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünyanın ilk kadın savaş pilotu sayılan Türk havacı kimdir?",
+    "options": [
+      "Bedriye Tahir Gökmen",
+      "Vecihe Hürkuş",
+      "Leman Altınçekiç",
+      "Sabiha Gökçen"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Wikipedia: Sabiha Gökçen",
+    "v": 3
+  },
+  {
+    "id": "history-h-043",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1215'te Magna Carta'yı mühürleyen İngiliz kralı kimdir?",
+    "options": [
+      "Aslan Yürekli Richard",
+      "Yurtsuz John",
+      "II. Henry",
+      "III. Edward"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: John, King of England",
+    "v": 3
+  },
+  {
+    "id": "history-h-044",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Haçlı ordusunun Yıldırım Bayezid'e yenildiği Niğbolu Savaşı hangi yıl yapıldı?",
+    "options": [
+      "1396",
+      "1389",
+      "1402",
+      "1444"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: Battle of Nicopolis",
+    "v": 3
+  },
+  {
+    "id": "history-m-074",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Rosetta Taşı yardımıyla hiyeroglifleri çözen Fransız bilgin kimdir?",
+    "options": [
+      "Auguste Mariette",
+      "Gaston Maspero",
+      "Jean-François Champollion",
+      "Thomas Young"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Jean-François Champollion",
+    "v": 3
+  },
+  {
+    "id": "history-m-075",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fransız Devrimi'nde Terör Dönemi'nin önde gelen ismi kimdir?",
+    "options": [
+      "Georges Danton",
+      "Maximilien Robespierre",
+      "Marquis de Lafayette",
+      "Jean-Paul Marat"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Maximilien Robespierre",
+    "v": 3
+  },
+  {
+    "id": "history-e-058",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çanakkale Deniz Zaferi'nin yıl dönümü hangi gün anılır?",
+    "options": [
+      "18 Mart",
+      "30 Ağustos",
+      "29 Ekim",
+      "19 Mayıs"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: Naval operations in the Dardanelles campaign",
+    "v": 3
+  },
+  {
+    "id": "history-h-045",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Berlin Duvarı'nın yapımına hangi yıl başlandı?",
+    "options": [
+      "1949",
+      "1961",
+      "1953",
+      "1968"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Berlin Wall",
+    "v": 3
+  },
+  {
+    "id": "history-h-046",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "MÖ 480'deki Salamis Deniz Savaşı'nda Atina donanmasının zaferini hazırlayan önder kimdir?",
+    "options": [
+      "Themistokles",
+      "Perikles",
+      "Alkibiades",
+      "Miltiades"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Battle of Salamis",
+    "v": 3
+  },
+  {
+    "id": "history-h-047",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Pax Romana dönemini başlatan ilk Roma imparatoru kimdir?",
+    "options": [
+      "Tiberius",
+      "Trajan",
+      "Augustus",
+      "Marcus Aurelius"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Pax Romana",
+    "v": 3
+  },
+  {
+    "id": "history-m-076",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ünlü kanunlarıyla tanınan Hammurabi hangi devletin kralıydı?",
+    "options": [
+      "Asur",
+      "Babil",
+      "Akad",
+      "Elam"
+    ],
+    "correctIndex": 1,
+    "region": "ortadogu",
+    "source": "Wikipedia: Hammurabi",
+    "v": 3
+  },
+  {
+    "id": "history-m-077",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türk adının geçtiği Orhun Yazıtları bugün hangi ülkenin topraklarındadır?",
+    "options": [
+      "Moğolistan",
+      "Kazakistan",
+      "Kırgızistan",
+      "Çin"
+    ],
+    "correctIndex": 0,
+    "region": "horasan",
+    "source": "Wikipedia: Orkhon inscriptions",
+    "v": 3
   }
 ]

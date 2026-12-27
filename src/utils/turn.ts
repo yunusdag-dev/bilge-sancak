@@ -1,16 +1,20 @@
 /** Bir saldırının soru aşamaları. Hem tek oyunculu mağaza hem arkadaş maçı bunu kullanır. */
-import type { DuelState, FxEvent, GameState, Lang, Tactic, WatchStep } from '../types';
-import { pickQuestion, difficultyOf } from '../data/questions';
+import type { DuelState, FxEvent, GameState, Lang, Question, Tactic, WatchStep } from '../types';
+import { oldest, pickQuestion, difficultyOf } from '../data/questions';
 import { levelOf, pickChapterQuestion } from '../data/questions/journey';
 import { CHAPTER_MAP } from '../data/journey';
 import { botReply } from './botAI';
-import { advance, applyResult, canAttack, computeResult, duelSeconds, fireCatapult, nearestOwnedNeighbor, pickDifficulty, siegePhase } from './engine';
+import { shuffle } from './rng';
+import { advance, applyResult, attackCost, canAttack, computeResult, duelSeconds, fireCatapult, nearestOwnedNeighbor, pickDifficulty, siegePhase } from './engine';
 
 export interface AttackBase { attackerId: string; regionId: string; fromId: string; stage: number; siege: boolean; tactic?: Tactic }
 
 /** Her saldırının başladığı yer. Hedef komşu değilse ya da istenen mancınık yoksa null döner ve maç değişmez. */
 export function startAttack(g: GameState, attackerId: string, regionId: string, catapult: boolean): AttackBase | null {
-  if (!canAttack(g, attackerId, regionId) || (catapult && !fireCatapult(g, attackerId, regionId))) return null;
+  if (!canAttack(g, attackerId, regionId)) return null;
+  const cost = attackCost(g, attackerId, regionId);
+  if (catapult && !fireCatapult(g, attackerId, regionId)) return null;
+  g.players.find((p) => p.id === attackerId)!.gold -= cost;
   return {
     attackerId, regionId, stage: 1, siege: g.regions[regionId].hasFortress,
     fromId: nearestOwnedNeighbor(g, attackerId, regionId) ?? regionId,
@@ -22,18 +26,26 @@ export function watchStep({ question: q, phase }: DuelState, timeMs: number, ver
   return { question: { category: q.category, difficulty: q.difficulty, question: q.question, options: q.options }, phase, timeMs, verdict };
 }
 
+/** Şıkların yeri her sorulduğunda değişir: oyuncu yeri değil cevabı bilsin. */
+function shuffleOptions(q: Question): Question {
+  const order = shuffle([0, 1, 2, 3]);
+  return { ...q, options: order.map((i) => q.options[i]) as Question['options'], correctIndex: order.indexOf(q.correctIndex) };
+}
+
 /** Yeni bir soru çeker ve düello aşamasını kurar (botun cevabı dahil). */
 export function openStage(g: GameState, base: AttackBase, qv?: number): DuelState {
   const phase = siegePhase(g, base.attackerId, base.regionId);
   const chapter = CHAPTER_MAP[g.chapter ?? ''];
   const level = pickDifficulty(g, base.attackerId, base.regionId, phase, base.tactic);
-  const { question, resetPool } = chapter ? pickChapterQuestion(chapter, level, g.usedQuestionIds) : pickQuestion(level, g.usedQuestionIds, qv);
+  const { question: picked, resetPool } = chapter ? pickChapterQuestion(chapter, level, g.usedQuestionIds) : pickQuestion(level, g.usedQuestionIds, qv);
+  const question = shuffleOptions(picked);
   const att = g.players.find((p) => p.id === base.attackerId)!;
   const def = g.players.find((p) => p.id === g.regions[base.regionId].owner) ?? null;
   const human = [att, def].find((p) => p && !p.isBot) ?? null;
-  // Botların kendi savaşları soru havuzunu tüketmez; havuz bitince yalnızca o zorluk sıfırlanır.
+  // Botların kendi savaşları soru havuzunu tüketmez; bir zorluk bitince en eski sorulan yarısı yeniden karışıma girer.
   if (human) {
-    const kept = resetPool ? g.usedQuestionIds.filter((id) => (chapter ? levelOf(id) : difficultyOf(id)) !== question.difficulty) : g.usedQuestionIds;
+    const back = resetPool ? oldest(g.usedQuestionIds, question.difficulty, chapter ? levelOf : difficultyOf) : null;
+    const kept = back ? g.usedQuestionIds.filter((id) => !back.has(id)) : g.usedQuestionIds;
     g.usedQuestionIds = [...kept, question.id];
   }
   const bot = [att, def].find((p) => p?.isBot) ?? null;

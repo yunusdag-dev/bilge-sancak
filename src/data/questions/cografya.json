@@ -1783,5 +1783,430 @@
     "region": "dunya",
     "source": "Wikipedia: Ouagadougou",
     "v": 2
+  },
+  {
+    "id": "geography-h-020",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Yüzölçümü bakımından dünyanın ikinci büyük adası hangisidir?",
+    "options": [
+      "Yeni Gine",
+      "Borneo",
+      "Madagaskar",
+      "Sumatra"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: New Guinea",
+    "v": 3
+  },
+  {
+    "id": "geography-h-021",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Myanmar'ın başkenti neresidir?",
+    "options": [
+      "Yangon",
+      "Mandalay",
+      "Vientiane",
+      "Naypyidaw"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Naypyidaw",
+    "v": 3
+  },
+  {
+    "id": "geography-h-022",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Tuna Nehri kaç ülkenin topraklarından veya sınırından geçer?",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Danube",
+    "v": 3
+  },
+  {
+    "id": "geography-m-043",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Nüfusu en fazla olan Afrika ülkesi hangisidir?",
+    "options": [
+      "Etiyopya",
+      "Nijerya",
+      "Mısır",
+      "Kongo Demokratik Cumhuriyeti"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Nigeria",
+    "v": 3
+  },
+  {
+    "id": "geography-m-044",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kazakistan'ın başkenti neresidir?",
+    "options": [
+      "Almatı",
+      "Çimkent",
+      "Karaganda",
+      "Astana"
+    ],
+    "correctIndex": 3,
+    "region": "horasan",
+    "source": "Wikipedia: Astana",
+    "v": 3
+  },
+  {
+    "id": "geography-e-046",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'nin nüfusu en kalabalık ili hangisidir?",
+    "options": [
+      "Ankara",
+      "İzmir",
+      "İstanbul",
+      "Bursa"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: Istanbul",
+    "v": 3
+  },
+  {
+    "id": "geography-h-023",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Fildişi Sahili'nin resmî başkenti neresidir?",
+    "options": [
+      "Yamoussoukro",
+      "Abidjan",
+      "Akra",
+      "Lomé"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Yamoussoukro",
+    "v": 3
+  },
+  {
+    "id": "geography-h-024",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Güney Amerika'da resmî dili Felemenkçe olan ülke hangisidir?",
+    "options": [
+      "Guyana",
+      "Paraguay",
+      "Uruguay",
+      "Surinam"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Suriname",
+    "v": 3
+  },
+  {
+    "id": "geography-h-025",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kanada'nın yüzölçümü en büyük adası hangisidir?",
+    "options": [
+      "Victoria Adası",
+      "Newfoundland",
+      "Baffin Adası",
+      "Vancouver Adası"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Baffin Island",
+    "v": 3
+  },
+  {
+    "id": "geography-m-045",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kenya'nın başkenti neresidir?",
+    "options": [
+      "Mombasa",
+      "Nairobi",
+      "Kampala",
+      "Addis Ababa"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Nairobi",
+    "v": 3
+  },
+  {
+    "id": "geography-m-046",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Pireneler'de, Fransa ile İspanya arasında yer alan küçük ülke hangisidir?",
+    "options": [
+      "Monako",
+      "San Marino",
+      "Lihtenştayn",
+      "Andorra"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Andorra",
+    "v": 3
+  },
+  {
+    "id": "geography-m-047",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'nin yüzölçümü en küçük ili hangisidir?",
+    "options": [
+      "Kilis",
+      "Bartın",
+      "Yalova",
+      "Düzce"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: Yalova Province",
+    "v": 3
+  },
+  {
+    "id": "geography-e-047",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İnka kenti Machu Picchu hangi ülkededir?",
+    "options": [
+      "Meksika",
+      "Peru",
+      "Şili",
+      "Ekvador"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Machu Picchu",
+    "v": 3
+  },
+  {
+    "id": "geography-h-026",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Lihtenştayn'ın başkenti neresidir?",
+    "options": [
+      "Vaduz",
+      "Schaan",
+      "Bregenz",
+      "Chur"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Vaduz",
+    "v": 3
+  },
+  {
+    "id": "geography-h-027",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Güney Amerika ile Antarktika arasındaki geniş su yolu hangisidir?",
+    "options": [
+      "Macellan Boğazı",
+      "Bass Boğazı",
+      "Beagle Kanalı",
+      "Drake Geçidi"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Drake Passage",
+    "v": 3
+  },
+  {
+    "id": "geography-h-028",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İspanyolcanın resmî dil olduğu Afrika ülkesi hangisidir?",
+    "options": [
+      "Gabon",
+      "Angola",
+      "Ekvator Ginesi",
+      "Yeşil Burun Adaları"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Equatorial Guinea",
+    "v": 3
+  },
+  {
+    "id": "geography-m-048",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Peru'nun başkenti neresidir?",
+    "options": [
+      "Quito",
+      "Lima",
+      "La Paz",
+      "Bogotá"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Lima",
+    "v": 3
+  },
+  {
+    "id": "geography-m-049",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Canavar efsanesiyle ünlü Loch Ness Gölü nerededir?",
+    "options": [
+      "Galler",
+      "İrlanda",
+      "Norveç",
+      "İskoçya"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Loch Ness",
+    "v": 3
+  },
+  {
+    "id": "geography-e-048",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yüzölçümü en küçük okyanus hangisidir?",
+    "options": [
+      "Hint Okyanusu",
+      "Atlas Okyanusu",
+      "Arktik Okyanusu",
+      "Güney Okyanusu"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Arctic Ocean",
+    "v": 3
+  },
+  {
+    "id": "geography-h-029",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Güney Amerika'nın en yüksek dağı Aconcagua hangi ülkededir?",
+    "options": [
+      "Arjantin",
+      "Şili",
+      "Peru",
+      "Ekvador"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Aconcagua",
+    "v": 3
+  },
+  {
+    "id": "geography-h-030",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Avustralya ile Yeni Zelanda arasındaki deniz hangisidir?",
+    "options": [
+      "Mercan Denizi",
+      "Arafura Denizi",
+      "Timor Denizi",
+      "Tasman Denizi"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Tasman Sea",
+    "v": 3
+  },
+  {
+    "id": "geography-h-031",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Endonezya'nın en kalabalık adası hangisidir?",
+    "options": [
+      "Sumatra",
+      "Bali",
+      "Java",
+      "Sulawesi"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Java",
+    "v": 3
+  },
+  {
+    "id": "geography-m-050",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Asya'nın en uzun nehri hangisidir?",
+    "options": [
+      "Sarı Irmak",
+      "Yangtze",
+      "Mekong",
+      "Ganj"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Yangtze",
+    "v": 3
+  },
+  {
+    "id": "geography-m-051",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Portekiz'in kara sınırı olan tek komşusu hangi ülkedir?",
+    "options": [
+      "Fransa",
+      "Fas",
+      "Andorra",
+      "İspanya"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Portugal",
+    "v": 3
+  },
+  {
+    "id": "geography-m-052",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "ABD'nin yüzölçümü en büyük eyaleti hangisidir?",
+    "options": [
+      "Teksas",
+      "Kaliforniya",
+      "Alaska",
+      "Montana"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Alaska",
+    "v": 3
   }
 ]

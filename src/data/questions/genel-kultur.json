@@ -998,5 +998,855 @@
     "region": "dunya",
     "source": "Wikipedia: OPEC",
     "v": 2
+  },
+  {
+    "id": "general-h-011",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Avrupa İnsan Hakları Mahkemesi hangi şehirdedir?",
+    "options": [
+      "Strazburg",
+      "Lüksemburg",
+      "Lahey",
+      "Brüksel"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: European Court of Human Rights",
+    "v": 3
+  },
+  {
+    "id": "general-h-012",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Latince kökenli \"veto\" sözcüğünün kelime anlamı nedir?",
+    "options": [
+      "Onaylıyorum",
+      "Bekliyorum",
+      "Öneriyorum",
+      "Yasaklıyorum"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Veto",
+    "v": 3
+  },
+  {
+    "id": "general-h-013",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Vanilya, hangi bitki ailesinden elde edilir?",
+    "options": [
+      "Gülgiller",
+      "Orkidegiller",
+      "Baklagiller",
+      "Nanegiller"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Vanilla",
+    "v": 3
+  },
+  {
+    "id": "general-h-014",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Ekonomide durgunluk ile yüksek enflasyonun birlikte görülmesine ne ad verilir?",
+    "options": [
+      "Stagflasyon",
+      "Deflasyon",
+      "Resesyon",
+      "Devalüasyon"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Stagflation",
+    "v": 3
+  },
+  {
+    "id": "general-h-015",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Uluslararası yapma dil Esperanto'yu kim oluşturdu?",
+    "options": [
+      "Ferdinand de Saussure",
+      "Noam Chomsky",
+      "J. R. R. Tolkien",
+      "L. L. Zamenhof"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Esperanto",
+    "v": 3
+  },
+  {
+    "id": "general-m-027",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Düşünüyorum, öyleyse varım\" sözü hangi filozofa aittir?",
+    "options": [
+      "Immanuel Kant",
+      "Baruch Spinoza",
+      "René Descartes",
+      "David Hume"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Cogito, ergo sum",
+    "v": 3
+  },
+  {
+    "id": "general-m-028",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Zil sesine salya salgılayan köpeklerle klasik koşullanmayı gösteren bilim insanı kimdir?",
+    "options": [
+      "İvan Pavlov",
+      "F. Skinner",
+      "John Watson",
+      "Sigmund Freud"
+    ],
+    "correctIndex": 0,
+    "region": "kuzey",
+    "source": "Wikipedia: Ivan Pavlov",
+    "v": 3
+  },
+  {
+    "id": "general-m-029",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "NATO'nun merkezi hangi şehirdedir?",
+    "options": [
+      "Paris",
+      "Londra",
+      "Washington",
+      "Brüksel"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: NATO",
+    "v": 3
+  },
+  {
+    "id": "general-m-030",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Lübnan bayrağında hangi ağaç yer alır?",
+    "options": [
+      "Zeytin",
+      "Hurma",
+      "Sedir",
+      "Servi"
+    ],
+    "correctIndex": 2,
+    "region": "ortadogu",
+    "source": "Wikipedia: Flag of Lebanon",
+    "v": 3
+  },
+  {
+    "id": "general-m-031",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İtalyan mutfağındaki Ceneviz usulü pesto sosunun ana bitkisi hangisidir?",
+    "options": [
+      "Maydanoz",
+      "Fesleğen",
+      "Kekik",
+      "Biberiye"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Pesto",
+    "v": 3
+  },
+  {
+    "id": "general-e-026",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Artık yıllar kaç gün sürer?",
+    "options": [
+      "365",
+      "364",
+      "367",
+      "366"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Leap year",
+    "v": 3
+  },
+  {
+    "id": "general-e-027",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'de 35 plaka kodu hangi ile aittir?",
+    "options": [
+      "Ankara",
+      "Bursa",
+      "İzmir",
+      "Antalya"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: Vehicle registration plates of Turkey",
+    "v": 3
+  },
+  {
+    "id": "general-h-016",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Genel Teori\" adlı eseriyle 20. yüzyıl ekonomisini etkileyen iktisatçı kimdir?",
+    "options": [
+      "Milton Friedman",
+      "John Maynard Keynes",
+      "Friedrich Hayek",
+      "David Ricardo"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: The General Theory of Employment, Interest and Money",
+    "v": 3
+  },
+  {
+    "id": "general-h-017",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Ülkelerin para birimlerini hamburger fiyatıyla karşılaştıran Big Mac Endeksi'ni hangi dergi yayımlar?",
+    "options": [
+      "The Economist",
+      "Forbes",
+      "Time",
+      "Fortune"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Big Mac Index",
+    "v": 3
+  },
+  {
+    "id": "general-h-018",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İnsanın doğal hâlini \"herkesin herkesle savaşı\" olarak anlatan Leviathan'ın yazarı kimdir?",
+    "options": [
+      "John Locke",
+      "Niccolò Machiavelli",
+      "Thomas More",
+      "Thomas Hobbes"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Leviathan (Hobbes book)",
+    "v": 3
+  },
+  {
+    "id": "general-h-019",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "BM Gıda ve Tarım Örgütü'nün (FAO) merkezi hangi şehirdedir?",
+    "options": [
+      "Cenevre",
+      "Roma",
+      "Viyana",
+      "New York"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Food and Agriculture Organization",
+    "v": 3
+  },
+  {
+    "id": "general-h-020",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Brezilya bayrağında yazan \"Ordem e Progresso\" ne anlama gelir?",
+    "options": [
+      "Düzen ve İlerleme",
+      "Birlik ve Özgürlük",
+      "Barış ve Adalet",
+      "Onur ve Vatan"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Flag of Brazil",
+    "v": 3
+  },
+  {
+    "id": "general-h-021",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Roquefort peyniri hangi hayvanın sütünden yapılır?",
+    "options": [
+      "İnek",
+      "Keçi",
+      "Manda",
+      "Koyun"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Roquefort",
+    "v": 3
+  },
+  {
+    "id": "general-m-032",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Mağara alegorisi\" hangi filozofun eserinde geçer?",
+    "options": [
+      "Aristoteles",
+      "Epikuros",
+      "Platon",
+      "Herakleitos"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Allegory of the cave",
+    "v": 3
+  },
+  {
+    "id": "general-m-033",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İnsan ihtiyaçlarını bir piramitle açıklayan psikolog kimdir?",
+    "options": [
+      "Abraham Maslow",
+      "Carl Rogers",
+      "Erik Erikson",
+      "Jean Piaget"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Maslow's hierarchy of needs",
+    "v": 3
+  },
+  {
+    "id": "general-m-034",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "BM Güvenlik Konseyi'nin kaç daimî üyesi vardır?",
+    "options": [
+      "7",
+      "10",
+      "15",
+      "5"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Permanent members of the United Nations Security Council",
+    "v": 3
+  },
+  {
+    "id": "general-m-035",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Soya sütünün kestirilmesiyle yapılan, Asya mutfağında yaygın besin hangisidir?",
+    "options": [
+      "Seitan",
+      "Tapyoka",
+      "Tofu",
+      "Vasabi"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Tofu",
+    "v": 3
+  },
+  {
+    "id": "general-m-036",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Çin'in para birimi hangisidir?",
+    "options": [
+      "Von",
+      "Yuan",
+      "Ringgit",
+      "Baht"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Renminbi",
+    "v": 3
+  },
+  {
+    "id": "general-e-028",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Espresso kahvesi hangi ülkede ortaya çıkmıştır?",
+    "options": [
+      "Kolombiya",
+      "Yunanistan",
+      "Avusturya",
+      "İtalya"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Espresso",
+    "v": 3
+  },
+  {
+    "id": "general-e-029",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çeyrek asır kaç yıl eder?",
+    "options": [
+      "20",
+      "40",
+      "25",
+      "50"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Century",
+    "v": 3
+  },
+  {
+    "id": "general-h-022",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Gereksiz varsayımları ele, en yalın açıklamayı seç\" ilkesi hangi adla bilinir?",
+    "options": [
+      "Occam'ın usturası",
+      "Hanlon'un usturası",
+      "Murphy yasası",
+      "Pareto ilkesi"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Occam's razor",
+    "v": 3
+  },
+  {
+    "id": "general-h-023",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Acı biberlerin acılığını ölçen ölçek hangisidir?",
+    "options": [
+      "Brix",
+      "Beaufort",
+      "Kelvin",
+      "Scoville"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Scoville scale",
+    "v": 3
+  },
+  {
+    "id": "general-h-024",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dünyaca ünlü zekâ küpünün mucidi Ernő Rubik hangi ülkedendir?",
+    "options": [
+      "Polonya",
+      "Macaristan",
+      "Çekya",
+      "Avusturya"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Ernő Rubik",
+    "v": 3
+  },
+  {
+    "id": "general-h-025",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Avrupa Merkez Bankası hangi şehirdedir?",
+    "options": [
+      "Frankfurt",
+      "Brüksel",
+      "Lüksemburg",
+      "Paris"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: European Central Bank",
+    "v": 3
+  },
+  {
+    "id": "general-h-026",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Vatikan dışında, ulusal bayrağı kare olan ülke hangisidir?",
+    "options": [
+      "Belçika",
+      "Danimarka",
+      "Monako",
+      "İsviçre"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Flag of Switzerland",
+    "v": 3
+  },
+  {
+    "id": "general-m-037",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Kapital\" adlı eserin yazarı kimdir?",
+    "options": [
+      "Vladimir Lenin",
+      "Rosa Luxemburg",
+      "Karl Marx",
+      "Max Weber"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Das Kapital",
+    "v": 3
+  },
+  {
+    "id": "general-m-038",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Toplum Sözleşmesi\" adlı eserin yazarı kimdir?",
+    "options": [
+      "Jean-Jacques Rousseau",
+      "Voltaire",
+      "Denis Diderot",
+      "John Locke"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: The Social Contract",
+    "v": 3
+  },
+  {
+    "id": "general-m-039",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hindistan'ın para birimi hangisidir?",
+    "options": [
+      "Taka",
+      "Riyal",
+      "Dinar",
+      "Rupi"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Indian rupee",
+    "v": 3
+  },
+  {
+    "id": "general-m-040",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Borsada fiyatların sürekli yükseldiği döneme ne ad verilir?",
+    "options": [
+      "Ayı piyasası",
+      "Kartal piyasası",
+      "Boğa piyasası",
+      "Aslan piyasası"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Market trend",
+    "v": 3
+  },
+  {
+    "id": "general-m-041",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Marsepan (badem ezmesi) şekerle birlikte hangi yemişten yapılır?",
+    "options": [
+      "Fındık",
+      "Badem",
+      "Ceviz",
+      "Antep fıstığı"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Marzipan",
+    "v": 3
+  },
+  {
+    "id": "general-e-030",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Klasik bir sudoku bulmacası kaç satır ve kaç sütundan oluşur?",
+    "options": [
+      "8'e 8",
+      "6'ya 6",
+      "10'a 10",
+      "9'a 9"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Sudoku",
+    "v": 3
+  },
+  {
+    "id": "general-e-031",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Satrançta oyuna başlarken her oyuncunun kaç piyonu vardır?",
+    "options": [
+      "6",
+      "10",
+      "8",
+      "12"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Pawn (chess)",
+    "v": 3
+  },
+  {
+    "id": "general-h-027",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Hukukta \"habeas corpus\" kişiyi neye karşı korur?",
+    "options": [
+      "Vergi borcuna",
+      "Keyfî tutuklamaya",
+      "Fikir hırsızlığına",
+      "İşten çıkarılmaya"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Habeas corpus",
+    "v": 3
+  },
+  {
+    "id": "general-h-028",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Rorschach testinde kişilere ne gösterilir?",
+    "options": [
+      "Mürekkep lekeleri",
+      "Yüz fotoğrafları",
+      "Sayı dizileri",
+      "Renkli küpler"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Rorschach test",
+    "v": 3
+  },
+  {
+    "id": "general-h-029",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bir insanın sürdürebileceği ilişki sayısını yaklaşık 150 olarak veren kavram hangisidir?",
+    "options": [
+      "Erdős sayısı",
+      "Milgram deneyi",
+      "Hawthorne etkisi",
+      "Dunbar sayısı"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Dunbar's number",
+    "v": 3
+  },
+  {
+    "id": "general-h-030",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Phillips eğrisi enflasyon ile hangi gösterge arasındaki ilişkiyi inceler?",
+    "options": [
+      "Dış ticaret",
+      "İşsizlik",
+      "Nüfus artışı",
+      "Faiz geliri"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Phillips curve",
+    "v": 3
+  },
+  {
+    "id": "general-h-031",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Tatlı, tuzlu, ekşi ve acının yanında sayılan beşinci temel tat hangisidir?",
+    "options": [
+      "Umami",
+      "Tanen",
+      "Kapsaisin",
+      "Mentol"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Umami",
+    "v": 3
+  },
+  {
+    "id": "general-h-032",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bugünkü Kızılay'ın temeli olan yardım cemiyeti hangi yıl kuruldu?",
+    "options": [
+      "1877",
+      "1912",
+      "1920",
+      "1868"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Wikipedia: Turkish Red Crescent",
+    "v": 3
+  },
+  {
+    "id": "general-m-042",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mors alfabesinde SOS çağrısı nasıl verilir?",
+    "options": [
+      "Üç uzun, üç kısa, üç uzun",
+      "İki kısa, iki uzun, iki kısa",
+      "Üç kısa, üç uzun, üç kısa",
+      "Altı kısa, üç uzun"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: SOS",
+    "v": 3
+  },
+  {
+    "id": "general-m-043",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "ISBN numarası neyi tanımlamak için kullanılır?",
+    "options": [
+      "Kitapları",
+      "Banka hesaplarını",
+      "Telefonları",
+      "Uçuşları"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: ISBN",
+    "v": 3
+  },
+  {
+    "id": "general-m-044",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kuskus hangi maddeden yapılır?",
+    "options": [
+      "Pirinç",
+      "Mısır nişastası",
+      "Nohut unu",
+      "İrmik"
+    ],
+    "correctIndex": 3,
+    "region": "ortadogu",
+    "source": "Wikipedia: Couscous",
+    "v": 3
+  },
+  {
+    "id": "general-m-045",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uluslararası Para Fonu'nun (IMF) merkezi hangi şehirdedir?",
+    "options": [
+      "New York",
+      "Londra",
+      "Washington",
+      "Cenevre"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: International Monetary Fund",
+    "v": 3
+  },
+  {
+    "id": "general-m-046",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bayrağında kırmızı bir ejderha bulunan Birleşik Krallık ülkesi hangisidir?",
+    "options": [
+      "İskoçya",
+      "Galler",
+      "İngiltere",
+      "Kuzey İrlanda"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Flag of Wales",
+    "v": 3
+  },
+  {
+    "id": "general-e-032",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Baharın gelişini simgeleyen Nevruz geleneksel olarak hangi gün kutlanır?",
+    "options": [
+      "1 Mayıs",
+      "6 Mayıs",
+      "21 Haziran",
+      "21 Mart"
+    ],
+    "correctIndex": 3,
+    "region": "horasan",
+    "source": "Wikipedia: Nowruz",
+    "v": 3
+  },
+  {
+    "id": "general-e-033",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Para gönderirken kullanılan IBAN neyin numarasıdır?",
+    "options": [
+      "Kredi kartının",
+      "Kimlik kartının",
+      "Banka hesabının",
+      "Cep telefonunun"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: International Bank Account Number",
+    "v": 3
   }
 ]

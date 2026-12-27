@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
 import { Bomb, Castle, Coins, Crown, Hammer, Swords, SkipForward, Shield, ArrowRight } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
-import { answersNeeded, canBuild as mayBuild, fortCount, fortQuota, fortressCost, inPlay, isStrategic, nearestOwnedNeighbor, realmProgress } from '../utils/engine';
+import { answersNeeded, attackBlock, attackCost, canBuild as mayBuild, canSettle, fortCount, fortQuota, fortressCost, inPlay, isStrategic, nearestOwnedNeighbor, realmProgress, resting, siegeRing } from '../utils/engine';
 import { GREAT_CITIES, REALM_MAP } from '../data/realms';
 import { perkText } from './Council';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { FORT_QUOTA } from '../config/gameBalance';
+import { CAPITAL_GAP, CAPITAL_SIEGE, FORT_QUOTA } from '../config/gameBalance';
 import { sfx } from '../utils/sound';
 import { t } from '../utils/i18n';
 
@@ -38,6 +38,9 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
   const fortFull = forts.n >= forts.m;
   const realm = region ? REALM_MAP[region.realm] : null;
   const progress = realm ? realmProgress(game, me.id, realm.id) : null;
+  const block = selectedId && myTurn && !isMine ? attackBlock(game, me.id, selectedId) : null;
+  const price = canAttack ? attackCost(game, me.id, selectedId!) : 0;
+  const settles = picking && !!selectedId && canSettle(game, me.id, selectedId);
   const attackFrom = canAttack && selectedId ? nearestOwnedNeighbor(game, me.id, selectedId) : null;
 
   return (
@@ -75,7 +78,7 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
 
       <div className="flex gap-2">
         {picking && (
-          <button className={`${btn} bg-amber-500 text-black`} disabled={!st || st.owner !== null}
+          <button className={`${btn} bg-amber-500 text-black`} disabled={!settles}
             onClick={() => { sfx.conquer(); pickCapital(selectedId!); onDone(); }}>
             <Crown size={18} /> {t(lang, 'pickCapitalBtn')}
           </button>
@@ -83,7 +86,7 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
         {!picking && canAttack && (
           <button className={`${btn} bg-gradient-to-b from-red-700 to-red-900 text-white border border-red-400/40`}
             onClick={() => { sfx.attackCharge(); if (beginAttack(selectedId!)) onDone(); }}>
-            <Swords size={18} /> {t(lang, 'attack')}
+            <Swords size={18} /> {t(lang, price ? 'siege' : 'attack')}{price > 0 && <> · <Coins size={14} />{price}</>}
           </button>
         )}
         {!picking && canAttack && st!.hasFortress && me.jokers.catapult > 0 && (
@@ -113,9 +116,14 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
       {isMine && myTurn && !st!.hasFortress && !fortFull && me.gold < cost && (
         <div className="mt-1.5 text-center text-[11px] text-red-300">{t(lang, 'notEnoughGold')} ({me.gold}/{cost})</div>
       )}
-      {selectedId && myTurn && !isMine && !canAttack && (
-        <div className="mt-1.5 text-center text-[11px] text-amber-300/80">{t(lang, inPlay(game, selectedId) ? 'cantReach' : 'outOfChapter')}</div>
+      {block && (
+        <div className="mt-1.5 text-center text-xs text-amber-200">
+          {!inPlay(game, selectedId!) ? t(lang, 'outOfChapter') : block === 'ring' ? t(lang, 'siegeRing', siegeRing(game, me.id, selectedId!))
+            : block === 'gold' ? t(lang, 'siegeGold', { n: CAPITAL_SIEGE.cost, m: me.gold }) : t(lang, block === 'rest' ? 'armyRests' : 'cantReach')}
+        </div>
       )}
+      {!selectedId && myTurn && resting(game, me) && <div className="text-center text-xs text-amber-200">{t(lang, 'armyRests')}</div>}
+      {picking && st?.owner === null && !settles && <div className="mt-1.5 text-center text-xs text-amber-200">{t(lang, 'capitalClose', { n: CAPITAL_GAP })}</div>}
       {canAttack && (
         <div className="mt-1.5 text-center text-xs text-amber-200">
           {t(lang, st!.shields > 1 ? (st!.isCapital ? 'capitalInfo' : 'shieldInfo') : st!.breach === me.id ? 'breachOpen' : 'needAnswers', { n: answersNeeded(game, me.id, selectedId!) })}

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useGame } from './store/useGame';
 import { MainMenu } from './components/MainMenu';
 import { MapScreen } from './components/MapScreen';
@@ -18,11 +18,20 @@ import { music } from './utils/music';
 import { plantAt } from './map3d/timing';
 import type { FxEvent } from './types';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { StudioIntro } from './studio/StudioIntro';
 
 /** Son fethin sancağı dikiliyor; bitiş ekranı bunu bekler. Harita ekranı olayı kendisi temizler. */
 const planting = (fx: FxEvent | null) => !!fx && plantAt(fx) >= 0;
 
+/** Açılışın sesi oyunun ses ayarına uyar; tarayıcı dokunmadan ses açtırmıyorsa sahne sessiz oynar. */
+function introSound() {
+  const { soundOn, sfxVolume } = useGame.getState();
+  const context = soundOn ? getAudioContext() : null;
+  return context && { context, volume: sfxVolume };
+}
+
 export default function App() {
+  const [intro, setIntro] = useState(true); // stüdyo açılışı bitince müzik başlar
   const screen = useGame((s) => s.screen);
   const localEnded = useGame((s) => s.game?.phase === 'ended' && !s.watch && !planting(s.fx)); // son savaş ekranda bitsin
   const netPhase = useNet((s) => s.match?.game.phase ?? null);
@@ -75,11 +84,11 @@ export default function App() {
   // Müzik açma/kapama senkronizasyonu
   useEffect(() => {
     if (musicOn) {
-      if (getAudioContext()?.state === 'running') music.start();
+      if (!intro && getAudioContext()?.state === 'running') music.start();
     } else {
       music.stop();
     }
-  }, [musicOn]);
+  }, [musicOn, intro]);
 
   // Düello sırasında efektlerin net duyulması için müziği yumuşakça kıs (ducking)
   useEffect(() => {
@@ -91,6 +100,7 @@ export default function App() {
       <ErrorBoundary>
         {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'journey' ? <JourneyScreen /> : screen === 'ranks' ? <RanksScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
       </ErrorBoundary>
+      <StudioIntro onDone={() => setIntro(false)} sound={introSound} />
     </div>
   );
 }

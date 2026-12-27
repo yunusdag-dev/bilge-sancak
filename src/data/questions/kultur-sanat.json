@@ -2426,5 +2426,260 @@
     "region": "anadolu",
     "source": "Wikipedia: Pergamon Altar",
     "v": 2
+  },
+  {
+    "id": "art-h-031",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Resmi küçük renk noktalarıyla kuran puantilizm akımının öncüsü kimdir?",
+    "options": [
+      "Paul Gauguin",
+      "Edgar Degas",
+      "Henri Matisse",
+      "Georges Seurat"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Pointillism",
+    "v": 3
+  },
+  {
+    "id": "art-h-032",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Tosca\" ve \"Madama Butterfly\" operalarının bestecisi kimdir?",
+    "options": [
+      "Gioachino Rossini",
+      "Giacomo Puccini",
+      "Gaetano Donizetti",
+      "Pietro Mascagni"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Giacomo Puccini",
+    "v": 3
+  },
+  {
+    "id": "art-m-057",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"İnci Küpeli Kız\" tablosunun ressamı kimdir?",
+    "options": [
+      "Johannes Vermeer",
+      "Frans Hals",
+      "Peter Paul Rubens",
+      "Pieter Bruegel"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Girl with a Pearl Earring",
+    "v": 3
+  },
+  {
+    "id": "art-e-058",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "2006'da Nobel Edebiyat Ödülü'nü alan Türk yazar kimdir?",
+    "options": [
+      "Elif Şafak",
+      "Aziz Nesin",
+      "Orhan Kemal",
+      "Orhan Pamuk"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Wikipedia: Orhan Pamuk",
+    "v": 3
+  },
+  {
+    "id": "art-h-033",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Kör Baykuş\" romanının yazarı kimdir?",
+    "options": [
+      "Füruğ Ferruhzad",
+      "Sâdık Hidâyet",
+      "Ahmed Şamlu",
+      "Simin Danişver"
+    ],
+    "correctIndex": 1,
+    "region": "horasan",
+    "source": "Wikipedia: The Blind Owl",
+    "v": 3
+  },
+  {
+    "id": "art-m-058",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Venüs'ün Doğuşu\" tablosunun ressamı kimdir?",
+    "options": [
+      "Sandro Botticelli",
+      "Raffaello",
+      "Tiziano",
+      "Caravaggio"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: The Birth of Venus",
+    "v": 3
+  },
+  {
+    "id": "art-m-059",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Sapık\" (Psycho) filminin yönetmeni kimdir?",
+    "options": [
+      "Stanley Kubrick",
+      "Billy Wilder",
+      "Fritz Lang",
+      "Alfred Hitchcock"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Psycho (1960 film)",
+    "v": 3
+  },
+  {
+    "id": "art-h-034",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1982 Cannes Film Festivali'nde Altın Palmiye'yi paylaşan Türk filmi hangisidir?",
+    "options": [
+      "Sürü",
+      "Umut",
+      "Susuz Yaz",
+      "Yol"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Wikipedia: Yol",
+    "v": 3
+  },
+  {
+    "id": "art-h-035",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kırık seramikleri altınla onaran Japon sanatının adı nedir?",
+    "options": [
+      "İkebana",
+      "Kintsugi",
+      "Ukiyo-e",
+      "Bonsai"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Kintsugi",
+    "v": 3
+  },
+  {
+    "id": "art-m-060",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Ulysses\" romanının yazarı kimdir?",
+    "options": [
+      "James Joyce",
+      "Samuel Beckett",
+      "Oscar Wilde",
+      "T. S. Eliot"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Ulysses (novel)",
+    "v": 3
+  },
+  {
+    "id": "art-e-059",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Shakespeare'in oyununda Romeo'nun âşık olduğu genç kız kimdir?",
+    "options": [
+      "Ophelia",
+      "Desdemona",
+      "Cordelia",
+      "Juliet"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Romeo and Juliet",
+    "v": 3
+  },
+  {
+    "id": "art-h-036",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Geleneksel Japon şiiri haiku toplam kaç heceden oluşur?",
+    "options": [
+      "14",
+      "21",
+      "31",
+      "17"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Haiku",
+    "v": 3
+  },
+  {
+    "id": "art-h-037",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Brandenburg Konçertoları\"nın bestecisi kimdir?",
+    "options": [
+      "Georg Friedrich Händel",
+      "Johann Sebastian Bach",
+      "Joseph Haydn",
+      "Georg Philipp Telemann"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Brandenburg Concertos",
+    "v": 3
+  },
+  {
+    "id": "art-m-061",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Carmen\" operasının bestecisi kimdir?",
+    "options": [
+      "Georges Bizet",
+      "Claude Debussy",
+      "Charles Gounod",
+      "Jacques Offenbach"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Carmen",
+    "v": 3
+  },
+  {
+    "id": "art-m-062",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Selvi Boylum Al Yazmalım\" filminin uyarlandığı eserin yazarı kimdir?",
+    "options": [
+      "Cengiz Dağcı",
+      "Fakir Baykurt",
+      "Muhtar Avezov",
+      "Cengiz Aytmatov"
+    ],
+    "correctIndex": 3,
+    "region": "horasan",
+    "source": "Wikipedia: Chinghiz Aitmatov",
+    "v": 3
   }
 ]

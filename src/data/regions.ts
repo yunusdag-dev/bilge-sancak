@@ -9,6 +9,10 @@ export const MAP_BACKDROP: string = mapData.backdrop;
 export const MAP_LAKES: string = mapData.lakes;
 export const MAP_RIVERS: string = mapData.rivers;
 
+/** Haritada kesik çizgiyle gösterilen deniz geçişleri: iki kıyının en yakın noktaları. */
+export interface SeaRoute { a: string; b: string; from: [number, number]; to: [number, number] }
+export const SEA_ROUTES = mapData.sea as unknown as SeaRoute[];
+
 const neighborMap = new Map<string, string[]>();
 for (const [a, b] of mapData.links as [string, string][]) {
   neighborMap.set(a, [...(neighborMap.get(a) ?? []), b]);

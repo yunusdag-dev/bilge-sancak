@@ -5,7 +5,7 @@
 import type { DuelJoker, DuelSide, DuelState, FxEvent, GameLength, GameState, JokerKind, Lang, Player, Tactic, Watch } from '../types';
 import { botReply, botShop, chooseBotAction, chooseBotCapital } from '../utils/botAI';
 import {
-  advance, applyResult, build, canBuild, computeResult, duelSeconds, mkFx, newMatchState, pName, pushLog, raid, setCapital, spendJoker,
+  advance, applyResult, build, canBuild, canSettle, computeResult, duelSeconds, mkFx, newMatchState, pName, pushLog, raid, setCapital, spendJoker,
 } from '../utils/engine';
 import { BANNERS } from '../data/banners';
 import { JOKER_PRICES, TIME_JOKER_SECONDS } from '../config/gameBalance';
@@ -14,7 +14,7 @@ import { openStage, resolveBotAttack, startAttack, watchStep, type AttackBase } 
 import { t } from '../utils/i18n';
 
 /** Kurallar değişince artırılır; farklı sürümler aynı odaya giremez. */
-export const PROTO = 5;
+export const PROTO = 6;
 
 export interface MatchConfig {
   seed: number;
@@ -242,7 +242,7 @@ function move(m: Match, seat: number, mv: Move, lang: Lang): Step | null {
 
   if (g.currentPlayer !== seat || m.duel || m.pending) return null;
   if (mv[0] === 'c') {
-    if (g.phase !== 'pickCapital' || g.regions[mv[1]]?.owner !== null) return null;
+    if (g.phase !== 'pickCapital' || !canSettle(g, id, mv[1])) return null;
     setCapital(g, id, mv[1], lang);
     const step = nextCapital(m, lang);
     return { ...step, fx: mkFx('capture', mv[1], p.bannerId) };

@@ -15,10 +15,8 @@ import { mapTheme } from '../themes/mapThemes';
 import { useGame } from '../store/useGame';
 import { Battle, Route } from '../map3d/Battle';
 import { regionAt } from '../map3d/geometry';
-import { FOV, Rig, type FrameStats, type MapApi } from '../map3d/Rig';
+import { FOV, Rig, type MapApi } from '../map3d/Rig';
 import { Scene } from '../map3d/Scene';
-
-const TRIAL = import.meta.env.DEV || import.meta.env.VITE_DENEME === '1';
 
 const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels }: {
   game: GameState; lang: Lang; selectedId: string | null; highlight: string[]; labels: React.RefObject<(HTMLDivElement | null)[]>;
@@ -57,7 +55,7 @@ const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels }:
   );
 });
 
-export default function Map3DCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, myBannerId, follow, myTurn, onSelect, perf: chosenPerf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
+export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed, previewRoute, fx, focusId, myBannerId, follow, myTurn, onSelect, perf: chosenPerf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
   // Kamera oyuncunun savaşlarını hep izler; rakibin seferini ve sonucunu ise ayar açıksa
   const mine = !!fx && (fx.bannerId === myBannerId || fx.kind === 'defend');
   const trail = useRef('');
@@ -68,7 +66,6 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, preview
   const box = useRef<HTMLDivElement>(null);
   const api = useRef<MapApi | null>(null);
   const labels = useRef<(HTMLDivElement | null)[]>([]);
-  const stats = useRef<FrameStats>({ fps: 0, calls: 0, triangles: 0 });
 
   const target = fx?.kind === 'march' ? fx.regionId : null; // rakibin hedefinin adı her zaman okunsun
   const priority = useCallback((id: string) => {
@@ -133,12 +130,11 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, preview
     <div className="relative h-full w-full overflow-hidden" style={{ background: theme.sea }}>
       <div ref={box} className="absolute inset-0 touch-none" onPointerDown={down} onPointerMove={movePointer} onPointerUp={up} onPointerCancel={() => { press.current.fingers = 0; }}>
         {!rescue.down && <Canvas resize={{ debounce: 0 }} key={`${perf ? 'p' : 'k'}${rescue.round}`} flat frameloop="demand" dpr={perf ? 1 : [1, 1.5]} shadows={perf ? false : 'percentage'} gl={gl}
-          camera={{ fov: FOV, near: 20, far: 9000, position: [0, 900, 600] }}
-          onCreated={({ gl: r }) => { r.info.autoReset = false; }}>
-          <Scene game={game} selectedId={selectedId} highlight={highlight} shadows={!perf} theme={theme} />
+          camera={{ fov: FOV, near: 20, far: 9000, position: [0, 900, 600] }}>
+          <Scene game={game} selectedId={selectedId} highlight={highlight} dimmed={dimmed} shadows={!perf} theme={theme} />
           {previewRoute && <Route fromId={previewRoute.fromId} toId={previewRoute.toId} color={previewRoute.color} />}
           {fx && <Battle key={fx.id} fx={fx} perf={perf} />}
-          <Rig focusId={focusId} fx={followed} rival={rival} rest={!!myTurn} theme={theme} api={api} labels={labels} priority={priority} stats={stats} />
+          <Rig focusId={focusId} fx={followed} rival={rival} rest={!!myTurn} theme={theme} api={api} labels={labels} priority={priority} />
           {!perf && (
             <EffectComposer multisampling={0}>
               <Bloom mipmapBlur intensity={theme.bloom.power} luminanceThreshold={theme.bloom.threshold} />
@@ -150,7 +146,6 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, preview
       </div>
       {rescue.down && <div role="status" className="absolute inset-0 flex items-center justify-center bg-black/40 text-sm font-bold text-amber-100">{t(lang, 'map3dRescue')}</div>}
       <Marks game={game} lang={lang} selectedId={selectedId} highlight={highlight} labels={labels} />
-      {TRIAL && <TrialInfo box={box} stats={stats} perf={perf} />}
       <div className="absolute bottom-3 right-3 flex flex-col gap-2">
         {[
           { icon: <Plus size={18} />, f: () => api.current?.zoom(1.4), l: '+' },
@@ -163,23 +158,4 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, preview
       </div>
     </div>
   );
-}
-
-/** Yalnızca deneme sürümünde: ekran görüntüsüyle bana ulaşacak ölçümler. */
-function TrialInfo({ box, stats, perf }: { box: React.RefObject<HTMLDivElement | null>; stats: React.RefObject<FrameStats>; perf: boolean }) {
-  const [text, setText] = useState('');
-  useEffect(() => {
-    let gpu = '';
-    const id = setInterval(() => {
-      if (!gpu) {
-        const g = box.current?.querySelector('canvas')?.getContext('webgl2');
-        const ext = g?.getExtension('WEBGL_debug_renderer_info');
-        if (g) gpu = String(g.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : g.RENDERER)).replace(/^ANGLE \(|\)$/g, '').slice(0, 40);
-      }
-      const s = stats.current;
-      setText(`${s.fps} kare/sn · ${s.calls} çizim · ${Math.round(s.triangles / 1000)}b üçgen${perf ? ' · performans' : ''}\n${gpu}`);
-    }, 700);
-    return () => clearInterval(id);
-  }, [box, stats, perf]);
-  return <div data-olcum className="pointer-events-none absolute bottom-2 left-2 whitespace-pre-line rounded bg-black/55 px-1.5 py-1 text-[10px] leading-tight text-amber-100">{text}</div>;
 }

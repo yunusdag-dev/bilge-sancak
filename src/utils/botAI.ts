@@ -1,7 +1,7 @@
 import type { Difficulty, GameState, Player, AnswerResult, Question, SiegePhase } from '../types';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { attackableRegions, canBuild, distance, duelSeconds, fortressCost, isStrategic, realmProgress, scoreOf, spendJoker } from './engine';
+import { attackableRegions, canBuild, canSettle, distance, duelSeconds, fortressCost, isStrategic, realmProgress, resting, scoreOf, spendJoker } from './engine';
 import {
   BOT_ACCURACY, BOT_ANSWER_SECONDS, BOT_BUILD_CHANCE, BOT_DECIDE_FULL_SPEED, BOT_DECIDE_MS, BOT_EXTRA_SECOND_ACCURACY, BOT_RETREAT_CHANCE,
   BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
@@ -82,7 +82,7 @@ export function chooseBotAction(game: GameState, bot: Player): BotAction {
   }
 
   // 1) İnşa kararı
-  if (buildable.length > 0 && random() < BOT_BUILD_CHANCE[level]) {
+  if (buildable.length > 0 && (resting(game, bot) || random() < BOT_BUILD_CHANCE[level])) {
     const border = (id: string) => REGION_MAP[id].neighbors.filter((n) => game.regions[n].owner !== bot.id).length;
     const scored = buildable
       .map((id) => ({ id, v: (game.regions[id].isCapital ? 5 : 0) + (isStrategic(game, bot.id, id) ? 4 : 0) + border(id) + random() }))
@@ -117,12 +117,14 @@ export function chooseBotAction(game: GameState, bot: Player): BotAction {
   return attack(scored[0].id);
 }
 
-/** Başlangıç başkenti: tarihî başkenti boşsa ve komşusunda başkent yoksa orası, değilse rakiplere en uzak bölge. */
+/** Başlangıç başkenti: kurulabiliyorsa tarihî başkenti, değilse rakiplere en uzak uygun bölge. */
 export function chooseBotCapital(game: GameState, bot: Player): string {
   const { home } = getBanner(bot.bannerId);
-  if (!game.regions[home].owner && !REGION_MAP[home].neighbors.some((n) => game.regions[n].isCapital)) return home;
+  if (canSettle(game, bot.id, home)) return home;
   const caps = Object.entries(game.regions).filter(([, s]) => s.isCapital).map(([id]) => REGION_MAP[id]);
-  const free = Object.entries(game.regions).filter(([, s]) => s.owner === null).map(([id]) => REGION_MAP[id]);
+  const empty = Object.keys(game.regions).filter((id) => game.regions[id].owner === null);
+  const apart = empty.filter((id) => canSettle(game, bot.id, id));
+  const free = (apart.length ? apart : empty).map((id) => REGION_MAP[id]);
   const scored = free.map((r) => {
     const d = caps.length ? Math.min(...caps.map((c) => distance(c, r))) : 100;
     return { id: r.id, v: Math.min(d, 400) + r.neighbors.length * 12 + random() * 40 };

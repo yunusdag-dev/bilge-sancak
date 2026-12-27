@@ -50,11 +50,13 @@ export const EMBEDDED_V = versionOf(embedded);
 let all: Question[] = [];
 let version = 1;
 let difficultyById = new Map<string, Difficulty>();
+let categoryById = new Map<string, Category>();
 export function useBank(questions: Question[], v = versionOf(questions)) {
   // id sırası: aynı sürümü taşıyan her telefonda dizi birebir aynı olsun
   all = [...questions].sort((a, b) => (a.id < b.id ? -1 : 1));
   version = v;
   difficultyById = new Map(all.map((q) => [q.id, q.difficulty]));
+  categoryById = new Map(all.map((q) => [q.id, q.category]));
 }
 useBank(embedded);
 
@@ -71,7 +73,23 @@ export function questionStats() {
   return stats;
 }
 
-/** Kullanılmamış bir soru seçer; havuz biterse o zorluk için sıfırlar. */
+/** Bir zorluğun soruları bitince yeniden karışıma giren, en eskiden sorulmuş yarısı. Az önce sorulan soru hemen geri gelmez. */
+export function oldest(used: string[], difficulty: Difficulty, levelOf: (id: string) => Difficulty | undefined): Set<string> {
+  const same = used.filter((id) => levelOf(id) === difficulty);
+  return new Set(same.slice(0, Math.ceil(same.length / 2)));
+}
+
+/** Art arda aynı kategori gelmesin: başka kategoriden soru varsa son sorununki elenir. */
+export function varied(pool: Question[], used: string[]): Question[] {
+  const last = categoryById.get(used[used.length - 1]);
+  const other = pool.filter((q) => q.category !== last);
+  return other.length ? other : pool;
+}
+
+/**
+ * Bütün havuzdan rastgele, sorulmamış bir soru seçer. Zorluğu çağıran belirler (engine.ts: pickDifficulty).
+ * `used` önceki maçları da içerir: o zorluktaki her soru bir kez sorulmadan hiçbiri tekrarlanmaz.
+ */
 export function pickQuestion(
   difficulty: Difficulty,
   used: string[],
@@ -82,9 +100,12 @@ export function pickQuestion(
   let pool = bank.filter((q) => q.difficulty === difficulty && !usedSet.has(q.id));
   let resetPool = false;
   if (pool.length === 0) {
-    pool = bank.filter((q) => q.difficulty === difficulty);
+    const back = oldest(used, difficulty, difficultyOf);
+    pool = bank.filter((q) => back.has(q.id));
+    if (pool.length === 0) pool = bank.filter((q) => q.difficulty === difficulty);
     resetPool = true;
   }
   if (pool.length === 0) pool = bank;
+  pool = varied(pool, used);
   return { question: pool[Math.floor(random() * pool.length)], resetPool };
 }

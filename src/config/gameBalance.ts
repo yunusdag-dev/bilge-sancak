@@ -64,8 +64,21 @@ export const FRONT_RUNNER = { fromRound: 5, lead: 1.1, harder: 0.35 };
 export const CAPITAL_SHIELDS = 2;
 /** Seçkin birlikle alınan yer bir kez fazladan dayanır; zor soruyu göze almanın karşılığı. */
 export const GARRISON_SHIELDS = 2;
-/** Düşen başkentin hazinesinden alana geçen pay. Rakibi elemek yalnızca toprağını boşaltmasın, alana da güç versin; üst sınır maçı tek hamlede bitirmez. */
-export const CAPITAL_LOOT = { share: 0.5, max: 600 };
+/**
+ * Başkente saldırmadan önce çevresi sarılmalı: ona komşu en az `neighbors` bölge saldıranın olmalı
+ * (daha az komşusu olan başkentte hepsi). Yolu tek hamlede açılmasın, savunan hazırlanabilsin.
+ */
+export const CAPITAL_SIEGE = {
+  neighbors: 3, // 2 ile ortalama oyuncu ilk başkenti kalabalık maçta 6. turda alıyordu
+  /** Kuşatma parası. Gedik açık kaldıkça yeniden ödenmez. 500 denendi: sonucu değiştirmedi, yalnızca bekletti. */
+  cost: 300,
+  /** Başkenti alan ordu bu kadar tur saldıramaz; kale dikebilir. Fetheden hemen ikinci başkente yürüyemesin. */
+  restTurns: 1,
+};
+/** Yeni başkentler birbirinden en az bu kadar bölge adımı uzağa kurulur. Tarihî başkentler yan yana olmadıkça yerinde kalır. */
+export const CAPITAL_GAP = 3;
+/** Düşen başkentin hazinesinden alana geçen pay. Üst sınır kuşatma parasını aşmaz: başkent almak para kazanma yolu olmasın. */
+export const CAPITAL_LOOT = { share: 0.5, max: 300 };
 /** Ortalama bir soru ödülü kadar: bölgeyi almak genelde daha iyi, ama yağma da boş hamle değil. */
 export const RAID_GOLD = 150;
 

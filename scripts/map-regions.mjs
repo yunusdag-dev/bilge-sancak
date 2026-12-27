@@ -106,12 +106,15 @@ export const REGION_DEFS = [
   r('khorasan', 'persia', 'Horasan', 'Khorasan', ['IRN', 'North Khorasan,Razavi Khorasan,South Khorasan,Sistan and Baluchestan']),
 ];
 
-/** Deniz geçişleri: kara sınırı olmayan ama saldırılabilen komşuluklar. */
+/**
+ * Deniz geçişleri: kara sınırı olmayan ama saldırılabilen komşuluklar. Yalnızca dar boğazlar ve adaların tek yolu;
+ * uzun açık deniz yolu (ör. Roma-Cezayir) oyuncuya "bölge atlandı" gibi göründüğü için yoktur. Kalanlar haritada kesik çizgiyle çizilir.
+ */
 export const SEA_LINKS = [
-  ['england', 'paris'], ['england', 'benelux'], ['england', 'ireland'], ['scotland', 'ireland'], ['scotland', 'norway'],
-  ['denmark', 'norway'], ['denmark', 'sweden'], ['sweden', 'baltics'], ['finland', 'baltics'], ['sweden', 'finland'],
-  ['andalusia', 'morocco'], ['aragon', 'algiers'], ['rome', 'algiers'], ['naples', 'tunis'], ['naples', 'albania'], ['naples', 'morea'],
-  ['morea', 'aegean'], ['morea', 'cyrenaica'], ['aegean', 'istanbul'], ['cyprus', 'cilicia'], ['cyprus', 'jerusalem'], ['cyprus', 'cairo'],
-  ['crimea', 'pontus'], ['crimea', 'circassia'], ['hejaz', 'sudan'], ['hejaz', 'said'], ['yemen', 'habesh'],
-  ['oman', 'shiraz'], ['jordan', 'hejaz'], ['wales', 'ireland'], ['hasa', 'shiraz'], ['lombardy', 'bosnia'],
+  ['england', 'paris'], ['england', 'benelux'], ['england', 'ireland'], ['scotland', 'ireland'],
+  ['denmark', 'norway'], ['denmark', 'sweden'], ['finland', 'baltics'], ['sweden', 'finland'],
+  ['andalusia', 'morocco'], ['naples', 'albania'], ['naples', 'morea'],
+  ['morea', 'aegean'], ['aegean', 'istanbul'], ['cyprus', 'cilicia'], ['cyprus', 'jerusalem'],
+  ['crimea', 'circassia'], ['hejaz', 'said'], ['yemen', 'habesh'],
+  ['oman', 'shiraz'], ['jordan', 'hejaz'], ['wales', 'ireland'], ['lombardy', 'bosnia'],
 ];

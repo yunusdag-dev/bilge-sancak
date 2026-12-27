@@ -866,5 +866,855 @@
     "region": "avrupa",
     "source": "Wikipedia: French Open",
     "v": 2
+  },
+  {
+    "id": "sports-h-009",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1958 Dünya Kupası'nda 13 gol atarak tek turnuvada en çok gol rekorunu kıran futbolcu kimdir?",
+    "options": [
+      "Just Fontaine",
+      "Pelé",
+      "Sándor Kocsis",
+      "Gerd Müller"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Just Fontaine",
+    "v": 3
+  },
+  {
+    "id": "sports-h-010",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1954 Dünya Kupası finalinde \"Bern Mucizesi\" diye anılan maçta Batı Almanya hangi takımı yendi?",
+    "options": [
+      "Avusturya",
+      "Uruguay",
+      "Brezilya",
+      "Macaristan"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: 1954 FIFA World Cup final",
+    "v": 3
+  },
+  {
+    "id": "sports-h-011",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İlk Kış Olimpiyatları 1924'te hangi kentte düzenlendi?",
+    "options": [
+      "St. Moritz",
+      "Innsbruck",
+      "Chamonix",
+      "Lillehammer"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: 1924 Winter Olympics",
+    "v": 3
+  },
+  {
+    "id": "sports-h-012",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Çağdaş judonun kurucusu kimdir?",
+    "options": [
+      "Jigoro Kano",
+      "Morihei Ueshiba",
+      "Gichin Funakoshi",
+      "Masutatsu Oyama"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Kanō Jigorō",
+    "v": 3
+  },
+  {
+    "id": "sports-h-013",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İtalya Bisiklet Turu'nda (Giro d'Italia) genel klasman lideri hangi renk mayoyu giyer?",
+    "options": [
+      "Sarı",
+      "Kırmızı",
+      "Yeşil",
+      "Pembe"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Giro d'Italia",
+    "v": 3
+  },
+  {
+    "id": "sports-m-021",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1986 Dünya Kupası'nda \"Tanrı'nın Eli\" diye anılan golü atan futbolcu kimdir?",
+    "options": [
+      "Gary Lineker",
+      "Jorge Valdano",
+      "Diego Maradona",
+      "Zico"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: The hand of God",
+    "v": 3
+  },
+  {
+    "id": "sports-m-022",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "NBA'de tek maçta 100 sayı atan oyuncu kimdir?",
+    "options": [
+      "Bill Russell",
+      "Wilt Chamberlain",
+      "Kareem Abdul-Jabbar",
+      "Kobe Bryant"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Wilt Chamberlain's 100-point game",
+    "v": 3
+  },
+  {
+    "id": "sports-m-023",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2004 Avrupa Futbol Şampiyonası'nı sürpriz biçimde hangi ülke kazandı?",
+    "options": [
+      "Portekiz",
+      "Çekya",
+      "Hollanda",
+      "Yunanistan"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: UEFA Euro 2004",
+    "v": 3
+  },
+  {
+    "id": "sports-m-024",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Fosbury tekniği\" atletizmin hangi dalında çığır açtı?",
+    "options": [
+      "Sırıkla atlama",
+      "Uzun atlama",
+      "Yüksek atlama",
+      "Çekiç atma"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Fosbury flop",
+    "v": 3
+  },
+  {
+    "id": "sports-m-025",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Galatasaray, 2000 UEFA Kupası finalinde hangi takımı penaltılarla yendi?",
+    "options": [
+      "Leeds United",
+      "Arsenal",
+      "Real Madrid",
+      "Mallorca"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Wikipedia: 2000 UEFA Cup final",
+    "v": 3
+  },
+  {
+    "id": "sports-e-026",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Futbolda hakem bir oyuncuyu oyundan atarken hangi renk kartı gösterir?",
+    "options": [
+      "Kırmızı",
+      "Sarı",
+      "Mavi",
+      "Beyaz"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Penalty card",
+    "v": 3
+  },
+  {
+    "id": "sports-e-027",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tüylü bir topla ve raketle, file üzerinden oynanan spor hangisidir?",
+    "options": [
+      "Squash",
+      "Masa tenisi",
+      "Badminton",
+      "Lakros"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Badminton",
+    "v": 3
+  },
+  {
+    "id": "sports-h-014",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1952 Helsinki Olimpiyatları'nda 5.000 metre, 10.000 metre ve maratonu birden kazanan atlet kimdir?",
+    "options": [
+      "Paavo Nurmi",
+      "Emil Zátopek",
+      "Alain Mimoun",
+      "Lasse Virén"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Emil Zátopek",
+    "v": 3
+  },
+  {
+    "id": "sports-h-015",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1988'de dört Grand Slam ile olimpiyat altınını aynı yıl kazanan tenisçi kimdir?",
+    "options": [
+      "Steffi Graf",
+      "Martina Navratilova",
+      "Serena Williams",
+      "Monica Seles"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Steffi Graf",
+    "v": 3
+  },
+  {
+    "id": "sports-h-016",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Muhammed Ali ile George Foreman'ın 1974'teki \"Rumble in the Jungle\" maçı hangi şehirde yapıldı?",
+    "options": [
+      "Manila",
+      "Lagos",
+      "Las Vegas",
+      "Kinşasa"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: The Rumble in the Jungle",
+    "v": 3
+  },
+  {
+    "id": "sports-h-017",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1970'lerin \"Total Futbol\"unu Ajax ve Hollanda'da uygulayan teknik direktör kimdir?",
+    "options": [
+      "Ernst Happel",
+      "Helenio Herrera",
+      "Rinus Michels",
+      "Johan Cruyff"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Rinus Michels",
+    "v": 3
+  },
+  {
+    "id": "sports-h-018",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Golfte bir çukuru par sayısının iki vuruş altında bitirmeye ne ad verilir?",
+    "options": [
+      "Eagle",
+      "Birdie",
+      "Bogey",
+      "Albatros"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Par (score)",
+    "v": 3
+  },
+  {
+    "id": "sports-h-019",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "2000 Sidney Olimpiyatları'nda judoda Türkiye'ye altın madalya kazandıran sporcu kimdir?",
+    "options": [
+      "Hamza Yerlikaya",
+      "Halil Mutlu",
+      "Servet Tazegül",
+      "Hüseyin Özkan"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Wikipedia: Hüseyin Özkan",
+    "v": 3
+  },
+  {
+    "id": "sports-m-026",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1998 Dünya Kupası finalinde Brezilya'ya iki kafa golü atan futbolcu kimdir?",
+    "options": [
+      "Thierry Henry",
+      "Didier Deschamps",
+      "Zinedine Zidane",
+      "Lilian Thuram"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: 1998 FIFA World Cup final",
+    "v": 3
+  },
+  {
+    "id": "sports-m-027",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1960 Roma Olimpiyatları'nda maratonu yalın ayak koşarak kazanan atlet kimdir?",
+    "options": [
+      "Haile Gebrselassie",
+      "Abebe Bikila",
+      "Mamo Wolde",
+      "Kipchoge Keino"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Abebe Bikila",
+    "v": 3
+  },
+  {
+    "id": "sports-m-028",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2008 Pekin Olimpiyatları'nda sekiz altın madalya kazanan yüzücü kimdir?",
+    "options": [
+      "Ian Thorpe",
+      "Mark Spitz",
+      "Ryan Lochte",
+      "Michael Phelps"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Michael Phelps",
+    "v": 3
+  },
+  {
+    "id": "sports-m-029",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2017'de EuroLeague'i kazanarak bu kupayı alan ilk Türk basketbol takımı hangisidir?",
+    "options": [
+      "Anadolu Efes",
+      "Galatasaray",
+      "Fenerbahçe",
+      "Beşiktaş"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: 2017 EuroLeague Final Four",
+    "v": 3
+  },
+  {
+    "id": "sports-m-030",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Teniste 40-40 eşitliğine ne ad verilir?",
+    "options": [
+      "Avantaj",
+      "Düs",
+      "Tie-break",
+      "Ralli"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Tennis scoring system",
+    "v": 3
+  },
+  {
+    "id": "sports-e-028",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Fransa Bisiklet Turu'nda genel klasman lideri hangi renk mayo giyer?",
+    "options": [
+      "Sarı",
+      "Yeşil",
+      "Mavi",
+      "Siyah"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: General classification in the Tour de France",
+    "v": 3
+  },
+  {
+    "id": "sports-e-029",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir futbol maçının normal süresi kaç dakikadır?",
+    "options": [
+      "80",
+      "100",
+      "90",
+      "120"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Laws of the Game (association football)",
+    "v": 3
+  },
+  {
+    "id": "sports-h-020",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Sualtı dalışında tüpsüz, tek nefesle yapılan dala ne ad verilir?",
+    "options": [
+      "Serbest dalış",
+      "Trimiks dalışı",
+      "Mağara dalışı",
+      "Doygunluk dalışı"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Freediving",
+    "v": 3
+  },
+  {
+    "id": "sports-h-021",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1976 Avrupa Şampiyonası finalinde adıyla anılan aşırtma penaltıyı atan futbolcu kimdir?",
+    "options": [
+      "Uli Hoeneß",
+      "Zdeněk Nehoda",
+      "Ivo Viktor",
+      "Antonín Panenka"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Panenka (penalty kick)",
+    "v": 3
+  },
+  {
+    "id": "sports-h-022",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"The Ashes\" serisi hangi sporda İngiltere ile Avustralya arasında oynanır?",
+    "options": [
+      "Ragbi",
+      "Çim hokeyi",
+      "Kriket",
+      "Netbol"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: The Ashes",
+    "v": 3
+  },
+  {
+    "id": "sports-h-023",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "2004 Atina'da altın alarak Türkiye'nin ilk kadın olimpiyat şampiyonu olan halterci kimdir?",
+    "options": [
+      "Nurcan Taylan",
+      "Sibel Özkan",
+      "Nur Tatar",
+      "Aylin Daşdelen"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: Nurcan Taylan",
+    "v": 3
+  },
+  {
+    "id": "sports-h-024",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İlk Yaz Paralimpik Oyunları 1960'ta hangi şehirde yapıldı?",
+    "options": [
+      "Londra",
+      "Tokyo",
+      "Stockholm",
+      "Roma"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: 1960 Summer Paralympics",
+    "v": 3
+  },
+  {
+    "id": "sports-h-025",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Buz hokeyinde Wayne Gretzky'nin forma numarası kaçtı?",
+    "options": [
+      "66",
+      "87",
+      "99",
+      "10"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Wayne Gretzky",
+    "v": 3
+  },
+  {
+    "id": "sports-m-031",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Buz hokeyinde topun yerine kullanılan disk hangi adla bilinir?",
+    "options": [
+      "Stik",
+      "Pak",
+      "Lob",
+      "Kep"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Hockey puck",
+    "v": 3
+  },
+  {
+    "id": "sports-m-032",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yeni Zelanda ragbi millî takımının maç öncesi yaptığı Maori dansının adı nedir?",
+    "options": [
+      "Hula",
+      "Sega",
+      "Siva",
+      "Haka"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Haka",
+    "v": 3
+  },
+  {
+    "id": "sports-m-033",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Biatlon, kayaklı koşu ile hangi sporu birleştirir?",
+    "options": [
+      "Okçuluk",
+      "Eskrim",
+      "Atıcılık",
+      "Kızak"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Biathlon",
+    "v": 3
+  },
+  {
+    "id": "sports-m-034",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2002 Dünya Kupası üçüncülük maçında, daha ilk 11 saniyede gol atan futbolcu kimdir?",
+    "options": [
+      "İlhan Mansız",
+      "Hakan Şükür",
+      "Hasan Şaş",
+      "Ümit Davala"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Wikipedia: Hakan Şükür",
+    "v": 3
+  },
+  {
+    "id": "sports-m-035",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1997'de satranç şampiyonu Kasparov'u yenen bilgisayarın adı nedir?",
+    "options": [
+      "Deep Blue",
+      "Watson",
+      "AlphaGo",
+      "Stockfish"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Deep Blue (chess computer)",
+    "v": 3
+  },
+  {
+    "id": "sports-e-030",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Fransa Açık'ı 14 kez kazanan, \"toprağın kralı\" diye anılan tenisçi kimdir?",
+    "options": [
+      "Roger Federer",
+      "Novak Djokovic",
+      "Rafael Nadal",
+      "Björn Borg"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Rafael Nadal",
+    "v": 3
+  },
+  {
+    "id": "sports-e-031",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Boks maçlarının yapıldığı, iplerle çevrili alana ne ad verilir?",
+    "options": [
+      "Tatami",
+      "Ring",
+      "Pist",
+      "Kort"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Boxing ring",
+    "v": 3
+  },
+  {
+    "id": "sports-h-026",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Galatasaray'ın Real Madrid'i yendiği 2000 UEFA Süper Kupa maçında iki golü de atan futbolcu kimdir?",
+    "options": [
+      "Mário Jardel",
+      "Gheorghe Hagi",
+      "Hakan Şükür",
+      "Cláudio Taffarel"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Wikipedia: 2000 UEFA Super Cup",
+    "v": 3
+  },
+  {
+    "id": "sports-h-027",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Snookerde serbest top olmadan bir seride yapılabilecek en yüksek puan kaçtır?",
+    "options": [
+      "155",
+      "180",
+      "100",
+      "147"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Maximum break",
+    "v": 3
+  },
+  {
+    "id": "sports-h-028",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1926'da Manş Denizi'ni yüzerek geçen ilk kadın kimdir?",
+    "options": [
+      "Diana Nyad",
+      "Florence Chadwick",
+      "Gertrude Ederle",
+      "Annette Kellermann"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Gertrude Ederle",
+    "v": 3
+  },
+  {
+    "id": "sports-h-029",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Ryder Cup hangi sporda Avrupa ile ABD'yi karşı karşıya getirir?",
+    "options": [
+      "Golf",
+      "Yelken",
+      "Tenis",
+      "Binicilik"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Ryder Cup",
+    "v": 3
+  },
+  {
+    "id": "sports-h-030",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1886'da ilk resmî Dünya Satranç Şampiyonu olan oyuncu kimdir?",
+    "options": [
+      "Emanuel Lasker",
+      "Paul Morphy",
+      "José Raúl Capablanca",
+      "Wilhelm Steinitz"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Wilhelm Steinitz",
+    "v": 3
+  },
+  {
+    "id": "sports-m-036",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1994'te Imola'daki yarışta hayatını kaybeden Brezilyalı Formula 1 pilotu kimdir?",
+    "options": [
+      "Nelson Piquet",
+      "Emerson Fittipaldi",
+      "Ayrton Senna",
+      "Rubens Barrichello"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Ayrton Senna",
+    "v": 3
+  },
+  {
+    "id": "sports-m-037",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Modern Olimpiyat Oyunları'nın kurucusu sayılan Fransız kimdir?",
+    "options": [
+      "Jules Rimet",
+      "Pierre de Coubertin",
+      "Henri Delaunay",
+      "Robert Guérin"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Pierre de Coubertin",
+    "v": 3
+  },
+  {
+    "id": "sports-m-038",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Triatlonda sporcular yarışa hangi etapla başlar?",
+    "options": [
+      "Bisiklet",
+      "Koşu",
+      "Kürek",
+      "Yüzme"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Triathlon",
+    "v": 3
+  },
+  {
+    "id": "sports-m-039",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dans ile dövüşü birleştiren capoeira hangi ülkede doğmuştur?",
+    "options": [
+      "Küba",
+      "Kolombiya",
+      "Brezilya",
+      "Arjantin"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Capoeira",
+    "v": 3
+  },
+  {
+    "id": "sports-m-040",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ragbi birliğinde (rugby union) bir takım sahada kaç oyuncuyla oynar?",
+    "options": [
+      "13",
+      "15",
+      "11",
+      "7"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Rugby union",
+    "v": 3
+  },
+  {
+    "id": "sports-e-032",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yüzmede en hızlı stil hangisidir?",
+    "options": [
+      "Serbest",
+      "Kelebek",
+      "Sırtüstü",
+      "Kurbağalama"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Front crawl",
+    "v": 3
+  },
+  {
+    "id": "sports-e-033",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Atlı oyuncuların birbirine değnek attığı geleneksel Türk sporu hangisidir?",
+    "options": [
+      "Çevgen",
+      "Matrak",
+      "Cirit",
+      "Gökbörü"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Wikipedia: Jereed",
+    "v": 3
   }
 ]

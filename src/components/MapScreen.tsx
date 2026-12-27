@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBoard } from '../multiplayer/board';
-import { attackableRegions, nearestOwnedNeighbor, pName } from '../utils/engine';
+import { attackableRegions, inPlay, nearestOwnedNeighbor, pName } from '../utils/engine';
 import { REALM_MAP } from '../data/realms';
 import { getBanner } from '../data/banners';
 import { thinkDelay } from '../utils/botAI';
@@ -38,6 +38,12 @@ export function MapScreen() {
     () => (game && myTurn ? attackableRegions(game, myId) : []),
     [game, myTurn, myId],
   );
+
+  const dimmed = useMemo(() => {
+    if (!game || !myTurn) return null;
+    const open = new Set(attackable);
+    return new Set(Object.keys(game.regions).filter((id) => game.regions[id].owner !== myId && !open.has(id) && inPlay(game, id)));
+  }, [game, myTurn, myId, attackable]);
 
   // Rakibin seferi: birlik hedefe yürür ve sorusu bitene dek orada bekler. Aynı kuşatmanın sonraki sorusunda baştan yürümez.
   const camped = useRef<string | null>(null);
@@ -170,6 +176,7 @@ export function MapScreen() {
           lang={lang}
           selectedId={selected}
           highlight={attackable}
+          dimmed={dimmed}
           previewRoute={previewRoute}
           fx={shownFx}
           follow={!hurry}

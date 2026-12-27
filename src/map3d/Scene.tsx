@@ -1,5 +1,5 @@
 /** 3D haritanın durağan parçaları: deniz, topraklar, ağaçlar ve kaleler. Yalnızca veri ya da tema değişince yeniden çizilir. */
-import { memo, useLayoutEffect, useMemo } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo } from 'react';
 import {
   BufferGeometry, Color, DataTexture, DoubleSide,
   LinearFilter, LinearMipmapLinearFilter, MeshBasicMaterial, MeshLambertMaterial, RepeatWrapping, RGBAFormat, ShaderMaterial, SRGBColorSpace, UniformsLib, UniformsUtils,
@@ -9,10 +9,10 @@ import type { GameState } from '../types';
 import type { MapTheme } from '../themes/mapThemes';
 import { BOARD, Decor } from './Decor';
 import { inPlay } from '../utils/engine';
-import { MAP_BACKDROP, MAP_HEIGHT, MAP_LAKES, MAP_RIVERS, MAP_WIDTH, REGION_MAP } from '../data/regions';
+import { MAP_BACKDROP, MAP_HEIGHT, MAP_LAKES, MAP_RIVERS, MAP_WIDTH, REGION_MAP, SEA_ROUTES } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { REALM_MAP } from '../data/realms';
-import { LANDS, parsePath, ribbon, solid, type Land } from './geometry';
+import { LANDS, dashes, parsePath, ribbon, solid, type Land } from './geometry';
 import { Guards, Models, SELECT_LIFT } from './Models';
 
 const DEPTH = 9;
@@ -93,14 +93,18 @@ const tone = new Color();
 /** Sahipsiz toprağın rengi: diyarın rengi, temanın genel tonuna karışır. */
 const washed = (tint: string, t: MapTheme) => `#${mixed.set(tint).lerp(tone.set(t.wash[0]), t.wash[1]).getHexString()}`;
 
-const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selected, closed, theme }: { land: Land; bannerId: string | null; highlighted: boolean; selected: boolean; closed: boolean; theme: MapTheme }) {
+/** Şu an saldırılamayan bölge: rengi seçilir ama geri planda kalır. */
+const faded = (color: string) => `#${mixed.set(color).multiplyScalar(0.45).getHexString()}`;
+
+const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selected, closed, dim, theme }: { land: Land; bannerId: string | null; highlighted: boolean; selected: boolean; closed: boolean; dim: boolean; theme: MapTheme }) {
   const a = assets();
   const b = bannerId ? getBanner(bannerId) : null;
   const strong = highlighted || selected;
+  const color = closed ? theme.closed : b ? b.color : washed(REALM_MAP[REGION_MAP[land.id].realm].tint, theme);
   return (
     <group position-y={selected ? SELECT_LIFT : 0}>
       <mesh geometry={a.land.get(land.id)} scale-y={theme.tile} castShadow receiveShadow>
-        <meshLambertMaterial color={closed ? theme.closed : b ? b.color : washed(REALM_MAP[REGION_MAP[land.id].realm].tint, theme)} map={a.map} />
+        <meshLambertMaterial color={dim ? faded(color) : color} map={a.map} />
       </mesh>
       <mesh geometry={strong ? thickBorder(land) : a.thin.get(land.id)} position-y={0.5}>
         <meshBasicMaterial color={selected ? theme.border.selected : highlighted ? theme.border.target : !closed && b ? b.accent : theme.border.idle} side={DoubleSide} />
@@ -111,17 +115,19 @@ const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selec
 
 const flat = (color: string) => new MeshBasicMaterial({ color, side: DoubleSide });
 const skins = new Map<string, ReturnType<typeof makeSkin>>();
-const makeSkin = (t: MapTheme) => ({ sea: new MeshLambertMaterial({ color: t.sea, map: assets().map }), backdrop: fading(t), lake: flat(t.water[0]), river: flat(t.water[1]), wide: flat(t.shore[0]), near: flat(t.shore[1]) });
+const makeSkin = (t: MapTheme) => ({ sea: new MeshLambertMaterial({ color: t.sea, map: assets().map }), backdrop: fading(t), lake: flat(t.water[0]), river: flat(t.water[1]), wide: flat(t.shore[0]), near: flat(t.shore[1]), ferry: flat('#ffe6a8') });
 /** Temanın malzemeleri bir kez üretilir; tema değişip geri gelince beklemez. */
 function skin(t: MapTheme) {
   if (!skins.has(t.id)) skins.set(t.id, makeSkin(t));
   return skins.get(t.id)!;
 }
 
-export const Scene = memo(function Scene({ game, selectedId, highlight, shadows, theme }: { game: GameState; selectedId: string | null; highlight: string[]; shadows: boolean; theme: MapTheme }) {
+export const Scene = memo(function Scene({ game, selectedId, highlight, dimmed, shadows, theme }: { game: GameState; selectedId: string | null; highlight: string[]; dimmed?: Set<string> | null; shadows: boolean; theme: MapTheme }) {
   const a = assets();
   const hl = new Set(highlight);
   const mats = useMemo(() => skin(theme), [theme]);
+  const ferries = useMemo(() => dashes(SEA_ROUTES.filter((s) => inPlay({ chapter: game.chapter }, s.a) && inPlay({ chapter: game.chapter }, s.b)).map((s) => [s.from, s.to])), [game.chapter]);
+  useEffect(() => () => ferries.dispose(), [ferries]);
   const floor = -DEPTH * theme.tile; // levhaların alt yüzü: deniz seviyesi
   // Güneş ve arazi sabit: gölge haritası kaydırırken değil, yalnızca kale ya da seçim değişince yenilenir
   const gl = useThree((s) => s.gl);
@@ -142,10 +148,11 @@ export const Scene = memo(function Scene({ game, selectedId, highlight, shadows,
       <mesh rotation-x={-Math.PI / 2} position-y={floor - 1.5} material={mats.sea} receiveShadow><planeGeometry args={theme.table ? [BOARD[0] * 2, BOARD[1] * 2] : [12000, 12000]} /></mesh>
       <mesh geometry={a.shoreWide} material={mats.wide} position-y={floor - 1} />
       <mesh geometry={a.shoreNear} material={mats.near} position-y={floor - 0.5} />
+      <mesh geometry={ferries} material={mats.ferry} position-y={floor + 0.6} />
       <mesh geometry={a.backdrop} material={mats.backdrop} position-y={floor * 0.45} />
       {LANDS.map((l) => (
         <RegionMesh key={l.id} land={l} bannerId={game.players.find((p) => p.id === game.regions[l.id].owner)?.bannerId ?? null}
-          highlighted={hl.has(l.id)} selected={selectedId === l.id} closed={!inPlay(game, l.id)} theme={theme} />
+          highlighted={hl.has(l.id)} selected={selectedId === l.id} closed={!inPlay(game, l.id)} dim={!!dimmed?.has(l.id)} theme={theme} />
       ))}
       <mesh geometry={a.rivers} material={mats.river} position-y={0.8} />
       <mesh geometry={a.lakes} material={mats.lake} position-y={0.9} />

@@ -128,6 +128,15 @@ export function ribbon(rings: Ring[], inward: number, outward = 0, { closed = tr
   return geometry(pos);
 }
 
+/** Deniz geçişleri için kesik çizgi: her yol eşit parçalara bölünür, uçlarda çizgi kalır. */
+export function dashes(routes: [Pt, Pt][], dash = 5, width = 1.3): BufferGeometry {
+  return ribbon(routes.flatMap(([p, q]) => {
+    const n = Math.max(1, Math.round((Math.hypot(q[0] - p[0], q[1] - p[1]) / dash + 1) / 2)) * 2 - 1;
+    const at = (k: number): Pt => [p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n];
+    return Array.from({ length: (n + 1) / 2 }, (_, i) => [at(i * 2), at(i * 2 + 1)]);
+  }), width, width, { closed: false });
+}
+
 export interface Land { id: string; rings: Ring[]; box: [number, number, number, number]; area: number }
 
 export const LANDS: Land[] = REGIONS.map((r) => {

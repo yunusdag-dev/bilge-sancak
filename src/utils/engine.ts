@@ -12,7 +12,7 @@ import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { outcomeKey, t } from './i18n';
 import { random, shuffle } from './rng';
 import {
-  BOT_GUARD_HARDER, CAPITAL_LOOT, CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION,
+  BOT_GUARD_HARDER, CAPITAL_GAP, CAPITAL_LOOT, CAPITAL_SHIELDS, CAPITAL_SIEGE, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION,
   JOKER_EVERY, PHASE_PAY, QUESTION_MIX, RAID_GOLD, REALM_SCORE, RETREATS, REWARDS, ROUNDS, START_GOLD, START_JOKERS,
   JOURNEY_LEVELS, VASSAL_FEW_PLAYERS,
 } from '../config/gameBalance';
@@ -76,9 +76,34 @@ export const scoreOf = (g: GameState, p: Player) => {
 /** Bölge bu maçta oynanıyor mu? Yolculuk bölümleri haritanın yalnızca bir parçasında geçer. */
 export const inPlay = (g: Pick<GameState, 'chapter'>, regionId: string): boolean => !g.chapter || !!CHAPTER_MAP[g.chapter]?.area.has(regionId);
 
-/** Saldırının TEK doğrulaması: hedef oynanan alanda, bende değil ve toprağıma komşu. Oyuncu, bot ve arkadaş hep buradan geçer. */
-export const canAttack = (g: GameState, pid: string, regionId: string): boolean =>
-  !!g.regions[regionId] && inPlay(g, regionId) && g.regions[regionId].owner !== pid && REGION_MAP[regionId].neighbors.some((n) => g.regions[n].owner === pid);
+/** Başkenti kuşatmak için çevresinde kaç bölge gerekir, kaçı bende? */
+export function siegeRing(g: GameState, pid: string, regionId: string): { have: number; need: number } {
+  const around = REGION_MAP[regionId].neighbors.filter((n) => inPlay(g, n));
+  return { have: around.filter((n) => g.regions[n].owner === pid).length, need: Math.min(CAPITAL_SIEGE.neighbors, around.length) };
+}
+
+/** Bu saldırının altın bedeli: yalnızca başkentte, açık gediği olmayan kuşatmacıdan alınır. */
+export const attackCost = (g: GameState, pid: string, regionId: string): number =>
+  (g.regions[regionId].isCapital && g.regions[regionId].breach !== pid ? CAPITAL_SIEGE.cost : 0);
+
+/** Saldırıyı ne engelliyor? off: bölüm dışı ya da benim, far: sınır yok, rest: ordu yorgun, ring: başkentin çevresi açık, gold: para yetmiyor. */
+export type AttackBlock = 'off' | 'far' | 'rest' | 'ring' | 'gold';
+
+/** Saldırının TEK doğrulaması. Oyuncu, bot ve arkadaş hep buradan geçer; null ise saldırılabilir. */
+export function attackBlock(g: GameState, pid: string, regionId: string): AttackBlock | null {
+  const r = g.regions[regionId];
+  if (!r || !inPlay(g, regionId) || r.owner === pid) return 'off';
+  if (!REGION_MAP[regionId].neighbors.some((n) => g.regions[n].owner === pid)) return 'far';
+  const p = player(g, pid)!;
+  if (resting(g, p)) return 'rest';
+  if (!r.isCapital) return null;
+  const { have, need } = siegeRing(g, pid, regionId);
+  return have < need ? 'ring' : p.gold < attackCost(g, pid, regionId) ? 'gold' : null;
+}
+export const canAttack = (g: GameState, pid: string, regionId: string): boolean => attackBlock(g, pid, regionId) === null;
+
+/** Başkent alan ordu dinleniyor mu? */
+export const resting = (g: GameState, p: Player): boolean => g.round <= (p.restUntil ?? 0);
 
 export function attackableRegions(g: GameState, pid: string): string[] {
   return Object.keys(g.regions).filter((id) => canAttack(g, pid, id));
@@ -148,6 +173,26 @@ export function newMatchState(humans: string[], bots: number, botLevel: Difficul
     mode: `1v${players.length - 1}` as GameMode, players, regions, currentPlayer: 0, round: 1, maxRounds: ROUNDS[length],
     phase: 'pickCapital', winnerId: null, usedQuestionIds: [], log: [],
   };
+}
+
+/** Bir bölgenin en yakın başkente bölge adımı uzaklığı. */
+function capitalGap(g: GameState, regionId: string): { steps: number; at: string[] } {
+  const steps = new Map([[regionId, 0]]);
+  const at: string[] = [];
+  let found = Infinity;
+  for (const [id, k] of steps) {
+    if (k > found) break;
+    if (g.regions[id].isCapital) { found = k; at.push(id); }
+    for (const n of REGION_MAP[id].neighbors) if (!steps.has(n) && inPlay(g, n)) steps.set(n, k + 1);
+  }
+  return { steps: found, at };
+}
+
+/** Oyuncu burayı başkent yapabilir mi? Kendi tarihî başkenti, başka bir başkente bitişik olmadıkça hep açıktır. */
+export function canSettle(g: GameState, pid: string, regionId: string): boolean {
+  if (!g.regions[regionId] || g.regions[regionId].owner !== null) return false;
+  const { steps } = capitalGap(g, regionId);
+  return steps >= CAPITAL_GAP || (steps > 1 && getBanner(player(g, pid)!.bannerId).home === regionId);
 }
 
 export function setCapital(g: GameState, pid: string, regionId: string, lang: Lang) {
@@ -323,6 +368,7 @@ export function applyResult(g: GameState, duel: DuelState, res: DuelResult, lang
       fx = mkFx(res.outcome === 'capitalFell' ? 'capital' : 'capture', duel.regionId, att.bannerId, duel.fromId);
       if (res.outcome === 'capitalFell' && def) {
         def.alive = false;
+        att.restUntil = g.round + CAPITAL_SIEGE.restTurns;
         const loot = Math.min(CAPITAL_LOOT.max, Math.floor((def.gold * CAPITAL_LOOT.share) / 5) * 5);
         def.gold -= loot;
         att.gold += loot;

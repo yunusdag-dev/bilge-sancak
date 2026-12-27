@@ -1410,5 +1410,685 @@
     "region": "dunya",
     "source": "Wikipedia: Scurvy",
     "v": 2
+  },
+  {
+    "id": "science-h-019",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Beyaz cüce bir yıldızın çökmeden taşıyabileceği en yüksek kütleyi belirleyen sınır hangisidir?",
+    "options": [
+      "Roche sınırı",
+      "Chandrasekhar sınırı",
+      "Eddington sınırı",
+      "Schwarzschild yarıçapı"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Chandrasekhar limit",
+    "v": 3
+  },
+  {
+    "id": "science-h-020",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Havadaki azottan amonyak elde etmeyi sanayi ölçeğine taşıyan yöntem hangisidir?",
+    "options": [
+      "Haber-Bosch yöntemi",
+      "Solvay yöntemi",
+      "Bessemer yöntemi",
+      "Ostwald yöntemi"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Haber process",
+    "v": 3
+  },
+  {
+    "id": "science-h-021",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İnsanda ABO kan gruplarını keşfeden bilim insanı kimdir?",
+    "options": [
+      "Robert Koch",
+      "William Harvey",
+      "Karl Landsteiner",
+      "Paul Ehrlich"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Wikipedia: Karl Landsteiner",
+    "v": 3
+  },
+  {
+    "id": "science-h-022",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Mohs sertlik ölçeğinde en yumuşak mineral hangisidir?",
+    "options": [
+      "Jips",
+      "Talk",
+      "Kalsit",
+      "Florit"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Mohs scale",
+    "v": 3
+  },
+  {
+    "id": "science-m-035",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Oda sıcaklığında sıvı hâlde bulunan metal hangisidir?",
+    "options": [
+      "Cıva",
+      "Kurşun",
+      "Kalay",
+      "Çinko"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Mercury (element)",
+    "v": 3
+  },
+  {
+    "id": "science-m-036",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2012'de CERN'deki deneylerde varlığı doğrulanan parçacık hangisidir?",
+    "options": [
+      "Nötrino",
+      "Foton",
+      "Tau leptonu",
+      "Higgs bozonu"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Higgs boson",
+    "v": 3
+  },
+  {
+    "id": "science-m-037",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uzaya çıkan ilk kadın kimdir?",
+    "options": [
+      "Sally Ride",
+      "Valentina Tereşkova",
+      "Svetlana Savitskaya",
+      "Peggy Whitson"
+    ],
+    "correctIndex": 1,
+    "region": "kuzey",
+    "source": "Wikipedia: Valentina Tereshkova",
+    "v": 3
+  },
+  {
+    "id": "science-m-038",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yumurtlayan, gagalı memeli hangisidir?",
+    "options": [
+      "Ornitorenk",
+      "Kunduz",
+      "Karıncayiyen",
+      "Su samuru"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Platypus",
+    "v": 3
+  },
+  {
+    "id": "science-h-023",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Klorofil molekülünün merkezinde hangi elementin atomu bulunur?",
+    "options": [
+      "Demir",
+      "Bakır",
+      "Kalsiyum",
+      "Magnezyum"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Chlorophyll",
+    "v": 3
+  },
+  {
+    "id": "science-e-037",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Uçan balonları şişirmekte kullanılan, havadan hafif soygaz hangisidir?",
+    "options": [
+      "Argon",
+      "Neon",
+      "Helyum",
+      "Kripton"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Helium",
+    "v": 3
+  },
+  {
+    "id": "science-h-024",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Cıva dışında, oda sıcaklığında sıvı hâlde bulunan diğer element hangisidir?",
+    "options": [
+      "İyot",
+      "Brom",
+      "Klor",
+      "Galyum"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Bromine",
+    "v": 3
+  },
+  {
+    "id": "science-h-025",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Fermat'nın Son Teoremi'ni 1990'larda kanıtlayan matematikçi kimdir?",
+    "options": [
+      "Andrew Wiles",
+      "Grigori Perelman",
+      "Terence Tao",
+      "Paul Erdős"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Wiles's proof of Fermat's Last Theorem",
+    "v": 3
+  },
+  {
+    "id": "science-h-026",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İlk bilgisayar faresini geliştiren mucit kimdir?",
+    "options": [
+      "Steve Wozniak",
+      "Alan Kay",
+      "Douglas Engelbart",
+      "Vannevar Bush"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Douglas Engelbart",
+    "v": 3
+  },
+  {
+    "id": "science-h-027",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1854'te Londra'daki kolera salgınının kaynağını harita üzerinde bulan hekim kimdir?",
+    "options": [
+      "Joseph Lister",
+      "John Snow",
+      "Ignaz Semmelweis",
+      "Robert Koch"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: 1854 Broad Street cholera outbreak",
+    "v": 3
+  },
+  {
+    "id": "science-m-039",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Güneş'ten sonra Dünya'ya en yakın yıldız hangisidir?",
+    "options": [
+      "Proxima Centauri",
+      "Sirius",
+      "Vega",
+      "Betelgeuse"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Proxima Centauri",
+    "v": 3
+  },
+  {
+    "id": "science-m-040",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sinir hücreleri arasında iletinin geçtiği bağlantı noktasına ne ad verilir?",
+    "options": [
+      "Akson",
+      "Dendrit",
+      "Miyelin",
+      "Sinaps"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Synapse",
+    "v": 3
+  },
+  {
+    "id": "science-m-041",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kuduz aşısını geliştiren bilim insanı kimdir?",
+    "options": [
+      "Robert Koch",
+      "Louis Pasteur",
+      "Jonas Salk",
+      "Albert Sabin"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Rabies vaccine",
+    "v": 3
+  },
+  {
+    "id": "science-m-042",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1, 1, 2, 3, 5, 8, 13 diye giden Fibonacci dizisinde sıradaki sayı kaçtır?",
+    "options": [
+      "21",
+      "18",
+      "20",
+      "26"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Fibonacci sequence",
+    "v": 3
+  },
+  {
+    "id": "science-e-038",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "1957'de Dünya yörüngesine çıkan ilk canlı olan köpeğin adı nedir?",
+    "options": [
+      "Belka",
+      "Strelka",
+      "Balto",
+      "Layka"
+    ],
+    "correctIndex": 3,
+    "region": "kuzey",
+    "source": "Wikipedia: Laika",
+    "v": 3
+  },
+  {
+    "id": "science-e-039",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "En hızlı koşan kara hayvanı hangisidir?",
+    "options": [
+      "Aslan",
+      "Antilop",
+      "Çita",
+      "Tazı"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Cheetah",
+    "v": 3
+  },
+  {
+    "id": "science-h-028",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kozmik mikrodalga arka plan ışımasını 1964'te keşfeden ikili kimdir?",
+    "options": [
+      "Hubble ve Humason",
+      "Penzias ve Wilson",
+      "Michelson ve Morley",
+      "Hewish ve Ryle"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Discovery of cosmic microwave background radiation",
+    "v": 3
+  },
+  {
+    "id": "science-h-029",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Periyodik tabloda W simgesiyle gösterilen element hangisidir?",
+    "options": [
+      "Tungsten",
+      "Vanadyum",
+      "Titanyum",
+      "İterbiyum"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Tungsten",
+    "v": 3
+  },
+  {
+    "id": "science-h-030",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "CRISPR-Cas9 yöntemiyle 2020 Nobel Kimya Ödülü'nü Jennifer Doudna ile paylaşan kimdir?",
+    "options": [
+      "Frances Arnold",
+      "Ada Yonath",
+      "Emmanuelle Charpentier",
+      "Katalin Karikó"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: CRISPR gene editing",
+    "v": 3
+  },
+  {
+    "id": "science-h-031",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Königsberg'in yedi köprüsü problemini çözerek çizge kuramını başlatan matematikçi kimdir?",
+    "options": [
+      "Carl Friedrich Gauss",
+      "Leonhard Euler",
+      "Pierre de Fermat",
+      "Bernhard Riemann"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Wikipedia: Seven Bridges of Königsberg",
+    "v": 3
+  },
+  {
+    "id": "science-h-032",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kıtaların kayması kuramını 1912'de öne süren bilim insanı kimdir?",
+    "options": [
+      "Alfred Wegener",
+      "Charles Lyell",
+      "James Hutton",
+      "Harry Hess"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Wikipedia: Alfred Wegener",
+    "v": 3
+  },
+  {
+    "id": "science-m-043",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Güneş Sistemi'nin en yüksek volkanı Olympus Mons hangi gezegendedir?",
+    "options": [
+      "Venüs",
+      "Merkür",
+      "Jüpiter",
+      "Mars"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Olympus Mons",
+    "v": 3
+  },
+  {
+    "id": "science-m-044",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir ahtapotun kaç kalbi vardır?",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "8"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Octopus",
+    "v": 3
+  },
+  {
+    "id": "science-m-045",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yarasaların ses yankısıyla yön bulmasına ne ad verilir?",
+    "options": [
+      "Ekolokasyon",
+      "Biyolüminesans",
+      "Fototaksi",
+      "Osmoz"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Animal echolocation",
+    "v": 3
+  },
+  {
+    "id": "science-m-046",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Linux çekirdeğini geliştiren yazılımcı kimdir?",
+    "options": [
+      "Richard Stallman",
+      "Bill Gates",
+      "Ken Thompson",
+      "Linus Torvalds"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Wikipedia: Linus Torvalds",
+    "v": 3
+  },
+  {
+    "id": "science-e-040",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir çemberin çevresinin çapına oranını gösteren sabit hangisidir?",
+    "options": [
+      "Altın oran",
+      "Euler sayısı",
+      "Pi",
+      "Avogadro sayısı"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Pi",
+    "v": 3
+  },
+  {
+    "id": "science-h-033",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1951'de alınan hücreleri \"HeLa\" adıyla bugün hâlâ araştırmalarda kullanılan hasta kimdir?",
+    "options": [
+      "Helen Lane",
+      "Henrietta Lacks",
+      "Rosalind Franklin",
+      "Phineas Gage"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: HeLa",
+    "v": 3
+  },
+  {
+    "id": "science-h-034",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bir çipteki transistör sayısının yaklaşık iki yılda bir ikiye katlandığını söyleyen gözlem hangisidir?",
+    "options": [
+      "Moore yasası",
+      "Amdahl yasası",
+      "Metcalfe yasası",
+      "Ohm yasası"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Moore's law",
+    "v": 3
+  },
+  {
+    "id": "science-h-035",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "C programlama dilini geliştiren bilgisayar bilimci kimdir?",
+    "options": [
+      "Bjarne Stroustrup",
+      "James Gosling",
+      "Dennis Ritchie",
+      "Guido van Rossum"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: C (programming language)",
+    "v": 3
+  },
+  {
+    "id": "science-h-036",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Pauling ölçeğine göre elektronegatifliği en yüksek element hangisidir?",
+    "options": [
+      "Oksijen",
+      "Flor",
+      "Klor",
+      "Fransiyum"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Electronegativity",
+    "v": 3
+  },
+  {
+    "id": "science-m-047",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2006'da gezegen sayılmaktan çıkarılıp \"cüce gezegen\" sınıfına alınan gök cismi hangisidir?",
+    "options": [
+      "Plüton",
+      "Ceres",
+      "Eris",
+      "Neptün"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Pluto",
+    "v": 3
+  },
+  {
+    "id": "science-m-048",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Işığın bile kaçamadığı \"olay ufku\" hangi gök cisminin sınırıdır?",
+    "options": [
+      "Nötron yıldızının",
+      "Kuasarın",
+      "Bulutsunun",
+      "Kara deliğin"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Event horizon",
+    "v": 3
+  },
+  {
+    "id": "science-m-049",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "D vitamini eksikliği çocuklarda hangi kemik hastalığına yol açar?",
+    "options": [
+      "Beriberi",
+      "Raşitizm",
+      "Pellagra",
+      "Guatr"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Wikipedia: Rickets",
+    "v": 3
+  },
+  {
+    "id": "science-m-050",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sağlıklı bir insanın vücut hücrelerinde kaç kromozom bulunur?",
+    "options": [
+      "46",
+      "23",
+      "48",
+      "44"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Wikipedia: Chromosome",
+    "v": 3
+  },
+  {
+    "id": "science-e-041",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Koalaların başlıca besini hangi ağacın yapraklarıdır?",
+    "options": [
+      "Bambu",
+      "Söğüt",
+      "Akasya",
+      "Okaliptüs"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Wikipedia: Koala",
+    "v": 3
+  },
+  {
+    "id": "science-e-042",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Sofra tuzunun kimyasal adı nedir?",
+    "options": [
+      "Kalsiyum karbonat",
+      "Potasyum nitrat",
+      "Sodyum klorür",
+      "Sodyum bikarbonat"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Wikipedia: Sodium chloride",
+    "v": 3
   }
 ]

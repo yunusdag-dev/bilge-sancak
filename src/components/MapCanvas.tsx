@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Castle, Crown, Minus, Plus, LocateFixed, Swords, Shield } from 'lucide-react';
 import type { FxEvent, GameState, Lang } from '../types';
 import { inPlay } from '../utils/engine';
-import { MAP_BACKDROP, MAP_HEIGHT, MAP_LAKES, MAP_RIVERS, MAP_WIDTH, REGIONS, REGION_MAP } from '../data/regions';
+import { MAP_BACKDROP, MAP_HEIGHT, MAP_LAKES, MAP_RIVERS, MAP_WIDTH, REGIONS, REGION_MAP, SEA_ROUTES } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { GREAT_CITIES, REALM_MAP } from '../data/realms';
 import { t } from '../utils/i18n';
@@ -15,6 +15,7 @@ export interface MapProps {
   lang: Lang;
   selectedId: string | null;
   highlight: string[];
+  dimmed?: Set<string> | null; // sıra bendeyken saldıramayacağım yabancı bölgeler
   previewRoute?: { fromId: string; toId: string; color: string } | null;
   fx: FxEvent | null;
   follow?: boolean; // rakibin seferi kamerayla izlensin mi
@@ -61,7 +62,7 @@ interface ShapeProps {
 }
 
 /** Bölgenin zemini. */
-const RegionShape = memo(function RegionShape(p: Pick<ShapeProps, 'id' | 'bannerId' | 'highlighted' | 'fxKind' | 'fxId'> & { closed: boolean }) {
+const RegionShape = memo(function RegionShape(p: Pick<ShapeProps, 'id' | 'bannerId' | 'highlighted' | 'fxKind' | 'fxId'> & { closed: boolean; dim: boolean }) {
   const r = REGION_MAP[p.id];
   const b = p.bannerId ? getBanner(p.bannerId) : null;
   const fill = p.closed ? '#4a4231' : b ? b.color : REALM_MAP[r.realm].tint;
@@ -78,9 +79,10 @@ const RegionShape = memo(function RegionShape(p: Pick<ShapeProps, 'id' | 'banner
         data-rid={p.id}
         d={r.d}
         fill={fill}
-        fillOpacity={b ? 0.92 : 1}
+        fillOpacity={p.dim ? 0.5 : b ? 0.92 : 1}
         stroke={stroke}
-        strokeWidth={p.highlighted ? 2.4 : 1.1}
+        strokeOpacity={p.dim ? 0.6 : 1}
+        strokeWidth={p.highlighted ? 2.8 : 1.1}
         vectorEffect="non-scaling-stroke"
         strokeLinejoin="round"
         style={{
@@ -184,7 +186,7 @@ function arcPath(ax: number, ay: number, bx: number, by: number) {
 }
 
 /** Haritanın tüm katmanları. Kaydırma ve yakınlaştırma bunu yeniden çalıştırmaz, yalnızca dıştaki <g> taşınır. */
-const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, previewRoute, fx, mark }: Omit<MapProps, 'focusId' | 'onSelect'> & { mark: number }) {
+const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, dimmed, previewRoute, fx, mark }: Omit<MapProps, 'focusId' | 'onSelect'> & { mark: number }) {
   const hl = new Set(highlight);
   const from = fx?.fromId ? REGION_MAP[fx.fromId] : null;
   const to = fx?.regionId ? REGION_MAP[fx.regionId] : null;
@@ -216,6 +218,13 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
         <path d={MAP_BACKDROP} fill="url(#fadeLand)" />
       </g>
 
+      {/* Deniz geçişleri: kıyısı değmeyen ama komşu sayılan bölgeler */}
+      <g pointerEvents="none" stroke="#ffe6a8" strokeOpacity="0.8" strokeWidth="2.4" strokeDasharray="5 4" strokeLinecap="round">
+        {SEA_ROUTES.filter((s) => inPlay(game, s.a) && inPlay(game, s.b)).map((s) => (
+          <line key={`${s.a}-${s.b}`} x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]} />
+        ))}
+      </g>
+
       {/* Gerçek il sınırlarından oluşan oynanabilir bölgeler */}
       <g>
         {REGIONS.map((r) => {
@@ -229,6 +238,7 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
               id={r.id}
               bannerId={owner?.bannerId ?? null}
               highlighted={hl.has(r.id)}
+              dim={!!dimmed?.has(r.id)}
               closed={!inPlay(game, r.id)}
               fxKind={isFx ? fx!.kind : null}
               fxId={isFx ? fx!.id : 0}
@@ -345,7 +355,7 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
   );
 });
 
-export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx, focusId, onSelect }: MapProps) {
+export function MapCanvas({ game, lang, selectedId, highlight, dimmed, previewRoute, fx, focusId, onSelect }: MapProps) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 360, h: 560 });
   const [view, setView] = useState<View>({ k: 0.5, x: 0, y: 0 });
@@ -500,7 +510,7 @@ export function MapCanvas({ game, lang, selectedId, highlight, previewRoute, fx,
           </marker>
         </defs>
 
-        <MapLayers game={game} lang={lang} selectedId={selectedId} highlight={highlight} previewRoute={previewRoute} fx={fx} mark={mark} />
+        <MapLayers game={game} lang={lang} selectedId={selectedId} highlight={highlight} dimmed={dimmed} previewRoute={previewRoute} fx={fx} mark={mark} />
       </svg>
       </div>
 
