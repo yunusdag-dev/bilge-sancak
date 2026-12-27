@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Bomb, Castle, Coins, Crown, Hammer, Swords, SkipForward, Shield, ArrowRight } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
-import { answersNeeded, canBuild as mayBuild, fortCount, fortQuota, fortressCost, isStrategic, nearestOwnedNeighbor, realmProgress } from '../utils/engine';
+import { answersNeeded, canBuild as mayBuild, fortCount, fortQuota, fortressCost, inPlay, isStrategic, nearestOwnedNeighbor, realmProgress } from '../utils/engine';
 import { GREAT_CITIES, REALM_MAP } from '../data/realms';
 import { perkText } from './Council';
 import { REGION_MAP } from '../data/regions';
@@ -114,7 +114,7 @@ export function RegionActionPanel({ selectedId, attackable, onDone }: Props) {
         <div className="mt-1.5 text-center text-[11px] text-red-300">{t(lang, 'notEnoughGold')} ({me.gold}/{cost})</div>
       )}
       {selectedId && myTurn && !isMine && !canAttack && (
-        <div className="mt-1.5 text-center text-[11px] text-amber-300/80">{t(lang, 'cantReach')}</div>
+        <div className="mt-1.5 text-center text-[11px] text-amber-300/80">{t(lang, inPlay(game, selectedId) ? 'cantReach' : 'outOfChapter')}</div>
       )}
       {canAttack && (
         <div className="mt-1.5 text-center text-xs text-amber-200">

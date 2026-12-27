@@ -6,6 +6,7 @@ import type {
   AnswerResult, Difficulty, DuelResult, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player, SiegePhase, StatePerk, Tactic,
 } from '../types';
 import { BANNERS, getBanner } from '../data/banners';
+import { CHAPTER_MAP } from '../data/journey';
 import { GREAT_CITIES, REALMS, REALM_MAP, type Realm } from '../data/realms';
 import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { outcomeKey, t } from './i18n';
@@ -13,7 +14,7 @@ import { random, shuffle } from './rng';
 import {
   CAPITAL_SHIELDS, CITY_INCOME, DUEL_SECONDS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, GARRISON_SHIELDS, INCOME_PER_REGION,
   JOKER_EVERY, PHASE_PAY, QUESTION_MIX, RAID_GOLD, REALM_SCORE, RETREATS, REWARDS, ROUNDS, START_GOLD, START_JOKERS,
-  VASSAL_FEW_PLAYERS,
+  JOURNEY_LEVELS, VASSAL_FEW_PLAYERS,
 } from '../config/gameBalance';
 import { fortLimit, speedBonus, streakMultiplier } from './rules';
 
@@ -72,9 +73,12 @@ export const scoreOf = (g: GameState, p: Player) => {
     + heldRealms(g, p.id).reduce((sum, r) => sum + REALM_REGIONS[r.id].length * REALM_SCORE, 0) + Math.floor(p.gold / 500);
 };
 
-/** Saldırının TEK doğrulaması: hedef bende değil ve toprağıma komşu. Oyuncu, bot ve arkadaş hep buradan geçer. */
+/** Bölge bu maçta oynanıyor mu? Yolculuk bölümleri haritanın yalnızca bir parçasında geçer. */
+export const inPlay = (g: Pick<GameState, 'chapter'>, regionId: string): boolean => !g.chapter || !!CHAPTER_MAP[g.chapter]?.area.has(regionId);
+
+/** Saldırının TEK doğrulaması: hedef oynanan alanda, bende değil ve toprağıma komşu. Oyuncu, bot ve arkadaş hep buradan geçer. */
 export const canAttack = (g: GameState, pid: string, regionId: string): boolean =>
-  !!g.regions[regionId] && g.regions[regionId].owner !== pid && REGION_MAP[regionId].neighbors.some((n) => g.regions[n].owner === pid);
+  !!g.regions[regionId] && inPlay(g, regionId) && g.regions[regionId].owner !== pid && REGION_MAP[regionId].neighbors.some((n) => g.regions[n].owner === pid);
 
 export function attackableRegions(g: GameState, pid: string): string[] {
   return Object.keys(g.regions).filter((id) => canAttack(g, pid, id));
@@ -106,7 +110,8 @@ export function pickDifficulty(g: GameState, regionId: string, phase: SiegePhase
   const r = g.regions[regionId];
   const w = QUESTION_MIX[r.isCapital || r.hasFortress ? 'strong' : phase === 'storm' ? 'storm' : 'breach'];
   const x = random();
-  return x < w.easy ? 'easy' : x < w.easy + w.medium ? 'medium' : 'hard';
+  const easy = w.easy - (g.chapter ? JOURNEY_LEVELS[g.chapter].harder : 0);
+  return x < easy ? 'easy' : x < easy + w.medium ? 'medium' : 'hard';
 }
 
 // ---------- kurulum ----------
@@ -115,9 +120,9 @@ export function newGameState(mode: GameMode, bannerId: string, botLevel: Difficu
   return { ...newMatchState([bannerId], Number(mode[2]), botLevel, length), mode };
 }
 
-/** İnsanlar verilen sırayla p0, p1…; ardından kalan sancaklardan rastgele botlar. */
-export function newMatchState(humans: string[], bots: number, botLevel: Difficulty, length: GameLength): GameState {
-  const others = shuffle(BANNERS.filter((b) => !humans.includes(b.id)));
+/** İnsanlar verilen sırayla p0, p1…; ardından kalan sancaklardan rastgele botlar (`rivals` verilirse o sırayla). */
+export function newMatchState(humans: string[], bots: number, botLevel: Difficulty, length: GameLength, rivals?: string[]): GameState {
+  const others = rivals?.map(getBanner) ?? shuffle(BANNERS.filter((b) => !humans.includes(b.id)));
   const mk = (id: string, banner: string, isBot: boolean): Player => {
     // Botlar yalnızca devletlerinin ve diyarlarının verdiği jokerleri kullanır
     const jokers = isBot ? { fifty: 0, time: 0, swap: 0, double: 0, catapult: 0 } : { ...START_JOKERS };
@@ -146,7 +151,7 @@ export function setCapital(g: GameState, pid: string, regionId: string, lang: La
   Object.assign(g.regions[regionId], { owner: pid, shields: CAPITAL_SHIELDS, isCapital: true, hasFortress: false });
   p.capitalId = regionId;
   const { home, lands } = getBanner(p.bannerId);
-  if (regionId === home) for (const id of lands) if (!g.regions[id].owner) g.regions[id].owner = pid;
+  if (regionId === home && !CHAPTER_MAP[g.chapter ?? '']?.seats) for (const id of lands) if (!g.regions[id].owner) g.regions[id].owner = pid;
   pushLog(g, t(lang, 'log_capital', { a: pName(lang, p), r: rName(lang, regionId) }));
 }
 
@@ -245,9 +250,13 @@ export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, 
 /** Kaç fethe komşu bölge de katılır; az oyunculu maçta toprak yarışı öne çıktığı için sayı ayrıdır. */
 export const vassalCount = (perk: StatePerk, players: number) => perk.vassals?.[players <= VASSAL_FEW_PLAYERS ? 0 : 1] ?? 0;
 
+/** Bu maçta bu oyuncunun hakkı. Başkentleri belirlenmiş bölümde herkes tek bölgeyle, eşit başladığı için telafi yoktur. */
+export const vassalsIn = (g: GameState, p: Player) =>
+  CHAPTER_MAP[g.chapter ?? '']?.seats ? 0 : vassalCount(perkOf(p), g.players.length);
+
 /** Devletin "gönüllü katılım" üstünlüğü: yeni alınan bölgeye komşu, tamamlanmaya en yakın diyardaki boş bölge de katılır. */
 function joinVassal(g: GameState, p: Player, regionId: string): string | null {
-  if (p.conquests > vassalCount(perkOf(p), g.players.length)) return null;
+  if (p.conquests > vassalsIn(g, p)) return null;
   const left = (id: string) => { const { owned, total } = realmProgress(g, p.id, REGION_MAP[id].realm); return total - owned; };
   const free = REGION_MAP[regionId].neighbors.filter((n) => !g.regions[n].owner);
   const pick = free.sort((a, b) => left(a) - left(b) || (a < b ? -1 : 1))[0];

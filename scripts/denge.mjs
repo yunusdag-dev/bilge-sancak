@@ -23,6 +23,10 @@ if (process.send) {
     ['1v5: biri hep kale diker', { mode: '1v5', length: 'normal', level: 'medium', style: 'kaleci' }],
     ['1v5: biri hiç çekilmez', { mode: '1v5', length: 'normal', level: 'medium', style: 'cekilmez' }],
   ];
+  const CHAPTERS = ['ortadogu', 'horasan', 'anadolu', 'kuzey', 'avrupa', 'cihan'];
+  const HEROES = ['easy', 'medium', 'hard'];
+  const DUELS = SETS.length;
+  for (const chapter of CHAPTERS) for (const level of HEROES) SETS.push([`${chapter} / ${level}`, { mode: '1v1', length: 'normal', level, chapter }]);
   const CHUNK = 50;
   const jobs = SETS.flatMap(([, s], k) => Array.from({ length: Math.ceil(N / CHUNK) }, (_, c) => ({ k, job: { ...s, n: Math.min(CHUNK, N - c * CHUNK), from: c * CHUNK } })));
   const LEVELS = ['easy', 'medium', 'hard'];
@@ -54,6 +58,11 @@ if (process.send) {
   console.table(Object.fromEntries(LEVELS.map((l, i) => [l, { 'kalesiz düşer': pct(sums[SETS.length + i].kalesiz, 4000), 'kaleli düşer': pct(sums[SETS.length + i].kaleli, 4000) }])));
   console.log('\nMaçlarda bir hamlede fetih oranı (gediksiz, tek kalkan):');
   console.table(Object.fromEntries(SETS.map(([name], k) => [name, Object.fromEntries(['tarafsiz', 'kalesiz', 'kaleli'].map((x) => [x, `${pct(sums[k][`${x}Alinan`], sums[k][`${x}Deneme`])} (${sums[k][`${x}Deneme`] ?? 0})`]))])));
+  console.log('\nFetih Yolculuğu: oyuncunun yerine kolay/orta/zor bot oynarsa kazanma oranı (1, 2, 3 yıldız)');
+  console.table(Object.fromEntries(CHAPTERS.map((c, i) => [c, Object.fromEntries(HEROES.map((h, j) => {
+    const o = sums[DUELS + i * 3 + j];
+    return [h, `${pct(o.kahraman, o.mac)} (${[1, 2, 3].map((n) => pct(o[`yildiz${n}`], o.mac)).join(' ')})`];
+  }))])));
   console.log('\nDevletlerin kazanma oranı:');
   console.table(Object.fromEntries(SETS.map(([name], k) => [name, Object.fromEntries(Object.keys(sums[k]).filter((x) => x.startsWith('katilan:')).sort().map((x) => [x.slice(8), pct(sums[k][`devlet:${x.slice(8)}`], sums[k][x])]))])));
   console.log('\nBir rakip hamlesinin ekranda ortalama süresi (sn):', SETS.map(([name], k) => `${name}: ${((sums[k].izlemeMs + sums[k].kararMs) / sums[k].hamle / 1000).toFixed(1)}`).join(' · '));

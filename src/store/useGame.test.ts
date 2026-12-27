@@ -8,7 +8,9 @@ vi.stubGlobal('localStorage', {
 vi.stubGlobal('window', globalThis);
 vi.stubGlobal('document', { documentElement: {}, title: '', hidden: false });
 
-const { useGame } = await import('./useGame');
+const { useGame, keptGame } = await import('./useGame');
+const { CHAPTERS } = await import('../data/journey');
+const { newJourney } = await import('../utils/journey');
 const { BANNERS } = await import('../data/banners');
 const { REALMS } = await import('../data/realms');
 const { REALM_REGIONS } = await import('../data/regions');
@@ -18,7 +20,106 @@ const { FORTRESS_MIN, JOKERS } = await import('../config/gameBalance');
 const S = () => useGame.getState();
 const any = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 
-beforeEach(() => useGame.setState({ game: null, duel: null, screen: 'menu', fx: null, realmNotice: null, watch: null }));
+beforeEach(() => useGame.setState({ game: null, duel: null, screen: 'menu', fx: null, realmNotice: null, watch: null, parked: null, journey: newJourney() }));
+
+/** Rastgele ama kurallı bir oyuncu; her adımda `check` çalışır. */
+function playOut(skill = 0.7, check = () => {}) {
+  for (let steps = 0; S().game!.phase !== 'ended'; steps++) {
+    if (steps > 4000) throw new Error('maç bitmiyor');
+    const g = S().game!;
+    if (S().duel) {
+      if (S().duel!.result) S().closeDuel();
+      else S().answerDuel(Math.random() < skill ? S().duel!.question.correctIndex : null, 1500);
+    } else if (S().watch) S().endWatch();
+    else if (g.players[g.currentPlayer].isBot) S().botAct();
+    else if (!attackableRegions(g, 'p0').length || !S().beginAttack(any(attackableRegions(g, 'p0')))) S().passTurn();
+    check();
+  }
+}
+const reload = async () => { useGame.setState({ screen: 'menu', watch: null }); const raw = memory.get('bilge-sancak-save')!; useGame.setState({ game: null, duel: null, parked: null, journey: newJourney() }); memory.set('bilge-sancak-save', raw); await useGame.persist.rehydrate(); };
+
+describe('Fetih Yolculuğu', () => {
+  it('kilitli bölüm başlamaz; bölümler sırayla kazanılınca hepsi açılır ve yeniden açılışta korunur', async () => {
+    expect(S().startChapter('horasan')).toBe(false);
+    expect(S().game).toBeNull();
+    for (const c of CHAPTERS) {
+      for (let tries = 0; !S().journey.stars[c.id]; tries++) {
+        expect(tries).toBeLessThan(25);
+        expect(S().startChapter(c.id)).toBe(true);
+        playOut(1, () => {
+          const n = S().game!;
+          for (const [id, r] of Object.entries(n.regions)) if (!c.area.has(id) && r.owner) throw new Error(`${id} alan dışında alındı`);
+          if (!isPlayableGame(JSON.parse(JSON.stringify(n)))) throw new Error('kayıt açılamaz');
+        });
+      }
+    }
+    const before = S().journey;
+    expect(Object.keys(before.stars)).toHaveLength(CHAPTERS.length);
+    await reload();
+    expect(S().journey).toEqual(before);
+  });
+
+  it('düello ve yolculuk birbirinin yarım kalan maçını silmez; yarım kalan soru da korunur', async () => {
+    S().startGame({ mode: '1v2', bannerId: 'france', botLevel: 'easy', length: 'short' });
+    S().pickCapital('paris');
+    S().beginAttack(attackableRegions(S().game!, 'p0')[0]);
+    const plain = <T,>(x: T): T => JSON.parse(JSON.stringify(x)); // kayıttaki biçimi
+    const duel = plain({ game: S().game, duel: S().duel });
+    S().goMenu();
+    S().startChapter('ortadogu');
+    S().beginAttack(attackableRegions(S().game!, 'p0')[0]);
+    const chapter = plain({ game: S().game, duel: S().duel });
+    expect(plain(keptGame(S(), 'duel'))).toEqual(duel.game);
+
+    await reload(); // uygulama kapanıp açıldı
+    expect(S()).toMatchObject(chapter);
+    S().resumeGame('duel');
+    expect(S()).toMatchObject({ ...duel, screen: 'game' });
+    await reload();
+    S().resumeGame('journey');
+    expect(S()).toMatchObject({ ...chapter, screen: 'game' });
+    S().goMenu();
+    S().resumeGame(); // mod verilmeyince son oynanan
+    expect(S().game!.chapter).toBe('ortadogu');
+    S().startGame({ mode: '1v1', bannerId: 'russia', botLevel: 'easy', length: 'short' });
+    expect(keptGame(S(), 'journey')).toEqual(chapter.game);
+    expect(keptGame(S(), 'duel')!.players[0].bannerId).toBe('russia');
+  });
+
+  it('bölüm bitince düello kaydı yerinde durur ve devam düğmesi onu açar', () => {
+    S().startGame({ mode: '1v1', bannerId: 'france', botLevel: 'easy', length: 'short' });
+    S().pickCapital('paris');
+    const duel = S().game;
+    S().startChapter('ortadogu');
+    playOut(0); // hiç bilemeyen oyuncu
+    expect(S().game!.phase).toBe('ended');
+    S().resumeGame();
+    expect(S().game).toBe(duel);
+    expect(S().parked).toBeNull();
+  });
+
+  it('6. sürümün kaydı: süren düello ve sorusu aynen açılır, yolculuk baştan başlar', async () => {
+    S().startGame({ mode: '1v1', bannerId: 'ottoman', botLevel: 'easy', length: 'short' });
+    S().pickCapital('istanbul');
+    S().beginAttack(attackableRegions(S().game!, 'p0')[0]);
+    const { game, duel } = JSON.parse(JSON.stringify({ game: S().game, duel: S().duel }));
+    memory.set('bilge-sancak-save', JSON.stringify({ state: { lang: 'tr', game, duel }, version: 6 }));
+    useGame.setState({ game: null, duel: null }, false);
+    memory.set('bilge-sancak-save', JSON.stringify({ state: { lang: 'tr', game, duel }, version: 6 }));
+    await useGame.persist.rehydrate();
+    expect(S()).toMatchObject({ game, duel, parked: null, journey: newJourney() });
+  });
+
+  it('bozuk yolculuk kaydı ya da bilinmeyen bölüm oyunu çökertmez; düello kaydı kurtulur', async () => {
+    const good = newGameState('1v1', 'ottoman', 'easy', 'short');
+    memory.set('bilge-sancak-save', JSON.stringify({ state: { lang: 'tr', game: { ...good, chapter: 'yok' }, duel: { x: 1 }, parked: { game: { ...good, phase: 'play' }, duel: 7 }, journey: { stars: 3 } }, version: 7 }));
+    await useGame.persist.rehydrate();
+    expect(S()).toMatchObject({ game: null, duel: null, journey: newJourney() });
+    expect(keptGame(S(), 'duel')).not.toBeNull();
+    S().resumeGame();
+    expect(S().game!.players[0].bannerId).toBe('ottoman');
+  });
+});
 
 describe('maç baştan sona', () => {
   it.each(BANNERS.map((b, i) => [b.id, (['1v1', '1v3', '1v5'] as const)[i % 3]] as const))('%s %s: rastgele oynanınca hiçbir kural bozulmaz ve maç biter', (bannerId, mode) => {

@@ -1,17 +1,22 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Coins, Crown, Map as MapIcon, RotateCcw, Trophy, Skull } from 'lucide-react';
+import { ArrowRight, Coins, Crown, List, Map as MapIcon, RotateCcw, Trophy, Skull } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
 import { matchEnded, maybeInterstitial } from '../ads';
 import { regionCount, scoreOf } from '../utils/engine';
 import { getBanner } from '../data/banners';
 import { BannerFlag } from './Banner';
+import { Stars } from './JourneyScreen';
+import { useGame } from '../store/useGame';
+import { CHAPTER_MAP } from '../data/journey';
+import { nextChapter, starsOf } from '../utils/journey';
 import { grandConfetti } from '../utils/effects';
 import { sfx } from '../utils/sound';
 import { t } from '../utils/i18n';
 
 export function EndScreen() {
   const { game, lang, goMenu, myId } = useBoard();
+  const { startChapter, openJourney } = useGame();
   const humanWon = !!game && game.winnerId === myId;
 
   useEffect(() => {
@@ -26,7 +31,11 @@ export function EndScreen() {
   if (!game) return null;
   const winner = game.players.find((p) => p.id === game.winnerId);
   const human = game.players.find((p) => p.id === myId)!;
-  const sub = humanWon ? t(lang, 'victorySub') : !human.alive ? t(lang, 'defeatSub') : t(lang, 'timeEndSub');
+  const chapter = CHAPTER_MAP[game.chapter ?? ''];
+  const next = chapter && humanWon ? nextChapter(chapter.id) : undefined;
+  // Reklam sıklığı kuralı hangi düğmeyle çıkılırsa çıkılsın aynıdır
+  const leave = (go: () => void) => { sfx.click(); void maybeInterstitial().finally(go); };
+  const sub = chapter ? t(lang, !humanWon ? 'chapterLost' : next ? 'chapterWon' : 'journeyDone', { c: chapter.name[lang], n: next?.name[lang] ?? '' }) : humanWon ? t(lang, 'victorySub') : !human.alive ? t(lang, 'defeatSub') : t(lang, 'timeEndSub');
   const ranked = [...game.players].sort((a, b) => scoreOf(game, b) - scoreOf(game, a));
 
   return (
@@ -44,6 +53,7 @@ export function EndScreen() {
           <div className="font-display text-lg text-amber-100">{getBanner(winner.bannerId).name[lang]}</div>
         </motion.div>
       )}
+      {chapter && humanWon && <Stars n={starsOf(game)} size={34} label={t(lang, 'starsOf', { n: starsOf(game) })} />}
       <p className="max-w-xs text-sm text-amber-100/80">{sub}</p>
 
       <div className="w-full max-w-sm space-y-1.5">
@@ -64,9 +74,20 @@ export function EndScreen() {
       </div>
 
       <div className="flex w-full max-w-sm gap-2">
-        <button onClick={() => { sfx.click(); void maybeInterstitial().finally(goMenu); }} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 font-bold text-black shadow active:scale-95">
-          <RotateCcw size={18} /> {t(lang, 'mainMenu')}
-        </button>
+        {chapter ? (
+          <>
+            <button onClick={() => leave(openJourney)} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-stone-600 py-3 font-bold text-white shadow active:scale-95">
+              <List size={18} /> {t(lang, 'chapters')}
+            </button>
+            <button onClick={() => leave(() => { startChapter(next?.id ?? chapter.id); })} className="flex flex-[1.4] items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 font-bold text-black shadow active:scale-95">
+              {next ? <><ArrowRight size={18} /> {t(lang, 'nextChapter')}</> : <><RotateCcw size={18} /> {t(lang, 'replay')}</>}
+            </button>
+          </>
+        ) : (
+          <button onClick={() => leave(goMenu)} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 font-bold text-black shadow active:scale-95">
+            <RotateCcw size={18} /> {t(lang, 'mainMenu')}
+          </button>
+        )}
       </div>
     </div>
   );

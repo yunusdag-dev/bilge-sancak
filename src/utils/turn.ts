@@ -1,6 +1,8 @@
 /** Bir saldırının soru aşamaları. Hem tek oyunculu mağaza hem arkadaş maçı bunu kullanır. */
 import type { DuelState, FxEvent, GameState, Lang, Tactic, WatchStep } from '../types';
 import { pickQuestion, difficultyOf } from '../data/questions';
+import { levelOf, pickChapterQuestion } from '../data/questions/journey';
+import { CHAPTER_MAP } from '../data/journey';
 import { botReply } from './botAI';
 import { advance, applyResult, canAttack, computeResult, duelSeconds, fireCatapult, nearestOwnedNeighbor, pickDifficulty, siegePhase } from './engine';
 
@@ -23,13 +25,15 @@ export function watchStep({ question: q, phase }: DuelState, timeMs: number, ver
 /** Yeni bir soru çeker ve düello aşamasını kurar (botun cevabı dahil). */
 export function openStage(g: GameState, base: AttackBase, qv?: number): DuelState {
   const phase = siegePhase(g, base.attackerId, base.regionId);
-  const { question, resetPool } = pickQuestion(pickDifficulty(g, base.regionId, phase, base.tactic), g.usedQuestionIds, qv);
+  const chapter = CHAPTER_MAP[g.chapter ?? ''];
+  const level = pickDifficulty(g, base.regionId, phase, base.tactic);
+  const { question, resetPool } = chapter ? pickChapterQuestion(chapter, level, g.usedQuestionIds) : pickQuestion(level, g.usedQuestionIds, qv);
   const att = g.players.find((p) => p.id === base.attackerId)!;
   const def = g.players.find((p) => p.id === g.regions[base.regionId].owner) ?? null;
   const human = [att, def].find((p) => p && !p.isBot) ?? null;
   // Botların kendi savaşları soru havuzunu tüketmez; havuz bitince yalnızca o zorluk sıfırlanır.
   if (human) {
-    const kept = resetPool ? g.usedQuestionIds.filter((id) => difficultyOf(id) !== question.difficulty) : g.usedQuestionIds;
+    const kept = resetPool ? g.usedQuestionIds.filter((id) => (chapter ? levelOf(id) : difficultyOf(id)) !== question.difficulty) : g.usedQuestionIds;
     g.usedQuestionIds = [...kept, question.id];
   }
   const bot = [att, def].find((p) => p?.isBot) ?? null;

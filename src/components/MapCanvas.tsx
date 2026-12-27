@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { motion } from 'framer-motion';
 import { Castle, Crown, Minus, Plus, LocateFixed, Swords, Shield } from 'lucide-react';
 import type { FxEvent, GameState, Lang } from '../types';
+import { inPlay } from '../utils/engine';
 import { MAP_BACKDROP, MAP_HEIGHT, MAP_LAKES, MAP_RIVERS, MAP_WIDTH, REGIONS, REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { GREAT_CITIES, REALM_MAP } from '../data/realms';
@@ -27,11 +28,11 @@ const HOME = REGION_MAP.istanbul;
 const LABEL_SIZE = 10.5;
 
 /** Üst üste binmeyen bölge adlarını seçer. Öncelik: seçili bölge, büyük şehirler, sonra diğerleri. */
-function visibleLabels(lang: Lang, mark: number, selectedId: string | null): Set<string> {
+function visibleLabels(lang: Lang, mark: number, selectedId: string | null, chapter?: string): Set<string> {
   const rank = (id: string) => (id === selectedId ? 0 : GREAT_CITIES.has(id) ? 1 : 2);
   const placed: { x: number; y: number; w: number }[] = [];
   const shown = new Set<string>();
-  for (const r of [...REGIONS].sort((a, b) => rank(a.id) - rank(b.id))) {
+  for (const r of REGIONS.filter((x) => inPlay({ chapter }, x.id)).sort((a, b) => rank(a.id) - rank(b.id))) {
     const w = r.name[lang].length * LABEL_SIZE * 0.56 * mark;
     if (placed.some((p) => Math.abs(p.x - r.cx) < (p.w + w) / 2 && Math.abs(p.y - r.cy) < LABEL_SIZE * 1.5 * mark)) continue;
     placed.push({ x: r.cx, y: r.cy, w });
@@ -57,10 +58,10 @@ interface ShapeProps {
 }
 
 /** Bölgenin zemini. */
-const RegionShape = memo(function RegionShape(p: Pick<ShapeProps, 'id' | 'bannerId' | 'highlighted' | 'fxKind' | 'fxId'>) {
+const RegionShape = memo(function RegionShape(p: Pick<ShapeProps, 'id' | 'bannerId' | 'highlighted' | 'fxKind' | 'fxId'> & { closed: boolean }) {
   const r = REGION_MAP[p.id];
   const b = p.bannerId ? getBanner(p.bannerId) : null;
-  const fill = b ? b.color : REALM_MAP[r.realm].tint;
+  const fill = p.closed ? '#4a4231' : b ? b.color : REALM_MAP[r.realm].tint;
   const stroke = p.highlighted ? '#ffd24a' : b ? b.accent : NEUTRAL_STROKE;
   const shake = p.fxKind === 'breach' || p.fxKind === 'capital';
 
@@ -185,7 +186,7 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
   const from = fx?.fromId ? REGION_MAP[fx.fromId] : null;
   const to = fx?.regionId ? REGION_MAP[fx.regionId] : null;
   const fxBanner = fx?.bannerId ? getBanner(fx.bannerId) : null;
-  const labels = useMemo(() => visibleLabels(lang, mark, selectedId), [lang, mark, selectedId]);
+  const labels = useMemo(() => visibleLabels(lang, mark, selectedId, game.chapter), [lang, mark, selectedId, game.chapter]);
 
   const prevFrom = previewRoute ? REGION_MAP[previewRoute.fromId] : null;
   const prevTo = previewRoute ? REGION_MAP[previewRoute.toId] : null;
@@ -224,6 +225,7 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
               id={r.id}
               bannerId={owner?.bannerId ?? null}
               highlighted={hl.has(r.id)}
+              closed={!inPlay(game, r.id)}
               fxKind={isFx ? fx!.kind : null}
               fxId={isFx ? fx!.id : 0}
             />
@@ -239,7 +241,7 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, p
       <g>
         {REGIONS.map((r) => {
           const s = game.regions[r.id];
-          if (!s) return null;
+          if (!s || !inPlay(game, r.id)) return null;
           const isFx = fx?.regionId === r.id;
           return (
             <RegionMarks

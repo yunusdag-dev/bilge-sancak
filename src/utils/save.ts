@@ -1,4 +1,5 @@
 import { BANNERS } from '../data/banners';
+import { CHAPTER_MAP } from '../data/journey';
 import { REGION_MAP } from '../data/regions';
 import type { DuelState, GameState } from '../types';
 
@@ -8,6 +9,7 @@ const num = (x: unknown) => typeof x === 'number' && Number.isFinite(x);
 /** Kayıtlı maç bu sürümün haritası ve devletleriyle uyumlu mu? Bozuk kayıt oyunu açılmaz hale getirmesin. */
 export function isPlayableGame(g: unknown): g is GameState {
   if (!isObj(g) || !Array.isArray(g.players) || !isObj(g.regions) || !Array.isArray(g.log) || !Array.isArray(g.usedQuestionIds)) return false;
+  if (g.chapter !== undefined && !CHAPTER_MAP[g.chapter as string]) return false;
   const regions = g.regions;
   const ids = Object.keys(REGION_MAP);
   if (Object.keys(regions).length !== ids.length) return false;

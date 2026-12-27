@@ -4,7 +4,7 @@ import { getBanner } from '../data/banners';
 import { attackableRegions, canBuild, distance, duelSeconds, fortressCost, isStrategic, realmProgress, scoreOf, spendJoker } from './engine';
 import {
   BOT_ACCURACY, BOT_ANSWER_SECONDS, BOT_BUILD_CHANCE, BOT_DECIDE_FULL_SPEED, BOT_DECIDE_MS, BOT_EXTRA_SECOND_ACCURACY, BOT_RETREAT_CHANCE,
-  BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, JOKER_PRICES, WATCH,
+  BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
 } from '../config/gameBalance';
 import { random } from './rng';
 
@@ -26,8 +26,8 @@ export const watchDelay = (timeMs: number, rivals: number) =>
 export const duelWait = (myMs: number, botMs: number) => clamp(botMs - myMs, DUEL_WAIT.minMs, DUEL_WAIT.maxMs);
 
 /** Botun bir soruyu nasıl cevapladığını simüle eder. */
-export function botAnswer(level: Difficulty, q: Question, extraSeconds = 0): AnswerResult {
-  const correct = random() < Math.min(0.99, BOT_ACCURACY[level][q.difficulty] + extraSeconds * BOT_EXTRA_SECOND_ACCURACY);
+export function botAnswer(level: Difficulty, q: Question, extraSeconds = 0, knows = BOT_ACCURACY[level]): AnswerResult {
+  const correct = random() < Math.min(0.99, knows[q.difficulty] + extraSeconds * BOT_EXTRA_SECOND_ACCURACY);
   const [a, b] = BOT_ANSWER_SECONDS[level];
   const timeMs = Math.min(DUEL_SECONDS * 1000 - 200, rnd(a, b) * 1000);
   if (correct) return { correct: true, timeMs, choice: q.correctIndex };
@@ -42,8 +42,10 @@ export function botAnswer(level: Difficulty, q: Question, extraSeconds = 0): Ans
 export function botReply(g: GameState, bot: Player, q: Question, attacking: SiegePhase | null = null): AnswerResult {
   const level = bot.botLevel ?? 'medium';
   const extra = duelSeconds(g, bot.id) - DUEL_SECONDS - (attacking === 'storm' ? BOT_STORM_SECONDS : 0);
-  let reply = botAnswer(level, q, extra);
-  if (!reply.correct && (spendJoker(g, bot.id, 'swap') || spendJoker(g, bot.id, 'fifty'))) reply = botAnswer(level, q, extra);
+  // Yolculukta botun bilgisi bölümle artar (p0 oyuncudur; denge ölçümünde onu da bot oynatır)
+  const knows = g.chapter && bot.id !== 'p0' ? JOURNEY_LEVELS[g.chapter].knows : undefined;
+  let reply = botAnswer(level, q, extra, knows);
+  if (!reply.correct && (spendJoker(g, bot.id, 'swap') || spendJoker(g, bot.id, 'fifty'))) reply = botAnswer(level, q, extra, knows);
   const atStake = attacking === 'storm' || bot.streak >= 2;
   if (!reply.correct && attacking && atStake && bot.retreats > 0 && random() < BOT_RETREAT_CHANCE[level]) {
     return { correct: false, timeMs: reply.timeMs, choice: null, passed: true };

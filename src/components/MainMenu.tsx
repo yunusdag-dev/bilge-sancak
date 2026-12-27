@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Play, Swords, Languages, Users } from 'lucide-react';
-import { useGame, hasSavedGame } from '../store/useGame';
+import { Play, Swords, Languages, Map as MapIcon, Users } from 'lucide-react';
+import { keptGame, useGame } from '../store/useGame';
 import { BANNERS, getBanner } from '../data/banners';
 import { REGION_MAP } from '../data/regions';
 import { statePerks } from './Council';
@@ -13,13 +13,16 @@ import { Seg } from './Seg';
 import type { Difficulty, GameLength, GameMode } from '../types';
 import { DIFFICULTY_NAMES, t } from '../utils/i18n';
 import { ROUNDS } from '../config/gameBalance';
+import { CHAPTER_MAP } from '../data/journey';
+import { vassalCount } from '../utils/engine';
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
 
 const spring = { type: 'spring', stiffness: 400, damping: 15 } as const;
 
 export function MainMenu() {
-  const { lang, setLang, game, resumeGame, startGame, openLobby } = useGame();
+  const s = useGame();
+  const { lang, setLang, resumeGame, startGame, openLobby, openJourney } = s;
   const [setup, setSetup] = useState(false);
   useBack(setup, () => setSetup(false));
   const [mode, setMode] = useState<GameMode>('1v1');
@@ -27,7 +30,11 @@ export function MainMenu() {
   const [level, setLevel] = useState<Difficulty>('medium');
   const [length, setLength] = useState<GameLength>('normal');
   const state = getBanner(bannerId);
-  const canContinue = hasSavedGame(game);
+  const keptDuel = keptGame(s, 'duel');
+  const keptJourney = keptGame(s, 'journey');
+  const last = [keptDuel, keptJourney].find((g) => g && g === s.game) ?? keptDuel ?? keptJourney; // son oynanan
+  const canContinue = !!last;
+  const lastName = last && (last.chapter ? CHAPTER_MAP[last.chapter]!.name[lang] : t(lang, 'duelMode'));
 
   // fare/dokunma ile hafif paralaks derinlik
   const mx = useMotionValue(0);
@@ -87,10 +94,14 @@ export function MainMenu() {
               className="flex items-center justify-center gap-2 rounded-2xl border-2 border-yellow-300 bg-gradient-to-b from-amber-400 to-amber-600 py-4 text-lg font-extrabold text-black shadow-[0_6px_0_#7a4a05] disabled:border-stone-600 disabled:from-stone-600 disabled:to-stone-700 disabled:text-stone-400 disabled:shadow-[0_6px_0_#2b2b2b]">
               <Play size={20} fill="currentColor" /> {t(lang, 'continue')}
             </motion.button>
-            <div className="-mt-1 text-center text-[11px] text-amber-100/60">{canContinue ? t(lang, 'continueSub') : t(lang, 'noSave')}</div>
+            <div className="-mt-1 text-center text-[11px] text-amber-100/60">{last ? t(lang, 'continueSub', { a: lastName!, n: last.round, m: last.maxRounds }) : t(lang, 'noSave')}</div>
             <motion.button whileTap={{ scale: 0.94 }} whileHover={{ scale: 1.03 }} onClick={() => { sfx.click(); setSetup(true); }}
               className="flex items-center justify-center gap-2 rounded-2xl border-2 border-red-300/60 bg-gradient-to-b from-red-700 to-red-900 py-4 text-lg font-extrabold shadow-[0_6px_0_#4d0d19]">
-              <Swords size={20} /> {t(lang, 'newGame')}
+              <Swords size={20} /> {t(lang, 'duelMode')}
+            </motion.button>
+            <motion.button whileTap={{ scale: 0.94 }} whileHover={{ scale: 1.03 }} onClick={() => { sfx.click(); openJourney(); }}
+              className="flex items-center justify-center gap-2 rounded-2xl border-2 border-emerald-300/60 bg-gradient-to-b from-emerald-700 to-emerald-900 py-4 text-lg font-extrabold shadow-[0_6px_0_#06342a]">
+              <MapIcon size={20} /> {t(lang, 'journey')}
             </motion.button>
             <button onClick={() => { sfx.click(); openLobby(); }}
               className="mt-1 flex items-center justify-center gap-2 rounded-2xl border-2 border-amber-200/40 bg-black/40 py-3 font-bold text-amber-100 active:scale-95">
@@ -100,6 +111,11 @@ export function MainMenu() {
         ) : (
           <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
             <h2 className="font-display text-center text-xl font-extrabold">{t(lang, 'setupTitle')}</h2>
+            {keptDuel && (
+              <button onClick={() => { sfx.conquer(); resumeGame('duel'); }} className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-2.5 text-sm font-extrabold text-black active:scale-95">
+                <Play size={15} fill="currentColor" /> {t(lang, 'resumeRound', { n: keptDuel.round, m: keptDuel.maxRounds })}
+              </button>
+            )}
             <Seg label={t(lang, 'mode')} value={mode} onChange={(v) => setMode(v as GameMode)}
               items={(['1v1', '1v2', '1v3', '1v4', '1v5'] as GameMode[]).map((m) => [m, t(lang, `mode${m}`)])} />
             <Seg label={t(lang, 'length')} value={length} onChange={(v) => setLength(v as GameLength)}
@@ -119,7 +135,7 @@ export function MainMenu() {
               </div>
               <div className="mt-2 min-h-[5.25rem] rounded-lg bg-amber-900/10 px-3 py-2 text-xs leading-snug">
                 <div className="flex justify-between gap-2 text-sm font-extrabold"><span>{state.perk.name[lang]}</span><span className="tabular-nums opacity-70">{state.years}</span></div>
-                {statePerks(lang, state, Number(mode[2]) + 1).map((line) => <div key={line} className="font-semibold">{line}</div>)}
+                {statePerks(lang, state, vassalCount(state.perk, Number(mode[2]) + 1)).map((line) => <div key={line} className="font-semibold">{line}</div>)}
                 <div className="opacity-80">{t(lang, state.lands.length ? 'historicLands' : 'historicCapital', { r: REGION_MAP[state.home].name[lang], n: state.lands.length + 1 })}</div>
               </div>
             </div>

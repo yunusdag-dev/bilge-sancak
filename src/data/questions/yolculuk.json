@@ -1,0 +1,709 @@
+{
+  "ortadogu": [
+    {
+      "id": "yol-ortadogu-e-001",
+      "category": "history",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Hammurabi Kanunları hangi uygarlığa aittir?",
+      "options": [
+        "Babil",
+        "Hitit",
+        "Fenike",
+        "Urartu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kanunlar, Babil kralı Hammurabi döneminde taş bir sütuna yazılmıştır."
+    },
+    {
+      "id": "yol-ortadogu-e-002",
+      "category": "history",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Fenikelilerin uygarlık tarihine en önemli katkısı hangisi sayılır?",
+      "options": [
+        "Barut",
+        "Kâğıt",
+        "Pusula",
+        "Alfabe"
+      ],
+      "correctIndex": 3,
+      "explanation": "Fenike alfabesi, Yunan ve Latin alfabelerinin atasıdır."
+    },
+    {
+      "id": "yol-ortadogu-m-001",
+      "category": "history",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Mısır hiyerogliflerinin çözülmesini sağlayan taş hangisidir?",
+      "options": [
+        "Mesa Taşı",
+        "Palermo Taşı",
+        "Rosetta Taşı",
+        "Hammurabi Steli"
+      ],
+      "correctIndex": 2,
+      "explanation": "Aynı metin taşta üç ayrı yazıyla yer alır."
+    },
+    {
+      "id": "yol-ortadogu-m-002",
+      "category": "history",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Abbasilerin Bağdat'ta kurduğu ünlü çeviri ve bilim merkezi hangisidir?",
+      "options": [
+        "Ezher",
+        "Beytülhikme",
+        "Nizamiye Medresesi",
+        "Enderun"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adı \"Hikmet Evi\" anlamına gelir."
+    },
+    {
+      "id": "yol-ortadogu-m-003",
+      "category": "history",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "1258'de Bağdat'ı ele geçiren Moğol hükümdarı kimdir?",
+      "options": [
+        "Kubilay Han",
+        "Hülagû",
+        "Batu Han",
+        "Ögeday Han"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hülagû, Cengiz Han'ın torunudur ve İlhanlı Devleti'ni kurmuştur."
+    },
+    {
+      "id": "yol-ortadogu-h-001",
+      "category": "history",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "Yavuz Sultan Selim'in 1516'da Memlükleri yendiği savaş hangisidir?",
+      "options": [
+        "Mercidabık",
+        "Ridaniye",
+        "Çaldıran",
+        "Otlukbeli"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ridaniye ise ertesi yıl, 1517'de kazanılmıştır."
+    },
+    {
+      "id": "yol-ortadogu-h-002",
+      "category": "history",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "Emevi Devleti'nin başkenti hangi şehirdi?",
+      "options": [
+        "Bağdat",
+        "Kûfe",
+        "Medine",
+        "Şam"
+      ],
+      "correctIndex": 3,
+      "explanation": "Bağdat, sonraki Abbasi Devleti döneminde kurulmuştur."
+    },
+    {
+      "id": "yol-ortadogu-h-003",
+      "category": "history",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "Süveyş Kanalı hangi yıl ulaşıma açılmıştır?",
+      "options": [
+        "1789",
+        "1914",
+        "1869",
+        "1956"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kanal, Avrupa ile Asya arasındaki deniz yolunu Afrika'yı dolaşmadan kısaltır."
+    },
+    {
+      "id": "yol-ortadogu-e-003",
+      "category": "geography",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Süveyş Kanalı hangi iki denizi birbirine bağlar?",
+      "options": [
+        "Karadeniz - Hazar",
+        "Kızıldeniz - Basra Körfezi",
+        "Akdeniz - Kızıldeniz",
+        "Akdeniz - Karadeniz"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "yol-ortadogu-e-004",
+      "category": "geography",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Irak'ın başkenti neresidir?",
+      "options": [
+        "Basra",
+        "Bağdat",
+        "Musul",
+        "Şam"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "yol-ortadogu-e-005",
+      "category": "geography",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Lübnan'ın başkenti neresidir?",
+      "options": [
+        "Beyrut",
+        "Amman",
+        "Halep",
+        "Kudüs"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "yol-ortadogu-e-006",
+      "category": "geography",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Nil Nehri hangi denize dökülür?",
+      "options": [
+        "Kızıldeniz",
+        "Karadeniz",
+        "Umman Denizi",
+        "Akdeniz"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nil, Mısır'ın kuzeyinde büyük bir delta oluşturur."
+    },
+    {
+      "id": "yol-ortadogu-m-004",
+      "category": "geography",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Ürdün'ün başkenti neresidir?",
+      "options": [
+        "Akabe",
+        "Beyrut",
+        "Maskat",
+        "Amman"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "yol-ortadogu-m-005",
+      "category": "geography",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Umman'ın başkenti neresidir?",
+      "options": [
+        "Doha",
+        "Manama",
+        "Maskat",
+        "Salale"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "yol-ortadogu-m-006",
+      "category": "geography",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Arap Yarımadası'nın güneyindeki dev kum çölü hangisidir?",
+      "options": [
+        "Gobi",
+        "Rubülhali",
+        "Kalahari",
+        "Taklamakan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adı \"boş çeyrek\" anlamına gelir."
+    },
+    {
+      "id": "yol-ortadogu-h-004",
+      "category": "geography",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "Mavi Nil hangi gölden doğar?",
+      "options": [
+        "Tana Gölü",
+        "Victoria Gölü",
+        "Çad Gölü",
+        "Nasır Gölü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tana Gölü Etiyopya'dadır."
+    },
+    {
+      "id": "yol-ortadogu-m-007",
+      "category": "general",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Suudi Arabistan'ın para birimi hangisidir?",
+      "options": [
+        "Riyal",
+        "Dinar",
+        "Dirhem",
+        "Lira"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "yol-ortadogu-h-005",
+      "category": "general",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "Birleşik Arap Emirlikleri'nin para birimi hangisidir?",
+      "options": [
+        "Dinar",
+        "Riyal",
+        "Rupi",
+        "Dirhem"
+      ],
+      "correctIndex": 3
+    }
+  ],
+  "horasan": [
+    {
+      "id": "yol-horasan-e-001",
+      "category": "history",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "İpek Yolu doğuda hangi ülkeden başlardı?",
+      "options": [
+        "Japonya",
+        "Kore",
+        "Çin",
+        "Vietnam"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yol, Çin'i Orta Asya üzerinden Akdeniz'e bağlardı."
+    },
+    {
+      "id": "yol-horasan-e-002",
+      "category": "history",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Safevi Devleti'nin kurucusu kimdir?",
+      "options": [
+        "Nadir Şah",
+        "Şah İsmail",
+        "Uzun Hasan",
+        "Şah Abbas"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "yol-horasan-m-001",
+      "category": "history",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Selçuklu veziri Nizamülmülk'ün devlet yönetimi üzerine yazdığı eser hangisidir?",
+      "options": [
+        "Kutadgu Bilig",
+        "Siyasetname",
+        "Şehname",
+        "Gülistan"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "yol-horasan-m-002",
+      "category": "history",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Alamut Kalesi'ni merkez edinen topluluğun lideri kimdir?",
+      "options": [
+        "Hasan Sabbah",
+        "Ömer Hayyam",
+        "Tuğrul Bey",
+        "Melikşah"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "yol-horasan-m-003",
+      "category": "history",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Timur'un devletinin başkenti hangi şehirdi?",
+      "options": [
+        "Tebriz",
+        "Bağdat",
+        "Kâbil",
+        "Semerkant"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "yol-horasan-m-004",
+      "category": "history",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Ahameniş (Pers) İmparatorluğu'nun kurucusu kimdir?",
+      "options": [
+        "Büyük İskender",
+        "I. Darius",
+        "Büyük Kiros",
+        "Kserkses"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "yol-horasan-h-001",
+      "category": "history",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "Gazneli Mahmud en çok hangi ülkeye yaptığı seferlerle tanınır?",
+      "options": [
+        "Çin",
+        "Mısır",
+        "Hindistan",
+        "Rusya"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "yol-horasan-h-002",
+      "category": "history",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "Safevi hükümdarı I. Abbas başkenti hangi şehre taşımıştır?",
+      "options": [
+        "Tebriz",
+        "İsfahan",
+        "Şiraz",
+        "Meşhed"
+      ],
+      "correctIndex": 1,
+      "explanation": "Şehirdeki büyük Nakş-ı Cihan Meydanı da onun döneminden kalmadır."
+    },
+    {
+      "id": "yol-horasan-e-003",
+      "category": "geography",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "İran'ın başkenti neresidir?",
+      "options": [
+        "Tahran",
+        "İsfahan",
+        "Tebriz",
+        "Şiraz"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "yol-horasan-e-004",
+      "category": "geography",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Azerbaycan'ın başkenti neresidir?",
+      "options": [
+        "Gence",
+        "Şeki",
+        "Tiflis",
+        "Bakü"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "yol-horasan-e-005",
+      "category": "geography",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Özbekistan'ın başkenti neresidir?",
+      "options": [
+        "Buhara",
+        "Aşkabat",
+        "Bişkek",
+        "Taşkent"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "yol-horasan-m-005",
+      "category": "geography",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Gürcistan'ın başkenti neresidir?",
+      "options": [
+        "Batum",
+        "Erivan",
+        "Tiflis",
+        "Kutaisi"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "yol-horasan-m-006",
+      "category": "geography",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Türkmenistan'ın başkenti neresidir?",
+      "options": [
+        "Duşanbe",
+        "Aşkabat",
+        "Astana",
+        "Taşkent"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "yol-horasan-h-003",
+      "category": "geography",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "İran'ın en yüksek dağı hangisidir?",
+      "options": [
+        "Demavend",
+        "Elbrus",
+        "Süphan",
+        "Kazbek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Demavend sönmüş sayılan bir yanardağdır."
+    },
+    {
+      "id": "yol-horasan-h-004",
+      "category": "geography",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "Antik Çağ'da Oxus denilen Orta Asya nehri hangisidir?",
+      "options": [
+        "Ceyhun (Amu Derya)",
+        "Seyhun (Siri Derya)",
+        "İrtiş",
+        "İli"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "yol-horasan-e-006",
+      "category": "general",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Baharın gelişini simgeleyen Nevruz hangi tarihte kutlanır?",
+      "options": [
+        "1 Ocak",
+        "23 Nisan",
+        "21 Haziran",
+        "21 Mart"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "yol-horasan-e-007",
+      "category": "art",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Rubaileriyle tanınan, aynı zamanda matematikçi olan şair kimdir?",
+      "options": [
+        "Yunus Emre",
+        "Fuzuli",
+        "Ömer Hayyam",
+        "Nedim"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "yol-horasan-e-008",
+      "category": "art",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Persepolis antik kenti bugün hangi ülkededir?",
+      "options": [
+        "Irak",
+        "İran",
+        "Yunanistan",
+        "Mısır"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "yol-horasan-m-007",
+      "category": "art",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Üç büyük medresesiyle ünlü Registan Meydanı hangi şehirdedir?",
+      "options": [
+        "Tebriz",
+        "Semerkant",
+        "Kahire",
+        "Herat"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "yol-horasan-h-005",
+      "category": "art",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "\"Gülistan\" ve \"Bostan\" adlı eserlerin yazarı kimdir?",
+      "options": [
+        "Sadi",
+        "Hâfız",
+        "Firdevsi",
+        "Attar"
+      ],
+      "correctIndex": 0
+    }
+  ],
+  "kuzey": [
+    {
+      "id": "yol-kuzey-e-001",
+      "category": "history",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Vikinglerin anavatanı neresidir?",
+      "options": [
+        "Balkanlar",
+        "Kafkasya",
+        "İberya",
+        "İskandinavya"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "yol-kuzey-m-001",
+      "category": "history",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Altın Orda Devleti'nin kurucusu kimdir?",
+      "options": [
+        "Hülagû",
+        "Kubilay Han",
+        "Batu Han",
+        "Timur"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "yol-kuzey-m-002",
+      "category": "history",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "1917'de tahttan inen son Rus çarı kimdir?",
+      "options": [
+        "I. Petro",
+        "IV. İvan",
+        "II. Nikolay",
+        "I. Aleksandr"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "yol-kuzey-h-001",
+      "category": "history",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "\"Çar\" unvanıyla taç giyen ilk Rus hükümdarı kimdir?",
+      "options": [
+        "I. Petro",
+        "IV. İvan",
+        "II. Katerina",
+        "II. Nikolay"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"Korkunç İvan\" adıyla da bilinir; 1547'de taç giymiştir."
+    },
+    {
+      "id": "yol-kuzey-h-002",
+      "category": "history",
+      "difficulty": "hard",
+      "lang": "tr",
+      "question": "Leh ve Litvan ordularının 1410'da Töton Şövalyelerini yendiği savaş hangisidir?",
+      "options": [
+        "Grunwald",
+        "Poltava",
+        "Mohaç",
+        "Varna"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "yol-kuzey-m-003",
+      "category": "history",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Baltacı Mehmed Paşa'nın Rus ordusunu kuşattığı 1711 tarihli savaş hangisidir?",
+      "options": [
+        "Plevne",
+        "Mohaç",
+        "Preveze",
+        "Prut"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "yol-kuzey-e-002",
+      "category": "geography",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Finlandiya'nın başkenti neresidir?",
+      "options": [
+        "Oslo",
+        "Riga",
+        "Tallinn",
+        "Helsinki"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "yol-kuzey-e-003",
+      "category": "geography",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "Polonya'nın başkenti neresidir?",
+      "options": [
+        "Krakov",
+        "Prag",
+        "Varşova",
+        "Vilnius"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "yol-kuzey-e-004",
+      "category": "geography",
+      "difficulty": "easy",
+      "lang": "tr",
+      "question": "İsveç'in başkenti neresidir?",
+      "options": [
+        "Kopenhag",
+        "Stockholm",
+        "Göteborg",
+        "Oslo"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "yol-kuzey-m-004",
+      "category": "geography",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Volga Nehri hangi su kütlesine dökülür?",
+      "options": [
+        "Hazar Denizi",
+        "Karadeniz",
+        "Baltık Denizi",
+        "Beyaz Deniz"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "yol-kuzey-m-005",
+      "category": "geography",
+      "difficulty": "medium",
+      "lang": "tr",
+      "question": "Kırım Yarımadası hangi denizin kuzey kıyısındadır?",
+      "options": [
+        "Karadeniz",
+        "Hazar Denizi",
+        "Baltık Denizi",
+        "Ege Denizi"
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

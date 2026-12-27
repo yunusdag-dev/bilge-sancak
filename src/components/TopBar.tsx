@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Coins, Flame, Home, ScrollText } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
-import { incomeOf, regionCount } from '../utils/engine';
+import { incomeOf, inPlay, regionCount } from '../utils/engine';
 import { Council } from './Council';
 import { BannerBadge } from './Banner';
 import { AudioSettingsButton } from './AudioSettings';
@@ -16,7 +16,7 @@ export function TopBar() {
   const [council, setCouncil] = useState(false);
   if (!game) return null;
   const turnP = game.players[game.currentPlayer];
-  const totalRegions = REGIONS.length;
+  const totalRegions = REGIONS.filter((r) => inPlay(game, r.id)).length;
   const me = game.players.find((p) => p.id === myId)!;
 
   return (

@@ -4,6 +4,7 @@ import type { Difficulty, GameLength, GameMode, GameState } from '../src/types';
 import { botReply, botShop, chooseBotAction, chooseBotCapital, watchDelay } from '../src/utils/botAI';
 import { advance, applyResult, build, canAttack, computeResult, canBuild, fortCount, fortQuota, isStrategic, newGameState, pushLog, regionCount, scoreOf, setCapital } from '../src/utils/engine';
 import { BOT_DECIDE_FULL_SPEED, BOT_DECIDE_MS, WATCH } from '../src/config/gameBalance';
+import { newChapterGame, starsOf } from '../src/utils/journey';
 import { hash32, withRng } from '../src/utils/rng';
 import { openStage, resolveBotAttack, startAttack } from '../src/utils/turn';
 
@@ -26,17 +27,19 @@ export function fortTest(n: number, level: Difficulty) {
   return out;
 }
 
-export interface Setup { n: number; mode: GameMode; length: GameLength; level: Difficulty; from?: number; style?: 'kaleci' | 'cekilmez' | 'normal' }
+export interface Setup { n: number; mode: GameMode; length: GameLength; level: Difficulty; from?: number; style?: 'kaleci' | 'cekilmez' | 'normal'; chapter?: string }
 
-export function run({ n, mode, length, level, from = 0, style = 'normal' }: Setup) {
+export function run({ n, mode, length, level, from = 0, style = 'normal', chapter }: Setup) {
   const o: Record<string, number> = {};
   const add = (k: string, v = 1) => { o[k] = (o[k] ?? 0) + v; };
   for (let i = from; i < from + n; i++) withRng({ s: hash32(`denge:${i}`) }, () => {
-    const g: GameState = { ...newGameState(mode, BANNERS[i % BANNERS.length].id, level, length), simulated: true };
-    for (const p of g.players) Object.assign(p, { isBot: true, botLevel: level });
-    const hero = g.players[i % g.players.length]; // incelenen oyuncu; sıra üstünlüğü eşit dağılsın
+    const banner = BANNERS[i % BANNERS.length].id;
+    const g: GameState = { ...(chapter ? newChapterGame(chapter, banner, [], 'tr') : newGameState(mode, banner, level, length)), simulated: true };
+    // Bölümde `level` oyuncunun yerine oynayan botun seviyesidir; rakipler bölümün kendi seviyesinde kalır
+    for (const p of g.players) if (!chapter || p.id === 'p0') Object.assign(p, { isBot: true, botLevel: level });
+    const hero = g.players[chapter ? 0 : i % g.players.length]; // incelenen oyuncu; sıra üstünlüğü eşit dağılsın
     if (style === 'cekilmez') hero.retreats = 0;
-    for (const p of g.players) setCapital(g, p.id, chooseBotCapital(g, p), 'tr');
+    if (!chapter) for (const p of g.players) setCapital(g, p.id, chooseBotCapital(g, p), 'tr');
     g.phase = 'play';
     let guard = 0;
     while (g.phase === 'play') {
@@ -88,6 +91,7 @@ export function run({ n, mode, length, level, from = 0, style = 'normal' }: Setu
     const top = g.players.map((p) => scoreOf(g, p)).sort((a, b) => b - a);
     add('fark', top[0] / Math.max(1, top[1]));
     if (g.winnerId === hero.id) add('kahraman');
+    if (chapter) add(`yildiz${starsOf(g)}`);
     add(`devlet:${g.players.find((p) => p.id === g.winnerId)!.bannerId}`);
     for (const p of g.players) add(`katilan:${p.bannerId}`);
   });

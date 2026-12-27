@@ -90,6 +90,7 @@ export type GamePhase = 'pickCapital' | 'play' | 'ended';
 
 export interface GameState {
   mode: GameMode;
+  chapter?: string; // Fetih Yolculuğu bölümü; yoksa düello ya da arkadaş maçı
   players: Player[];
   regions: Record<string, RegionState>;
   currentPlayer: number;

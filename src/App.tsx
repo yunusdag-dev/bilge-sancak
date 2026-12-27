@@ -3,6 +3,7 @@ import { useGame } from './store/useGame';
 import { MainMenu } from './components/MainMenu';
 import { MapScreen } from './components/MapScreen';
 import { EndScreen } from './components/EndScreen';
+import { JourneyScreen } from './components/JourneyScreen';
 import { Lobby } from './components/Lobby';
 import { useNet } from './multiplayer/net';
 import { checkForPack, loadPack } from './questions/pack';
@@ -81,7 +82,7 @@ export default function App() {
   return (
     <div className="mx-auto h-[100dvh] w-full overflow-hidden bg-[#1b1410]">
       <ErrorBoundary>
-        {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
+        {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'journey' ? <JourneyScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
       </ErrorBoundary>
     </div>
   );

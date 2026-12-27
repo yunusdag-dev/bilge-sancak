@@ -5,7 +5,7 @@
  * farklı kurallı iki telefon aynı odada oynayamaz.
  * Diyarların altın ve jokerleri data/realms.ts, devletlerin üstünlükleri data/banners.ts içindedir.
  */
-import type { Difficulty, GameLength, JokerKind, SiegePhase } from '../types';
+import type { Category, Difficulty, GameLength, JokerKind, SiegePhase } from '../types';
 
 type ByLevel<T> = Record<Difficulty, T>;
 
@@ -135,3 +135,38 @@ export const DUEL_WAIT = { minMs: 800, maxMs: 2800 };
  * Kalabalık maçta ise rakipler birbirini durdurur ve arkası boş olan devletler kendiliğinden toparlanır.
  */
 export const VASSAL_FEW_PLAYERS = 3;
+
+// ---------- Fetih Yolculuğu ----------
+
+export interface JourneyLevel {
+  rounds: number;
+  retreats: number;
+  bots: number;
+  botLevel: Difficulty; // strateji ve cevap hızı: zor bot hedefini seçer, kaleyi doğru yere diker, joker biriktirir
+  /** Botun kolay, orta ve zor soruyu bilme olasılığı. Her bölümde bir öncekinden yüksek olmalı. */
+  knows: ByLevel<number>;
+  /** Kolay soru olasılığından düşülür (eksi değer kolaylaştırır). */
+  harder: number;
+  /** Sorunun bölgeye özgü havuzdan gelme olasılığı. */
+  localShare: number;
+  categories: readonly Category[];
+}
+
+/**
+ * Her bölüm bir öncekinden yalnızca birkaç adım zor: önce yeni soru türü ya da yeni rakip, sonra daha bilgili bot.
+ * İlk bölüm öğretici: tek rakip, kısa maç, tanıdık üç kategori. Son bölümde bilgi az artar ama strateji ve hız zor bota çıkar;
+ * rakip sayısı bu yüzden 3: ölçümde 5 usta rakibe karşı ortalama oyuncu yirmi maçta bir kazanıyordu.
+ * Bölgeye özgü sorular çoğunlukta; tamamı olsaydı bölümü tekrar oynayan aynı soruları görürdü.
+ */
+export const JOURNEY_LEVELS: Record<string, JourneyLevel> = {
+  ortadogu: { rounds: 12, retreats: 2, bots: 1, botLevel: 'easy', knows: { easy: 0.76, medium: 0.55, hard: 0.33 }, harder: -0.2, localShare: 0.75, categories: ['history', 'geography', 'general'] },
+  horasan: { rounds: 14, retreats: 2, bots: 2, botLevel: 'easy', knows: { easy: 0.8, medium: 0.59, hard: 0.37 }, harder: -0.1, localShare: 0.75, categories: ['history', 'geography', 'general', 'art'] },
+  anadolu: { rounds: 16, retreats: 2, bots: 2, botLevel: 'medium', knows: { easy: 0.83, medium: 0.63, hard: 0.4 }, harder: 0, localShare: 0.75, categories: ['history', 'geography', 'general', 'art', 'sports'] },
+  kuzey: { rounds: 18, retreats: 2, bots: 3, botLevel: 'medium', knows: { easy: 0.85, medium: 0.65, hard: 0.43 }, harder: 0.05, localShare: 0.7, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
+  avrupa: { rounds: 22, retreats: 2, bots: 4, botLevel: 'medium', knows: { easy: 0.88, medium: 0.68, hard: 0.46 }, harder: 0.1, localShare: 0.7, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
+  cihan: { rounds: 30, retreats: 2, bots: 3, botLevel: 'hard', knows: { easy: 0.9, medium: 0.71, hard: 0.49 }, harder: 0.15, localShare: 0, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
+};
+/** Yıldızlar: kazanmak 1; en yakın rakibin puanının bu katına ulaşmak 2 ve 3. Bölümü tekrar oynamanın nedeni. */
+export const STAR_LEAD: [two: number, three: number] = [1.5, 2.2];
+/** Son sorulan bu kadar yolculuk sorusu hatırlanır; bölümü tekrar oynayan önce görmediklerini görür. */
+export const JOURNEY_SEEN_MAX = 150;

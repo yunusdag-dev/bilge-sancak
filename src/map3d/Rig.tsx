@@ -103,7 +103,7 @@ export function Rig({ focusId, api, labels, priority, stats }: {
   });
 
   useEffect(() => {
-    order.current = REGIONS.map((_, i) => i).sort((a, b) => priority(REGIONS[a].id) - priority(REGIONS[b].id));
+    order.current = REGIONS.map((_, i) => i).filter((i) => priority(REGIONS[i].id) < Infinity).sort((a, b) => priority(REGIONS[a].id) - priority(REGIONS[b].id));
     invalidate();
   }, [priority, invalidate]);
 

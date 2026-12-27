@@ -8,7 +8,7 @@ import { useBoard } from '../multiplayer/board';
 import { REALMS, type Realm } from '../data/realms';
 import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { fortCount, fortQuota, incomeOf, realmProgress, vassalCount } from '../utils/engine';
+import { fortCount, fortQuota, incomeOf, realmProgress, inPlay, vassalsIn } from '../utils/engine';
 import { EXTRA_TIME_PERK, FORTRESS_DISCOUNT, JOKERS, JOKER_EVERY, JOKER_PRICES, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
@@ -25,11 +25,10 @@ export function perkText(lang: Lang, r: Realm): string {
   return parts.join(' · ');
 }
 
-/** Devletin uzmanlığı ve üstünlüğü, satır satır; `players` kurulan maçın oyuncu sayısı. */
-export function statePerks(lang: Lang, { perk }: Banner, players: number): string[] {
+/** Devletin uzmanlığı ve üstünlüğü, satır satır; `joins`: kaç fethe komşu bölge de katılır. */
+export function statePerks(lang: Lang, { perk }: Banner, joins: number): string[] {
   const out = [t(lang, 'perkCategory', { c: CATEGORY_NAMES[perk.category][lang], n: Math.round(perk.categoryBonus * 100) })];
   if (perk.joker) out.push(t(lang, 'perkStart', { j: t(lang, `joker_${perk.joker}`), n: perk.jokerEvery! }));
-  const joins = vassalCount(perk, players);
   if (joins) out.push(t(lang, 'perkVassals', { n: joins }));
   if (perk.gold) out.push(t(lang, 'perkGold', { n: perk.gold }));
   if (perk.seconds) out.push(t(lang, 'perkTime', { n: perk.seconds }));
@@ -49,7 +48,7 @@ export function Council({ onClose }: { onClose: () => void }) {
   const me = game.players.find((p) => p.id === myId)!;
   const state = getBanner(me.bannerId);
   const canBuy = game.phase === 'play' && game.players[game.currentPlayer].id === myId && !duel;
-  const rows = REALMS.map((r) => ({ r, ...realmProgress(game, me.id, r.id) }))
+  const rows = REALMS.filter((r) => inPlay(game, REALM_REGIONS[r.id][0])).map((r) => ({ r, ...realmProgress(game, me.id, r.id) }))
     .sort((a, b) => b.owned / b.total - a.owned / a.total);
 
   // Ücretsiz joker yalnızca bota karşı maçta: arkadaş maçında iki taraf eşit kalsın
@@ -76,7 +75,7 @@ export function Council({ onClose }: { onClose: () => void }) {
 
         <div className="flex items-center gap-2 px-4 pb-2">
           <BannerBadge bannerId={state.id} size={30} />
-          <p className="text-xs font-semibold"><b>{state.perk.name[lang]}:</b> {statePerks(lang, state, game!.players.length).join(' · ')}</p>
+          <p className="text-xs font-semibold"><b>{state.perk.name[lang]}:</b> {statePerks(lang, state, vassalsIn(game, me)).join(' · ')}</p>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto border-t border-amber-900/25 p-3">

@@ -14,9 +14,23 @@ import { t } from '../utils/i18n';
 import { applyAudioSettings } from '../utils/sound';
 import { music } from '../utils/music';
 import { isPlayableDuel, isPlayableGame } from '../utils/save';
+import { isUnlocked, newChapterGame, newJourney, readJourney, recordChapter, type Journey } from '../utils/journey';
 import { REWARDED_PER_MATCH } from '../ads/policy';
 
-type Screen = 'menu' | 'game' | 'lobby';
+type Screen = 'menu' | 'game' | 'lobby' | 'journey';
+/** Yarım kalan maç: düello ve yolculuk birbirinin kaydını silmez. */
+type Kept = Pick<Store, 'game' | 'duel'>;
+export type Mode = 'duel' | 'journey';
+
+const unfinished = (g: GameState | null | undefined): g is GameState => !!g && g.phase !== 'ended';
+export const modeOf = (g: GameState): Mode => (g.chapter ? 'journey' : 'duel');
+/** Bu modun yarım kalan maçı: masada ya da kenarda. */
+export const keptGame = (s: Pick<Store, 'game' | 'parked'>, mode: Mode): GameState | null =>
+  [s.game, s.parked?.game].find((g): g is GameState => unfinished(g) && modeOf(g) === mode) ?? null;
+/** Masadaki maç başka moddansa ve sürüyorsa kenara alınır; aynı modun kenardaki eski maçı düşer. */
+const parkFor = (s: Store, mode: Mode): Kept | null =>
+  (unfinished(s.game) && modeOf(s.game) !== mode ? { game: s.game, duel: s.duel }
+    : s.parked?.game && modeOf(s.parked.game) !== mode ? s.parked : null);
 
 interface Store {
   lang: Lang;
@@ -27,6 +41,8 @@ interface Store {
   musicTrack: number; // music.ts içindeki TRACKS sırası
   game: GameState | null;
   screen: Screen;
+  parked: Kept | null; // diğer modun yarım kalan maçı
+  journey: Journey;
   duel: DuelState | null;
   fx: FxEvent | null;
   realmNotice: { playerId: string; realmId: string } | null; // yeni tamamlanan diyar
@@ -41,7 +57,10 @@ interface Store {
   goMenu: () => void;
   openLobby: () => void;
   startGame: (cfg: { mode: GameMode; bannerId: string; botLevel: Difficulty; length: GameLength }) => void;
-  resumeGame: () => void;
+  resumeGame: (mode?: Mode) => void; // mod verilmezse son oynanan maç
+  openJourney: () => void;
+  setJourneyBanner: (bannerId: string) => void;
+  startChapter: (id: string) => boolean;
   pickCapital: (regionId: string) => void;
   buildFortress: (regionId: string) => boolean;
   passTurn: () => void;
@@ -78,6 +97,8 @@ export const useGame = create<Store>()(
         musicTrack: 0,
         game: null,
         screen: 'menu',
+        parked: null,
+        journey: newJourney(),
         duel: null,
         fx: null,
         realmNotice: null,
@@ -118,10 +139,26 @@ export const useGame = create<Store>()(
         openLobby: () => set({ screen: 'lobby' }),
         startGame: ({ mode, bannerId, botLevel, length }) => {
           get().setMusicTrack(getBanner(bannerId).track); // sefer, seçilen devletin ezgisiyle başlar
-          set({ game: newGameState(mode, bannerId, botLevel, length), screen: 'game', duel: null, fx: null, realmNotice: null, watch: null });
+          set({ parked: parkFor(get(), 'duel'), game: newGameState(mode, bannerId, botLevel, length), screen: 'game', duel: null, fx: null, realmNotice: null, watch: null });
         },
-        resumeGame: () => {
-          if (get().game && get().game!.phase !== 'ended') set({ screen: 'game', fx: null, watch: null });
+        resumeGame: (mode) => {
+          const s = get();
+          const target = mode ?? (unfinished(s.game) ? modeOf(s.game) : s.parked?.game ? modeOf(s.parked.game) : null);
+          if (!target || !keptGame(s, target)) return;
+          const swap = !(unfinished(s.game) && modeOf(s.game) === target);
+          set({ ...(swap ? { ...s.parked!, parked: parkFor(s, target), realmNotice: null } : {}), screen: 'game', fx: null, watch: null });
+        },
+        openJourney: () => set({ screen: 'journey', fx: null, watch: null }),
+        setJourneyBanner: (bannerId) => set({ journey: { ...get().journey, bannerId } }),
+        startChapter: (id) => {
+          const { journey, lang } = get();
+          if (!isUnlocked(journey, id)) return false;
+          get().setMusicTrack(getBanner(journey.bannerId).track);
+          set({
+            parked: parkFor(get(), 'journey'), game: newChapterGame(id, journey.bannerId, journey.seen, lang),
+            screen: 'game', duel: null, fx: null, realmNotice: null, watch: null,
+          });
+          return true;
         },
 
         pickCapital: (regionId) => {
@@ -275,13 +312,15 @@ export const useGame = create<Store>()(
     },
     {
       name: 'bilge-sancak-save',
-      version: 6,
+      version: 7,
       // Devletler ve müzik listesi değişti: eski maç açılamaz, dil ve ses ayarları korunur.
       // 5: fetih iki aşamalı oldu; maç sürer, yarım kalan soru yeni kurallarla baştan sorulur.
       // 6: geri çekilme hakkı geldi; süren maçta herkes maçın uzunluğuna göre hakkını tam alır.
+      // 7: Fetih Yolculuğu; süren düello olduğu gibi kalır, yolculuk baştan başlar.
       migrate: (old, v) => {
         const s = old as Partial<Store>;
         if (v < 4) return { ...s, game: null, duel: null, musicTrack: 0 } as Store;
+        if (v === 6) return s as Store;
         const len = (['short', 'normal', 'long'] as const).find((l) => ROUNDS[l] === s.game?.maxRounds) ?? 'normal';
         const game = s.game && Array.isArray(s.game.players)
           ? { ...s.game, players: s.game.players.map((p) => ({ ...p, retreats: p.retreats ?? RETREATS[len] })) } : null;
@@ -289,8 +328,15 @@ export const useGame = create<Store>()(
       },
       merge: (saved, fresh) => {
         const s = { ...fresh, ...(saved as Partial<Store>) };
-        const game = isPlayableGame(s.game) ? s.game : null;
-        return { ...s, game, duel: game && isPlayableDuel(s.duel, game) ? s.duel : null };
+        const keep = (k: Kept | null | undefined): Kept => {
+          const g = isPlayableGame(k?.game) ? k.game : null;
+          return { game: g, duel: g && isPlayableDuel(k!.duel, g) ? k!.duel : null };
+        };
+        const main = keep(s);
+        const side = keep(s.parked);
+        // Kenarda yalnızca süren ve masadakinden başka moddan bir maç durabilir
+        const parked = unfinished(side.game) && !(main.game && modeOf(main.game) === modeOf(side.game)) ? side : null;
+        return { ...s, ...main, parked, journey: readJourney(s.journey) };
       },
       partialize: (s) => ({
         lang: s.lang,
@@ -301,6 +347,8 @@ export const useGame = create<Store>()(
         musicTrack: s.musicTrack,
         game: s.game,
         duel: s.duel,
+        parked: s.parked,
+        journey: s.journey,
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {
@@ -319,4 +367,9 @@ export const useGame = create<Store>()(
   ),
 );
 
-export const hasSavedGame = (g: GameState | null) => !!g && g.phase !== 'ended';
+// Bölüm hangi hamleyle biterse bitsin sonucu burada bir kez işlenir; bitiş ekranına kalsa uygulama kapanınca kaybolurdu
+useGame.subscribe((s, prev) => {
+  if (s.game !== prev.game && s.game?.chapter && s.game.phase === 'ended' && prev.game?.phase === 'play') {
+    useGame.setState({ journey: recordChapter(s.journey, s.game) });
+  }
+});

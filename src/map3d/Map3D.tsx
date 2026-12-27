@@ -6,6 +6,7 @@ import { Crown, LocateFixed, Minus, Plus } from 'lucide-react';
 import { REGIONS } from '../data/regions';
 import { GREAT_CITIES } from '../data/realms';
 import { getBanner } from '../data/banners';
+import { inPlay } from '../utils/engine';
 import { t } from '../utils/i18n';
 import type { MapProps } from '../components/MapCanvas';
 import type { GameState, Lang } from '../types';
@@ -61,8 +62,9 @@ export default function Map3D({ game, lang, selectedId, highlight, previewRoute,
 
   const priority = useCallback((id: string) => {
     const s = game.regions[id];
+    if (!inPlay(game, id)) return Infinity; // yazısı hiç gösterilmez
     return id === selectedId ? 0 : s.isCapital ? 1 : s.breach || s.hasFortress ? 2 : GREAT_CITIES.has(id) ? 3 : 4;
-  }, [game.regions, selectedId]);
+  }, [game.regions, game.chapter, selectedId]);
 
   // Telefon ekran kartını geri alırsa beklemeden düz haritaya geçilir
   const fail = useRef(onFail);

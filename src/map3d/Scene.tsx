@@ -7,6 +7,7 @@ import {
 import { useThree } from '@react-three/fiber';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { GameState } from '../types';
+import { inPlay } from '../utils/engine';
 import { MAP_BACKDROP, MAP_HEIGHT, MAP_LAKES, MAP_RIVERS, MAP_WIDTH, REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { GREAT_CITIES, REALM_MAP } from '../data/realms';
@@ -79,17 +80,20 @@ function thickBorder(l: Land) {
   return thick.get(l.id)!;
 }
 
-const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selected }: { land: Land; bannerId: string | null; highlighted: boolean; selected: boolean }) {
+/** Bölümde oynanmayan topraklar, haritanın dışındaki topraklar gibi sönük durur. */
+const CLOSED = '#5b513e';
+
+const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selected, closed }: { land: Land; bannerId: string | null; highlighted: boolean; selected: boolean; closed: boolean }) {
   const a = assets();
   const b = bannerId ? getBanner(bannerId) : null;
   const strong = highlighted || selected;
   return (
     <group position-y={selected ? SELECT_LIFT : 0}>
       <mesh geometry={a.land.get(land.id)} castShadow receiveShadow>
-        <meshLambertMaterial color={b ? b.color : REALM_MAP[REGION_MAP[land.id].realm].tint} map={a.map} />
+        <meshLambertMaterial color={closed ? CLOSED : b ? b.color : REALM_MAP[REGION_MAP[land.id].realm].tint} map={a.map} />
       </mesh>
       <mesh geometry={strong ? thickBorder(land) : a.thin.get(land.id)} position-y={0.5}>
-        <meshBasicMaterial color={selected ? '#ffffff' : highlighted ? '#ffd24a' : b ? b.accent : '#5d4d32'} side={DoubleSide} />
+        <meshBasicMaterial color={selected ? '#ffffff' : highlighted ? '#ffd24a' : closed ? '#3a3223' : b ? b.accent : '#5d4d32'} side={DoubleSide} />
       </mesh>
     </group>
   );
@@ -178,7 +182,7 @@ const Buildings = memo(function Buildings({ game, selectedId }: { game: GameStat
     for (const { id } of LANDS) {
       const s = game.regions[id];
       const fort = s.hasFortress || s.isCapital;
-      if (!fort && !GREAT_CITIES.has(id)) continue;
+      if ((!fort && !GREAT_CITIES.has(id)) || !inPlay(game, id)) continue;
       const r = REGION_MAP[id];
       const [stone, roof, i] = fort ? [refs.cs.current!, refs.cr.current!, c++] : [refs.ts.current!, refs.tr.current!, n++];
       temp.position.set(toX(r.cx), selectedId === id ? SELECT_LIFT : 0, toZ(r.cy) - 12);
@@ -237,7 +241,7 @@ export const Scene = memo(function Scene({ game, selectedId, highlight, shadows 
       <mesh geometry={a.backdrop} material={mats.backdrop} position-y={-4} />
       {LANDS.map((l) => (
         <RegionMesh key={l.id} land={l} bannerId={game.players.find((p) => p.id === game.regions[l.id].owner)?.bannerId ?? null}
-          highlighted={hl.has(l.id)} selected={selectedId === l.id} />
+          highlighted={hl.has(l.id)} selected={selectedId === l.id} closed={!inPlay(game, l.id)} />
       ))}
       <mesh geometry={a.rivers} material={mats.river} position-y={0.8} />
       <mesh geometry={a.lakes} material={mats.lake} position-y={0.9} />
