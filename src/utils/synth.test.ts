@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bladeClash, explosion, stoneCrack } from './synth';
 
-const RATE = 32000;
+const RATE = 48000;
 const loud = (d: Float32Array, from: number, to: number) => Math.sqrt(d.slice(from * RATE, to * RATE).reduce((s, v) => s + v * v, 0) / ((to - from) * RATE));
 
 describe('dosyasız savaş sesleri', () => {

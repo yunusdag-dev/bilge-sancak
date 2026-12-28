@@ -1,7 +1,8 @@
 /**
  * Sinematik Orta Çağ Ses Motoru (Web Audio API)
  * - Master DynamicsCompressor + Yapay Taş Salon Yankısı (ConvolverNode Reverb)
- * - Katmanlı kılıç çarpışması, savaş borazanı, kale çanı, lavta, savaş davulu ve mancınık efektleri
+ * - Borazan, davul, çan, lavta ve arp gerçek çalgı kayıtlarıdır (samples.ts); dosya henüz inmediyse aynı ezgi kodla üretilir
+ * - Katmanlı kılıç çarpışması, patlama, taş ve mancınık efektleri
  * - Ayrı SFX ses seviyesi ve sessize alma kontrolü
  */
 import { MOTION, TRAVEL } from '../map3d/timing';
@@ -33,15 +34,17 @@ export function getAudioContext(): AudioContext | null {
       comp.release.value = 0.18;
       comp.connect(ctx.destination);
 
-      // Yapay Orta Çağ taş salonu / açık alan yankısı (1.6sn impulse response)
+      // Yapay Orta Çağ taş salonu / açık alan yankısı (2,2 sn; tizler taşta daha çabuk söner)
       reverbNode = ctx.createConvolver();
-      const len = Math.floor(ctx.sampleRate * 1.6);
+      const len = Math.floor(ctx.sampleRate * 2.2);
       const ir = ctx.createBuffer(2, len, ctx.sampleRate);
       for (let ch = 0; ch < 2; ch++) {
         const d = ir.getChannelData(ch);
+        let soft = 0;
         for (let i = 0; i < len; i++) {
-          const decay = Math.pow(1 - i / len, 2.8);
-          d[i] = (Math.random() * 2 - 1) * decay * 0.45;
+          const k = i / len;
+          soft += (Math.random() * 2 - 1 - soft) * (0.85 - 0.72 * Math.sqrt(k));
+          d[i] = soft * Math.pow(1 - k, 3.4);
         }
       }
       reverbNode.buffer = ir;
@@ -54,9 +57,8 @@ export function getAudioContext(): AudioContext | null {
       sfxBus.connect(comp);
       sfxBus.connect(reverbNode);
 
-
       registerContext(ctx);
-      loadSamples(ctx);
+      void loadSamples(ctx);
       warmSynth(ctx);
     }
     if (ctx.state === 'suspended' && !document.hidden) void ctx.resume();
@@ -141,9 +143,9 @@ function ready(): { c: AudioContext; out: GainNode } | null {
 }
 
 /** Kayıtlı efekti, efekt seviyesi ve yankı zincirinden çalar. */
-function sample(name: SoundName, delay = 0, vol = 0.6): boolean {
+function sample(name: SoundName, delay = 0, vol = 0.6, rate = 1): boolean {
   const r = ready();
-  return r ? playSample(r.c, r.out, name, delay, vol) : false;
+  return r ? playSample(r.c, r.out, name, delay, vol, rate) : false;
 }
 
 /** Kodla üretilen patlama, çatlama ve kılıç sesini çalar. */
@@ -192,6 +194,7 @@ function warHorn(freq: number, dur: number, delay = 0, vol = 0.22, bendTo?: numb
 
 /** Derin savaş davulu (Taiko / Medieval War Drum). */
 function warDrum(freq = 115, delay = 0, vol = 0.42) {
+  if (sample('drum', delay, Math.min(1, vol * 1.5), Math.min(1.7, Math.max(0.75, freq / 105)))) return;
   const r = ready();
   if (!r) return;
   const { c, out } = r;
@@ -313,13 +316,14 @@ export const sfx = {
 
   /** Son 3 saniye nabız davulu */
   tick: () => {
-    warDrum(195, 0, 0.18);
+    if (!sample('pulse', 0, 0.45)) warDrum(195, 0, 0.18);
   },
 
   /** DOĞRU CEVAP: Net, görkemli zafer akoru (lavta + parlak pirinç boru + hafif kılıç parlaklığı) */
   correct: () => {
-    warDrum(140, 0, 0.22);
     sample('unsheathe', 0, 0.3);
+    if (sample('callCorrect', 0, 0.62)) return;
+    warDrum(140, 0, 0.22);
     lute(392.0, 0, 0.2);       // G4
     lute(493.88, 0.06, 0.2);   // B4
     lute(587.33, 0.12, 0.22);  // D5
@@ -330,8 +334,9 @@ export const sfx = {
 
   /** YANLIŞ CEVAP: Net yenilgi hissi (kalkan çatlağı + ağır davul + karanlık minör borazan düşüşü) */
   wrong: () => {
-    warDrum(85, 0, 0.4);
     synth('stoneCrack', 0, 0.6);
+    if (sample('callWrong', 0, 0.68)) return;
+    warDrum(85, 0, 0.4);
     warHorn(196.0, 0.25, 0.02, 0.18);          // G3
     warHorn(155.56, 0.55, 0.22, 0.2, 130.81);  // Eb3 -> C3 karanlık düşüş
   },
@@ -346,27 +351,28 @@ export const sfx = {
 
   /** SALDIRI BAŞLANGICI: Savaş davulları + kılıç çekme + ardışık çelik çarpışması + hücum borazanı */
   attackCharge: () => {
-    // Yürüyüş davulları (DUM-dum-DUM!)
-    warDrum(110, 0, 0.42);
-    warDrum(135, 0.14, 0.3);
-    warDrum(105, 0.28, 0.46);
     // Kılıç çekme + 3 çelik kılıç çarpışması!
     sample('unsheathe', 0.02, 0.7); // kınından sıyırma
     sample('swing', 0.3, 0.6);
     steelClash(2100, 0.16, 0.22);
     steelClash(2650, 0.34, 0.24);
     steelClash(1850, 0.5, 0.18);
-    // Epik hücum borazanı
+    // Davullar (DUM-dum-DUM!) ve hücum borazanı
+    if (sample('callCharge', 0, 0.75)) return;
+    warDrum(110, 0, 0.42);
+    warDrum(135, 0.14, 0.3);
+    warDrum(105, 0.28, 0.46);
     warHorn(220, 0.65, 0.22, 0.22, 329.63); // A3 -> E4
   },
 
   /** SAVUNMA BAŞLANGICI: Kale uyarı çanı + kalkan duvarı kilitlenme + pes savunma borusu */
   defendBrace: () => {
+    steelClash(1450, 0.24, 0.16); // Zırh/kalkan kilitleme
+    if (sample('callDefend', 0, 0.72)) return;
     bell(440, 1.1, 0, 0.18);      // Derin kale uyarı çanı
     bell(440, 1.0, 0.34, 0.15);
     warDrum(85, 0.12, 0.45);      // Kalkanların yere vurulması
     warDrum(80, 0.28, 0.42);
-    steelClash(1450, 0.24, 0.16); // Zırh/kalkan kilitleme
     warHorn(146.83, 0.75, 0.35, 0.2, 130.81); // D3 -> C3 ağır savunma borusu
   },
 
@@ -389,10 +395,11 @@ export const sfx = {
 
   /** SAVUNMA BAŞARILI / PÜSKÜRTME: Ağır kalkan bloğu + çelik sektirme + zafer çanı */
   defendSuccess: () => {
-    warDrum(100, 0, 0.42);
     synth('bladeClash', 0.1, 0.45);
     synth('bladeClash', 0.27, 0.35);
     steelClash(1650, 0.04, 0.2);
+    if (sample('callHold', 0, 0.72)) return;
+    warDrum(100, 0, 0.42);
     bell(587.33, 0.85, 0.14, 0.16);
     bell(880, 0.75, 0.26, 0.12);
     warHorn(293.66, 0.45, 0.22, 0.16);
@@ -473,6 +480,8 @@ export const sfx = {
   build: () => {
     sample('wood', 0.05, 0.8);
     sample('wood', 0.27, 0.8);
+    sample('armor', 0.46, 0.35);
+    if (sample('anvil', 0, 0.55)) return;
     bell(1180, 0.28, 0, 0.15);
     warDrum(145, 0, 0.26);
     bell(1260, 0.28, 0.22, 0.15);
@@ -483,6 +492,7 @@ export const sfx = {
   /** %50 Eleme Jokeri: gizemli arp */
   joker: () => {
     sample('magic', 0, 0.45);
+    if (sample('harp', 0, 0.5)) return;
     lute(523.25, 0, 0.18);
     lute(659.25, 0.07, 0.18);
     lute(783.99, 0.14, 0.18);
@@ -491,6 +501,7 @@ export const sfx = {
 
   /** Seri Bonusu (Streak) */
   streak: () => {
+    if (sample('callStreak', 0, 0.55)) return;
     warHorn(329.63, 0.24, 0, 0.17);
     warHorn(440, 0.36, 0.16, 0.19);
     bell(1318.5, 0.4, 0.2, 0.09);
@@ -499,6 +510,7 @@ export const sfx = {
   /** Bölge Fethi: Orta Çağ zafer borusu + lavta + savaş davulu */
   conquer: () => {
     sample('armor', 0, 0.6);
+    if (sample('callConquer', 0, 0.75)) return;
     warDrum(110, 0, 0.38);
     warDrum(125, 0.18, 0.32);
     warHorn(293.66, 0.22, 0.05, 0.18);
@@ -510,6 +522,7 @@ export const sfx = {
 
   /** Başkent Düşüşü / Büyük Zafer Fanfarı */
   fanfare: () => {
+    if (sample('callVictory', 0, 0.85)) return;
     warDrum(90, 0, 0.45);
     warDrum(90, 0.22, 0.4);
     warDrum(110, 0.44, 0.46);
@@ -529,6 +542,7 @@ export const sfx = {
 
   /** Yenilgi: ağır ağıt borazanı */
   defeat: () => {
+    if (sample('callDefeat', 0, 0.75)) return;
     warDrum(80, 0, 0.42);
     warHorn(220, 0.45, 0.05, 0.18);
     warHorn(196, 0.45, 0.5, 0.18);

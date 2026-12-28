@@ -15,7 +15,7 @@ const FILE = `${import.meta.env.BASE_URL}models/harita.glb`;
 useGLTF.preload(FILE, false, false);
 
 /** Bu uzaklıktan sonra binaların az üçgenli hali çizilir. */
-const FAR = 560;
+const FAR = 820;
 const PIECES: Piece[] = ['castle', 'tower', 'homeA', 'homeB', 'church', 'mosque', 'market', 'windmill', 'ruin', 'tent', 'catapult'];
 const temp = new Object3D();
 const tint = new Color();
@@ -26,7 +26,7 @@ function mosque(): BufferGeometry {
   const parts = [
     paint(new BoxGeometry(1, 0.5, 0.8).translate(0, 0.25, 0), wall),
     paint(new BoxGeometry(0.62, 0.2, 0.62).translate(0, 0.6, 0), wall),
-    paint(new SphereGeometry(0.33, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 0.7, 0), 'team'),
+    paint(new SphereGeometry(0.33, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 0.7, 0), 'team'),
     paint(new CylinderGeometry(0.012, 0.012, 0.16, 5).translate(0, 1.1, 0), '#f3c94b'),
     paint(new BoxGeometry(0.2, 0.3, 0.02).translate(0, 0.15, 0.41), '#6b4a2b'),
   ];
@@ -112,7 +112,7 @@ function Scatter({ shape, list, scale }: { shape: BufferGeometry; list: ReturnTy
 const Nature = memo(function Nature({ detail }: { detail: boolean }) {
   const shape = useShapes();
   const [pines, oaks, a, b, c, rocks] = useMemo(() => {
-    const t = woods().filter((_, i) => detail || i % 2); // performans modunda ağaçların yarısı
+    const t = woods().filter((_, i) => detail || i % 3 === 0); // performans modunda ağaçların üçte biri
     const m = heights();
     return [t.filter((_, i) => i % 3), t.filter((_, i) => i % 3 === 0), ...[0, 1, 2, 3].map((k) => m.filter((_, i) => i % 4 === k))];
   }, [detail]);

@@ -91,13 +91,13 @@ export function bladeClash(rate: number, seed = 3): Float32Array<ArrayBuffer> {
 const RECIPES = { explosion, stoneCrack, bladeClash };
 export type SynthName = keyof typeof RECIPES;
 const ready = new Map<string, AudioBuffer>();
-const VOICES = 3;
+const VOICES = 5; // art arda patlamalar aynı duyulmasın
 
 function voice(c: AudioContext, name: SynthName, n: number): AudioBuffer {
   const key = `${name}${n}`;
   let b = ready.get(key);
   if (!b) {
-    const rate = 32000; // kulak farkı duymaz, bellek üçte bir azalır
+    const rate = 48000;
     const wave = RECIPES[name](rate, n * 37 + 5);
     b = c.createBuffer(1, wave.length, rate);
     b.copyToChannel(wave, 0);
@@ -119,6 +119,8 @@ export function playSynth(c: AudioContext, out: AudioNode, name: SynthName, dela
   s.playbackRate.value = 0.92 + Math.random() * 0.16;
   const g = c.createGain();
   g.gain.value = vol;
-  s.connect(g).connect(out);
+  const p = c.createStereoPanner();
+  p.pan.value = (Math.random() - 0.5) * 0.7;
+  s.connect(g).connect(p).connect(out);
   s.start(c.currentTime + delay);
 }

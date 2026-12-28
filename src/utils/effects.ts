@@ -15,7 +15,7 @@ function burst({ count, x, y, angle, spread, speed }: Burst, colors: string[]) {
   for (let i = 0; i < count; i++) {
     const p = document.createElement('i');
     const s = 5 + Math.random() * 5;
-    p.style.cssText = `position:absolute;left:${x * 100}%;top:${y * 100}%;width:${s}px;height:${s * 0.6}px;opacity:0;background:${colors[i % colors.length]}`;
+    p.style.cssText = `position:absolute;left:${x * 100}%;top:${y * 100}%;width:${s}px;height:${s * (i % 3 ? 0.6 : 1)}px;border-radius:${i % 3 ? 1 : 99}px;opacity:0;background:${colors[i % colors.length]}`;
     const a = ((angle + (Math.random() - 0.5) * spread) * Math.PI) / 180;
     const d = unit * speed * (0.35 + Math.random() * 0.65);
     const dx = Math.cos(a) * d;
@@ -34,16 +34,16 @@ function burst({ count, x, y, angle, spread, speed }: Burst, colors: string[]) {
 
 /** Bölge fethi: küçük, renkli patlama. */
 export function conquestConfetti(colors: string[]) {
-  burst({ count: 36, x: 0.5, y: 0.55, angle: 90, spread: 80, speed: 0.75 }, colors);
+  burst({ count: 56, x: 0.5, y: 0.55, angle: 90, spread: 80, speed: 0.75 }, colors);
 }
 
 /** Başkent düşürme / maç sonu: ortadan ve iki yandan büyük patlama. */
 export function grandConfetti(colors: string[]) {
-  burst({ count: 50, x: 0.5, y: 0.5, angle: 90, spread: 110, speed: 0.95 }, colors);
+  burst({ count: 80, x: 0.5, y: 0.5, angle: 90, spread: 110, speed: 0.95 }, colors);
   for (const wait of [250, 800]) {
     setTimeout(() => {
-      burst({ count: 16, x: 0, y: 0.8, angle: 60, spread: 60, speed: 0.95 }, colors);
-      burst({ count: 16, x: 1, y: 0.8, angle: 120, spread: 60, speed: 0.95 }, colors);
+      burst({ count: 24, x: 0, y: 0.8, angle: 60, spread: 60, speed: 0.95 }, colors);
+      burst({ count: 24, x: 1, y: 0.8, angle: 120, spread: 60, speed: 0.95 }, colors);
     }, wait);
   }
 }
@@ -59,7 +59,7 @@ export function goldenHit(el: Element | null) {
   wave.style.cssText = `position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:14px;border:4px solid #ffb31a;box-shadow:0 0 26px 4px #ff9d00,inset 0 0 20px #ffc53d`;
   wave.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.18,1.9)', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' });
   box.append(wave);
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 56; i++) {
     const p = document.createElement('i');
     const side = Math.random() * 2 - 1;
     const down = Math.random() < 0.4 ? 1 : -1;

@@ -129,12 +129,12 @@ export function MapScreen() {
   useEffect(() => {
     if (!fx || !game) return;
     let clash = 0; // birlik hedefe varınca kılıçlar çarpışır
-    const meet = () => { clash = window.setTimeout(() => sfx.skirmish(), (walks(fx) ? TRAVEL : 0) * 1000); };
+    const meet = () => { clash = window.setTimeout(() => { sfx.skirmish(); if (mine || fx.kind === 'defend') haptic('clash'); }, (walks(fx) ? TRAVEL : 0) * 1000); };
     const mine = fx.bannerId === me?.bannerId;
     const colors = fx.bannerId ? [getBanner(fx.bannerId).color, getBanner(fx.bannerId).accent, '#ffd24a'] : ['#ffd24a'];
     switch (fx.kind) {
       case 'attack':
-        if (mine) sfx.march(); // Oyuncu saldırırken buton zaten attackCharge çalar
+        if (mine) { sfx.march(); haptic('march'); } // Oyuncu saldırırken buton zaten attackCharge çalar
         else sfx.attackCharge(); // rakibin adım sesi, birliği yürürken çalınır
         meet();
         break;
@@ -164,11 +164,12 @@ export function MapScreen() {
         setTimeout(sfx.fanfare, plantAt(fx) * 1000 + 250);
         break;
       case 'build':
-        if (!mine) sfx.build();
+        if (mine) haptic('build');
+        else sfx.build();
         break;
       case 'repel':
         // Zafer sesi yalnızca kendi savunmanda; başarısız saldırıda kılıç kalkana çarpar
-        if (mine && game.regions[fx.regionId].owner === myId) sfx.defendSuccess();
+        if (mine && game.regions[fx.regionId].owner === myId) { sfx.defendSuccess(); haptic('clash'); }
         else sfx.skirmish();
         break;
     }
@@ -214,6 +215,7 @@ export function MapScreen() {
           fx={shownFx}
           follow={!hurry}
           myTurn={myTurn}
+          paused={!!duel && !intro}
           focusId={focus}
           myBannerId={me?.bannerId}
           onSelect={(id) => { if (id) sfx.click(); setSelected(id); }}

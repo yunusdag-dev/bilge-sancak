@@ -15,8 +15,8 @@ import { Squad, type Pose } from './Pawns';
 import { flagShape, shipShape, soldierShape, standardShape } from './shapes';
 import { DROP, FLIGHT, lifeOf, marches, MOTION, plantAt, TRAVEL, walks } from './timing';
 
-const SHARDS = 26;
-const SPARKS = 30;
+const SHARDS = 44;
+const SPARKS = 52;
 const temp = new Object3D();
 export const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -48,7 +48,7 @@ export function Route({ fromId, toId, color }: { fromId: string; toId: string; c
   }, [fromId, toId]);
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, dots]}>
-      <sphereGeometry args={[2.2, 10, 8]} />
+      <sphereGeometry args={[2.2, 18, 14]} />
       <meshBasicMaterial color={color} />
     </instancedMesh>
   );
@@ -57,12 +57,12 @@ export function Route({ fromId, toId, color }: { fromId: string; toId: string; c
 const ROWS = 3;
 const FILES = 4;
 const SOLDIERS = ROWS * FILES;
-const STONES = 3;
+const STONES = 5;
 const STEPS = 24;
 
 const tint = new Color();
 
-export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
+export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; paused: boolean }) {
   const invalidate = useThree((s) => s.invalidate);
   const army = useRef<Group>(null);
   const troop = useRef<Group>(null);
@@ -164,9 +164,9 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
     }
     if (stones.current && curve) {
       for (let i = 0; i < STONES; i++) {
-        const k = Math.min(1, Math.max(0, (t - i * 0.13) / FLIGHT));
+        const k = Math.min(1, Math.max(0, (t - i * 0.065) / FLIGHT));
         curve.getPoint(k, temp.position);
-        temp.position.x += (i - 1) * 7 * k * big;
+        temp.position.x += (i - 2) * 5 * k * big;
         temp.rotation.set(t * 9, t * 7, 0);
         temp.scale.setScalar(k > 0 && k < 1 ? big : 0);
         temp.updateMatrix();
@@ -223,8 +223,8 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
       sparks.current.instanceMatrix.needsUpdate = true;
     }
     if (winners.current) winners.current.scale.setScalar(Math.max(0.001, Math.min(1, (after - 0.1) * 5, (lifeOf(fx.kind) - t) * 5) * big));
-    // Beklerken telefon ısınmasın: saniyede 30 kare yeter; performans modunda görüntü durur
-    if (!camping || after < 0.9) return invalidate();
+    // Üstü soru penceresiyle kaplıyken saniyede 30 kare yeter; performans modunda bekleyen birlik durur
+    if (!camping || after < 0.9 || (!perf && !paused)) return invalidate();
     clearTimeout(later.current);
     if (!perf) later.current = window.setTimeout(invalidate, 30);
   });
@@ -264,7 +264,7 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
       {swords && <Blast kind="clash" start={start} at={hit} end={lifeOf(fx.kind)} position={clash} color={color} few={perf} loop={camping ? 2.4 : 0} />}
       {rings && (
         <mesh ref={ring} position={[toX(target.cx), 3.5, toZ(target.cy)]} rotation-x={-Math.PI / 2} visible={false}>
-          <ringGeometry args={[0.86, 1, 40]} /><meshBasicMaterial color={fx.kind === 'repel' ? '#60a5fa' : color} transparent side={DoubleSide} depthWrite={false} />
+          <ringGeometry args={[0.86, 1, 96]} /><meshBasicMaterial color={fx.kind === 'repel' ? '#60a5fa' : color} transparent side={DoubleSide} depthWrite={false} />
         </mesh>
       )}
       {boom && (

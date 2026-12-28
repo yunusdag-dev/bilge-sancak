@@ -88,7 +88,7 @@ function Countdown({ start, seconds, stopped, onTimeUp }: { start: React.RefObje
       }
       const s = Math.ceil(remain);
       if (s !== last) {
-        if (s > 0 && s <= 3) sfx.tick();
+        if (s > 0 && s <= 3) { sfx.tick(); haptic('tick'); }
         last = s;
         setLeft(s);
       }
@@ -194,10 +194,12 @@ export function DuelModal() {
   const pick = (i: number) => {
     if (answered || removed.includes(i)) return;
     myMs.current = Math.min(seconds * 1000, performance.now() - startRef.current);
+    sfx.click();
+    haptic('pick');
     answerDuel(i, myMs.current);
   };
   const joker = (kind: DuelJoker) => {
-    if (playJoker(kind)) sfx.joker();
+    if (playJoker(kind)) { sfx.joker(); haptic('pick'); }
   };
 
   return (

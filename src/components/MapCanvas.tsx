@@ -20,6 +20,7 @@ export interface MapProps {
   fx: FxEvent | null;
   follow?: boolean; // rakibin seferi kamerayla izlensin mi
   myTurn?: boolean;
+  paused?: boolean; // soru penceresi haritayı örtüyor: deniz dursun
   focusId: string | null;
   myBannerId?: string;
   onSelect: (id: string | null) => void;

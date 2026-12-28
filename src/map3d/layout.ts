@@ -22,8 +22,9 @@ const spots = (table: Record<string, number>, per: number, max: number, gap: num
   const n = Math.min(max, Math.round((l.area / per) * (table[r.realm] ?? 0)));
   return scatter(l, [r.cx, r.cy], n, gap).map(([x, y], i) => ({ x, y, s: 0.75 + ((i * 37) % 10) / 18 }));
 });
-export const woods = () => spots(FOREST, 420, 26, 4);
-export const heights = () => spots(MOUNTAIN, 1700, 5, 9);
+const once = (make: () => Spot[]) => { let kept: Spot[] | null = null; return () => (kept ??= make()); };
+export const woods = once(() => spots(FOREST, 280, 40, 3.4));
+export const heights = once(() => spots(MOUNTAIN, 1300, 7, 8.5));
 
 const temp = new Object3D();
 export function place(mesh: InstancedMesh | null, list: Spot[], scale = 1) {

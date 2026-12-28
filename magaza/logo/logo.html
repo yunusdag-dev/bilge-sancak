@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><script>
+// Bilge Baykuş (ilk logo) — aynı çizgiler, kabartma altın ve bordo mine. Yükseklik haritası + stüdyo ışığı, hepsi kodla.
+const N=2048,K=N/512,L=N*N;
+const cv=()=>{const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true});x.scale(K,K);return x};
+const mask=f=>{const x=cv();x.fillStyle=x.strokeStyle='#fff';x.lineCap=x.lineJoin='round';f(x);const d=x.getImageData(0,0,N,N).data,m=new Float32Array(L);for(let i=0;i<L;i++)m[i]=d[i*4+3]/255;return m};
+// içeriden kenara uzaklık (512'lik birimle)
+function edt(m){const INF=1e9,g=new Float32Array(L),f=new Float64Array(N),v=new Int32Array(N),z=new Float64Array(N+1),o=new Float64Array(N);
+ for(let i=0;i<L;i++)g[i]=m[i]>.5?INF:0;
+ const run=()=>{let k=0;v[0]=0;z[0]=-INF;z[1]=INF;for(let q=1;q<N;q++){let s;do{const r=v[k];s=(f[q]+q*q-f[r]-r*r)/(2*q-2*r)}while(s<=z[k]&&--k>-1);k++;v[k]=q;z[k]=s;z[k+1]=INF}k=0;for(let q=0;q<N;q++){while(z[k+1]<q)k++;o[q]=(q-v[k])**2+f[v[k]]}};
+ for(let x=0;x<N;x++){for(let y=0;y<N;y++)f[y]=g[y*N+x];run();for(let y=0;y<N;y++)g[y*N+x]=o[y]}
+ for(let y=0;y<N;y++){for(let x=0;x<N;x++)f[x]=g[y*N+x];run();for(let x=0;x<N;x++)g[y*N+x]=Math.sqrt(o[x])/K}return g}
+function blur(a,r){const b=new Float32Array(L);for(let p=0;p<2;p++){for(let y=0;y<N;y++){let s=0;for(let x=-r;x<N+r;x++){s+=a[y*N+Math.min(N-1,Math.max(0,x))];if(x>=2*r)s-=0;if(x-r>=0){b[y*N+x-r]=s/(2*r+1);s-=a[y*N+Math.max(0,x-2*r)]}}}
+ for(let x=0;x<N;x++){let s=0;for(let y=-r;y<N+r;y++){s+=b[Math.min(N-1,Math.max(0,y))*N+x];if(y-r>=0){a[(y-r)*N+x]=s/(2*r+1);s-=b[Math.max(0,y-2*r)*N+x]}}}}return a}
+const GOVDE=new Path2D('M256 146C214 140 150 120 108 74C98 130 100 190 104 250C110 350 172 416 256 454C340 416 402 350 408 250C412 190 414 130 404 74C362 120 298 140 256 146Z');
+const KAS=new Path2D('M112 100C130 160 200 172 256 226C312 172 382 160 400 100C366 146 300 160 256 170C212 160 146 146 112 100Z');
+const GAGA=new Path2D('M256 246L286 284L256 336L226 284Z');
+const TUY=[[332,[171,215,259,303]],[366,[193,237,281]],[398,[215,259]]];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),yuv=(d,r)=>{const k=clamp(d/r);return Math.sqrt(1-(1-k)*(1-k))*r},sm=(a,b,v)=>{const k=clamp((v-a)/(b-a));return k*k*(3-2*k)};
+const H=new Float32Array(L),M=new Uint8Array(L),A=new Float32Array(L);// malzeme: 1 altın 2 mine 3 fildişi 4 iris 5 gözbebeği 6 koyu yarık
+const G=new Float32Array(L); // mine için renk tonu
+const dis=mask(x=>{x.lineWidth=22;x.stroke(GOVDE);x.fill(GOVDE)});const ic=mask(x=>{x.fill(GOVDE);x.globalCompositeOperation='destination-out';x.lineWidth=11;x.stroke(GOVDE)});
+const dDis=edt(dis),dIc=edt(ic);
+for(let i=0;i<L;i++){A[i]=dis[i];if(dis[i]<.02)continue;if(ic[i]>.5){M[i]=2;H[i]=4+26*Math.pow(1-Math.exp(-dIc[i]/55),1)}else{M[i]=1;const w=16.5,d=dDis[i];H[i]=yuv(Math.min(d,w-d<0?0:w-d)*1.25+.6,10)+9}}
+// tüyler: üst üste binen pullar, uçları altın telkâri
+const pul=[];{const x0=[[300,[149,193,237,281,325]],...TUY,[430,[237]]];for(const[y,xs]of x0)for(const x of xs)pul.push([x+19,y,24.5])}
+for(let yy=0;yy<N;yy++)for(let xx=0;xx<N;xx++){const i=yy*N+xx;if(M[i]!==2)continue;const x=xx/K,y=yy/K;if(y<282)continue;let ust=0;for(const[cx,cy,r]of pul){const dx=x-cx,dy=y-(cy-8);const e=Math.hypot(dx,dy*.95);if(dy>-26&&Math.abs(dx)<r){const in_=r-(dy>0?e:Math.abs(dx));if(in_>0)ust=Math.max(ust,1)}}G[i]=ust}
+const tel=mask(x=>{x.lineWidth=8.6;for(const[y,xs]of TUY)for(const a of xs){x.beginPath();x.moveTo(a-1,y-2);x.quadraticCurveTo(a+19,y+28,a+39,y-2);x.stroke()}});
+const dTel=edt(tel);for(let i=0;i<L;i++)if(tel[i]>.5&&M[i]===2){H[i]+=yuv(dTel[i]*1.15,4.4)*1.5+1;M[i]=1}
+// pulların kendi eğimi: ucuna doğru kabarır
+for(let yy=0;yy<N;yy++)for(let xx=0;xx<N;xx++){const i=yy*N+xx;if(M[i]!==2)continue;const x=xx/K,y=yy/K;if(y>300&&y<432)for(const[y0,xs]of TUY)for(const a of xs){const dx=(x-a-19)/20,ed=y0-2+15*(1-dx*dx);if(Math.abs(dx)<1&&y<ed&&y>ed-30){const k=1-(ed-y)/30;H[i]+=k*k*3.4*(1-dx*dx)+Math.sin((x-a-19)*1.1)*.0}}}
+// gözler
+const goz=[[184,236,1],[328,236,-1]];
+for(const[cx,cy,s]of goz)for(let yy=Math.floor((cy-70)*K);yy<(cy+70)*K;yy++)for(let xx=Math.floor((cx-70)*K);xx<(cx+70)*K;xx++){const x=xx/K-cx,y=yy/K-cy,r=Math.hypot(x,y),i=yy*N+xx;if(r>67)continue;const taban=20,a=Math.atan2(y,x);
+ if(r>49){const w=18,d=r-49,k=clamp(Math.min(d,w-d)/9);H[i]=taban+Math.sqrt(1-(1-k)**2)*15;H[i]-=Math.pow(Math.abs(Math.cos(a*24)),14)*2.6*sm(0,5,Math.min(d,w-d));M[i]=1}
+ else{H[i]=taban+3+Math.sqrt(Math.max(0,62*62-r*r))*.36;const px=x-6*s,py=y-2,q=Math.hypot(px,py);M[i]=q<21?5:q<38.5?4:3;G[i]=M[i]===4?(q-21)/17.5:r/49;if(q>37.4&&q<39.8)M[i]=6}}
+// kaş
+const kas=mask(x=>{x.translate(0,7);x.fill(KAS);x.lineWidth=11;x.stroke(KAS)}),dK=edt(kas);
+for(let i=0;i<L;i++)if(kas[i]>.5){const x=(i%N)/K,y=((i/N)|0)/K,u=Math.abs(x-256);H[i]=35+yuv(dK[i]*1.05,15)*1.35-Math.pow(Math.abs(Math.sin(u*.115+y*.075)),18)*2.4*sm(2.5,8,dK[i])*sm(14,40,u);M[i]=1}
+// gaga: iki yüzü pahlı
+const gg=mask(x=>{x.fill(GAGA);x.lineWidth=5;x.stroke(GAGA)}),dG=edt(gg);
+for(let i=0;i<L;i++)if(gg[i]>.5){H[i]=36+dG[i]*1.55;M[i]=1}
+const ham=H.slice();blur(H,3);const genis=blur(ham.slice(),46),dar=blur(ham.slice(),14);
+// stüdyo: ışık kutuları
+const kutu=(d,x,y,w,h,s)=>{if(d[2]<=-.2)return 0;const u=d[0]/(d[2]+1.2),v=d[1]/(d[2]+1.2);return sm(w+s,w-s,Math.abs(u-x))*sm(h+s,h-s,Math.abs(v-y))};
+function ortam(d){const v=d[1];let r=.16+.30*sm(-.7,.9,v),g=.12+.24*sm(-.7,.9,v),b=.10+.22*sm(-.7,.9,v);const a=kutu(d,-.33,.40,.24,.20,.10),c=kutu(d,.44,.28,.09,.34,.07),e=kutu(d,.05,-.52,.42,.06,.10),t=kutu(d,.02,.72,.5,.06,.05);r+=a*2.6+c*1.5+e*.95+t*1.7;g+=a*2.45+c*1.35+e*.55+t*1.6;b+=a*2.2+c*1.25+e*.25+t*1.5;return[r,g,b]}
+const T=[-.46,.62,.64];const out=new Float32Array(L*3);
+for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(A[i]<.01)continue;
+ let nx=-(H[i+1]-H[i-1])*K*.5*.92,ny=(H[i+N]-H[i-N])*K*.5*.92,nz=1;let l=1/Math.hypot(nx,ny,nz);nx*=l;ny*=l;nz*=l;
+ const px=(x/N-.5)*.55,py=-(y/N-.5)*.55;let V=[-px,-py,1.6];l=1/Math.hypot(...V);V=V.map(q=>q*l);const nv=clamp(nx*V[0]+ny*V[1]+nz*V[2]);const R=[2*nv*nx-V[0],2*nv*ny-V[1],2*nv*nz-V[2]],E=ortam(R);
+ let golge=1;for(let k=1;k<=14;k++){const s=k*2.4*K,ii=Math.round(y-T[1]*s)*N+Math.round(x+T[0]*s);const h=ham[i]+T[2]*k*2.4*1.0+.8;if(ham[ii]>h)golge=Math.min(golge,1-clamp((ham[ii]-h)/7)*.75)}
+ const ao=clamp(1-(genis[i]-ham[i])*.022-(dar[i]-ham[i])*.035,.32,1.12),lam=clamp(nx*T[0]+ny*T[1]+nz*T[2])*golge,fr=.045+.955*Math.pow(1-nv,5);let c;const m=M[i];
+ if(m===1){const f=[1,.60+.16*(1-nv),.17+.22*(1-nv)];c=f.map((q,k)=>q*(E[k]*(.45+.55*golge)*.92+lam*.30)*Math.pow(ao,1.5))}
+ else if(m===2){const yk=y/K;const xk=x/K,sol=xk<256,aa=Math.atan2(yk-236,xk-(sol?184:328)),rr=Math.hypot(yk-236,xk-(sol?184:328));const isin=Math.pow(.5+.5*Math.cos(aa*44),3)*sm(66,74,rr)*sm(150,80,rr)*(yk<318?1:sm(334,318,yk));const ton=(1.12-.66*sm(150,440,yk)-.25*sm(150,80,yk))*(1-.34*isin)*(1+.5*G[i]*0);const t=[.40,.0075,.026];c=t.map((q,k)=>q*ton*(lam*1.25+.34)*Math.pow(ao,1.3)+E[k]*fr*1.0*ao+[.10,.004,.012][k]*Math.pow(clamp(1-nv),2)*2)}
+ else if(m===3){const t=[1,.93,.76],k2=1-.38*sm(.55,1,G[i]);c=t.map((q,k)=>q*k2*(lam*.72+.40)*ao+E[k]*fr*.9)}
+ else if(m===4){const cx=x/K<256?190:322,a=Math.atan2(y/K-238,x/K-cx),lif=.82+.18*Math.sin(a*46+Math.sin(a*13)*2.2),g=G[i];const alt=.75+.75*sm(-.3,1,Math.sin(a));const t=[1.3-.35*g,.52-.34*g,.02];c=t.map((q,k)=>q*lif*alt*(lam*.5+.62)+E[k]*fr*1.1)}
+ else if(m===5)c=[.012,.010,.014].map((q,k)=>q+E[k]*fr*1.2);
+ else c=[.10,.03,.01].map((q,k)=>q+E[k]*fr);
+ out[i*3]=c[0];out[i*3+1]=c[1];out[i*3+2]=c[2]}
+const X=cv(),im=X.createImageData(N,N),aces=v=>{v*=.80;return clamp((v*(2.51*v+.03))/(v*(2.43*v+.59)+.14))},s=v=>Math.round(255*(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055));
+for(let i=0;i<L;i++){im.data[i*4]=s(aces(out[i*3]));im.data[i*4+1]=s(aces(out[i*3+1]));im.data[i*4+2]=s(aces(out[i*3+2]));im.data[i*4+3]=Math.round(A[i]*255)}X.putImageData(im,0,0);
+// göz parıltıları
+X.globalCompositeOperation='source-over';const pir=(x,y,r,a)=>{const g=X.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.62,`rgba(255,255,255,${a*.95})`);g.addColorStop(1,'rgba(255,255,255,0)');X.fillStyle=g;X.beginPath();X.arc(x,y,r,0,7);X.fill()};
+for(const x of[177,309]){pir(x-1,226,8.5,1);pir(x+22,254,3.6,.5)}
+const son=document.createElement('canvas');son.width=son.height=1024;const S=son.getContext('2d');S.imageSmoothingQuality='high';S.drawImage(X.canvas,0,0,1024,1024);
+// tek renkli simge: gövde, içinden göz halkası, kaş ve tüyler oyulmuş
+const mono=document.createElement('canvas');mono.width=mono.height=1024;const Q=mono.getContext('2d');Q.scale(2,2);Q.fillStyle=Q.strokeStyle='#fff';Q.lineJoin=Q.lineCap='round';Q.fill(GOVDE);Q.lineWidth=22;Q.stroke(GOVDE);Q.globalCompositeOperation='destination-out';for(const[x,y]of goz){Q.beginPath();Q.arc(x,y,56,0,7);Q.fill()}Q.lineWidth=9;for(const[y,xs]of TUY)for(const a of xs){Q.beginPath();Q.moveTo(a-1,y-2);Q.quadraticCurveTo(a+19,y+28,a+39,y-2);Q.stroke()}Q.lineWidth=13;Q.stroke(KAS);Q.globalCompositeOperation='source-over';for(const[x,y,k]of goz){Q.beginPath();Q.arc(x+6*k,y+2,30,0,7);Q.fill()}Q.fill(KAS);Q.fill(GAGA);
+window.cikti={logo:son.toDataURL('image/png').split(',')[1],mono:mono.toDataURL('image/png').split(',')[1]};window.hazir=true;
+</script>

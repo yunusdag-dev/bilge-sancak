@@ -14,11 +14,11 @@ const dir = process.argv[2];
 const OUT = 'public/models/harita.glb';
 // ad: [dosya, uzak hali için ızgara (0: üretme), yalnızca uzak hali mi]
 const MODELS = {
-  castle: ['building_castle_blue', 0.13], tower: ['building_tower_A_blue', 0.12], catapult: ['building_tower_catapult_blue', 0],
-  homeA: ['building_home_A_blue', 0.09], homeB: ['building_home_B_blue', 0.09], church: ['building_church_blue', 0.09],
-  market: ['building_market_blue', 0.09], windmill: ['building_windmill_blue', 0.09], ruin: ['building_destroyed', 0], tent: ['tent', 0],
+  castle: ['building_castle_blue', 0.06], tower: ['building_tower_A_blue', 0.055], catapult: ['building_tower_catapult_blue', 0],
+  homeA: ['building_home_A_blue', 0.045], homeB: ['building_home_B_blue', 0.045], church: ['building_church_blue', 0.045],
+  market: ['building_market_blue', 0.045], windmill: ['building_windmill_blue', 0.045], ruin: ['building_destroyed', 0], tent: ['tent', 0],
   mountainA: ['mountain_A', 0], mountainB: ['mountain_B', 0], mountainC: ['mountain_C', 0],
-  treeA: ['tree_single_A', 0], treeB: ['tree_single_B', 0.16, true], rock: ['rock_single_E', 0],
+  treeA: ['tree_single_A', 0], treeB: ['tree_single_B', 0], rock: ['rock_single_E', 0],
 };
 
 const color = png(fs.readFileSync(path.join(dir, 'hexagons_medieval.png')));

@@ -19,8 +19,8 @@ android {
     defaultConfig {
         applicationId "com.bilgesancak.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 29
-        versionName "0.9.11"
+        versionCode 31
+        versionName "0.9.13"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

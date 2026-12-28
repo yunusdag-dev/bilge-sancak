@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><script>
+// Logonun bütün boyları tek yerden: node ciz.mjs boyut.html
+const al=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u});
+(async()=>{const [L,M]=await Promise.all([al('logo.png'),al('mono.png')]);const X0=177,Y0=123,W=670,H=809;const c={};
+const tuval=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d');x.imageSmoothingQuality='high';return x};
+// adım adım küçült: ince altın çizgiler kırılmasın
+const koy=(x,im,cx,cy,h)=>{let w=h*W/H,s=im,sx=X0,sy=Y0,sw=W,sh=H;while(sh/2>h*1.02){const t=tuval(Math.ceil(sw/2),Math.ceil(sh/2));t.drawImage(s,sx,sy,sw,sh,0,0,t.canvas.width,t.canvas.height);s=t.canvas;sx=sy=0;sw=s.width;sh=s.height}x.drawImage(s,sx,sy,sw,sh,cx-w/2,cy-h/2,w,h)};
+const zemin=(x,w,h)=>{const g=x.createRadialGradient(w*.5,h*.44,0,w*.5,h*.5,w*.74);g.addColorStop(0,'#701022');g.addColorStop(.5,'#4a0a17');g.addColorStop(1,'#1f0309');x.fillStyle=g;x.fillRect(0,0,w,h);x.save();x.translate(w/2,h*.48);for(let i=0;i<24;i++){x.rotate(Math.PI/12);const r=x.createRadialGradient(0,0,w*.1,0,0,w*.7);r.addColorStop(0,'#ff4a5a2c');r.addColorStop(1,'#ff4a5a08');x.fillStyle=r;x.beginPath();x.moveTo(0,0);x.lineTo(w,-w*.066);x.lineTo(w,w*.066);x.fill()}x.restore();const p=x.createRadialGradient(w/2,h*.47,w*.1,w/2,h*.47,w*.46);p.addColorStop(0,'#ff6a5a3c');p.addColorStop(1,'#ff6a5a00');x.fillStyle=p;x.fillRect(0,0,w,h)};
+const golge=(x,s)=>{x.shadowColor='#0009';x.shadowBlur=s;x.shadowOffsetY=s*.35};
+const ver=(ad,x)=>c[ad]=x.canvas.toDataURL('image/png').split(',')[1];let x;
+x=tuval(464,560);koy(x,L,232,280,558);ver('oyun',x);
+x=tuval(96,96);koy(x,L,48,48,95);ver('favicon',x);
+x=tuval(432,432);zemin(x,432,432);ver('ic_launcher_background',x);
+x=tuval(432,432);golge(x,14);koy(x,L,216,221,236);ver('ic_launcher_foreground',x);
+x=tuval(432,432);koy(x,M,216,221,232);ver('ic_launcher_monochrome',x);
+x=tuval(1152,1152);koy(x,L,576,586,640);ver('splash_logo',x);
+x=tuval(512,512);zemin(x,512,512);golge(x,26);koy(x,L,256,262,424);ver('play-store-simge-512',x);
+x=tuval(1024,1024);koy(x,L,512,512,1000);ver('bilge-sancak-logo-1024',x);
+x=tuval(1024,1024);zemin(x,1024,1024);golge(x,50);koy(x,L,512,524,850);ver('bilge-sancak-zeminli-1024',x);
+window.cikti=c;window.hazir=true})()
+</script>

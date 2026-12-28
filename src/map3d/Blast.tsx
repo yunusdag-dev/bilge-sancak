@@ -8,6 +8,7 @@ import {
   CanvasTexture, Color, CustomBlending, InstancedBufferAttribute, InstancedBufferGeometry, OneFactor, OneMinusSrcAlphaFactor, PlaneGeometry, RepeatWrapping, ShaderMaterial,
   type Curve, type Group, type Texture, type Vector3,
 } from 'three';
+import { fbm } from './noise';
 
 const FIRE = 0; // alevle doğar, dumana döner
 const EMBER = 1; // yerçekimiyle düşen kor
@@ -21,40 +22,32 @@ const dice = (seed: number) => () => {
 };
 
 let noise: Texture | null = null;
-function noiseTexture(): Texture {
+export function noiseTexture(): Texture {
   if (noise) return noise;
-  const N = 128;
+  const N = 512;
   const c = document.createElement('canvas');
   c.width = c.height = N;
   const x = c.getContext('2d')!;
   const data = x.createImageData(N, N);
-  const rnd = dice(11);
-  const layers = [4, 8, 16, 32].map((n) => ({ n, v: Array.from({ length: n * n }, rnd) }));
-  const mix = (a: number, b: number, k: number) => a + (b - a) * k * k * (3 - 2 * k);
-  for (let py = 0; py < N; py++) for (let px = 0; px < N; px++) {
-    let sum = 0;
-    layers.forEach(({ n, v }, i) => {
-      const [gx, gy] = [(px / N) * n, (py / N) * n];
-      const [ix, iy] = [Math.floor(gx), Math.floor(gy)];
-      const at = (a: number, b: number) => v[(b % n) * n + (a % n)];
-      sum += mix(mix(at(ix, iy), at(ix + 1, iy), gx - ix), mix(at(ix, iy + 1), at(ix + 1, iy + 1), gx - ix), gy - iy) * [0.5, 0.27, 0.15, 0.08][i];
-    });
-    data.data.set([sum * 255, sum * 255, sum * 255, 255], (py * N + px) * 4);
-  }
+  // İlk dört katman dumanın ve dalganın biçimi, son ikisi yakından görünen ince dokusudur
+  const v = fbm(N, [[4, 0.485], [8, 0.262], [16, 0.145], [32, 0.068], [64, 0.027], [128, 0.013]], 11);
+  for (let i = 0; i < v.length; i++) data.data.set([v[i] * 255, v[i] * 255, v[i] * 255, 255], i * 4);
   x.putImageData(data, 0, 0);
   noise = new CanvasTexture(c);
   noise.wrapS = noise.wrapT = RepeatWrapping;
+  noise.anisotropy = 4;
   return noise;
 }
 
 let cracks: Texture | null = null;
 /** Ortadan dallanarak açılan yarıklar */
-function crackTexture(): Texture {
+export function crackTexture(): Texture {
   if (cracks) return cracks;
-  const N = 512;
+  const N = 512; // çizim birimi; doku iki kat sık
   const c = document.createElement('canvas');
-  c.width = c.height = N;
+  c.width = c.height = N * 2;
   const x = c.getContext('2d')!;
+  x.scale(2, 2);
   x.fillStyle = '#000';
   x.fillRect(0, 0, N, N);
   x.strokeStyle = '#fff';
@@ -78,6 +71,7 @@ function crackTexture(): Texture {
   };
   for (let i = 0; i < 9; i++) split(N / 2, N / 2, (i / 9) * Math.PI * 2 + rnd() * 0.45, 7.5, N * (0.36 + rnd() * 0.13));
   cracks = new CanvasTexture(c);
+  cracks.anisotropy = 8;
   return cracks;
 }
 
@@ -132,7 +126,7 @@ void main() {
     vec2 at = vUv * .42 + vec2(vSeed * 7.3, vSeed * 3.1 - vK * .16);
     float n = texture2D(uNoise, at).r;
     float up = texture2D(uNoise, at + vec2(-.035, .05)).r;
-    float body = smoothstep(1., .35, r + (n - .5) * 1.7);
+    float body = smoothstep(1., .35, r + (n - .5) * 1.7) * smoothstep(1., .66, r); // karenin kenarı hiç görünmez
     float alpha = body * smoothstep(0., .06, vK) * (1. - smoothstep(.45, 1., vK + (.5 - n) * .5));
     float light = clamp(.62 + (n - up) * 3.2 + c.y * .22, .2, 1.25);
     if (vKind > 1.5) o = vec4(uDust * light * alpha * .8, alpha * .8);
@@ -178,7 +172,7 @@ interface Grain { from: [number, number, number]; vel: [number, number, number];
 function grains(kind: BlastKind, few: boolean, trail: Curve<Vector3> | null, home: Vector3, flight: number): Grain[] {
   const rnd = dice(kind.length * 97 + 3);
   const list: Grain[] = [];
-  const many = (n: number) => Math.ceil(n * (few ? 0.45 : 1));
+  const many = (n: number) => Math.ceil(n * (few ? 0.28 : 1));
   const burst = (n: number, k: number, make: (a: number, i: number) => Omit<Grain, 'from' | 'kind'> & { from?: Grain['from'] }) => {
     for (let i = 0; i < many(n); i++) list.push({ from: [0, 3, 0], kind: k, ...make(rnd() * Math.PI * 2, i) });
   };
@@ -190,31 +184,31 @@ function grains(kind: BlastKind, few: boolean, trail: Curve<Vector3> | null, hom
     for (const [at, x, z, s] of booms) {
       const from: [number, number, number] = [x, 5, z];
       list.push({ from, vel: [0, 0, 0], at, life: 0.2, size: 60 * s, kind: FLASH });
-      burst(15 * s, FIRE, (a) => ({ from, vel: out(a, (12 + rnd() * 62) * s, (22 + rnd() * 78) * s), at: at + rnd() * 0.05, life: (big ? 0.6 : 0.8) + rnd() * 0.6, size: (15 + rnd() * 14) * s }));
-      burst(20 * s, EMBER, (a) => ({ from, vel: out(a, 18 + rnd() * 66, 34 + rnd() * 62), at, life: 0.6 + rnd() * 0.8, size: 1 + rnd() * 1.1 }));
+      burst(24 * s, FIRE, (a) => ({ from, vel: out(a, (12 + rnd() * 62) * s, (22 + rnd() * 78) * s), at: at + rnd() * 0.05, life: (big ? 0.6 : 0.8) + rnd() * 0.6, size: (15 + rnd() * 14) * s }));
+      burst(40 * s, EMBER, (a) => ({ from, vel: out(a, 18 + rnd() * 66, 34 + rnd() * 62), at, life: 0.6 + rnd() * 0.8, size: 1 + rnd() * 1.1 }));
     }
-    burst(big ? 14 : 10, DUST, (a) => ({ vel: out(a, 78 + rnd() * 50, 3 + rnd() * 7), at: 0.03, life: 0.7 + rnd() * 0.45, size: 12 + rnd() * 8 }));
+    burst(big ? 24 : 18, DUST, (a) => ({ vel: out(a, 78 + rnd() * 50, 3 + rnd() * 7), at: 0.03, life: 0.7 + rnd() * 0.45, size: 12 + rnd() * 8 }));
   } else if (kind === 'plant') {
     list.push({ from: [0, 4, 0], vel: [0, 0, 0], at: 0, life: 0.2, size: 46, kind: FLASH });
-    burst(12, DUST, (a) => ({ vel: out(a, 48 + rnd() * 32, 3 + rnd() * 8), at: 0, life: 0.8 + rnd() * 0.5, size: 11 + rnd() * 7 }));
-    burst(26, EMBER, (a) => ({ vel: out(a, 16 + rnd() * 50, 36 + rnd() * 50), at: 0, life: 0.6 + rnd() * 0.7, size: 1 + rnd() * 0.8 }));
+    burst(20, DUST, (a) => ({ vel: out(a, 48 + rnd() * 32, 3 + rnd() * 8), at: 0, life: 0.8 + rnd() * 0.5, size: 11 + rnd() * 7 }));
+    burst(46, EMBER, (a) => ({ vel: out(a, 16 + rnd() * 50, 36 + rnd() * 50), at: 0, life: 0.6 + rnd() * 0.7, size: 1 + rnd() * 0.8 }));
   } else {
     // Üç vuruş: her birinde çakan ışık ve saçılan kıvılcım
     for (const [at, x, y] of [[0.1, -6, 8], [0.27, 5, 10], [0.46, 0, 7]]) {
       list.push({ from: [x, y, 0], vel: [0, 0, 0], at, life: 0.16, size: 22, kind: FLASH });
-      burst(11, EMBER, (a) => ({ from: [x, y, 0], vel: out(a, 14 + rnd() * 42, 8 + rnd() * 38), at, life: 0.25 + rnd() * 0.35, size: 0.7 + rnd() * 0.6 }));
+      burst(20, EMBER, (a) => ({ from: [x, y, 0], vel: out(a, 14 + rnd() * 42, 8 + rnd() * 38), at, life: 0.25 + rnd() * 0.35, size: 0.7 + rnd() * 0.6 }));
     }
   }
   if (trail) {
     // Güllenin ardında yanan iz; saat çarpma anına göre işler, o yüzden eksiden başlar
-    const n = many(20);
+    const n = many(34);
     for (let i = 0; i < n; i++) {
       const k = i / n;
       const p = trail.getPoint(k).sub(home);
       list.push({ from: [p.x + (rnd() - 0.5) * 3, p.y, p.z], vel: out(rnd() * 6.28, 5, 6), at: (k - 1) * flight, life: 0.3 + rnd() * 0.35, size: 7 + rnd() * 5, kind: FIRE });
     }
     const p = trail.getPoint(0).sub(home);
-    for (let i = 0; i < many(6); i++) list.push({ from: [p.x, 3, p.z], vel: out(rnd() * 6.28, 26 + rnd() * 20, 8), at: -flight, life: 0.6 + rnd() * 0.3, size: 11 + rnd() * 5, kind: DUST });
+    for (let i = 0; i < many(10); i++) list.push({ from: [p.x, 3, p.z], vel: out(rnd() * 6.28, 26 + rnd() * 20, 8), at: -flight, life: 0.6 + rnd() * 0.3, size: 11 + rnd() * 5, kind: DUST });
   }
   return list;
 }

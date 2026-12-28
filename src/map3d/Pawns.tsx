@@ -35,13 +35,25 @@ function teamMaterial(bannerId: string) {
   return m;
 }
 
+/** Dosyada altı devletin askeri birlikte durur; tek devletinki bir kez ayıklanır, birlik ondan çoğaltılır. */
+const singles = new WeakMap<Object3D, Map<string, Object3D>>();
+function single(scene: Object3D, bannerId: string) {
+  let kept = singles.get(scene);
+  if (!kept) singles.set(scene, (kept = new Map()));
+  if (!kept.has(bannerId)) {
+    const one = clone(scene);
+    for (const b of BANNERS) if (b.id !== bannerId) one.getObjectByName(b.id)?.removeFromParent();
+    kept.set(bannerId, one);
+  }
+  return kept.get(bannerId)!;
+}
+
 interface Unit { root: Object3D; mesh: SkinnedMesh; mixer: AnimationMixer; acts: Record<Pose, AnimationAction>; now: Pose }
 
 function useUnits(bannerId: string, count: number, first: Pose): Unit[] {
   const { scene, animations } = useGLTF(FILE, false, false);
   const units = useMemo(() => Array.from({ length: count }, (_, i): Unit => {
-    const root = clone(scene);
-    for (const b of BANNERS) if (b.id !== bannerId) root.getObjectByName(b.id)?.removeFromParent();
+    const root = clone(single(scene, bannerId));
     const mesh = root.getObjectByName(bannerId) as SkinnedMesh | undefined;
     if (!mesh?.isSkinnedMesh) throw new Error(`asker modeli eksik: ${bannerId}`);
     mesh.material = teamMaterial(bannerId);
@@ -63,16 +75,16 @@ function useUnits(bannerId: string, count: number, first: Pose): Unit[] {
 const shade = new MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.3, depthWrite: false });
 /** Ayak dibindeki temas gölgesi. Performans modunda çizilmez. */
 const Contact = ({ size }: { size: number }) => (
-  <mesh rotation-x={-Math.PI / 2} position-y={0.12} material={shade}><circleGeometry args={[size, 14]} /></mesh>
+  <mesh rotation-x={-Math.PI / 2} position-y={0.12} material={shade}><circleGeometry args={[size, 28]} /></mesh>
 );
 
 /** [sağ, ileri, ölçek]: önde komutan, arkada askerleri. */
-const RANKS: [number, number, number][] = [[0, 9, 5.6], [-8.5, 0, 4.1], [8.5, 0, 4.1], [-4.5, -9, 4.1], [5, -9, 4.1]];
-const CIRCLE: [number, number, number][] = [[-15, 13, 5], [15, 12, 4.6], [1, 20, 4.4]];
+const RANKS: [number, number, number][] = [[0, 10, 5.6], [-8.5, 1, 4.1], [8.5, 1, 4.1], [0, -0.5, 4.1], [-8.8, -8.5, 4.1], [8.8, -8.5, 4.1], [0, -10, 4.1], [-4.6, -18, 4.1], [4.8, -18, 4.1]];
+const CIRCLE: [number, number, number][] = [[-15, 13, 5], [15, 12, 4.6], [1, 20, 4.4], [-23, 3, 4.3], [23, 2, 4.4]];
 
 /** Hareketini her karede `pose` belirler; React'i yeniden çalıştırmaz. */
 export function Squad({ bannerId, pose, ring = false, few }: { bannerId: string; pose: RefObject<Pose>; ring?: boolean; few: boolean }) {
-  const spots = ring ? CIRCLE.slice(0, few ? 2 : 3) : RANKS.slice(0, few ? 3 : 5);
+  const spots = ring ? few ? CIRCLE.slice(0, 2) : CIRCLE : few ? RANKS.slice(0, 3) : RANKS;
   const units = useUnits(bannerId, spots.length, pose.current);
   useFrame((_, dt) => {
     for (const u of units) {

@@ -101,7 +101,7 @@ async function render(song) {
   let peak = 0;
   for (const x of [l, r]) for (let i = 0; i < loop; i++) { const y = x[i] * gain, a = Math.abs(y); x[i] = a > 0.6 ? Math.sign(y) * (0.6 + 0.35 * Math.tanh((a - 0.6) / 0.35)) : y; peak = Math.max(peak, Math.abs(x[i])); }
   const enc = await createMp3Encoder();
-  enc.configure({ sampleRate: SR, channels: 2, bitrate: 128 });
+  enc.configure({ sampleRate: SR, channels: 2, bitrate: 320 });
   const parts = [Buffer.from(enc.encode([l, r]))]; parts.push(Buffer.from(enc.finalize()));
   const file = path.join(outDir, `${song.id}.mp3`);
   fs.writeFileSync(file, Buffer.concat(parts));

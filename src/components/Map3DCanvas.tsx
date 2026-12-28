@@ -17,13 +17,16 @@ import { Battle, Route } from '../map3d/Battle';
 import { regionAt } from '../map3d/geometry';
 import { FOV, Rig, type MapApi } from '../map3d/Rig';
 import { Scene } from '../map3d/Scene';
+import { Tide, Veil } from '../map3d/Water';
+import { lowerMap, mapStep, SHARPNESS } from '../map3d/quality';
 
-const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels }: {
+const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels, shown }: {
+  shown: boolean;
   game: GameState; lang: Lang; selectedId: string | null; highlight: string[]; labels: React.RefObject<(HTMLDivElement | null)[]>;
 }) {
   const hl = new Set(highlight);
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div className="pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-700" style={{ opacity: shown ? 1 : 0 }}>
       {REGIONS.map((r, i) => {
         const s = game.regions[r.id];
         const owner = game.players.find((p) => p.id === s.owner);
@@ -55,7 +58,7 @@ const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels }:
   );
 });
 
-export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed, routes, fx, focusId, myBannerId, follow, myTurn, onSelect, perf: chosenPerf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
+export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed, routes, fx, focusId, myBannerId, follow, myTurn, paused, onSelect, perf: chosenPerf, onFail }: MapProps & { perf: boolean; onFail: () => void }) {
   // Kamera oyuncunun savaşlarını hep izler; rakibin seferini ve sonucunu ise ayar açıksa
   const mine = !!fx && (fx.bannerId === myBannerId || fx.kind === 'defend');
   const trail = useRef('');
@@ -78,6 +81,13 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed,
   // Uygulama arka plandayken olduysa dönünce aynı görünümle kurulur. Tekrarlarsa düz haritaya geçilir.
   const [rescue, setRescue] = useState({ round: 0, light: false, down: false });
   const perf = chosenPerf || rescue.light;
+  // En keskin hâlden başlar; telefon yetişemezse basamak basamak sadeleşir
+  const [step, setStep] = useState(mapStep);
+  const dpr = perf ? 1 : Math.min(window.devicePixelRatio || 1, SHARPNESS[step]);
+  // Harita açılırken bulutlar aralanır; şehir adları onların üstünde değil, ardından belirir
+  const [veiled] = useState(() => !perf && !!theme.clouds && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  const [shown, setShown] = useState(!veiled);
+  useEffect(() => { const id = setTimeout(() => setShown(true), 6000); return () => clearTimeout(id); }, []);
   const losses = useRef<number[]>([]);
   useEffect(() => {
     if (!rescue.down) return;
@@ -129,14 +139,16 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed,
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: theme.sea }}>
       <div ref={box} className="absolute inset-0 touch-none" onPointerDown={down} onPointerMove={movePointer} onPointerUp={up} onPointerCancel={() => { press.current.fingers = 0; }}>
-        {!rescue.down && <Canvas resize={{ debounce: 0 }} key={`${perf ? 'p' : 'k'}${rescue.round}`} flat frameloop="demand" dpr={perf ? 1 : [1, 1.5]} shadows={perf ? false : 'percentage'} gl={gl}
+        {!rescue.down && <Canvas resize={{ debounce: 0 }} key={`${perf ? 'p' : 'k'}${rescue.round}`} flat frameloop="demand" dpr={dpr} shadows={perf ? false : 'percentage'} gl={gl}
           camera={{ fov: FOV, near: 20, far: 9000, position: [0, 900, 600] }}>
           <Scene game={game} selectedId={selectedId} highlight={highlight} dimmed={dimmed} shadows={!perf} theme={theme} />
           {routes.map((r) => <Route key={`${r.fromId}>${r.toId}`} {...r} />)}
-          {fx && <Battle key={fx.id} fx={fx} perf={perf} />}
+          {fx && <Battle key={fx.id} fx={fx} perf={perf} paused={!!paused} />}
           <Rig focusId={focusId} fx={followed} rival={rival} rest={!!myTurn} theme={theme} api={api} labels={labels} priority={priority} />
+          {!perf && <Tide paused={!!paused} busy={!!fx} lowest={step === SHARPNESS.length - 1 || dpr <= SHARPNESS[SHARPNESS.length - 1]} onSlow={(by) => setStep(lowerMap(by))} />}
+          {veiled && !perf && rescue.round === 0 && <Veil theme={theme} onOpen={() => setShown(true)} />}
           {!perf && (
-            <EffectComposer multisampling={0}>
+            <EffectComposer key={dpr} multisampling={0}>
               <Bloom mipmapBlur intensity={theme.bloom.power} luminanceThreshold={theme.bloom.threshold} />
               <Vignette offset={theme.vignette.offset} darkness={theme.vignette.darkness} />
               <SMAA />
@@ -145,7 +157,7 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed,
         </Canvas>}
       </div>
       {rescue.down && <div role="status" className="absolute inset-0 flex items-center justify-center bg-black/40 text-sm font-bold text-amber-100">{t(lang, 'map3dRescue')}</div>}
-      <Marks game={game} lang={lang} selectedId={selectedId} highlight={highlight} labels={labels} />
+      <Marks shown={shown} game={game} lang={lang} selectedId={selectedId} highlight={highlight} labels={labels} />
       <div className="absolute bottom-3 right-3 flex flex-col gap-2">
         {[
           { icon: <Plus size={18} />, f: () => api.current?.zoom(1.4), l: '+' },

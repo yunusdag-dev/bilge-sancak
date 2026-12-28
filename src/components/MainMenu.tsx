@@ -22,7 +22,7 @@ import { ROUNDS } from '../config/gameBalance';
 import { CHAPTER_MAP } from '../data/journey';
 import { vassalCount } from '../utils/engine';
 import { sfx } from '../utils/sound';
-import { useBack } from '../utils/native';
+import { haptic, useBack } from '../utils/native';
 
 const spring = { type: 'spring', stiffness: 400, damping: 15 } as const;
 
@@ -57,6 +57,7 @@ export function MainMenu({ hold = false }: { hold?: boolean }) {
     if (!id) return;
     table.current!.cheer(id);
     sfx.salute();
+    haptic('pick');
     setBannerId(id);
   };
 
@@ -79,8 +80,8 @@ export function MainMenu({ hold = false }: { hold?: boolean }) {
         {/* arma ve ad (hazırlık ekranında yer karta kalsın) */}
         {!setup && (
           <div className="pointer-events-none flex flex-col items-center text-center wide:min-w-0 wide:flex-1 wide:self-start">
-            <motion.img src="/logo.webp" alt="" width={330} height={450} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
-              className="h-32 w-auto shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,.7)] wide:h-16 [@media(max-height:700px)]:h-24 wide:[@media(max-height:700px)]:h-16" />
+            <motion.img src="/logo.webp" alt="" width={464} height={560} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
+              className="h-36 w-auto shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,.7)] wide:h-16 [@media(max-height:700px)]:h-24 wide:[@media(max-height:700px)]:h-16" />
             <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
               className="gilt-title font-display mt-1 text-[2.6rem] font-extrabold leading-tight tracking-wide wide:mt-0 wide:text-[1.7rem]">
               {t(lang, 'title')}

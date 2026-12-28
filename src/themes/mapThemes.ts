@@ -29,8 +29,12 @@ export interface MapTheme {
   tile: number;
   /** Savaş odası: harita tahta çerçeveli bir masanın üstünde durur. */
   table: boolean;
-  /** Dalga izleri, bulutlar, yelkenliler. */
+  /** Yelkenliler. */
   lively: boolean;
+  /** Denizin canlılığı: dalga, köpük ve ışıltı (masadaki boyalı haritada hafif). */
+  waves: number;
+  /** Süzülen bulutlar; masada yoktur. */
+  clouds: { lit: string; shade: string; power: number } | null;
   /** Şehirlerde yanan meşalelerin gücü; 0 ise gündüz. */
   torches: number;
 }
@@ -47,6 +51,7 @@ export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
     sky: ['#ffe3b8', '#6e4a2c', 1.75], sun: { color: '#ffd9a0', power: 2.2, from: [-800, 900, -350] },
     haze: '#5a4a35', bloom: { power: 0.45, threshold: 0.86 }, vignette: { offset: 0.22, darkness: 0.72 },
     tile: 1.2, table: true, lively: false, torches: 0,
+    waves: 0.4, clouds: null,
   },
   imperial_campaign: {
     id: 'imperial_campaign',
@@ -59,6 +64,7 @@ export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
     sky: ['#f3f9ff', '#8c9070', 2.1], sun: { color: '#fff1d2', power: 2.5, from: [-700, 1100, -500] },
     haze: '#a9cfd0', bloom: { power: 0.35, threshold: 0.88 }, vignette: { offset: 0.28, darkness: 0.5 },
     tile: 0.8, table: false, lively: true, torches: 0,
+    waves: 1, clouds: { lit: '#ffffff', shade: '#a9bccb', power: 0.86 },
   },
   night_siege: {
     id: 'night_siege',
@@ -71,6 +77,7 @@ export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
     sky: ['#a9bdf0', '#3b3a55', 1.75], sun: { color: '#bccfff', power: 1.7, from: [650, 1000, -650] },
     haze: '#0e1a2e', bloom: { power: 0.7, threshold: 0.76 }, vignette: { offset: 0.18, darkness: 0.8 },
     tile: 0.8, table: false, lively: false, torches: 1,
+    waves: 0.8, clouds: { lit: '#7f93bd', shade: '#1b2540', power: 0.6 },
   },
 };
 export const THEME_IDS = Object.keys(MAP_THEMES) as MapThemeId[];

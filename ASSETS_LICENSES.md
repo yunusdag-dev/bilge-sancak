@@ -36,22 +36,22 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 | Varlık | Kaynak | Yazar | Lisans |
 |---|---|---|---|
 | `sfx/wall-break.wav` | [OpenGameArt, Cannon hit wall](https://opengameart.org/content/cannon-hit-wall) (kesildi) | Thimras | CC0 |
-| `sfx/crowd.wav` | [OpenGameArt, Crowd Shouting](https://opengameart.org/content/crowd-shoutingspeaking-ambience) (kesildi) | StarNinjas | CC0 |
-| `sfx/stones1`, `stones2`, `catapult`, `steel1`, `steel2`, `plant` (sancağın saplanması), `cloth` (bez), `step1`, `step2` (yürüyüş) | [OpenGameArt, 80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) (kesildi) | rubberduck | CC0 |
-| Borazan, savaş davulu, kale çanı, lavta, doğru/yanlış ezgileri | `src/utils/sound.ts` (kodla üretilir) | Bu proje | Dış varlık değil |
+| `sfx/crowd`, `crowd2`, `crowd3` | [OpenGameArt, Crowd Shouting](https://opengameart.org/content/crowd-shoutingspeaking-ambience) (kesildi) | StarNinjas | CC0 |
+| `sfx/stones1`–`3`, `catapult`, `steel1`–`3`, `plant` (sancağın saplanması), `cloth` (bez), `step1`, `step2` (yürüyüş) | [OpenGameArt, 80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) (kesildi) | rubberduck | CC0 |
+| `sfx/cagri-*.wav` (borazan, savaş davulu, çan, lavta, arp, doğru/yanlış, fetih ve zafer ezgileri) | `scripts/music/cagrilar.mjs` (bu oyun için yazıldı) | Bu proje | Beste dış varlık değil; çalgı sesleri aşağıdaki istisnada |
 | `menu/*.webp` (giriş sahnesi, harita ve masa dokusu); patlama, taş çatlaması ve kılıç sesi (`src/utils/synth.ts`) | Bu proje için kodla üretildi | Proje | Projenin kendisi |
-| Diğer `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) (16 bit'e çevrildi) | Kaynak sayfasında | CC0 |
+| Diğer `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) (16 bit 48 kHz'e çevrildi) | Kaynak sayfasında | CC0 |
 | `music/*.mp3` | `scripts/music` (bu oyun için bestelendi; `folya` anonim La Folia teması) | Bu proje | Beste dış varlık değil |
 
-Yolgezer açılış filmi (`src/studio/yolgezer.mp4`, `yolgezer-yatay.mp4` ve aynı adlı `.webp` kareleri), sesiyle birlikte Yunus DAĞ tarafından sağlandı; dik ekran uyarlaması bu projede yapıldı.
+Oyunun açılış jeneriği (`src/studio/baykus.mp4`, `baykus.webp`), sesiyle birlikte Yunus DAĞ tarafından sağlandı; sondaki logo ve yazılar (Cinzel, OFL) bu projede eklendi.
 
-Oyunun açılış jeneriği (`src/studio/baykus.mp4`, `baykus.webp`), sesiyle birlikte Yunus DAĞ tarafından sağlandı; sondaki logo ve yazı (Cinzel, OFL) bu projede eklendi.
+Logo (baykuş; `public/logo.webp`, uygulama simgeleri ve `magaza/logo/`) bu projede kodla çizildi: `magaza/logo/logo.html`.
 
 ## İstisnalar
 
 | Varlık | Kaynak | Yazar | Lisans | Neden kabul edildi |
 |---|---|---|---|---|
-| Müzikteki çalgı sesleri | [GeneralUser GS 2.0.3](https://github.com/mrbumpy409/GeneralUser-GS) | S. Christian Collins | Kendi lisansı | Müzik üretiminde özel ve ticari kullanım serbest; ses bankasının kendisi oyunla dağıtılmıyor |
+| Müzikteki ve `sfx/cagri-*` ezgilerindeki çalgı sesleri | [GeneralUser GS 2.0.3](https://github.com/mrbumpy409/GeneralUser-GS) | S. Christian Collins | Kendi lisansı | Müzik üretiminde özel ve ticari kullanım serbest; ses bankasının kendisi oyunla dağıtılmıyor |
 
 ## Yazılım paketleri (3D)
 

@@ -9,10 +9,12 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { BANNERS } from '../data/banners';
+import { Pace, SHARPNESS } from './quality';
 
 const BASE = import.meta.env.BASE_URL;
 const MAP_RATIO = 1709 / 1600; // public/menu/harita.webp
-const FPS = 30;
+const BUSY_MS = 20_000; // girişten ve dokunuştan sonra bu süre tam hız, ardından saniyede 30 kare
+let step = 0; // bu açılışta telefonun kaldırdığı keskinlik basamağı
 
 /** Dik ekranda yay, yan ekranda daha geniş yay: [devlet, sağ, ileri, dönüş, boy] */
 type Seat = [string, number, number, number, number];
@@ -37,9 +39,10 @@ function soft(size: number, stops: [number, string][]): CanvasTexture {
 /** Mum alevi: üst üste binen yumuşak damlalar */
 function flameTexture(): CanvasTexture {
   const c = document.createElement('canvas');
-  c.width = 64;
-  c.height = 128;
+  c.width = 192;
+  c.height = 384;
   const x = c.getContext('2d')!;
+  x.scale(3, 3);
   x.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 40; i++) {
     const k = i / 40;
@@ -146,7 +149,7 @@ export async function openWarTable(canvas: HTMLCanvasElement, signal: AbortSigna
   // Komutanlar: döküm kaide üstünde, arkalarında sancakları
   const clip = (n: string) => gltf.animations.find((a) => a.name === n) as AnimationClip;
   const pole = new MeshStandardMaterial({ color: '#3d2513', roughness: 0.7 });
-  const plinth = merge([new CylinderGeometry(0.4, 0.47, 0.1, 40).translate(0, 0.05, 0), new CylinderGeometry(0.36, 0.4, 0.04, 40).translate(0, 0.11, 0)]);
+  const plinth = merge([new CylinderGeometry(0.4, 0.47, 0.1, 64).translate(0, 0.05, 0), new CylinderGeometry(0.36, 0.4, 0.04, 64).translate(0, 0.11, 0)]);
   const units: Unit[] = BANNERS.map((b, i) => {
     const root = clone(gltf.scene);
     for (const o of BANNERS) if (o.id !== b.id) root.getObjectByName(o.id)?.removeFromParent();
@@ -171,7 +174,7 @@ export async function openWarTable(canvas: HTMLCanvasElement, signal: AbortSigna
     const base = new Mesh(plinth, gold);
     base.castShadow = base.receiveShadow = true;
     // Sancak: direk 7 birim, küçültülerek konur
-    const cloth = new PlaneGeometry(0.75, 0.5, 18, 8).translate(0.375, 0, 0);
+    const cloth = new PlaneGeometry(0.75, 0.5, 26, 12).translate(0.375, 0, 0);
     const flag = new Mesh(cloth, new MeshStandardMaterial({ map: flags[i], side: DoubleSide, roughness: 0.8, emissiveMap: flags[i], emissive: '#ffffff', emissiveIntensity: 0.12 }));
     flag.castShadow = true;
     group.add(root, base);
@@ -198,12 +201,12 @@ export async function openWarTable(canvas: HTMLCanvasElement, signal: AbortSigna
 
   // Mumlar
   const fire = flameTexture();
-  const glow = soft(128, [[0, 'rgba(255,190,110,.9)'], [0.25, 'rgba(255,140,50,.32)'], [1, 'rgba(255,110,20,0)']]);
+  const glow = soft(256, [[0, 'rgba(255,190,110,.9)'], [0.25, 'rgba(255,140,50,.32)'], [1, 'rgba(255,110,20,0)']]);
   const wax = new MeshStandardMaterial({ color: '#f0dcb4', roughness: 0.55, emissive: '#ff8a30', emissiveIntensity: 0.16 });
   const candles = [[0, 0.42, 0.12, 1], [1, 1.25, 0.15, 0], [2, 0.8, 0.15, 0], [3, 0.34, 0.12, 1], [4, 1.1, 0.15, 0], [5, 0.7, 0.15, 0]].map(([n, tall, r, lit]) => {
     const g = new Group();
     const body = new Mesh(merge([
-      new CylinderGeometry(r, r * 1.08, tall, 20).translate(0, tall / 2, 0), new CylinderGeometry(r * 1.5, r * 1.8, 0.05, 20).translate(0, 0.025, 0),
+      new CylinderGeometry(r, r * 1.08, tall, 36).translate(0, tall / 2, 0), new CylinderGeometry(r * 1.5, r * 1.8, 0.05, 20).translate(0, 0.025, 0),
       ...Array.from({ length: 6 }, (_, i) => new CapsuleGeometry(r * 0.16, tall * (0.2 + ((i * 3) % 5) * 0.07), 3, 6).translate(Math.cos(i * 1.05) * r, tall * (0.56 + ((i * 2) % 3) * 0.07), Math.sin(i * 1.05) * r)),
     ]), wax);
     body.castShadow = !!lit;
@@ -219,11 +222,11 @@ export async function openWarTable(canvas: HTMLCanvasElement, signal: AbortSigna
   });
 
   // Altınlar, tomarlar, haritaya saplı hançer
-  const coins = new InstancedMesh(new CylinderGeometry(0.105, 0.105, 0.024, 20), gold, 52);
+  const coins = new InstancedMesh(new CylinderGeometry(0.105, 0.105, 0.024, 32), gold, 52);
   coins.castShadow = coins.receiveShadow = true;
   scene.add(coins);
   const scrolls = [-1, 1].map((s) => {
-    const m = new Mesh(merge([new CylinderGeometry(0.16, 0.16, 1.7, 18).rotateZ(Math.PI / 2), new TorusGeometry(0.165, 0.03, 6, 18).rotateY(Math.PI / 2)]), new MeshStandardMaterial({ color: '#dcc08a', roughness: 0.85 }));
+    const m = new Mesh(merge([new CylinderGeometry(0.16, 0.16, 1.7, 32).rotateZ(Math.PI / 2), new TorusGeometry(0.165, 0.03, 6, 18).rotateY(Math.PI / 2)]), new MeshStandardMaterial({ color: '#dcc08a', roughness: 0.85 }));
     m.rotation.y = -0.45 * s;
     m.position.set(0, 0.17, -2.7);
     m.castShadow = true;
@@ -245,9 +248,9 @@ export async function openWarTable(canvas: HTMLCanvasElement, signal: AbortSigna
   key.position.set(0.6, 6.5, 8.5);
   key.target.position.set(0, 0.6, -0.3);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.bias = -0.0008;
-  key.shadow.normalBias = 0.025;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.bias = -0.0006;
+  key.shadow.normalBias = 0.02;
   const moon = new SpotLight('#7f9df0', 60, 26, 0.7, 0.9, 1.3);
   moon.position.set(0, 8, -5.5);
   moon.target.position.set(0, 0, 0.5);
@@ -256,7 +259,7 @@ export async function openWarTable(canvas: HTMLCanvasElement, signal: AbortSigna
   scene.add(key, key.target, moon, moon.target, hearth);
 
   // Havada süzülen kor taneleri
-  const N = 70;
+  const N = 130;
   const embers = new Points(new BufferGeometry(), new PointsMaterial({ size: 0.055, map: glow, color: new Color(1.9, 1.1, 0.5), blending: AdditiveBlending, depthWrite: false, transparent: true, fog: false }));
   const seeds = Array.from({ length: N }, (_, i) => [((i * 0.618) % 1) * 7 - 3.5, ((i * 0.377) % 1) * 5.4, ((i * 0.241) % 1) * 7 - 4.5, 0.12 + ((i * 7) % 10) * 0.02]);
   embers.geometry.setAttribute('position', new Float32BufferAttribute(new Float32Array(N * 3), 3));
@@ -302,7 +305,7 @@ export async function openWarTable(canvas: HTMLCanvasElement, signal: AbortSigna
     const h = canvas.clientHeight;
     const full = canvas.parentElement!.clientHeight; // tuval ekranın altını boş bırakır; bakış bütün ekrana göredir
     if (w < 2 || h < 2) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, SHARPNESS[step]));
     renderer.setSize(w, h, false);
     span = w / full;
     const now = span > 1.15;
@@ -357,26 +360,27 @@ export async function openWarTable(canvas: HTMLCanvasElement, signal: AbortSigna
     renderer.render(scene, camera);
   }
 
-  // Isınma payından sonra 3 saniye ölçülür: akıcı değilse yerini hazır resme bırakır
-  let watch = { from: 0, n: 0 };
-  const measure = () => {
-    const now = performance.now();
-    if (!watch.from) watch = { from: now + 1500, n: 0 };
-    if (now < watch.from || watch.n < 0) return;
-    watch.n++;
-    if (now - watch.from < 3000) return;
-    const slow = watch.n < 3 * 16;
-    watch.n = -1;
-    if (slow) onSlow();
-  };
-  let timer = 0;
+  // Tam hızda akarken ölçülür: yetişemeyen telefonda önce keskinlik iner, en sonda yerini hazır resme bırakır
+  const pace = new Pace();
+  let touched = performance.now();
   let raf = 0;
-  const loop = () => { timer = window.setTimeout(() => { raf = requestAnimationFrame(() => { frame(); measure(); if (timer) loop(); }); }, 1000 / FPS - 4); };
+  const loop = () => {
+    raf = requestAnimationFrame(loop);
+    const now = performance.now();
+    const quick = now - touched < BUSY_MS;
+    if (now - last < (quick ? 10 : 30)) return; // 120 Hz ekranda iki karede bir
+    frame();
+    if (!quick) return pace.pause();
+    const [verdict, steps] = pace.frame(now, step === SHARPNESS.length - 1 || window.devicePixelRatio <= SHARPNESS[SHARPNESS.length - 1]);
+    if (verdict === 'down') { step = Math.min(SHARPNESS.length - 1, step + steps); pace.rest(now, 1000); resize(); }
+    if (verdict === 'stuck') onSlow();
+  };
   const run = (on: boolean) => {
-    clearTimeout(timer);
     cancelAnimationFrame(raf);
-    timer = 0;
-    if (on) { last = performance.now(); if (watch.n >= 0) watch.from = 0; loop(); }
+    if (!on) return;
+    last = touched = performance.now();
+    pace.rest(last, 1500);
+    raf = requestAnimationFrame(loop);
   };
 
   const ray = new Raycaster();
@@ -400,7 +404,8 @@ export async function openWarTable(canvas: HTMLCanvasElement, signal: AbortSigna
     cheer: (id) => {
       const u = units.find((v) => v.id === id);
       if (!u) return;
-      cheering.set(id, performance.now());
+      touched = performance.now();
+      cheering.set(id, touched);
       u.idle.fadeOut(0.12);
       u.cheer.reset().fadeIn(0.12).play();
     },
@@ -430,9 +435,9 @@ async function flagTexture(id: string): Promise<Texture> {
   im.src = `${BASE}flags/${id}.${id === 'russia' ? 'png' : 'svg'}`;
   await im.decode();
   const c = document.createElement('canvas');
-  c.width = 384;
-  c.height = 256;
-  c.getContext('2d')!.drawImage(im, 0, 0, 384, 256);
+  c.width = 960;
+  c.height = 640;
+  c.getContext('2d')!.drawImage(im, 0, 0, 960, 640);
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
   t.anisotropy = 8;

@@ -323,7 +323,7 @@ const animations = Object.entries(CLIPS).map(([from, name]) => {
     const rest = nodes[node][c.target.path] ?? (c.target.path === 'rotation' ? [0, 0, 0, 1] : [0, 0, 0]);
     if (still && v[0].every((x, k) => Math.abs(x - rest[k]) < 1e-3)) continue;
     const t = rig.acc(s.input).flat();
-    const pick = still ? [0] : t.map((_, i) => i).filter((i) => i % 2 === 0 || i === t.length - 1); // 15 kare/sn yeter, arası yumuşatılır
+    const pick = still ? [0] : t.map((_, i) => i); // kaynağın bütün kareleri
     const key = pick.map((i) => t[i]).join();
     if (!times.has(key)) {
       const T0 = pick.map((i) => t[i]);

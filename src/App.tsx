@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useGame } from './store/useGame';
 import { MainMenu } from './components/MainMenu';
 import { MapScreen } from './components/MapScreen';
+import { warmMap } from './components/GameMap';
 import { EndScreen } from './components/EndScreen';
 import { JourneyScreen } from './components/JourneyScreen';
 import { Lobby } from './components/Lobby';
@@ -55,6 +56,7 @@ export default function App() {
   const mayConnect = usePrivacy(informed);
   const askAds = usePrivacy(needsAdChoice);
   useEffect(() => { void loadPack(); initInvites(); }, []);
+  useEffect(() => { const id = setTimeout(warmMap, 1500); return () => clearTimeout(id); }, []);
   useEffect(() => { if (mayConnect) { void initAuth(); void checkForPack(); } }, [mayConnect]);
   useEffect(() => useAuth.subscribe((now, old) => {
     if ((now.status === 'member') === (old.status === 'member')) return;

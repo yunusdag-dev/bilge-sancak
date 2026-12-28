@@ -13,21 +13,26 @@ import { MAP_BACKDROP, MAP_HEIGHT, MAP_LAKES, MAP_RIVERS, MAP_WIDTH, REGION_MAP,
 import { getBanner } from '../data/banners';
 import { REALM_MAP } from '../data/realms';
 import { LANDS, dashes, parsePath, ribbon, solid, type Land } from './geometry';
+import { Clouds, seaMaterial } from './Water';
 import { Guards, Models, SELECT_LIFT } from './Models';
+import { fbm } from './noise';
+import { shadowSize } from './quality';
 
 const DEPTH = 9;
 
-/** Parşömen dokusu: kodla üretilir, indirilen dosya yoktur. */
+/** Toprak dokusu: iri tonlar, ince pürüz ve hafif kabartı. Kodla üretilir, indirilen dosya yoktur. */
 function grain(): DataTexture {
-  const n = 128;
+  const n = 512;
   const data = new Uint8Array(n * n * 4);
+  const land = fbm(n, [[4, 0.4], [9, 0.26], [21, 0.18], [55, 0.1], [128, 0.06]], 11);
   let s = 11;
   const rnd = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 2 ** 32);
   for (let i = 0; i < n * n; i++) {
-    const x = ((i % n) / n) * Math.PI * 2;
-    const y = (Math.floor(i / n) / n) * Math.PI * 2;
-    const wave = Math.sin(x * 2 + Math.sin(y * 3)) + Math.sin(y * 2 + Math.cos(x * 3)); // kenarları birleşir
-    data.fill(Math.round(233 + wave * 7 + (rnd() - 0.5) * 16), i * 4, i * 4 + 3);
+    const [x, y] = [i % n, Math.floor(i / n)];
+    // Sol üstten vuran ışık: çukur ile tümsek arasındaki fark
+    const lit = land[i] - land[((y + n - 3) % n) * n + ((x + n - 3) % n)];
+    const v = 232 + (land[i] - 0.5) * 62 + Math.max(-16, Math.min(16, lit * 230)) + (rnd() - 0.5) * 9;
+    data.fill(Math.max(0, Math.min(255, Math.round(v))), i * 4, i * 4 + 3);
     data[i * 4 + 3] = 255;
   }
   const t = new DataTexture(data, n, n, RGBAFormat);
@@ -35,6 +40,7 @@ function grain(): DataTexture {
   t.magFilter = LinearFilter;
   t.minFilter = LinearMipmapLinearFilter;
   t.generateMipmaps = true;
+  t.anisotropy = 8; // eğik bakışta bulanmaz
   t.colorSpace = SRGBColorSpace;
   t.needsUpdate = true;
   return t;
@@ -82,6 +88,8 @@ function assets(): Assets {
   return cached;
 }
 
+export const prepareScene = () => void assets();
+
 const thick = new Map<string, BufferGeometry>();
 function thickBorder(l: Land) {
   if (!thick.has(l.id)) thick.set(l.id, ribbon(l.rings, 3));
@@ -115,6 +123,11 @@ const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selec
 
 const flat = (color: string) => new MeshBasicMaterial({ color, side: DoubleSide });
 const skins = new Map<string, ReturnType<typeof makeSkin>>();
+const waters = new Map<string, { sea: MeshLambertMaterial; lake: MeshLambertMaterial }>();
+function living(t: MapTheme) {
+  if (!waters.has(t.id)) waters.set(t.id, { sea: seaMaterial(t), lake: seaMaterial(t, true) });
+  return waters.get(t.id)!;
+}
 const makeSkin = (t: MapTheme) => ({ sea: new MeshLambertMaterial({ color: t.sea, map: assets().map }), backdrop: fading(t), lake: flat(t.water[0]), river: flat(t.water[1]), wide: flat(t.shore[0]), near: flat(t.shore[1]), ferry: flat('#ffe6a8') });
 /** Temanın malzemeleri bir kez üretilir; tema değişip geri gelince beklemez. */
 function skin(t: MapTheme) {
@@ -122,10 +135,13 @@ function skin(t: MapTheme) {
   return skins.get(t.id)!;
 }
 
+const SHADOW = shadowSize();
+
 export const Scene = memo(function Scene({ game, selectedId, highlight, dimmed, shadows, theme }: { game: GameState; selectedId: string | null; highlight: string[]; dimmed?: Set<string> | null; shadows: boolean; theme: MapTheme }) {
   const a = assets();
   const hl = new Set(highlight);
   const mats = useMemo(() => skin(theme), [theme]);
+  const live = shadows ? living(theme) : null; // performans modunda deniz durağandır
   const ferries = useMemo(() => dashes(SEA_ROUTES.filter((s) => inPlay({ chapter: game.chapter }, s.a) && inPlay({ chapter: game.chapter }, s.b)).map((s) => [s.from, s.to])), [game.chapter]);
   useEffect(() => () => ferries.dispose(), [ferries]);
   const floor = -DEPTH * theme.tile; // levhaların alt yüzü: deniz seviyesi
@@ -143,11 +159,11 @@ export const Scene = memo(function Scene({ game, selectedId, highlight, dimmed, 
       <fog attach="fog" args={[theme.haze, 5000, 9000]} />
       <hemisphereLight args={theme.sky} />
       <directionalLight color={theme.sun.color} position={theme.sun.from} intensity={theme.sun.power} castShadow={shadows}
-        shadow-mapSize={[1024, 1024]} shadow-bias={-0.0006} shadow-normalBias={1.5}
+        shadow-mapSize={[SHADOW, SHADOW]} shadow-bias={-0.0004} shadow-normalBias={SHADOW > 2048 ? 0.7 : 1}
         shadow-camera-left={-1150} shadow-camera-right={1150} shadow-camera-top={1150} shadow-camera-bottom={-1150} shadow-camera-near={100} shadow-camera-far={3200} />
-      <mesh rotation-x={-Math.PI / 2} position-y={floor - 1.5} material={mats.sea} receiveShadow><planeGeometry args={theme.table ? [BOARD[0] * 2, BOARD[1] * 2] : [12000, 12000]} /></mesh>
-      <mesh geometry={a.shoreWide} material={mats.wide} position-y={floor - 1} />
-      <mesh geometry={a.shoreNear} material={mats.near} position-y={floor - 0.5} />
+      <mesh rotation-x={-Math.PI / 2} position-y={floor - 1.5} material={live?.sea ?? mats.sea} receiveShadow><planeGeometry args={theme.table ? [BOARD[0] * 2, BOARD[1] * 2] : [12000, 12000]} /></mesh>
+      {!live && <mesh geometry={a.shoreWide} material={mats.wide} position-y={floor - 1} />}
+      {!live && <mesh geometry={a.shoreNear} material={mats.near} position-y={floor - 0.5} />}
       <mesh geometry={ferries} material={mats.ferry} position-y={floor + 0.6} />
       <mesh geometry={a.backdrop} material={mats.backdrop} position-y={floor * 0.45} />
       {LANDS.map((l) => (
@@ -155,10 +171,11 @@ export const Scene = memo(function Scene({ game, selectedId, highlight, dimmed, 
           highlighted={hl.has(l.id)} selected={selectedId === l.id} closed={!inPlay(game, l.id)} dim={!!dimmed?.has(l.id)} theme={theme} />
       ))}
       <mesh geometry={a.rivers} material={mats.river} position-y={0.8} />
-      <mesh geometry={a.lakes} material={mats.lake} position-y={0.9} />
+      <mesh geometry={a.lakes} material={live?.lake ?? mats.lake} position-y={0.9} />
       <Decor theme={theme} game={game} level={floor} shadows={shadows} />
       <Models game={game} selectedId={selectedId} detail={shadows} />
       {shadows && <Guards game={game} />}
+      {live && theme.clouds && <Clouds theme={theme} />}
     </>
   );
 });

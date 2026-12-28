@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Footprints, Map as MapIcon, Music, Settings, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle } from 'lucide-react';
+import { Footprints, Map as MapIcon, Music, Settings, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle, Vibrate } from 'lucide-react';
 import { useGame } from '../store/useGame';
 import { TRACKS } from '../utils/music';
 import { BANNERS } from '../data/banners';
@@ -8,7 +8,7 @@ import { BannerBadge } from './Banner';
 import { sfx } from '../utils/sound';
 import { setMapSettings, useMapSettings } from '../map3d/settings';
 import { MAP_THEMES, mapTheme, THEME_IDS } from '../themes/mapThemes';
-import { useBack } from '../utils/native';
+import { canVibrate, setHaptics, useBack, useHaptics } from '../utils/native';
 import { canTurn, setDirection, useDirection, type Direction } from '../utils/direction';
 import { Seg } from './Seg';
 import { t } from '../utils/i18n';
@@ -34,6 +34,7 @@ export function AudioSettingsButton() {
   } = useGame();
 
   const view = useMapSettings();
+  const buzz = useHaptics((h) => h.on);
   const { direction } = useDirection();
   const activeTheme = mapTheme(savedTheme).id;
   const anyOn = soundOn || musicOn;
@@ -171,8 +172,17 @@ export function AudioSettingsButton() {
                 </div>
               </div>
 
-              {/* Savaş & Efekt Sesleri */}
+              {/* Savaş & Efekt Sesleri, titreşim */}
               <div className="space-y-2 rounded-xl border border-amber-900/25 bg-amber-50/50 p-3">
+                {canVibrate && (
+                  <div className="flex items-center justify-between border-b border-amber-900/25 pb-2.5">
+                    <span className="flex items-center gap-2 text-sm font-bold"><Vibrate size={16} className="text-amber-900" /> {t(lang, 'haptics')}</span>
+                    <button onClick={() => { sfx.click(); setHaptics(!buzz); }} aria-pressed={buzz} aria-label={t(lang, 'haptics')}
+                      className={`rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${buzz ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}>
+                      {buzz ? t(lang, 'on') : t(lang, 'off')}
+                    </button>
+                  </div>
+                )}
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-2 text-sm font-bold">
                     <Volume2 size={16} className="text-amber-900" /> {t(lang, 'sfxLabel')}
