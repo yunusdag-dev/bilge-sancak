@@ -1,10 +1,11 @@
-import type { Difficulty, GameState, Lang, Order, Player, AnswerResult, Question, SiegePhase } from '../types';
+import type { Difficulty, Field, GameState, Lang, Order, Player, AnswerResult, Question, SiegePhase, Subject } from '../types';
+import { SUBJECT_CATEGORY } from '../data/questions/exam';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { attackableRegions, canBuild, distance, duelSeconds, fortressCost, historicSeats, isStrategic, realmProgress, resting, scoreOf, setCapital, settleBlocks, siegeRing, spendJoker } from './engine';
+import { attackableRegions, canBuild, distance, duelSeconds, expertCategory, fortressCost, historicSeats, isStrategic, perkOf, realmProgress, resting, scoreOf, setCapital, settleBlocks, siegeRing, spendJoker } from './engine';
 import {
   BOT_ACCURACY, BOT_ANSWER_SECONDS, BOT_BUILD_CHANCE, BOT_DECIDE_FULL_SPEED, BOT_DECIDE_MS, BOT_EXTRA_SECOND_ACCURACY, BOT_RETREAT_CHANCE,
-  BOT_CONTEST_SECONDS, BOT_SIEGE, BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, EXAM_SECONDS, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
+  BOT_CONTEST_SECONDS, BOT_EXAM_READ_SECONDS, BOT_PICK_EXPERT, BOT_SIEGE, BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
 } from '../config/gameBalance';
 import { random } from './rng';
 
@@ -41,7 +42,7 @@ export function botAnswer(level: Difficulty, q: Question, extraSeconds = 0, know
  */
 export function botReply(g: GameState, bot: Player, q: Question, attacking: SiegePhase | null = null): AnswerResult {
   const level = bot.botLevel ?? 'medium';
-  const extra = duelSeconds(g, bot.id) - DUEL_SECONDS - (g.exam ? EXAM_SECONDS : 0) - (attacking === 'storm' ? BOT_STORM_SECONDS : 0);
+  const extra = duelSeconds(g, bot.id) - DUEL_SECONDS - (attacking === 'storm' ? BOT_STORM_SECONDS : 0);
   // Yolculukta botun bilgisi bölümle artar (p0 oyuncudur; denge ölçümünde onu da bot oynatır)
   const knows = g.chapter && bot.id !== 'p0' ? JOURNEY_LEVELS[g.chapter].knows : undefined;
   let reply = botAnswer(level, q, extra, knows);
@@ -53,9 +54,17 @@ export function botReply(g: GameState, bot: Player, q: Question, attacking: Sieg
   // Yarışta süre sonucu belirler: bot da soruyu bir insan gibi okur
   if (attacking === 'contest') {
     const [a, b] = BOT_CONTEST_SECONDS[level];
-    return { ...reply, timeMs: rnd(a, b) * 1000 + (g.exam ? EXAM_SECONDS * 400 : 0) };
+    return { ...reply, timeMs: rnd(a, b) * 1000 + (g.exam ? BOT_EXAM_READ_SECONDS * 1000 : 0) };
   }
   return reply;
+}
+
+/** Botun seçtiği soru alanı: çoğunlukla devletinin uzman olduğu alan, yoksa rastgele. */
+export function botField(g: GameState, bot: Player, options: Field[]): Field {
+  const expert = expertCategory(perkOf(bot), g.exam);
+  const own = options.filter((f) => (SUBJECT_CATEGORY[f as Subject] ?? f) === expert);
+  const from = own.length && random() < BOT_PICK_EXPERT[bot.botLevel ?? 'medium'] ? own : options;
+  return from[Math.floor(random() * from.length)];
 }
 
 /** Botlar da pazardan alışveriş yapar. */

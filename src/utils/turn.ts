@@ -1,6 +1,7 @@
 /** Bir saldırının soru aşamaları. Turun akışı round.ts içindedir. */
-import type { Contest, Difficulty, DuelOutcome, DuelState, FxEvent, GameState, Lang, Question, Tactic, WatchStep } from '../types';
-import { oldest, pickQuestion, difficultyOf } from '../data/questions';
+import type { Category, Contest, Difficulty, DuelOutcome, DuelState, Field, FxEvent, GameState, Lang, Question, Tactic, WatchStep, Subject } from '../types';
+import { EXAM_WEIGHTS, JOURNEY_LEVELS } from '../config/gameBalance';
+import { CATEGORIES, difficultyOf, levelIn, oldest, pickQuestion } from '../data/questions';
 import { levelOf, pickChapterQuestion } from '../data/questions/journey';
 import { pickExamQuestion } from '../data/questions/exam';
 import { CHAPTER_MAP } from '../data/journey';
@@ -33,15 +34,21 @@ function shuffleOptions(q: Question): Question {
   return { ...q, options: order.map((i) => q.options[i]) as Question['options'], correctIndex: order.indexOf(q.correctIndex) };
 }
 
-/** Maçın türüne uygun yeni soru. Yalnızca botların gördüğü soru havuzu tüketmez (keep: false). */
-function drawQuestion(g: GameState, level: Difficulty, keep: boolean, qv?: number): Question {
+/** Bu maçta seçilebilecek alanlar: sınavın dersleri, bölümün açık kategorileri ya da bütün kategoriler. */
+export const fieldsOf = (g: GameState): Field[] =>
+  g.exam ? Object.keys(EXAM_WEIGHTS[g.exam]) as Subject[] : g.chapter ? [...JOURNEY_LEVELS[g.chapter].categories] : CATEGORIES;
+
+/** Maçın türüne uygun yeni soru. field: oyuncunun seçtiği alan. Yalnızca botların gördüğü soru havuzu tüketmez (keep: false). */
+function drawQuestion(g: GameState, level: Difficulty, keep: boolean, qv?: number, field?: Field | null): Question {
+  const subject = g.exam && field ? field as Subject : undefined;
+  const category = !g.exam && field ? field as Category : undefined;
   const chapter = CHAPTER_MAP[g.chapter ?? ''];
-  const exam = g.exam ? pickExamQuestion(g.exam, level, g.usedQuestionIds, qv) : null;
-  const { question: picked, resetPool } = exam ? { question: exam.question, resetPool: false } : chapter ? pickChapterQuestion(chapter, level, g.usedQuestionIds) : pickQuestion(level, g.usedQuestionIds, qv);
+  const exam = g.exam ? pickExamQuestion(g.exam, level, g.usedQuestionIds, qv, subject) : null;
+  const { question: picked, resetPool } = exam ? { question: exam.question, resetPool: false } : chapter ? pickChapterQuestion(chapter, level, g.usedQuestionIds, category) : pickQuestion(level, g.usedQuestionIds, qv, category);
   const question = shuffleOptions(picked);
   // Bir zorluk bitince en eski sorulan yarısı yeniden karışıma girer
   if (keep) {
-    const back = exam ? exam.back : resetPool ? oldest(g.usedQuestionIds, question.difficulty, chapter ? levelOf : difficultyOf) : null;
+    const back = exam ? exam.back : resetPool ? oldest(g.usedQuestionIds, question.difficulty, levelIn(category, chapter ? levelOf : difficultyOf)) : null;
     const kept = back ? g.usedQuestionIds.filter((id) => !back.has(id)) : g.usedQuestionIds;
     g.usedQuestionIds = [...kept, question.id];
   }
@@ -49,12 +56,12 @@ function drawQuestion(g: GameState, level: Difficulty, keep: boolean, qv?: numbe
 }
 
 /** Yeni bir soru çeker ve düello aşamasını kurar (botun cevabı dahil). */
-export function openStage(g: GameState, base: AttackBase, qv?: number): DuelState {
+export function openStage(g: GameState, base: AttackBase, qv?: number, field?: Field | null): DuelState {
   const phase = siegePhase(g, base.attackerId, base.regionId);
   const att = g.players.find((p) => p.id === base.attackerId)!;
   const def = g.players.find((p) => p.id === g.regions[base.regionId].owner) ?? null;
   const human = [att, def].find((p) => p && !p.isBot) ?? null;
-  const question = drawQuestion(g, pickDifficulty(g, base.attackerId, base.regionId, phase, base.tactic), !!human, qv);
+  const question = drawQuestion(g, pickDifficulty(g, base.attackerId, base.regionId, phase, base.tactic), !!human, qv, field);
   const bot = [att, def].find((p) => p?.isBot) ?? null;
   return {
     attackerId: base.attackerId, regionId: base.regionId, fromId: base.fromId, stage: base.stage, siege: base.siege,
@@ -68,10 +75,10 @@ export function openStage(g: GameState, base: AttackBase, qv?: number): DuelStat
 }
 
 /** Yarışın bir sorusu: yarışan herkese aynı soru; botlar cevabını hemen verir. */
-export function openContest(g: GameState, base: Omit<AttackBase, 'siege' | 'tactic'>, contest: Omit<Contest, 'bots'>, qv?: number): DuelState {
+export function openContest(g: GameState, base: Omit<AttackBase, 'siege' | 'tactic'>, contest: Omit<Contest, 'bots'>, qv?: number, field?: Field | null): DuelState {
   const racers = contest.ids.map((id) => g.players.find((p) => p.id === id)!);
   const human = racers.find((p) => !p.isBot);
-  const question = drawQuestion(g, pickDifficulty(g, base.attackerId, base.regionId, 'contest'), !!human, qv);
+  const question = drawQuestion(g, pickDifficulty(g, base.attackerId, base.regionId, 'contest'), !!human, qv, field);
   return {
     ...base, siege: false, phase: 'contest', question, defenderId: g.regions[base.regionId].owner,
     seconds: duelSeconds(g, (human ?? racers[0]).id), removed: [], used: [], botId: null, botResult: null, result: null,
@@ -80,12 +87,12 @@ export function openContest(g: GameState, base: Omit<AttackBase, 'siege' | 'tact
 }
 
 /** Yalnızca botlar: kuşatmanın kalan aşamaları tek seferde çözülür. */
-export function resolveBotAttack(g: GameState, base: AttackBase, lang: Lang, qv?: number): { fx: FxEvent; gained: string | null; steps: WatchStep[]; outcome: DuelOutcome } {
+export function resolveBotAttack(g: GameState, base: AttackBase, lang: Lang, qv?: number, field?: Field | null): { fx: FxEvent; gained: string | null; steps: WatchStep[]; outcome: DuelOutcome } {
   const steps: WatchStep[] = [];
   const att = g.players.find((p) => p.id === base.attackerId)!;
   const owner = g.players.find((p) => p.id === g.regions[base.regionId].owner);
   for (let stage = base.stage; ; stage++) {
-    const duel = openStage(g, { ...base, stage }, qv);
+    const duel = openStage(g, { ...base, stage }, qv, stage === base.stage ? field : null);
     const a = botReply(g, att, duel.question, duel.phase);
     const d = owner ? botReply(g, owner, duel.question) : null;
     const res = computeResult(g, duel, a, d);

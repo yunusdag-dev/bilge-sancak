@@ -1,14 +1,16 @@
 /** Eş zamanlı turun kuralları: açılış sırası, aynı yere saldırı ve karşılıklı saldırılar. */
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Contest, GameState, Order } from '../types';
+import type { Contest, Field, GameState, Order } from '../types';
 import { BANNERS } from '../data/banners';
 import { REGION_MAP } from '../data/regions';
-import { BOT_CONTEST_SECONDS, CAPITAL_SIEGE, CONTEST, FORTRESS_COST } from '../config/gameBalance';
+import { BOT_CONTEST_SECONDS, CAPITAL_SIEGE, CONTEST, FORTRESS_COST, PICK_SECONDS } from '../config/gameBalance';
 import { botReply, chooseBotCapital } from './botAI';
 import { attackableRegions, incomeOf, newGameState, newMatchState, setCapital } from './engine';
+import { CATEGORIES, questionsAt } from '../data/questions';
 import { hash32, withRng } from './rng';
-import { canOrder, decide, duelOf, forViewer, giveAnswer, giveOrder, giveUp, nextScene, raceWinner, run, useJoker, viewDuel, type Ctx, type Table } from './round';
+import { canOrder, decide, duelOf, forViewer, giveAnswer, giveOrder, liveWatch, botTakesOver, giveUp, nextScene, pickField, raceWinner, run, useJoker, viewDuel, type Ctx, type Table } from './round';
 
+const QUESTIONS = questionsAt();
 let tb: Table;
 let c: Ctx;
 const g = () => tb.game;
@@ -28,14 +30,18 @@ const meet = (owner: string | null = null) => {
   const near = REGION_MAP[MIDDLE].neighbors.filter((id) => !g().regions[id].isCapital);
   Object.assign(g().regions[near[0]], { owner: 'p1' });
 };
-const orders = (...list: Order[]) => { list.forEach((o, i) => expect(giveOrder(tb, `p${i}`, o), `p${i}`).toBe(true)); run(tb, c); };
+/** Alan seçimini konu etmeyen testlerde alanı hep oyun belirler. */
+let autoPick = true;
+const choose = (id: string, field: Field | null) => { const ok = pickField(tb, id, field, c); run(tb, c); return ok; };
+const skipPicks = () => { if (autoPick) for (let d; (d = tb.duels.find((x) => x.pick)); ) choose(d.pick!.by, null); };
+const orders = (...list: Order[]) => { list.forEach((o, i) => expect(giveOrder(tb, `p${i}`, o), `p${i}`).toBe(true)); run(tb, c); skipPicks(); };
 const attack = (regionId: string): Order => ({ type: 'attack', regionId });
 const pass: Order = { type: 'pass' };
-const answer = (id: string, correct: boolean, timeMs = 3000) => { const ok = giveAnswer(tb, id, { correct, timeMs, choice: null }, c); run(tb, c); return ok; };
+const answer = (id: string, correct: boolean, timeMs = 3000) => { const ok = giveAnswer(tb, id, { correct, timeMs, choice: null }, c); run(tb, c); skipPicks(); return ok; };
 /** Üç soruluk yarış: her satır [doğru mu, süre]. */
 const race = (a: [number, number][], b: [number, number][]) => a.forEach(([ok, ms], i) => { answer('p0', !!ok, ms); answer('p1', !!b[i][0], b[i][1]); });
 
-beforeEach(() => table());
+beforeEach(() => { autoPick = true; table(); });
 
 describe('aynı boş yere saldırı', () => {
   beforeEach(() => { meet(); orders(attack(MIDDLE), attack(MIDDLE)); });
@@ -92,6 +98,120 @@ describe('aynı boş yere saldırı', () => {
     const other = forViewer(results, 'p2', g());
     expect(other).toHaveLength(1);
     expect(other[0]).toMatchObject({ kind: 'watch', watch: { steps: [], contest: { winnerId: 'p0', outcome: 'captured' } } });
+  });
+});
+
+describe('soru alanı seçimi', () => {
+  beforeEach(() => { autoPick = false; });
+  const now = () => tb.duels[0];
+  const both = () => { for (const id of Object.keys(now().sides!)) answer(id, id === 'p0'); };
+
+  it('iki kişilik yarışta herkes bir alan seçer, son soruyu oyun belirler', () => {
+    meet(); orders(attack(MIDDLE), attack(MIDDLE));
+    const first = now().pick!.by, second = first === 'p0' ? 'p1' : 'p0';
+    expect(now().pick!.options).toEqual(CATEGORIES);
+    expect(answer('p0', true)).toBe(false); // soru henüz yok
+    expect(viewDuel(now(), 'p0')!.seconds).toBe(PICK_SECONDS);
+    expect(useJoker(tb, 'p0', 'fifty', c)).toBe(false);
+    expect(giveUp(tb, 'p0', c)).toBe(false);
+    expect(choose(second, 'art')).toBe(false); // sırası değil
+    expect(choose(first, 'tarih')).toBe(false); // genel modda ders olmaz
+    expect(choose(first, 'art')).toBe(true);
+    expect(now()).toMatchObject({ stage: 1, pickedBy: first, question: { category: 'art' } });
+    expect(now().pick).toBeUndefined();
+    expect(choose(first, 'sports')).toBe(false); // soru geldikten sonra değişmez
+    both();
+    expect(now()).toMatchObject({ stage: 2, pick: { by: second } });
+    expect(now().pick!.options).toEqual(CATEGORIES.filter((x) => x !== 'art'));
+    expect(choose(second, 'art')).toBe(false); // aynı alan iki kez seçilmez
+    expect(choose(second, 'science')).toBe(true);
+    expect(now()).toMatchObject({ pickedBy: second, question: { category: 'science' } });
+    both();
+    expect(now()).toMatchObject({ stage: 3 });
+    expect(now().pick ?? now().pickedBy).toBeUndefined();
+    both();
+    expect(g().regions[MIDDLE].owner).toBe('p0');
+  });
+  it('ilk seçme sırası her tur el değiştirir', () => {
+    const at = (round: number) => { table(); g().round = round; meet(); orders(attack(MIDDLE), attack(MIDDLE)); return now().pick!.by; };
+    expect(at(1)).not.toBe(at(2));
+  });
+  it('üç kişilik yarışta her soruyu başkası seçer', () => {
+    table(3); meet('p2'); orders(attack(MIDDLE), attack(MIDDLE), pass);
+    const who: string[] = [];
+    for (let q = 0; q < 3; q++) { who.push(now().pick!.by); expect(choose(who[q], now().pick!.options[0])).toBe(true); both(); }
+    expect(who.sort()).toEqual(['p0', 'p1', 'p2']);
+    expect(tb.duels).toEqual([]);
+  });
+  it('süresi dolanın alanını oyun belirler, maç sürer', () => {
+    meet(); orders(attack(MIDDLE), attack(MIDDLE));
+    expect(choose(now().pick!.by, null)).toBe(true);
+    expect(now().question.id).not.toBe('pick');
+    expect(now().pickedBy).toBeUndefined();
+  });
+  it('kaleyi savunan yalnızca ilk sorunun alanını seçer', () => {
+    meet('p1'); g().regions[MIDDLE].hasFortress = true;
+    orders(attack(MIDDLE), pass);
+    expect(now()).toMatchObject({ phase: 'fort', pick: { by: 'p1' } });
+    expect(choose('p0', 'art')).toBe(false);
+    expect(choose('p1', 'sports')).toBe(true);
+    expect(now()).toMatchObject({ phase: 'fort', pickedBy: 'p1', question: { category: 'sports' } });
+    answer('p0', true); answer('p1', false);
+    expect(now()).toMatchObject({ phase: 'breach', stage: 2 });
+    expect(now().pick ?? now().pickedBy).toBeUndefined();
+  });
+  it('sıradan bölgede seçim yoktur; başkentte savunan seçer', () => {
+    meet('p1'); orders(attack(MIDDLE), pass);
+    expect(now().pick).toBeUndefined();
+    table();
+    for (const id of REGION_MAP.paris.neighbors) g().regions[id].owner = 'p0';
+    g().players[0].gold = 1000;
+    orders(attack('paris'), pass);
+    expect(now()).toMatchObject({ regionId: 'paris', pick: { by: 'p1' } });
+  });
+  it('bot beklemeden seçer; seçme sırasındaki oyuncunun yerine bot geçerse savaş kilitlenmez', () => {
+    meet('p1'); g().regions[MIDDLE].hasFortress = true;
+    orders(attack(MIDDLE), pass);
+    Object.assign(g().players[1], { isBot: true, botLevel: 'medium' });
+    botTakesOver(tb, 'p1', c);
+    expect(now()).toMatchObject({ pickedBy: 'p1', botId: 'p1' });
+    expect(now().pick).toBeUndefined();
+    table(); meet('p1'); g().regions[MIDDLE].hasFortress = true;
+    Object.assign(g().players[1], { isBot: true, botLevel: 'medium' });
+    expect(giveOrder(tb, 'p0', attack(MIDDLE))).toBe(true); run(tb, c);
+    expect(duelOf(tb, 'p0')).toMatchObject({ regionId: MIDDLE, pickedBy: 'p1' });
+  });
+  it('seçim beklenirken saldıranın yerine bot geçerse savunan yine seçer', () => {
+    meet('p1'); g().regions[MIDDLE].hasFortress = true;
+    orders(attack(MIDDLE), pass);
+    Object.assign(g().players[0], { isBot: true, botLevel: 'medium' });
+    botTakesOver(tb, 'p0', c);
+    expect(choose('p1', 'history')).toBe(true);
+    expect(now()).toMatchObject({ question: { category: 'history' }, botId: 'p0' });
+    answer('p1', true);
+    expect(tb.duels.every((d) => d.regionId !== MIDDLE || d.stage === 2)).toBe(true);
+  });
+  it('sınav modunda dersler seçilir', () => {
+    g().exam = 'kpss';
+    meet(); orders(attack(MIDDLE), attack(MIDDLE));
+    expect(now().pick!.options.sort()).toEqual(['cografya', 'guncel', 'tarih', 'vatandaslik']);
+    expect(choose(now().pick!.by, 'guncel')).toBe(true);
+    expect(now().question.subject).toBe('guncel');
+  });
+  it('izleyen kişi yalnızca kimin seçtiğini görür', () => {
+    table(3); meet('p1'); g().regions[MIDDLE].hasFortress = true;
+    orders(attack(MIDDLE), pass, pass);
+    expect(liveWatch(now())).toMatchObject({ picking: 'p1', steps: [] });
+  });
+  it('biten alanın soruları tazelenirken öteki alanların sorulmuşları unutulmaz', () => {
+    const other = QUESTIONS.filter((q) => q.category !== 'sports').map((q) => q.id);
+    g().usedQuestionIds = QUESTIONS.map((q) => q.id);
+    meet(); orders(attack(MIDDLE), attack(MIDDLE));
+    expect(choose(now().pick!.by, 'sports')).toBe(true);
+    expect(now().question.category).toBe('sports');
+    const kept = new Set(now().battle!.used);
+    expect(other.every((id) => kept.has(id))).toBe(true);
+    expect(kept.size).toBeLessThan(QUESTIONS.length);
   });
 });
 

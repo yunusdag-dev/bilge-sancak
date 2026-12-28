@@ -9,6 +9,7 @@ import { watchDelay } from '../utils/botAI';
 import { DIFFICULTY_NAMES, t, topicName } from '../utils/i18n';
 import type { Watch } from '../types';
 import { BannerBadge } from './Banner';
+import { pickerName } from './FieldPick';
 import { RaceRows } from './RaceRows';
 
 const VERDICT = {
@@ -54,7 +55,7 @@ export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrives
   }, [i, told, walking, step?.verdict]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const rival = game?.players.find((p) => p.id === watch.attackerId);
-  if (!rival || !game || !(step || contest)) return null;
+  if (!rival || !game || !(step || contest || watch.picking)) return null;
   const name = getBanner(rival.bannerId).short[lang];
   const verdict = told && step?.verdict ? step.verdict : null;
   const title = t(lang, 'watchTitle', { a: contest ? t(lang, 'raceTitle') : name, r: REGION_MAP[watch.regionId].name[lang] });
@@ -82,6 +83,7 @@ export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrives
           {contest.winnerId === undefined ? t(lang, 'raceLive', { n: contest.ids.length }) : contest.winnerId ? t(lang, 'raceLost', { a: getBanner(game.players.find((p) => p.id === contest.winnerId)!.bannerId).name[lang] }) : t(lang, 'raceNone')}
         </p>
       </> : <p className="py-2 text-center text-sm font-bold">{t(lang, 'raceLive', { n: contest.ids.length })}</p>)}
+      {!walking && watch.picking && <p role="status" className="animate-pulse py-2 text-center text-sm font-bold">{t(lang, 'fieldRival', { a: pickerName(game, watch.picking, lang) })}</p>}
       {!walking && step && <>
       <div className="mb-1 text-xs font-bold text-amber-900">
         {t(lang, `step_${step.phase}`)} · {topicName(lang, step.question)} · {DIFFICULTY_NAMES[step.question.difficulty][lang]}

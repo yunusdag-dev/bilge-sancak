@@ -32,7 +32,8 @@ function playOut(skill = 0.7, check = () => {}) {
     if (steps > 4000) throw new Error('maç bitmiyor');
     const g = S().game!;
     watchAll();
-    if (S().duel?.result) S().closeDuel();
+    if (S().duel?.pick) expect(S().pickField(any([null, ...S().duel!.pick!.options]))).toBe(true);
+    else if (S().duel?.result) S().closeDuel();
     else if (S().duel) S().answerDuel(Math.random() < skill ? S().duel!.question.correctIndex : null, 1500);
     else if (!attackableRegions(g, 'p0').length || !attack(any(attackableRegions(g, 'p0')))) expect(pass()).toBe(true);
     check();
@@ -172,7 +173,12 @@ describe('maç baştan sona', () => {
       const g = S().game!;
       const d = S().duel;
       if (d) {
-        if (!d.result) {
+        if (d.pick) {
+          expect(isPlayableDuel(JSON.parse(JSON.stringify(d)), g)).toBe(true);
+          S().answerDuel(0, 1000); // seçilmeden cevap verilemez
+          expect(S().duel).toBe(d);
+          expect(S().pickField(any([null, ...d.pick.options]))).toBe(true);
+        } else if (!d.result) {
           if (Math.random() < 0.4) S().playJoker(any(['fifty', 'time', 'swap', 'double'] as const));
           if (Math.random() < 0.1 && S().retreat()) continue;
           S().answerDuel(Math.random() < 0.7 ? S().duel!.question.correctIndex : any([null, 0, 1, 2, 3]), Math.random() * 12000);
@@ -297,6 +303,7 @@ it('emirler açılırken ve rakip savaşırken harita önceki halini, sahne biti
           expect(S().fx).toMatchObject({ kind: 'capture', regionId: now.watch!.regionId });
           seen++;
         } else if (now) S().nextScene();
+        else if (S().duel!.pick) S().pickField(null);
         else if (S().duel!.result) S().closeDuel();
         else S().answerDuel(null, 12000);
       }

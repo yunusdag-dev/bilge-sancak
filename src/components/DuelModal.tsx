@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Castle, Check, Coins, Crown, DoorOpen, Flag, Flame, Hammer, Swords, Shield, Undo2, Zap } from 'lucide-react';
+import { Castle, Check, Coins, Crown, DoorOpen, Flag, Flame, Hammer, Swords, Shield, Undo2 } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
@@ -15,6 +15,8 @@ import { haptic } from '../utils/native';
 import { goldenHit, shatter } from '../utils/effects';
 import { canSwap } from '../utils/round';
 import { BannerBadge } from './Banner';
+import { Countdown } from './Countdown';
+import { FieldPick, pickerName, TAP_GUARD_MS } from './FieldPick';
 import { RaceRows, wonOnTime } from './RaceRows';
 
 const DIFF_STYLE = {
@@ -61,50 +63,6 @@ function RaceSteps({ now, total, lang }: { now: number; total: number; lang: Lan
         </span>
       </div>
       <div className="text-xs font-semibold">{t(lang, 'raceRule')}</div>
-    </div>
-  );
-}
-
-/**
- * Geri sayım. Çubuğu her karede React yerine doğrudan boyar: yalnızca GPU'nun taşıdığı bir
- * ölçekleme değişir, soru ekranı saniyede 60 kez yeniden kurulmaz (telefonda ısınma ve ses kesilmesi yapıyordu).
- */
-function Countdown({ start, seconds, stopped, onTimeUp }: { start: React.RefObject<number>; seconds: number; stopped: boolean; onTimeUp: () => void }) {
-  const bar = useRef<HTMLDivElement>(null);
-  const [left, setLeft] = useState(seconds);
-  const timeUp = useRef(onTimeUp);
-  timeUp.current = onTimeUp;
-
-  useEffect(() => {
-    if (stopped) return;
-    let raf = 0;
-    let last = -1;
-    const loop = () => {
-      const remain = Math.max(0, seconds - (performance.now() - start.current) / 1000);
-      const pct = remain / seconds;
-      if (bar.current) {
-        bar.current.style.transform = `scaleX(${pct})`;
-        bar.current.style.background = pct > 0.5 ? '#4ade80' : pct > 0.25 ? '#fbbf24' : '#ef4444';
-      }
-      const s = Math.ceil(remain);
-      if (s !== last) {
-        if (s > 0 && s <= 3) { sfx.tick(); haptic('tick'); }
-        last = s;
-        setLeft(s);
-      }
-      if (remain <= 0) return timeUp.current();
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [start, seconds, stopped]);
-
-  return (
-    <div className="mb-3 flex items-center gap-2">
-      <div className="h-3 flex-1 overflow-hidden rounded-full bg-black/25">
-        <div ref={bar} className="h-full origin-left rounded-full" />
-      </div>
-      <span className="flex w-10 items-center justify-end gap-1 text-xs font-extrabold tabular-nums"><Zap size={13} className="text-amber-700" />{left}s</span>
     </div>
   );
 }
@@ -192,7 +150,7 @@ export function DuelModal() {
   const capital = game.regions[duel.regionId].isCapital;
 
   const pick = (i: number) => {
-    if (answered || removed.includes(i)) return;
+    if (answered || removed.includes(i) || performance.now() - startRef.current < TAP_GUARD_MS) return;
     myMs.current = Math.min(seconds * 1000, performance.now() - startRef.current);
     sfx.click();
     haptic('pick');
@@ -201,6 +159,28 @@ export function DuelModal() {
   const joker = (kind: DuelJoker) => {
     if (playJoker(kind)) { sfx.joker(); haptic('pick'); }
   };
+
+  const head = (
+    <>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <BannerBadge bannerId={contest ? me.bannerId : attackerBanner.id} size={30} />
+          <motion.span animate={{ rotate: [0, -14, 14, 0], scale: [1, 1.3, 1] }} transition={{ duration: 0.6 }}>
+            {youAttack ? <Swords size={20} className="text-red-800" /> : <Shield size={20} className="text-sky-900" />}
+          </motion.span>
+          {contest ? contest.ids.filter((id) => id !== me.id).map((id) => <BannerBadge key={id} bannerId={game.players.find((p) => p.id === id)!.bannerId} size={30} />) : defender ? <BannerBadge bannerId={defender.bannerId} size={30} /> : <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-stone-500 text-white"><Shield size={16} /></span>}
+        </div>
+        <div className="min-w-0 text-right">
+          <div className="font-display truncate text-sm font-extrabold">{REGION_MAP[duel.regionId]?.name[lang]}</div>
+          <div className={`text-[11px] font-bold ${youAttack ? 'text-red-900' : 'text-sky-900'}`}>
+            {youAttack ? t(lang, 'duelAttack') : t(lang, 'duelDefend')}
+          </div>
+        </div>
+      </div>
+
+      {contest ? <RaceSteps now={duel.stage} total={contest.total} lang={lang} /> : <SiegeSteps siege={duel.siege} capital={capital} keepDown={duel.phase !== 'keep' && game.regions[duel.regionId].shields === 1} phase={duel.phase} won={!!res?.attackerWins} lang={lang} />}
+    </>
+  );
 
   return (
     <AnimatePresence>
@@ -211,30 +191,15 @@ export function DuelModal() {
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}
           className={`parchment max-h-[calc(100dvh_-_max(env(safe-area-inset-top),0.5rem))] w-full max-w-lg overflow-y-auto rounded-t-3xl border-4 p-3.5 pb-[max(env(safe-area-inset-bottom),0.9rem)] shadow-2xl sm:rounded-3xl wide:flex wide:max-h-[calc(100dvh_-_0.75rem)] wide:max-w-4xl wide:gap-3.5 wide:overflow-hidden wide:rounded-2xl wide:p-3 ${youAttack ? 'border-red-900' : 'border-sky-900'}`}
         >
+          {duel.pick ? <FieldPick key={qid} duel={duel} game={game} myId={me.id} lang={lang} head={head} /> : <>
           {/* Yan modda solda soru, sağda şıklar; dik modda alt alta */}
           <div className="wide:min-w-0 wide:flex-1 wide:overflow-y-auto">
-          {/* başlık */}
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <BannerBadge bannerId={contest ? me.bannerId : attackerBanner.id} size={30} />
-              <motion.span animate={{ rotate: [0, -14, 14, 0], scale: [1, 1.3, 1] }} transition={{ duration: 0.6 }}>
-                {youAttack ? <Swords size={20} className="text-red-800" /> : <Shield size={20} className="text-sky-900" />}
-              </motion.span>
-              {contest ? contest.ids.filter((id) => id !== me.id).map((id) => <BannerBadge key={id} bannerId={game.players.find((p) => p.id === id)!.bannerId} size={30} />) : defender ? <BannerBadge bannerId={defender.bannerId} size={30} /> : <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-stone-500 text-white"><Shield size={16} /></span>}
-            </div>
-            <div className="min-w-0 text-right">
-              <div className="font-display truncate text-sm font-extrabold">{REGION_MAP[duel.regionId]?.name[lang]}</div>
-              <div className={`text-[11px] font-bold ${youAttack ? 'text-red-900' : 'text-sky-900'}`}>
-                {youAttack ? t(lang, 'duelAttack') : t(lang, 'duelDefend')}
-              </div>
-            </div>
-          </div>
-
-          {contest ? <RaceSteps now={duel.stage} total={contest.total} lang={lang} /> : <SiegeSteps siege={duel.siege} capital={capital} keepDown={duel.phase !== 'keep' && game.regions[duel.regionId].shields === 1} phase={duel.phase} won={!!res?.attackerWins} lang={lang} />}
+          {head}
 
           {/* rozetler */}
           <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             <span className="rounded-full bg-stone-800 px-2.5 py-1 text-amber-100">{game.exam ? `${EXAM_NAMES[game.exam]} · ` : ''}{topicName(lang, q)}</span>
+            {(contest || duel.pickedBy) && <span className="rounded-full bg-amber-900 px-2.5 py-1 text-amber-50">{!duel.pickedBy ? t(lang, 'fieldGame') : duel.pickedBy === me.id ? t(lang, 'fieldMine') : t(lang, 'fieldBy', { a: pickerName(game, duel.pickedBy, lang) })}</span>}
             <span className={`rounded-full px-2.5 py-1 ${DIFF_STYLE[q.difficulty]}`}>{DIFFICULTY_NAMES[q.difficulty][lang]}</span>
             <span className="flex items-center gap-1 rounded-full bg-yellow-500 px-2.5 py-1 text-black"><Coins size={12} />{REWARDS[q.difficulty] * PHASE_PAY[duel.phase]}</span>
             {q.category === expertCategory(myPerk, game.exam) && <span className="rounded-full bg-emerald-800 px-2.5 py-1 text-white">{t(lang, 'perkExpert', { n: Math.round(myPerk.categoryBonus * 100) })}</span>}
@@ -364,6 +329,7 @@ export function DuelModal() {
             </motion.div>
           )}
           </div>
+          </>}
         </motion.div>
       </motion.div>
     </AnimatePresence>

@@ -1,12 +1,12 @@
 /** Bot-bot maçları: oyunun gerçek kural ve bot kodunu oynatır, denge sayılarını toplar. scripts/denge.mjs çalıştırır. */
 import { BANNERS } from '../src/data/banners';
 import type { Difficulty, GameLength, GameMode, GameState } from '../src/types';
-import { botReply, chooseBotAction, settleRest, watchDelay } from '../src/utils/botAI';
+import { botField, botReply, chooseBotAction, settleRest, watchDelay } from '../src/utils/botAI';
 import { applyResult, canBuild, computeResult, fortCount, fortQuota, isStrategic, newGameState, regionCount, scoreOf, setCapital } from '../src/utils/engine';
 import { BOT_DECIDE_MS, WATCH } from '../src/config/gameBalance';
 import { newChapterGame, starsOf } from '../src/utils/journey';
 import { hash32, random, withRng } from '../src/utils/rng';
-import { decide, duelOf, giveAnswer, giveOrder, giveUp, run as playRound, useJoker, type Ctx, type Table } from '../src/utils/round';
+import { decide, duelOf, giveAnswer, giveOrder, giveUp, pickField, run as playRound, useJoker, type Ctx, type Table } from '../src/utils/round';
 import { openStage, startAttack } from '../src/utils/turn';
 
 /** Aynı bölgeye, kaleli ve kalesizken aynı koşulda tek hamlelik saldırılar: kalenin net savunma etkisi. */
@@ -118,6 +118,7 @@ export function runHuman({ n, mode, length, level, from = 0, player, chapter }: 
       c.scenes.length = 0;
       const duel = duelOf(tb, 'p0');
       if (duel?.result) decide(tb, 'p0', 'assault', c);
+      else if (duel?.pick) pickField(tb, 'p0', botField(g, { ...me, botLevel: 'hard' }, duel.pick.options), c);
       else if (duel) {
         const knows = () => random() < PLAYERS[player][duel.question.difficulty];
         let correct = knows();

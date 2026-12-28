@@ -379,3 +379,36 @@ it.each([2, 3])('%i telefon kötü bağlantıda: paketler kaybolur, oyuncular ko
     h.hub.clear();
   }
 }, 60_000);
+
+it('alan seçecek oyuncu maçtan koparsa yerine bot seçer, öteki telefonda maç kilitlenmez', async () => {
+  const { canAttack } = await import('../utils/engine');
+  const [a, b] = await begin();
+  // İki telefonda da aynı düzen: ikisinin de saldırabildiği boş bir yer
+  const spot = (() => {
+    const g = a.getState().match!.game;
+    return Object.keys(g.regions).find((r) => canAttack(g, 'p0', r) && canAttack(g, 'p1', r)) ?? null;
+  })();
+  const to = spot ?? 'aegean';
+  if (!spot) for (const x of [a, b]) {
+    const m = structuredClone(x.getState().match!);
+    const near = (await import('../data/regions')).REGION_MAP[to].neighbors.filter((r) => !m.game.regions[r].isCapital);
+    m.game.regions[to].owner = null; m.game.regions[near[0]].owner = 'p0'; m.game.regions[near[1]].owner = 'p1';
+    x.setState({ match: m });
+  }
+  expect(a.getState().act(['a', to, 0])).toBe(true);
+  expect(b.getState().act(['a', to, 0])).toBe(true);
+  await wait(50);
+  const duel = () => a.getState().match!.duels[0];
+  expect(duel().pick).toBeDefined();
+  expect(b.getState().match!.duels[0].pick).toEqual(duel().pick);
+  const by = duel().pick!.by;
+  const [gone, stays] = by === 'p0' ? [a, b] : [b, a];
+  expect(stays.getState().act(['f', 'art'])).toBe(false); // sıra onda değil
+  gone.getState().suspend();
+  await wait(150_000);
+  const left = stays.getState().match!;
+  expect(left.game.players[Number(by[1])].isBot).toBe(true);
+  expect(left.duels[0].pick?.by).not.toBe(by);
+  expect(left.log.some((e) => e[1] === 't' && e[0] === Number(by[1]))).toBe(true);
+  stays.getState().leave();
+}, 20_000);

@@ -2,18 +2,19 @@
  * Arkadaş maçı: ağdan ve ekrandan bağımsız. İki telefon aynı ayarla (seed) kurar, aynı hamleleri
  * uygular ve birebir aynı haritaya ulaşır. Sunucu haritayı hiç görmez.
  */
-import type { DuelJoker, Exam, GameLength, GameState, JokerKind, Lang, Scene, Tactic } from '../types';
+import type { DuelJoker, Exam, Field, GameLength, GameState, JokerKind, Lang, Scene, Tactic } from '../types';
 import { chooseBotCapital, settleRest } from '../utils/botAI';
 import { canSettle, markReport, mkFx, newMatchState, setCapital } from '../utils/engine';
 import { BANNERS } from '../data/banners';
 import { REGIONS } from '../data/regions';
-import { EXAMS } from '../data/questions/exam';
-import { JOKERS, ORDER_SECONDS, RESULT_SECONDS, TAKEOVER } from '../config/gameBalance';
+import { EXAMS, SUBJECT_CATEGORY } from '../data/questions/exam';
+import { CATEGORIES } from '../data/questions';
+import { JOKERS, ORDER_SECONDS, PICK_SECONDS, RESULT_SECONDS, TAKEOVER } from '../config/gameBalance';
 import { hash32, withRng, type Rng } from '../utils/rng';
-import { botTakesOver, buy, canOrder, decide, duelOf, giveAnswer, giveOrder, giveUp, run, useJoker, type Ctx, type Table } from '../utils/round';
+import { botTakesOver, buy, canOrder, decide, duelOf, giveAnswer, giveOrder, giveUp, pickField, run, useJoker, type Ctx, type Table } from '../utils/round';
 
 /** Kurallar değişince artırılır; farklı sürümler aynı odaya giremez. */
-export const PROTO = 11;
+export const PROTO = 13;
 
 export interface MatchConfig {
   seed: number;
@@ -32,6 +33,7 @@ export type Move =
   | ['p'] // emir: pas
   | ['s', JokerKind] // joker satın al
   | ['x', Tactic] // gedik açıldıktan sonraki karar
+  | ['f', Field | ''] // sıradaki sorunun alanı; boşsa süre doldu, alanı oyun belirler
   | ['j', DuelJoker] // düelloda joker
   | ['q', 0 | 1, number] // cevabım doğru mu, süre ms. Hangi şıkkı seçtiğim bilerek gönderilmez.
   | ['r'] // saldırırken geri çekil (soruyu pas geç)
@@ -43,6 +45,7 @@ const oneOf = (xs: readonly unknown[]) => (x: unknown) => xs.includes(x);
 const region = oneOf(REGIONS.map((r) => r.id));
 const ARGS: Record<Move[0], ((x: unknown) => boolean)[]> = {
   e: [oneOf(EXAMS)], c: [region], a: [region, oneOf([0, 1])], b: [region], p: [], s: [oneOf(JOKERS)],
+  f: [oneOf(['', ...CATEGORIES, ...Object.keys(SUBJECT_CATEGORY)])],
   x: [oneOf(['assault', 'elite', 'raid'])], j: [oneOf(['fifty', 'time', 'swap', 'double'])], q: [oneOf([0, 1]), Number.isFinite], r: [], t: [], u: [],
 };
 /** Ağdan gelen veri gerçekten bir hamle mi? Buradan geçmeyen hiçbir şey motora ulaşmaz. */
@@ -120,6 +123,7 @@ function move(m: Match, seat: number, mv: Move, c: Ctx): boolean {
     case 'p': return giveOrder(m, id, { type: 'pass' });
     case 's': return buy(m, id, mv[1]);
     case 'x': return decide(m, id, mv[1], c);
+    case 'f': return pickField(m, id, mv[1] || null, c);
     case 'j': return useJoker(m, id, mv[1], c);
     case 'r': return giveUp(m, id, c);
     case 'q': {
@@ -144,6 +148,7 @@ export function waitingFor(m: Match, seat: number): { key: string; seconds: numb
   if (g.phase === 'pickCapital') return g.currentPlayer === seat ? { key: 'c', seconds: ORDER_SECONDS } : null;
   const duel = duelOf(m, p.id);
   if (duel?.result) return { key: `x${g.round}-${duel.regionId}-${duel.stage}`, seconds: RESULT_SECONDS };
+  if (duel?.pick) return duel.pick.by === p.id ? { key: `f${g.round}-${duel.regionId}-${duel.stage}`, seconds: PICK_SECONDS } : null;
   if (duel) {
     const side = duel.sides![p.id];
     return side.answer ? null : { key: `q${g.round}-${duel.regionId}-${duel.stage}-${duel.question.id}`, seconds: side.seconds };
@@ -254,7 +259,7 @@ export function digest(m: Match): number {
     Object.keys(g.orders).sort().map((id) => [id, g.orders[id]]),
     Object.keys(g.regions).map((id) => { const r = g.regions[id]; return [r.owner, r.shields, r.hasFortress, r.isCapital, r.breach ?? null]; }),
     g.battles && at(g.battles).map((b) => [b.regionId, b.attackers.map((a) => a.id), b.rng.s]),
-    at(m.duels).map((d) => [d.regionId, d.stage, d.question.id, !!d.result, d.battle!.rng.s, d.contest?.score ?? 0,
+    at(m.duels).map((d) => [d.regionId, d.stage, d.question.id, !!d.result, d.battle!.rng.s, d.contest?.score ?? 0, d.pick?.by ?? 0, d.battle!.fields ?? 0,
       Object.keys(d.sides!).sort().map((id) => [id, d.sides![id].answer, d.sides![id].removed, [...d.sides![id].used]])]),
     g.players.map((p) => [p.gold, p.alive, p.isBot, p.streak, JOKERS.map((k) => p.jokers[k]), p.retreats, p.conquests, p.restUntil ?? 0]),
   ]));

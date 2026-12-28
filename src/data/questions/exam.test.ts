@@ -3,7 +3,7 @@ import { EXAMS, SUBJECT_CATEGORY, examQuestions, pickExamQuestion } from './exam
 import { questionsAt } from './index';
 import own from './sinav.json';
 import tags from './sinav-etiket.json';
-import { DUEL_SECONDS, EXAM_SECONDS, EXAM_WEIGHTS } from '../../config/gameBalance';
+import { DUEL_SECONDS, EXAM_WEIGHTS } from '../../config/gameBalance';
 import { duelSeconds, expertCategory, markReport, newGameState } from '../../utils/engine';
 import { BANNERS } from '../banners';
 import { isPlayableGame } from '../../utils/save';
@@ -97,9 +97,9 @@ describe('sınav modunda maç', () => {
       expect(duel().d.question.subject).toBeUndefined();
     }
   });
-  it('sınavda süre uzar, spor uzmanı devletin bonusu boşa gitmez', () => {
-    expect(duelSeconds(game('kpss'), 'p0') - duelSeconds(game(), 'p0')).toBe(EXAM_SECONDS);
-    expect(DUEL_SECONDS + EXAM_SECONDS).toBeLessThanOrEqual(20);
+  it('süre iki modda da 20 saniyedir, spor uzmanı devletin bonusu boşa gitmez', () => {
+    expect(DUEL_SECONDS).toBe(20);
+    expect(duelSeconds(game('kpss'), 'p0')).toBe(duelSeconds(game(), 'p0'));
     const sports = BANNERS.find((b) => b.perk.category === 'sports')!.perk;
     expect(expertCategory(sports)).toBe('sports');
     expect(expertCategory(sports, 'tyt')).toBe('general');

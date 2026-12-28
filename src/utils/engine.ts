@@ -12,7 +12,7 @@ import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { outcomeKey, t } from './i18n';
 import { random, shuffle } from './rng';
 import {
-  BOT_GUARD_HARDER, CAPITAL_GAP, CAPITAL_LOOT, CAPITAL_ROOM, CAPITAL_SHIELDS, CAPITAL_SIEGE, CITY_INCOME, DUEL_SECONDS, EXAM_SECONDS, EXAM_SPORTS_AS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION,
+  BOT_GUARD_HARDER, CAPITAL_GAP, CAPITAL_LOOT, CAPITAL_ROOM, CAPITAL_SHIELDS, CAPITAL_SIEGE, CITY_INCOME, DUEL_SECONDS, EXAM_SPORTS_AS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION,
   JOKER_EVERY, PHASE_PAY, QUESTION_MIX, RAID_GOLD, REALM_SCORE, RETREATS, REWARDS, ROUNDS, START_GOLD, START_JOKERS,
   JOURNEY_LEVELS, VASSAL_FEW_PLAYERS,
 } from '../config/gameBalance';
@@ -67,7 +67,7 @@ export const isStrategic = (g: GameState, pid: string, regionId: string): boolea
 export const expertCategory = (perk: StatePerk, exam?: Exam) => (exam && perk.category === 'sports' ? EXAM_SPORTS_AS : perk.category);
 
 export const duelSeconds = (g: GameState, pid: string) =>
-  DUEL_SECONDS + (g.exam ? EXAM_SECONDS : 0) + heldRealms(g, pid).filter((r) => r.extraTime).length * EXTRA_TIME_PERK
+  DUEL_SECONDS + heldRealms(g, pid).filter((r) => r.extraTime).length * EXTRA_TIME_PERK
   + (perkOf(player(g, pid)!).seconds ?? 0);
 
 export const scoreOf = (g: GameState, p: Player) => {

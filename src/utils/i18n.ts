@@ -1,4 +1,4 @@
-import type { Category, Difficulty, DuelOutcome, Exam, Lang, Subject } from '../types';
+import type { Category, Difficulty, DuelOutcome, Exam, Field, Lang, Subject } from '../types';
 
 const tr = {
   title: 'Bilge Sancak',
@@ -199,6 +199,15 @@ const tr = {
   raceRow: '{n} doğru · {s} sn',
   raceKept: 'Toprağını korudun.',
   raceLive: '{n} ordu aynı bölge için yarışıyor',
+  fieldTitle: 'Sorunun alanını sen seç!',
+  fieldDefendInfo: 'Savunma hakkın: ilk sorunun alanı senden',
+  fieldRaceInfo: 'Yarışan herkes birer sorunun alanını seçer',
+  fieldRival: '{a} sorunun alanını seçiyor…',
+  fieldRivalInfo: 'Kaleyi ve başkenti savunan ilk sorunun alanını seçer',
+  fieldExpert: '+%{n} altın',
+  fieldMine: 'Alanı sen seçtin',
+  fieldBy: 'Alanı seçen: {a}',
+  fieldGame: 'Alanı oyun seçti',
   orderAttack: 'Saldırı Emri Ver',
   orderSiege: 'Kuşatma Emri Ver',
   orderHint: 'Bir bölgeye dokun ve emrini ver. Emirler aynı anda açılır.',
@@ -643,6 +652,15 @@ const en: typeof tr = {
   raceRow: '{n} correct · {s} s',
   raceKept: 'You kept your land.',
   raceLive: '{n} armies are racing for the same region',
+  fieldTitle: 'You choose the topic!',
+  fieldDefendInfo: 'Defender’s right: you set the topic of the first question',
+  fieldRaceInfo: 'Every racer chooses the topic of one question',
+  fieldRival: '{a} is choosing the topic…',
+  fieldRivalInfo: 'Whoever defends a fortress or a capital chooses the first topic',
+  fieldExpert: '+{n}% gold',
+  fieldMine: 'You chose the topic',
+  fieldBy: 'Topic chosen by {a}',
+  fieldGame: 'Topic chosen by the game',
   orderAttack: 'Order Attack',
   orderSiege: 'Order Siege',
   orderHint: 'Tap a region and give your order. All orders open at once.',
@@ -920,6 +938,8 @@ export const SUBJECT_NAMES: Record<Subject, Record<Lang, string>> = {
   kimya: { tr: 'Kimya', en: 'Chemistry' },
   biyoloji: { tr: 'Biyoloji', en: 'Biology' },
 };
+
+export const FIELD_NAMES: Record<Field, Record<Lang, string>> = { ...CATEGORY_NAMES, ...SUBJECT_NAMES };
 
 /** Sorunun başlığı: sınav modunda dersi, genel modda kategorisi. */
 export const topicName = (lang: Lang, q: { category: Category; subject?: Subject }) => (q.subject ? SUBJECT_NAMES[q.subject] : CATEGORY_NAMES[q.category])[lang];

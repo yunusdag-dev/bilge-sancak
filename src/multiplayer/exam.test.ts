@@ -8,7 +8,7 @@ import { BANNERS } from '../data/banners';
 import { EXAMS, examQuestions } from '../data/questions/exam';
 import { bankVersion } from '../data/questions';
 import { hash32 } from '../utils/rng';
-import { DUEL_SECONDS, EXAM_SECONDS } from '../config/gameBalance';
+import { DUEL_SECONDS } from '../config/gameBalance';
 
 const cfg = (seed: number, humans = 2, bots = 1, host = 0): MatchConfig => ({ seed, banners: BANNERS.slice(0, humans).map((b) => b.id), bots, length: 'short', qv: bankVersion(), host });
 const settle = (m: Match): [number, Move] => {
@@ -34,7 +34,7 @@ it.each(EXAMS)('%s: iki telefon maç boyunca aynı soruları görür, hepsi o s�
       if (!applyMove(a, seat, mv, 'tr')) continue;
       if (mv[0] === 'q') asked[seat] = (asked[seat] ?? 0) + 1;
       expect(applyMove(b, seat, structuredClone(mv), 'en')).not.toBeNull();
-      if (question) expect(allowed.has(question.id), question.id).toBe(true);
+      if (mv[0] === 'q' && question) expect(allowed.has(question.id), question.id).toBe(true);
       expect(b.duels.map((d) => d.question)).toEqual(a.duels.map((d) => d.question));
       expect(digest(b)).toBe(digest(a));
     }
@@ -82,7 +82,7 @@ it('süre sınavda uzar; genel arkadaş maçında sınav sorusu ve karne yoktur'
     while (m.game.phase === 'pickCapital') applyMove(m, ...settle(m), 'tr');
     applyMove(m, 0, ['a', any(attackableRegions(m.game, 'p0')), 0], 'tr');
     applyMove(m, 1, ['p'], 'tr');
-    expect(m.duels[0].sides!.p0.seconds).toBeGreaterThanOrEqual(DUEL_SECONDS + (exam ? EXAM_SECONDS : 0));
+    expect(m.duels[0].sides!.p0.seconds).toBeGreaterThanOrEqual(DUEL_SECONDS);
     expect(!!m.duels[0].question.exams).toBe(!!exam);
     applyMove(m, 0, ['q', 1, 1000], 'tr');
     expect(!!m.reports[0]).toBe(!!exam);
@@ -92,5 +92,5 @@ it('süre sınavda uzar; genel arkadaş maçında sınav sorusu ve karne yoktur'
 it('sınav soruları değiştiyse PROTO artırılmalı: farklı listeli iki telefon aynı odaya giremez', () => {
   const print = hash32(JSON.stringify(EXAMS.map((e) => examQuestions(e, bankVersion()).map((q) => [q.id, q.subject, q.difficulty, q.question, q.options, q.correctIndex]))));
   // Bu satır kırılırsa: match.ts içindeki PROTO'yu bir artır, sonra buraya yeni [PROTO, özet] çiftini yaz.
-  expect([PROTO, print]).toEqual([11, 2959863313]);
+  expect([PROTO, print]).toEqual([13, 2959863313]);
 });

@@ -24,8 +24,8 @@ export const REALM_SCORE = 7;
 
 // ---------- soru ve ödül ----------
 
-/** İki satırlık soruyu ve dört şıkkı okumaya yeter, internette aramaya yetmez. */
-export const DUEL_SECONDS = 12;
+/** Genel ve sınav sorularında aynı: uzun soruyu da acele etmeden okumaya yeter. Değişirse match.ts içindeki PROTO artırılır. */
+export const DUEL_SECONDS = 20;
 /** Arabistan ve Acem diyarının ek süresi; iki diyarı birden almak yarım soru süresi kazandırır. */
 export const EXTRA_TIME_PERK = 3;
 /** Zor soru kolayın 2,5 katı öder: riskli soruyu göze almak (ör. seçkin birlik) buna değsin. */
@@ -63,6 +63,13 @@ export const FRONT_RUNNER = { fromRound: 5, lead: 1.1, harder: 0.35 };
  * Boş bölgeyi kazanan doğrudan alır. Sahipli bölgede kazananın her doğrusu bir kuşatma adımıdır: başkent yarışla ucuza düşmez.
  */
 export const CONTEST = { questions: 3 };
+/**
+ * Soru alanı seçme. Yarışta her yarışan birer sorunun alanını seçer, kalanını oyun belirler (iki kişide: sen, rakip, oyun).
+ * Kale ya da başkent savunan ilk sorunun alanını seçer; sıradan toprakta seçim yoktur ki tur uzamasın. Süre dolarsa oyun belirler.
+ */
+export const PICK_SECONDS = 8;
+/** Bot, devletinin uzman olduğu (ek altın getiren) alanı bu olasılıkla seçer; yoksa rastgele. */
+export const BOT_PICK_EXPERT: ByLevel<number> = { easy: 0, medium: 0.4, hard: 0.7 };
 /** Yarışta süre sonucu belirler. Bot, soruyu okuyan bir insan kadar sürede cevaplar (saniye, en az–en çok). */
 export const BOT_CONTEST_SECONDS: ByLevel<[number, number]> = { easy: [6, 11], medium: [5, 10], hard: [4, 8.5] };
 /** Arkadaşın emrini verdiyse seni bu kadar saniye bekler; süre dolarsa o turu pas geçersin. */
@@ -276,8 +283,8 @@ export const OPEN_ROOM = { autoStart: 20, takeover: 34 };
 
 // ---------- sınav modu ----------
 
-/** Sınav soruları daha uzundur: herkese bu kadar saniye fazla. Botun bilgisini artırmaz (botAI.ts). */
-export const EXAM_SECONDS = 5;
+/** Sınav soruları daha uzundur: yarışta bot da okumak için bu kadar saniye fazla harcar. */
+export const BOT_EXAM_READ_SECONDS = 2;
 /** Derslerin gelme ağırlığı; gerçek sınavdaki soru sayılarına yakındır. Güncel bilgiler ve küçük dersler oyunda biraz daha sık gelir. */
 export const EXAM_WEIGHTS: Record<Exam, Partial<Record<Subject, number>>> = {
   kpss: { tarih: 27, cografya: 18, vatandaslik: 10, guncel: 8 },

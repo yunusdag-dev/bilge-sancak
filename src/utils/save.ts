@@ -38,6 +38,7 @@ export function isPlayableDuel(d: unknown, g: GameState): d is DuelState {
   const c = isObj(d) ? d.contest : null;
   return isObj(d) && isObj(d.sides) && isObj((d.sides as Record<string, unknown>).p0) && isObj(d.battle) && isObj(d.battle.rng) && num(d.battle.rng.s) && Array.isArray(d.battle.used) && Array.isArray(g.battles)
     && (d.phase !== 'contest' || (isObj(c) && Array.isArray(c.ids) && c.ids.every(has) && isObj(c.score) && isObj(c.bots) && num(c.total)))
+    && (d.pick === undefined || (isObj(d.pick) && has(d.pick.by) && Array.isArray(d.pick.options)))
     && has(d.attackerId) && (d.defenderId === null || has(d.defenderId)) && !!REGION_MAP[d.regionId as string]
     && ['fort', 'breach', 'keep', 'storm', 'contest'].includes(d.phase as string) && num(d.seconds) && Array.isArray(d.used) && Array.isArray(d.removed)
     && isObj(d.question) && Array.isArray(d.question.options) && d.question.options.length === 4;

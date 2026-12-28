@@ -38,8 +38,8 @@ export function examQuestions(exam: Exam, qv?: number): ExamQuestion[] {
  * Sınavın sorusu: istenen zorlukta sorulmamışlardan, ders ağırlığına göre. Aynı ders art arda gelmez.
  * O zorluk biterse en eskiden sorulmuş yarısı yeniden karışıma girer; `back` listeden düşecek kimliklerdir.
  */
-export function pickExamQuestion(exam: Exam, difficulty: Difficulty, used: string[], qv?: number): { question: ExamQuestion; back: Set<string> | null } {
-  const bank = examQuestions(exam, qv);
+export function pickExamQuestion(exam: Exam, difficulty: Difficulty, used: string[], qv?: number, only?: Subject): { question: ExamQuestion; back: Set<string> | null } {
+  const bank = examQuestions(exam, qv).filter((q) => !only || q.subject === only);
   const byId = new Map(bank.map((q) => [q.id, q]));
   const level = bank.filter((q) => q.difficulty === difficulty);
   const seen = new Set(used);

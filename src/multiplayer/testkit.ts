@@ -13,6 +13,7 @@ export function mayAct(m: Match, seat: number): boolean {
   if (p.isBot || g.phase === 'ended') return false;
   if (g.phase === 'pickCapital') return g.currentPlayer === seat;
   const duel = duelOf(m, p.id);
+  if (duel?.pick) return duel.pick.by === p.id;
   return duel ? !!duel.result || !duel.sides![p.id].answer : canOrder(g, p.id);
 }
 
@@ -23,6 +24,7 @@ export function randomMove(m: Match, seat: number, skill = 0.7): Move {
   if (g.phase === 'pickCapital') return ['c', any(Object.keys(g.regions).filter((r) => canSettle(g, id, r)))];
   const duel = duelOf(m, id);
   if (duel?.result) return ['x', any(['assault', 'elite', 'raid'] as const)];
+  if (duel?.pick) return ['f', any(['', ...duel.pick.options] as const)];
   if (duel) {
     if (Math.random() < 0.25) return ['j', any(['fifty', 'time', 'swap', 'double'] as const)];
     if (Math.random() < 0.08) return ['r'];

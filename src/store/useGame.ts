@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { DEFAULT_THEME, type MapThemeId } from '../themes/mapThemes';
-import type { Difficulty, DuelJoker, DuelState, Exam, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Order, Scene, Tactic } from '../types';
+import type { Difficulty, DuelJoker, DuelState, Exam, Field, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Order, Scene, Tactic } from '../types';
 import { canSettle, markReport, mkFx, newGameState, setCapital } from '../utils/engine';
-import { buy, canOrder, decide, duelOf, forViewer, giveAnswer, giveOrder, giveUp, nextScene, run, useJoker, type Ctx, type Table } from '../utils/round';
+import { buy, canOrder, decide, duelOf, forViewer, giveAnswer, giveOrder, giveUp, nextScene, pickField, run, useJoker, type Ctx, type Table } from '../utils/round';
 import { CHEST_PER_MATCH, RETREATS, ROUNDS, WEEKLY_CHEST } from '../config/gameBalance';
 import { settleRest, toSettle } from '../utils/botAI';
 import { getBanner } from '../data/banners';
@@ -79,6 +79,7 @@ interface Store {
   pickCapital: (regionId: string, rivalsToo?: boolean) => void;
   settleOthers: () => void; // kalanlar kendiliğinden yerleşsin ve maç başlasın
   order: (o: Order) => boolean; // bu turun emri; rakipler de verince hepsi birden açılır
+  pickField: (field: Field | null) => boolean; // sorunun alanı; null: süre doldu, oyun belirler
   playJoker: (kind: DuelJoker) => boolean;
   buyJoker: (kind: JokerKind) => boolean;
   rewardJoker: (kind: DuelJoker) => void; // ödüllü reklam izlenince
@@ -240,6 +241,7 @@ export const useGame = create<Store>()(
         },
 
         order: (o) => play((tb) => giveOrder(tb, ME, o)),
+        pickField: (field) => play((tb, c) => pickField(tb, ME, field, c)),
         playJoker: (kind) => play((tb, c) => useJoker(tb, ME, kind, c)),
         buyJoker: (kind) => play((tb) => buy(tb, ME, kind)),
 

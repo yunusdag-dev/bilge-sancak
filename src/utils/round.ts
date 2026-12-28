@@ -3,6 +3,7 @@
  *   1. Kaleler dikilir, kuşatma paraları ödenir, mancınıklar atılır.
  *   2. Savaşlar çözülür: önce sıradan bölgeler, en son başkentler. Ortak katılımcısı olmayan savaşlar aynı anda oynanır.
  *   3. Aynı yere birden çok kişi saldırdıysa üç soruluk yarış yapılır.
+ *      Yarışanlar birer sorunun, kale ya da başkent savunan ilk sorunun alanını seçer (pickField).
  *   4. Tur biter, herkes gelirini birlikte alır.
  * Hem bota karşı maç hem arkadaş maçı bunu kullanır. Masayı yerinde değiştirir; kopyayı almak çağıranın işidir.
  *
@@ -11,17 +12,17 @@
  * önde olan oyuncu emirler açılırken sabitlenir.
  */
 import type {
-  AnswerResult, Battle, Contest, DuelJoker, DuelSide, DuelState, FxEvent, GameState, JokerKind, Lang, Order, Revealed, Scene, Tactic, Watch, WatchStep,
+  AnswerResult, Battle, Contest, DuelJoker, DuelSide, DuelState, Field, FxEvent, GameState, JokerKind, Lang, Order, Question, Revealed, Scene, Tactic, Watch, WatchStep,
 } from '../types';
-import { CONTEST, JOKERS, JOKER_PRICES, MIN_ANSWER_MS, TIME_JOKER_SECONDS } from '../config/gameBalance';
-import { botReply, botShop, chooseBotAction } from './botAI';
+import { CONTEST, JOKERS, JOKER_PRICES, MIN_ANSWER_MS, PICK_SECONDS, TIME_JOKER_SECONDS } from '../config/gameBalance';
+import { botField, botReply, botShop, chooseBotAction } from './botAI';
 import {
   applyOutcome, applyResult, attackCost, build, canAttack, canBuild, computeResult, duelSeconds, endIfDecided, endRound, fireCatapult, frontRunner, joinVassal, mkFx,
   nearestOwnedNeighbor, payAnswers, perkOf, pName, pushLog, raid, realmGained, realmIds, rewardFor, rName, siegePhase, spendJoker, stepOutcome,
 } from './engine';
 import { t } from './i18n';
 import { hash32, nextRandom, random, withRng } from './rng';
-import { openContest, openStage, resolveBotAttack, watchStep, type AttackBase } from './turn';
+import { fieldsOf, openContest, openStage, resolveBotAttack, watchStep, type AttackBase } from './turn';
 
 /** Maçın o anki hali. duels: insanların cevap verdiği savaşlar; sonucu yazılı olan, saldıranın gedik kararını bekler. */
 export interface Table { game: GameState; duels: DuelState[] }
@@ -191,26 +192,83 @@ function finishBattle(tb: Table, b: Battle) {
 
 const watchOf = ({ attackerId, regionId, fromId }: Pick<Watch, 'attackerId' | 'regionId' | 'fromId'>, steps: WatchStep[], contest?: Contest): Watch => ({ id: 0, attackerId, regionId, fromId, steps, ...(contest ? { contest } : {}) });
 
+// ---------- soru alanı seçimi ----------
+
+/** by: sorunun alanını seçen; field null ise alanı oyun belirler. */
+interface Picked { by: string | null; field: Field | null }
+/** Alan seçilene dek savaşın sorusu yoktur; ekran ve kayıt bu boş soruyu taşır. */
+const NO_QUESTION: Question = { id: 'pick', category: 'general', difficulty: 'easy', lang: 'tr', question: '', options: ['', '', '', ''], correctIndex: -1 };
+
+/** Savunan yalnızca kalesinin ya da başkentinin ilk sorusunda seçer. */
+const siegeChooser = (g: GameState, base: AttackBase) => (base.stage === 1 && (base.siege || g.regions[base.regionId].isCapital) ? g.regions[base.regionId].owner : null);
+/** Yarışta herkes birer kez seçer; ilk seçen her tur değişir. Kişi kalmayınca alanı oyun belirler. */
+const raceChooser = (g: GameState, ids: string[], stage: number) => [...ids].sort((a, b) => seatOrder(g, a) - seatOrder(g, b))[stage - 1] ?? null;
+const freeFields = (g: GameState, b: Battle) => fieldsOf(g).filter((f) => !b.fields?.includes(f));
+
+function picked(b: Battle, by: string, field: Field | null): Picked {
+  if (!field) return { by: null, field: null };
+  b.fields = [...(b.fields ?? []), field];
+  return { by, field };
+}
+
+/** Bot hemen seçer; insan seçecekse null döner ve savaş onu bekler. */
+function pickNow(g: GameState, b: Battle, by: string | null): Picked | null {
+  if (!by) return { by: null, field: null };
+  return human(g, by) ? null : picked(b, by, botField(g, find(g, by)!, freeFields(g, b)));
+}
+
+/** Savaş kaldığı yerden, seçilen alanın sorusuyla sürer. */
+function resume(tb: Table, { battle, contest, attackerId, regionId, fromId, stage, siege: fort, tactic }: DuelState, pick: Picked, c: Ctx) {
+  if (contest) race(tb, battle!, { ids: contest.ids, total: contest.total, score: contest.score }, stage, c, pick);
+  else siege(tb, battle!, { attackerId, regionId, fromId, stage, siege: fort, tactic }, c, pick);
+}
+
+/** Seçme sırası bendeyse sorunun alanını belirler. null: süre doldu, alanı oyun belirler. */
+export function pickField(tb: Table, id: string, field: Field | null, c: Ctx): boolean {
+  const duel = duelOf(tb, id);
+  if (duel?.pick?.by !== id || (field && !duel.pick.options.includes(field))) return false;
+  const b = duel.battle!;
+  withRng(b.rng, () => resume(tb, duel, picked(b, id, field), c));
+  return true;
+}
+
 /** Kuşatmanın sıradaki sorusu. Savaşta insan kalmadıysa gerisi hemen çözülür. */
-function siege(tb: Table, b: Battle, base: AttackBase, c: Ctx) {
+function siege(tb: Table, b: Battle, base: AttackBase, c: Ctx, done?: Picked) {
   const g = tb.game;
   const owner = g.regions[b.regionId].owner;
+  const by = siegeChooser(g, base);
+  const pick = done ?? pickNow(g, b, by);
+  if (!pick) {
+    return put(tb, {
+      ...base, phase: siegePhase(g, base.attackerId, b.regionId), question: NO_QUESTION, defenderId: owner, seconds: PICK_SECONDS, removed: [], used: [],
+      botId: null, botResult: null, result: null, pick: { by: by!, options: freeFields(g, b) }, sides: sidesFor(g, [base.attackerId, owner]), battle: b,
+    });
+  }
   if (human(g, base.attackerId) || human(g, owner)) {
-    const duel = withAsked(g, b, (view) => openStage(view, base, c.qv));
-    return put(tb, { ...duel, sides: sidesFor(g, [base.attackerId, owner]), battle: b });
+    const duel = withAsked(g, b, (view) => openStage(view, base, c.qv, pick.field));
+    return put(tb, { ...duel, ...(pick.by ? { pickedBy: pick.by } : {}), sides: sidesFor(g, [base.attackerId, owner]), battle: b });
   }
   const before = snap(g, c);
-  const { fx, gained, steps, outcome } = resolveBotAttack(g, base, c.lang, c.qv);
+  const { fx, gained, steps, outcome } = resolveBotAttack(g, base, c.lang, c.qv, pick.field);
   if (outcome === 'captured' || outcome === 'capitalFell') g.taken!.push({ id: base.attackerId, regionId: b.regionId });
   show(c, { kind: 'watch', before, watch: watchOf(base, steps), fx, realm: realmOf(base.attackerId, gained) });
   finishBattle(tb, b);
 }
 
 /** Yarışın `stage`. sorusu. Yarışanların hepsi botsa üç soru da hemen çözülür. */
-function race(tb: Table, b: Battle, contest: Omit<Contest, 'bots'>, stage: number, c: Ctx): void {
+function race(tb: Table, b: Battle, contest: Omit<Contest, 'bots'>, stage: number, c: Ctx, done?: Picked): void {
   const g = tb.game;
   const { id: attackerId, fromId } = b.attackers[0];
-  const duel: DuelState = { ...withAsked(g, b, (view) => openContest(view, { attackerId, regionId: b.regionId, fromId, stage }, contest, c.qv)), sides: sidesFor(g, contest.ids), battle: b };
+  const at = { attackerId, regionId: b.regionId, fromId, stage };
+  const by = raceChooser(g, contest.ids, stage);
+  const pick = done ?? pickNow(g, b, by);
+  if (!pick) {
+    return put(tb, {
+      ...at, siege: false, phase: 'contest', question: NO_QUESTION, defenderId: g.regions[b.regionId].owner, seconds: PICK_SECONDS, removed: [], used: [],
+      botId: null, botResult: null, result: null, contest: { ...contest, bots: {} }, pick: { by: by!, options: freeFields(g, b) }, sides: sidesFor(g, contest.ids), battle: b,
+    });
+  }
+  const duel: DuelState = { ...withAsked(g, b, (view) => openContest(view, at, contest, c.qv, pick.field)), ...(pick.by ? { pickedBy: pick.by } : {}), sides: sidesFor(g, contest.ids), battle: b };
   if (Object.keys(duel.sides!).length) put(tb, duel);
   else scoreRace(tb, duel, c);
 }
@@ -307,7 +365,7 @@ export const duelOf = (tb: Pick<Table, 'duels'>, id: string): DuelState | null =
 const open = (tb: Table, id: string) => {
   const duel = duelOf(tb, id);
   const side = duel?.sides?.[id];
-  return duel && !duel.result && side && !side.answer ? { duel, side } : null;
+  return duel && !duel.result && !duel.pick && side && !side.answer ? { duel, side } : null;
 };
 
 export function giveAnswer(tb: Table, id: string, a: Pick<AnswerResult, 'correct' | 'timeMs' | 'choice'>, c: Ctx): boolean {
@@ -345,7 +403,7 @@ export function useJoker(tb: Table, id: string, kind: DuelJoker, c: Ctx): boolea
   }
   if (kind === 'swap') withRng(duel.battle!.rng, () => {
     // Yeni soru, temiz süre; çift altın hakkı yeni soruya taşınır
-    const fresh = withAsked(g, duel.battle!, (view) => openStage(view, duel, c.qv));
+    const fresh = withAsked(g, duel.battle!, (view) => openStage(view, duel, c.qv, duel.pickedBy ? duel.question.subject ?? duel.question.category : null));
     // Yerine bot cevaplayan oyuncu bu arada döndüyse de bu soruyu bot cevaplar; yoksa karşı taraf cevapsız kalır
     const away = g.players.find((x) => x.id !== id && (x.id === duel.attackerId || x.id === duel.defenderId));
     const botResult = fresh.botResult ?? (duel.botResult && away
@@ -376,6 +434,10 @@ export function botTakesOver(tb: Table, id: string, c: Ctx) {
   const duel = duelOf(tb, id);
   if (!duel) return;
   if (duel.result) return void decide(tb, id, 'assault', c);
+  if (duel.pick) {
+    if (duel.pick.by === id) withRng(duel.battle!.rng, () => resume(tb, duel, pickNow(tb.game, duel.battle!, id)!, c));
+    return;
+  }
   const side = duel.sides![id];
   if (side.answer) return;
   withRng(duel.battle!.rng, () => {
@@ -388,7 +450,8 @@ export function botTakesOver(tb: Table, id: string, c: Ctx) {
 
 /** Bir savaşın içinde olmayanın gördüğü hali: doğru şık ve seçimler çıkarılır. */
 export function liveWatch(duel: DuelState): Watch {
-  return watchOf(duel, duel.contest ? [] : [watchStep(duel, 0, null)], duel.contest ? { ...duel.contest, bots: {} } : undefined);
+  const watch = watchOf(duel, duel.contest || duel.pick ? [] : [watchStep(duel, 0, null)], duel.contest ? { ...duel.contest, bots: {} } : undefined);
+  return duel.pick && !duel.contest ? { ...watch, picking: duel.pick.by } : watch;
 }
 
 /** Ortak sahneleri bu oyuncunun gözünden çevirir: katılmadığı savaşın sorusu izleme kartına döner. */
@@ -424,7 +487,7 @@ export function viewDuel(duel: DuelState | null, me: string, myChoice: number | 
   const theirs = rival ? duel.sides![rival] : undefined;
   return {
     ...duel,
-    seconds: mine.seconds, removed: mine.removed, used: mine.used,
+    seconds: duel.pick ? duel.seconds : mine.seconds, removed: mine.removed, used: mine.used,
     // Doğruysa şık bellidir; yanlışta yalnızca bu telefonun hatırladığı seçim gösterilir (null: süre doldu)
     choice: !mine.answer ? undefined : mine.answer.correct ? duel.question.correctIndex : mine.answer.choice ?? myChoice,
     waiting: !!mine.answer && !duel.result,

@@ -12,7 +12,7 @@ Bilgin ordun, haritan savaş meydanın! Bilge Sancak, Türkçe bilgi yarışmas�
 
 BİLGİYLE FETHET
 • Tarih, coğrafya, genel kültür, bilim ve teknoloji, futbol ve spor, kültür ve sanat alanlarında 1550 soru
-• Hamleler aynı anda açılır: rakibinle aynı yere saldırırsan üç soruda çok bilen, eşitlikte hızlı olan kazanır
+• Hamleler aynı anda açılır: rakibinle aynı yere saldırırsan üç soruda çok bilen, eşitlikte hızlı olan kazanır; yarışan herkes birer sorunun alanını seçer
 • Surda gedik aç, sonra hücuma mı kalkacaksın, seçkin birlik mi süreceksin, yağmalayıp çekilecek misin karar ver
 • Zor soru daha çok altın kazandırır, hızlı cevap üstünlük sağlar
 • Yarı yarıya, kum saati, soru değiştirme ve çift altın jokerleri
@@ -83,11 +83,11 @@ Aktarımda şifreleniyor: **Evet**. Kullanıcı silme isteyebilir: **Evet**. Sil
 
 1. Uygulama oluştur: ad, paket adı `com.bilgesancak.app`, Türkçe, Oyun, Ücretsiz.
 2. Yukarıdaki formları doldur.
-3. Test > Kapalı test: `C:\Projeler\bilge-sancak-0.9.16.aab` dosyasını yükle, Play App Signing'i kabul et.
+3. Test > Kapalı test: `C:\Projeler\bilge-sancak-0.9.18.aab` dosyasını yükle, Play App Signing'i kabul et.
 4. En az 12 test oyuncusunun e-postasını ekle, katılım bağlantısını gönder. 14 gün kesintisiz testte kalmalılar.
 5. 14 gün sonunda "Üretime erişim" için başvur.
 6. Yayınlanınca AdMob'da uygulamayı mağaza kaydına bağla.
 
-## Sürüm notu (0.9.16)
+## Sürüm notu (0.9.18)
 
-İlk sürüm: üç boyutlu harita, altı devlet, başkentini ve rakiplerin yerini seçme, aynı anda açılan hamleler, bota karşı ve arkadaşla oyun, Fetih Yolculuğu, KPSS/TYT/AYT sınav modu, dik ya da yan oynama, 1550 soru.
+İlk sürüm: üç boyutlu harita, altı devlet, başkentini ve rakiplerin yerini seçme, aynı anda açılan hamleler, yarışta ve kale savunmasında soru alanını seçme, bota karşı ve arkadaşla oyun, Fetih Yolculuğu, KPSS/TYT/AYT sınav modu, dik ya da yan oynama, 1550 soru.

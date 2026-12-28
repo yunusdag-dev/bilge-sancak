@@ -2,7 +2,7 @@
  * Harita ekranının gördüğü tek yüz: bota karşı maçta yerel mağazayı, arkadaş maçında
  * ağ mağazasını aynı biçimde sunar. Ekranlar hangisinde olduklarını bilmek zorunda değildir.
  */
-import type { DuelJoker, DuelState, FxEvent, GameState, JokerKind, Lang, Order, Scene, Tactic, Watch } from '../types';
+import type { DuelJoker, DuelState, Field, FxEvent, GameState, JokerKind, Lang, Order, Scene, Tactic, Watch } from '../types';
 import { useGame } from '../store/useGame';
 import { canOrder, duelOf, liveWatch, viewDuel } from '../utils/round';
 import { takeovers } from './match';
@@ -33,6 +33,7 @@ export interface Board {
   pickCapital: (regionId: string, rivalsToo?: boolean) => void;
   settleOthers: () => void;
   order: (o: Order) => boolean;
+  pickField: (field: Field | null) => boolean;
   playJoker: (kind: DuelJoker) => boolean;
   buyJoker: (kind: JokerKind) => boolean;
   answerDuel: (choice: number | null, timeMs: number) => void;
@@ -86,6 +87,7 @@ export function useBoard(): Board {
     pickCapital: (id) => { net.act(['c', id]); },
     settleOthers: () => {},
     order: (o) => net.act(o.type === 'attack' ? ['a', o.regionId, o.catapult ? 1 : 0] : o.type === 'build' ? ['b', o.regionId] : ['p']),
+    pickField: (field) => net.act(['f', field ?? '']),
     playJoker: (kind) => net.act(['j', kind]),
     buyJoker: (kind) => net.act(['s', kind]),
     answerDuel: net.answer,

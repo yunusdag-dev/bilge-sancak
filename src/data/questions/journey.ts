@@ -3,7 +3,7 @@
  * Etiketler ayrı tutulur; böylece ana paketin biçimi değişmez ve internetten güncellenen pakette de geçerli kalır.
  * Ek sorular ana pakete katılmaz: arkadaş maçında iki telefonun soru listesi birebir aynı kalmalı.
  */
-import type { Difficulty, Question, QuestionRegion } from '../../types';
+import type { Category, Difficulty, Question, QuestionRegion } from '../../types';
 import type { Chapter } from '../journey';
 import { JOURNEY_LEVELS } from '../../config/gameBalance';
 import { random } from '../../utils/rng';
@@ -51,11 +51,12 @@ export const localQuestions = (tag: RegionTag, categories: readonly string[]) =>
  * Bölümün sorusu: önce bölgeye özgü ve daha önce sorulmamış olanlar; o zorlukta kalmadıysa
  * bölümün açık kategorilerinden genel sorular, onlar da bittiyse normal seçim (havuz sıfırlanır).
  */
-export function pickChapterQuestion(chapter: Chapter, difficulty: Difficulty, used: string[]): { question: Question; resetPool: boolean } {
-  const { categories, localShare } = JOURNEY_LEVELS[chapter.id];
+export function pickChapterQuestion(chapter: Chapter, difficulty: Difficulty, used: string[], category?: Category): { question: Question; resetPool: boolean } {
+  const { localShare, categories: all } = JOURNEY_LEVELS[chapter.id];
+  const categories = category ? [category] : all;
   const seen = new Set(used);
   const fits = (q: Question) => q.difficulty === difficulty && !seen.has(q.id);
   const local = chapter.tag && random() < localShare ? localQuestions(chapter.tag, categories).filter(fits) : [];
   const pool = varied(local.length ? local : questionsAt().filter((q) => fits(q) && categories.includes(q.category)), used);
-  return pool.length ? { question: pool[Math.floor(random() * pool.length)], resetPool: false } : pickQuestion(difficulty, used);
+  return pool.length ? { question: pool[Math.floor(random() * pool.length)], resetPool: false } : pickQuestion(difficulty, used, undefined, category);
 }

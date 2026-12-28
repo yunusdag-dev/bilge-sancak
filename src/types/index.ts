@@ -4,6 +4,8 @@ export type Category = 'history' | 'geography' | 'general' | 'science' | 'sports
 /** Sınav modu: sorular yalnızca bu sınavın derslerinden gelir. Yoksa genel mod. */
 export type Exam = 'kpss' | 'tyt' | 'ayt';
 export type Subject = 'tarih' | 'cografya' | 'vatandaslik' | 'guncel' | 'felsefe' | 'din' | 'edebiyat' | 'fizik' | 'kimya' | 'biyoloji';
+/** Oyuncunun seçebildiği soru alanı: genel modda kategori, sınav modunda ders. */
+export type Field = Category | Subject;
 export type GameMode = '1v1' | '1v2' | '1v3' | '1v4' | '1v5';
 export type GameLength = 'short' | 'normal' | 'long';
 /** fifty, time, swap, double düelloda; catapult kaleye saldırırken kullanılır. */
@@ -109,6 +111,7 @@ export interface Battle {
   seed: number;
   rng: { s: number };
   used: string[]; // sorulanlar; savaş bitince maçın listesine katılır
+  fields?: Field[]; // bu savaşta seçilmiş alanlar; bir alan iki kez seçilemez
 }
 
 export type GamePhase = 'pickCapital' | 'play' | 'ended';
@@ -191,6 +194,8 @@ export interface DuelState {
   battle?: Battle;
   contest?: Contest;
   waiting?: boolean; // cevap verildi, rakip bekleniyor
+  pick?: { by: string; options: Field[] }; // sorunun alanını bu oyuncu seçecek; o zamana dek question boştur
+  pickedBy?: string; // sorunun alanını seçen oyuncu; yoksa oyun belirledi
 }
 
 /** Aynı yere saldıranların yarışı: çok bilen, eşitlikte toplam süresi kısa olan kazanır. */
@@ -218,6 +223,7 @@ export interface Watch {
   fromId: string;
   steps: WatchStep[];
   contest?: Contest; // aynı yere saldıranların biten yarışı
+  picking?: string; // savunan, sorunun alanını seçiyor
 }
 
 /** Açılan bir emir; ekrandaki listede ve haritadaki oklarda. */

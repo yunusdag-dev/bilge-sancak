@@ -79,6 +79,10 @@ export function oldest(used: string[], difficulty: Difficulty, levelOf: (id: str
   return new Set(same.slice(0, Math.ceil(same.length / 2)));
 }
 
+/** Yalnızca bu kategorinin soruları sayılsın (kategori verilmezse hepsi). */
+export const levelIn = (category: Category | undefined, levelOf: (id: string) => Difficulty | undefined) =>
+  (id: string) => (!category || categoryById.get(id) === category ? levelOf(id) : undefined);
+
 /** Art arda aynı kategori gelmesin: başka kategoriden soru varsa son sorununki elenir. */
 export function varied(pool: Question[], used: string[]): Question[] {
   const last = categoryById.get(used[used.length - 1]);
@@ -94,13 +98,14 @@ export function pickQuestion(
   difficulty: Difficulty,
   used: string[],
   v?: number,
+  category?: Category,
 ): { question: Question; resetPool: boolean } {
   const usedSet = new Set(used);
-  const bank = questionsAt(v);
+  const bank = questionsAt(v).filter((q) => !category || q.category === category);
   let pool = bank.filter((q) => q.difficulty === difficulty && !usedSet.has(q.id));
   let resetPool = false;
   if (pool.length === 0) {
-    const back = oldest(used, difficulty, difficultyOf);
+    const back = oldest(used, difficulty, levelIn(category, difficultyOf));
     pool = bank.filter((q) => back.has(q.id));
     if (pool.length === 0) pool = bank.filter((q) => q.difficulty === difficulty);
     resetPool = true;
