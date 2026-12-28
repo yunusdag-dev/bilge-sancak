@@ -2681,5 +2681,725 @@
     "region": "horasan",
     "source": "Wikipedia: Chinghiz Aitmatov",
     "v": 3
+  },
+  {
+    "id": "art-e-060",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Masalda Kırmızı Başlıklı Kız'ın büyükannesini yutan hayvan hangisidir?",
+    "options": [
+      "Kurt",
+      "Ayı",
+      "Tilki",
+      "Aslan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Masalı hem Perrault hem Grimm Kardeşler derledi.",
+    "region": "avrupa",
+    "source": "Vikipedi: Kırmızı Başlıklı Kız",
+    "v": 4
+  },
+  {
+    "id": "art-e-061",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Külkedisi balodan kaçarken neyini düşürür?",
+    "options": [
+      "Tacını",
+      "Eldivenini",
+      "Yüzüğünü",
+      "Ayakkabısını"
+    ],
+    "correctIndex": 3,
+    "explanation": "Prens, sahibini bu eşyayla bulur.",
+    "region": "avrupa",
+    "source": "Vikipedi: Külkedisi",
+    "v": 4
+  },
+  {
+    "id": "art-e-062",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Alice Harikalar Diyarında\"nın yazarı kimdir?",
+    "options": [
+      "Rudyard Kipling",
+      "Lewis Carroll",
+      "Roald Dahl",
+      "J. M. Barrie"
+    ],
+    "correctIndex": 1,
+    "explanation": "Asıl adı Charles Dodgson'dı, matematikçiydi.",
+    "region": "avrupa",
+    "source": "Vikipedi: Alice Harikalar Diyarında",
+    "v": 4
+  },
+  {
+    "id": "art-e-063",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Issız adada yaşam mücadelesini anlatan \"Robinson Crusoe\"nun yazarı kimdir?",
+    "options": [
+      "Jonathan Swift",
+      "Daniel Defoe",
+      "Jules Verne",
+      "Mark Twain"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roman 1719'da yayımlandı.",
+    "region": "avrupa",
+    "source": "Vikipedi: Robinson Crusoe",
+    "v": 4
+  },
+  {
+    "id": "art-e-064",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Üç Silahşörler\" romanının yazarı kimdir?",
+    "options": [
+      "Jules Verne",
+      "Stendhal",
+      "Victor Hugo",
+      "Alexandre Dumas"
+    ],
+    "correctIndex": 3,
+    "explanation": "Romanın asıl kahramanı d'Artagnan'dır.",
+    "region": "avrupa",
+    "source": "Vikipedi: Üç Silahşorlar",
+    "v": 4
+  },
+  {
+    "id": "art-e-065",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kemanın kaç teli vardır?",
+    "options": [
+      "4",
+      "8",
+      "6",
+      "5"
+    ],
+    "correctIndex": 0,
+    "explanation": "Teller sol, re, la, mi seslerine akort edilir.",
+    "region": "dunya",
+    "source": "Vikipedi: Keman",
+    "v": 4
+  },
+  {
+    "id": "art-e-066",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "1997 yapımı \"Titanik\" filminin yönetmeni kimdir?",
+    "options": [
+      "Steven Spielberg",
+      "Martin Scorsese",
+      "James Cameron",
+      "Ridley Scott"
+    ],
+    "correctIndex": 2,
+    "explanation": "Film 11 dalda Oscar kazandı.",
+    "region": "dunya",
+    "source": "Vikipedi: Titanik (film, 1997)",
+    "v": 4
+  },
+  {
+    "id": "art-e-067",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Hababam Sınıfı\"nın yazarı kimdir?",
+    "options": [
+      "Kemal Tahir",
+      "Muzaffer İzgü",
+      "Rıfat Ilgaz",
+      "Aziz Nesin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Eser ilk kez 1950'lerde Dolmuş dergisinde çıktı.",
+    "region": "anadolu",
+    "source": "Vikipedi: Rıfat Ilgaz",
+    "v": 4
+  },
+  {
+    "id": "art-e-068",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Mevlana'nın türbesi hangi ilimizdedir?",
+    "options": [
+      "Konya",
+      "Sivas",
+      "Nevşehir",
+      "Kayseri"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yeşil Kubbe adıyla da bilinir.",
+    "region": "anadolu",
+    "source": "Vikipedi: Mevlânâ Müzesi",
+    "v": 4
+  },
+  {
+    "id": "art-e-069",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Gölge oyununda Karagöz'ün bilgiç arkadaşı kimdir?",
+    "options": [
+      "Pişekâr",
+      "Kavuklu",
+      "Beberuhi",
+      "Hacivat"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pişekâr ve Kavuklu orta oyununun tipleridir.",
+    "region": "anadolu",
+    "source": "Vikipedi: Karagöz ve Hacivat",
+    "v": 4
+  },
+  {
+    "id": "art-e-070",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"7'den 77'ye\" programını hazırlayıp sunan sanatçı kimdir?",
+    "options": [
+      "Zeki Müren",
+      "Barış Manço",
+      "Erkin Koray",
+      "Cem Karaca"
+    ],
+    "correctIndex": 1,
+    "explanation": "Programda dünyanın pek çok ülkesini gezdi.",
+    "region": "anadolu",
+    "source": "Vikipedi: Barış Manço",
+    "v": 4
+  },
+  {
+    "id": "art-e-071",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Hababam Sınıfı\" filmlerinde İnek Şaban'ı canlandıran oyuncu kimdir?",
+    "options": [
+      "İlyas Salman",
+      "Kemal Sunal",
+      "Şener Şen",
+      "Tarık Akan"
+    ],
+    "correctIndex": 1,
+    "explanation": "1977'de Kapıcılar Kralı ile Altın Portakal aldı.",
+    "region": "anadolu",
+    "source": "Vikipedi: Kemal Sunal",
+    "v": 4
+  },
+  {
+    "id": "art-e-072",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dedesiyle dağda yaşayan Heidi'nin öyküsü hangi dağlarda geçer?",
+    "options": [
+      "Pireneler",
+      "Karpatlar",
+      "And Dağları",
+      "Alpler"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yazarı İsviçreli Johanna Spyri'dir.",
+    "region": "avrupa",
+    "source": "Vikipedi: Heidi",
+    "v": 4
+  },
+  {
+    "id": "art-e-073",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yunan mitolojisinde Zeus'un silahı hangisidir?",
+    "options": [
+      "Yıldırım",
+      "Çekiç",
+      "Altın yay",
+      "Üç dişli yaba"
+    ],
+    "correctIndex": 0,
+    "explanation": "Silahı ona Tepegözler yapmıştır.",
+    "region": "avrupa",
+    "source": "Vikipedi: Zeus",
+    "v": 4
+  },
+  {
+    "id": "art-e-074",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Mona Lisa\" hangi müzede sergilenir?",
+    "options": [
+      "Orsay",
+      "Prado",
+      "Louvre",
+      "Uffizi"
+    ],
+    "correctIndex": 2,
+    "explanation": "1911'de çalınmış, iki yıl sonra bulunmuştu.",
+    "region": "avrupa",
+    "source": "Vikipedi: Mona Lisa",
+    "v": 4
+  },
+  {
+    "id": "art-e-075",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yunan mitolojisinde bakanı taşa çeviren yılan saçlı kadın kimdir?",
+    "options": [
+      "Kirke",
+      "Hera",
+      "Medusa",
+      "Pandora"
+    ],
+    "correctIndex": 2,
+    "explanation": "Başını Perseus kesmiştir.",
+    "region": "avrupa",
+    "source": "Vikipedi: Medusa",
+    "v": 4
+  },
+  {
+    "id": "art-m-063",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Frankenstein\" romanının yazarı kimdir?",
+    "options": [
+      "Mary Shelley",
+      "Edgar Allan Poe",
+      "Emily Brontë",
+      "Bram Stoker"
+    ],
+    "correctIndex": 0,
+    "explanation": "Roman 1818'de yayımlandı.",
+    "region": "avrupa",
+    "source": "Vikipedi: Frankenstein",
+    "v": 4
+  },
+  {
+    "id": "art-m-064",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Baba\" (The Godfather) filminin yönetmeni kimdir?",
+    "options": [
+      "Brian De Palma",
+      "Martin Scorsese",
+      "Sergio Leone",
+      "Francis Ford Coppola"
+    ],
+    "correctIndex": 3,
+    "explanation": "Film Mario Puzo'nun romanından uyarlandı.",
+    "region": "dunya",
+    "source": "Vikipedi: Baba (film)",
+    "v": 4
+  },
+  {
+    "id": "art-m-065",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Anıtkabir'i Orhan Arda ile birlikte tasarlayan mimar kimdir?",
+    "options": [
+      "Sedad Hakkı Eldem",
+      "Emin Onat",
+      "Vedat Tek",
+      "Mimar Kemaleddin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yapımı 1944-1953 arasında sürdü.",
+    "region": "anadolu",
+    "source": "Vikipedi: Anıtkabir",
+    "v": 4
+  },
+  {
+    "id": "art-m-066",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Benim Adım Kırmızı\" romanının yazarı kimdir?",
+    "options": [
+      "Nedim Gürsel",
+      "Orhan Pamuk",
+      "Ahmet Ümit",
+      "İhsan Oktay Anar"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roman 1591 İstanbul'unda nakkaşların arasında geçer.",
+    "region": "anadolu",
+    "source": "Vikipedi: Benim Adım Kırmızı",
+    "v": 4
+  },
+  {
+    "id": "art-m-067",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Simyacı\" romanının yazarı kimdir?",
+    "options": [
+      "José Saramago",
+      "Mario Vargas Llosa",
+      "Isabel Allende",
+      "Paulo Coelho"
+    ],
+    "correctIndex": 3,
+    "explanation": "Endülüslü çoban Santiago'nun yolculuğunu anlatır.",
+    "region": "dunya",
+    "source": "Vikipedi: Simyacı (roman)",
+    "v": 4
+  },
+  {
+    "id": "art-m-068",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Fareler ve İnsanlar\" ile \"Gazap Üzümleri\"nin yazarı kimdir?",
+    "options": [
+      "John Steinbeck",
+      "Ernest Hemingway",
+      "William Faulkner",
+      "Jack London"
+    ],
+    "correctIndex": 0,
+    "explanation": "1962'de Nobel Edebiyat Ödülü'nü aldı.",
+    "region": "dunya",
+    "source": "Vikipedi: John Steinbeck",
+    "v": 4
+  },
+  {
+    "id": "art-m-069",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Ay Işığı Sonatı\"nın bestecisi kimdir?",
+    "options": [
+      "Schubert",
+      "Liszt",
+      "Beethoven",
+      "Chopin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bu adı eser yazıldıktan yıllar sonra bir eleştirmen taktı.",
+    "region": "avrupa",
+    "source": "Wikipedia: Piano Sonata No. 14 (Beethoven)",
+    "v": 4
+  },
+  {
+    "id": "art-m-070",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Oidipus'un bilmecesini çözdüğü, Thebai yolcularını öldüren yaratık hangisidir?",
+    "options": [
+      "Hydra",
+      "Kerberos",
+      "Sfenks",
+      "Khimaira"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bilmecenin cevabı \"insan\"dı.",
+    "region": "avrupa",
+    "source": "Vikipedi: Oedipus",
+    "v": 4
+  },
+  {
+    "id": "art-m-071",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mısır mitolojisinde mumyalamayla ilgili, çakal başlı tanrı kimdir?",
+    "options": [
+      "Anubis",
+      "Horus",
+      "Thoth",
+      "Sobek"
+    ],
+    "correctIndex": 0,
+    "explanation": "Horus şahin, Sobek timsah başlıdır.",
+    "region": "ortadogu",
+    "source": "Vikipedi: Anubis",
+    "v": 4
+  },
+  {
+    "id": "art-m-072",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hindu inancında fil başlı tanrı kimdir?",
+    "options": [
+      "Vişnu",
+      "Hanuman",
+      "Şiva",
+      "Ganeşa"
+    ],
+    "correctIndex": 3,
+    "explanation": "Engelleri kaldıran tanrı sayılır.",
+    "region": "dunya",
+    "source": "Vikipedi: Ganeşa",
+    "v": 4
+  },
+  {
+    "id": "art-m-073",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Arap harfleriyle güzel yazı yazma sanatına ne ad verilir?",
+    "options": [
+      "Telkâri",
+      "Hat",
+      "Tezhip",
+      "Çini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bu sanatı yapana hattat denir.",
+    "region": "ortadogu",
+    "source": "Vikipedi: Hüsn-i hat",
+    "v": 4
+  },
+  {
+    "id": "art-m-074",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Kış Uykusu\" filmiyle 2014'te Cannes'da Altın Palmiye kazanan yönetmen kimdir?",
+    "options": [
+      "Zeki Demirkubuz",
+      "Nuri Bilge Ceylan",
+      "Semih Kaplanoğlu",
+      "Reha Erdem"
+    ],
+    "correctIndex": 1,
+    "explanation": "Film Kapadokya'da geçer.",
+    "region": "anadolu",
+    "source": "Vikipedi: Kış Uykusu (film)",
+    "v": 4
+  },
+  {
+    "id": "art-h-038",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kitapların yakıldığı bir geleceği anlatan \"Fahrenheit 451\"in yazarı kimdir?",
+    "options": [
+      "Isaac Asimov",
+      "Philip K. Dick",
+      "Aldous Huxley",
+      "Ray Bradbury"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adını kâğıdın tutuştuğu varsayılan sıcaklıktan alır.",
+    "region": "dunya",
+    "source": "Vikipedi: Fahrenheit 451",
+    "v": 4
+  },
+  {
+    "id": "art-h-039",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Dünyevi Zevkler Bahçesi\" üç kanatlı tablosunun ressamı kimdir?",
+    "options": [
+      "Hieronymus Bosch",
+      "Lucas Cranach",
+      "Pieter Bruegel",
+      "Albrecht Dürer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Madrid'deki Prado Müzesi'ndedir.",
+    "region": "avrupa",
+    "source": "Wikipedia: The Garden of Earthly Delights",
+    "v": 4
+  },
+  {
+    "id": "art-h-040",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Platon ile Aristoteles'i ortada gösteren \"Atina Okulu\" freskini kim yapmıştır?",
+    "options": [
+      "Michelangelo",
+      "Tiziano",
+      "Raffaello",
+      "Botticelli"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vatikan Sarayı'ndadır.",
+    "region": "avrupa",
+    "source": "Vikipedi: Atina Okulu",
+    "v": 4
+  },
+  {
+    "id": "art-h-041",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dört operalık \"Nibelung Yüzüğü\"nün bestecisi kimdir?",
+    "options": [
+      "Giuseppe Verdi",
+      "Gustav Mahler",
+      "Richard Wagner",
+      "Richard Strauss"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tamamı yaklaşık 15 saat sürer.",
+    "region": "avrupa",
+    "source": "Vikipedi: Nibelung Yüzüğü",
+    "v": 4
+  },
+  {
+    "id": "art-h-042",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Hangi besteci \"Türk Beşleri\" arasında yer almaz?",
+    "options": [
+      "Fazıl Say",
+      "Necil Kâzım Akses",
+      "Cemal Reşit Rey",
+      "Ulvi Cemal Erkin"
+    ],
+    "correctIndex": 0,
+    "explanation": "Diğer ikisi Saygun ile Hasan Ferit Alnar'dır.",
+    "region": "anadolu",
+    "source": "Vikipedi: Türk Beşleri",
+    "v": 4
+  },
+  {
+    "id": "art-h-043",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bir şövalyenin Ölüm ile satranç oynadığı \"Yedinci Mühür\"ün yönetmeni kimdir?",
+    "options": [
+      "Carl Theodor Dreyer",
+      "Fritz Lang",
+      "Lars von Trier",
+      "Ingmar Bergman"
+    ],
+    "correctIndex": 3,
+    "explanation": "Film 1957 İsveç yapımıdır.",
+    "region": "kuzey",
+    "source": "Vikipedi: Yedinci Mühür",
+    "v": 4
+  },
+  {
+    "id": "art-h-044",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Solaris\" ve \"Stalker\" filmlerinin yönetmeni kimdir?",
+    "options": [
+      "Aleksandr Sokurov",
+      "Andrey Tarkovski",
+      "Dziga Vertov",
+      "Sergey Bondarçuk"
+    ],
+    "correctIndex": 1,
+    "explanation": "Anılarını \"Mühürlenmiş Zaman\"da anlattı.",
+    "region": "kuzey",
+    "source": "Vikipedi: Andrey Tarkovski",
+    "v": 4
+  },
+  {
+    "id": "art-h-045",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Usta ile Margarita\" romanının yazarı kimdir?",
+    "options": [
+      "Vladimir Nabokov",
+      "Mihail Bulgakov",
+      "Boris Pasternak",
+      "Maksim Gorki"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roman, yazarın ölümünden 26 yıl sonra yayımlandı.",
+    "region": "kuzey",
+    "source": "Vikipedi: Usta ile Margarita",
+    "v": 4
+  },
+  {
+    "id": "art-h-046",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Truvalı Aineias'ın yolculuğunu anlatan \"Aeneis\" destanının şairi kimdir?",
+    "options": [
+      "Ovidius",
+      "Horatius",
+      "Lucretius",
+      "Vergilius"
+    ],
+    "correctIndex": 3,
+    "explanation": "Destan Roma'nın kökenini Truva'ya bağlar.",
+    "region": "avrupa",
+    "source": "Vikipedi: Aeneis",
+    "v": 4
+  },
+  {
+    "id": "art-h-047",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Issız adada büyüyen bir insanın aklıyla hakikati bulmasını anlatan \"Hay bin Yakzân\" romanının yazarı kimdir?",
+    "options": [
+      "İbn Tufeyl",
+      "İbn Battuta",
+      "İbn Arabî",
+      "İbn Haldun"
+    ],
+    "correctIndex": 0,
+    "explanation": "12. yüzyılda Endülüs'te yazıldı.",
+    "region": "avrupa",
+    "source": "Vikipedi: Hayy bin Yakzan",
+    "v": 4
+  },
+  {
+    "id": "art-h-048",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Kelile ve Dimne\" fablları hangi ülkenin edebiyatından doğmuştur?",
+    "options": [
+      "Yunanistan",
+      "Çin",
+      "Hindistan",
+      "Mısır"
+    ],
+    "correctIndex": 2,
+    "explanation": "Aslı Sanskritçe \"Pançatantra\"dır.",
+    "region": "dunya",
+    "source": "Vikipedi: Kelile ve Dimne",
+    "v": 4
+  },
+  {
+    "id": "art-h-049",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bilbao'daki titanyum kaplı Guggenheim Müzesi'nin mimarı kimdir?",
+    "options": [
+      "Zaha Hadid",
+      "Norman Foster",
+      "Frank Gehry",
+      "Renzo Piano"
+    ],
+    "correctIndex": 2,
+    "explanation": "Müze 1997'de açıldı.",
+    "region": "avrupa",
+    "source": "Wikipedia: Guggenheim Museum Bilbao",
+    "v": 4
   }
 ]

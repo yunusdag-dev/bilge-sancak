@@ -2208,5 +2208,635 @@
     "region": "dunya",
     "source": "Wikipedia: Alaska",
     "v": 3
+  },
+  {
+    "id": "geography-e-049",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye kaç ilden oluşur?",
+    "options": [
+      "77",
+      "80",
+      "81",
+      "67"
+    ],
+    "correctIndex": 2,
+    "explanation": "Son il olan Düzce 1999'da kuruldu.",
+    "region": "anadolu",
+    "source": "Vikipedi: Türkiye'nin illeri",
+    "v": 4
+  },
+  {
+    "id": "geography-e-050",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Hangi denizin tamamı Türkiye sınırları içindedir?",
+    "options": [
+      "Marmara Denizi",
+      "Karadeniz",
+      "Ege Denizi",
+      "Akdeniz"
+    ],
+    "correctIndex": 0,
+    "explanation": "İki boğazla Karadeniz'e ve Ege'ye bağlanır.",
+    "region": "anadolu",
+    "source": "Vikipedi: Marmara Denizi",
+    "v": 4
+  },
+  {
+    "id": "geography-e-051",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye kaç coğrafi bölgeye ayrılır?",
+    "options": [
+      "8",
+      "5",
+      "6",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bölgeler 1941'deki Birinci Coğrafya Kongresi'nde belirlendi.",
+    "region": "anadolu",
+    "source": "Vikipedi: Türkiye'nin coğrafi bölgeleri",
+    "v": 4
+  },
+  {
+    "id": "geography-e-052",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Hollanda'nın başkenti neresidir?",
+    "options": [
+      "Utrecht",
+      "Amsterdam",
+      "Rotterdam",
+      "Lahey"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hükümet ve parlamento ise Lahey'dedir.",
+    "region": "avrupa",
+    "source": "Vikipedi: Hollanda",
+    "v": 4
+  },
+  {
+    "id": "geography-e-053",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Uludağ hangi ilimizdedir?",
+    "options": [
+      "Kayseri",
+      "Bursa",
+      "Erzurum",
+      "Bolu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Marmara Bölgesi'nin en yüksek dağıdır.",
+    "region": "anadolu",
+    "source": "Vikipedi: Uludağ",
+    "v": 4
+  },
+  {
+    "id": "geography-e-054",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Avusturya'nın başkenti neresidir?",
+    "options": [
+      "Graz",
+      "Innsbruck",
+      "Salzburg",
+      "Viyana"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tuna Nehri kıyısındadır.",
+    "region": "avrupa",
+    "source": "Vikipedi: Viyana",
+    "v": 4
+  },
+  {
+    "id": "geography-e-055",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Romanya'nın başkenti neresidir?",
+    "options": [
+      "Bükreş",
+      "Temeşvar",
+      "Belgrad",
+      "Köstence"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ülkenin en kalabalık şehridir.",
+    "region": "avrupa",
+    "source": "Vikipedi: Bükreş",
+    "v": 4
+  },
+  {
+    "id": "geography-e-056",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bulgaristan'ın başkenti neresidir?",
+    "options": [
+      "Varna",
+      "Filibe",
+      "Sofya",
+      "Üsküp"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vitoşa Dağı'nın eteğindedir.",
+    "region": "avrupa",
+    "source": "Vikipedi: Sofya",
+    "v": 4
+  },
+  {
+    "id": "geography-e-057",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İrlanda'nın başkenti neresidir?",
+    "options": [
+      "Cork",
+      "Edinburgh",
+      "Dublin",
+      "Belfast"
+    ],
+    "correctIndex": 2,
+    "explanation": "Liffey Irmağı'nın ağzındadır.",
+    "region": "avrupa",
+    "source": "Vikipedi: Dublin",
+    "v": 4
+  },
+  {
+    "id": "geography-e-058",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tarihî evleriyle ünlü Safranbolu hangi ilimizdedir?",
+    "options": [
+      "Karabük",
+      "Zonguldak",
+      "Kastamonu",
+      "Bartın"
+    ],
+    "correctIndex": 0,
+    "explanation": "1994'te UNESCO Dünya Miras Listesi'ne girdi.",
+    "region": "anadolu",
+    "source": "Vikipedi: Safranbolu",
+    "v": 4
+  },
+  {
+    "id": "geography-e-059",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Güney Kore'nin başkenti neresidir?",
+    "options": [
+      "Busan",
+      "Pyongyang",
+      "Incheon",
+      "Seul"
+    ],
+    "correctIndex": 3,
+    "explanation": "Han Nehri'nin iki yakasına kuruludur.",
+    "region": "dunya",
+    "source": "Vikipedi: Seul",
+    "v": 4
+  },
+  {
+    "id": "geography-e-060",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tayland'ın başkenti neresidir?",
+    "options": [
+      "Hanoi",
+      "Bangkok",
+      "Kuala Lumpur",
+      "Phuket"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chao Phraya Nehri kıyısındadır.",
+    "region": "dunya",
+    "source": "Vikipedi: Bangkok",
+    "v": 4
+  },
+  {
+    "id": "geography-e-061",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Niagara Şelalesi hangi iki ülkenin sınırındadır?",
+    "options": [
+      "Peru ve Bolivya",
+      "ABD ve Kanada",
+      "ABD ve Meksika",
+      "Brezilya ve Arjantin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ontario ile New York eyaletinin arasındadır.",
+    "region": "dunya",
+    "source": "Vikipedi: Niagara Şelaleleri",
+    "v": 4
+  },
+  {
+    "id": "geography-e-062",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Colorado Nehri'nin oyduğu Büyük Kanyon hangi ülkededir?",
+    "options": [
+      "Meksika",
+      "Avustralya",
+      "Güney Afrika",
+      "ABD"
+    ],
+    "correctIndex": 3,
+    "explanation": "Arizona eyaletindedir.",
+    "region": "dunya",
+    "source": "Vikipedi: Büyük Kanyon",
+    "v": 4
+  },
+  {
+    "id": "geography-m-053",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Doğubayazıt'taki İshak Paşa Sarayı hangi ilimizdedir?",
+    "options": [
+      "Ağrı",
+      "Kars",
+      "Erzurum",
+      "Van"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yapımı 18. yüzyılda tamamlandı.",
+    "region": "anadolu",
+    "source": "Vikipedi: İshak Paşa Sarayı",
+    "v": 4
+  },
+  {
+    "id": "geography-m-054",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Orta Çağ Ermeni krallığının başkenti Ani'nin kalıntıları hangi ilimizdedir?",
+    "options": [
+      "Iğdır",
+      "Ağrı",
+      "Kars",
+      "Ardahan"
+    ],
+    "correctIndex": 2,
+    "explanation": "2016'da UNESCO Dünya Miras Listesi'ne girdi.",
+    "region": "anadolu",
+    "source": "Vikipedi: Ani",
+    "v": 4
+  },
+  {
+    "id": "geography-m-055",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Pakistan'ın başkenti neresidir?",
+    "options": [
+      "Karaçi",
+      "Lahor",
+      "İslamabad",
+      "Peşaver"
+    ],
+    "correctIndex": 2,
+    "explanation": "1960'larda planlı olarak kuruldu.",
+    "region": "dunya",
+    "source": "Vikipedi: İslamabad",
+    "v": 4
+  },
+  {
+    "id": "geography-m-056",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Slovenya'nın başkenti neresidir?",
+    "options": [
+      "Ljubljana",
+      "Bratislava",
+      "Zagreb",
+      "Maribor"
+    ],
+    "correctIndex": 0,
+    "explanation": "Simgesi ejderhadır.",
+    "region": "avrupa",
+    "source": "Vikipedi: Ljubljana",
+    "v": 4
+  },
+  {
+    "id": "geography-m-057",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kolombiya'nın başkenti neresidir?",
+    "options": [
+      "Caracas",
+      "Medellín",
+      "Quito",
+      "Bogotá"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yaklaşık 2.600 metre yükseklikte kuruludur.",
+    "region": "dunya",
+    "source": "Vikipedi: Bogotá",
+    "v": 4
+  },
+  {
+    "id": "geography-m-058",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Etiyopya'nın başkenti neresidir?",
+    "options": [
+      "Asmara",
+      "Addis Ababa",
+      "Kampala",
+      "Cibuti"
+    ],
+    "correctIndex": 1,
+    "explanation": "Afrika Birliği'nin merkezi de buradadır.",
+    "region": "dunya",
+    "source": "Vikipedi: Addis Ababa",
+    "v": 4
+  },
+  {
+    "id": "geography-m-059",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kuzey Denizi ile Baltık Denizi'ni birbirine bağlayan yapay su yolu hangisidir?",
+    "options": [
+      "Mittelland Kanalı",
+      "Kiel Kanalı",
+      "Midi Kanalı",
+      "Korint Kanalı"
+    ],
+    "correctIndex": 1,
+    "explanation": "1895'te açıldı, tamamı Almanya'dadır.",
+    "region": "avrupa",
+    "source": "Vikipedi: Kiel Kanalı",
+    "v": 4
+  },
+  {
+    "id": "geography-m-060",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Galápagos Adaları hangi ülkeye aittir?",
+    "options": [
+      "Kolombiya",
+      "Peru",
+      "Şili",
+      "Ekvador"
+    ],
+    "correctIndex": 3,
+    "explanation": "Darwin 1835'te burada gözlem yaptı.",
+    "region": "dunya",
+    "source": "Vikipedi: Galápagos Adaları",
+    "v": 4
+  },
+  {
+    "id": "geography-m-061",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyanın en büyük tuz düzlüğü Salar de Uyuni hangi ülkededir?",
+    "options": [
+      "Bolivya",
+      "Şili",
+      "Arjantin",
+      "Peru"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yaklaşık 10.000 km² genişliktedir.",
+    "region": "dunya",
+    "source": "Vikipedi: Salar de Uyuni Gölü",
+    "v": 4
+  },
+  {
+    "id": "geography-m-062",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Everest'in zirvesinden hangi iki ülkenin sınırı geçer?",
+    "options": [
+      "Hindistan ve Pakistan",
+      "Butan ve Hindistan",
+      "Nepal ve Çin",
+      "Nepal ve Hindistan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kuzey yamaçları Tibet'tedir.",
+    "region": "dunya",
+    "source": "Vikipedi: Everest Dağı",
+    "v": 4
+  },
+  {
+    "id": "geography-h-032",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Eritre'nin başkenti neresidir?",
+    "options": [
+      "Hargeisa",
+      "Cibuti",
+      "Asmara",
+      "Massava"
+    ],
+    "correctIndex": 2,
+    "explanation": "İtalyan dönemi mimarisiyle Dünya Miras Listesi'ndedir.",
+    "region": "dunya",
+    "source": "Vikipedi: Asmara",
+    "v": 4
+  },
+  {
+    "id": "geography-h-033",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Brunei'nin başkenti neresidir?",
+    "options": [
+      "Bandar Seri Begawan",
+      "Kuching",
+      "Dili",
+      "Kota Kinabalu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Borneo Adası'ndadır.",
+    "region": "dunya",
+    "source": "Vikipedi: Bandar Seri Begavan",
+    "v": 4
+  },
+  {
+    "id": "geography-h-034",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Batı yarısı tatlı, doğu yarısı tuzlu olan Kazakistan gölü hangisidir?",
+    "options": [
+      "Zaysan Gölü",
+      "Alaköl",
+      "Aral Gölü",
+      "Balkaş Gölü"
+    ],
+    "correctIndex": 3,
+    "explanation": "Batısına dökülen İli Irmağı suyu tatlılaştırır.",
+    "region": "horasan",
+    "source": "Vikipedi: Balkaş Gölü",
+    "v": 4
+  },
+  {
+    "id": "geography-h-035",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Güney Amerika'da Bolivya dışında denize kıyısı olmayan ülke hangisidir?",
+    "options": [
+      "Ekvador",
+      "Paraguay",
+      "Uruguay",
+      "Surinam"
+    ],
+    "correctIndex": 1,
+    "explanation": "Denize nehir yoluyla ulaşır.",
+    "region": "dunya",
+    "source": "Vikipedi: Paraguay",
+    "v": 4
+  },
+  {
+    "id": "geography-h-036",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kopenhag ile Malmö arasındaki boğazın adı nedir?",
+    "options": [
+      "Skagerrak",
+      "Øresund",
+      "Fehmarn",
+      "Kvarken"
+    ],
+    "correctIndex": 1,
+    "explanation": "2000'de açılan köprü ve tünelle aşılır.",
+    "region": "kuzey",
+    "source": "Vikipedi: Øresund",
+    "v": 4
+  },
+  {
+    "id": "geography-h-037",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kuzey Kutbu'na yakın Svalbard takımadaları hangi ülkeye bağlıdır?",
+    "options": [
+      "Danimarka",
+      "İzlanda",
+      "İsveç",
+      "Norveç"
+    ],
+    "correctIndex": 3,
+    "explanation": "Küresel Tohum Deposu bu adalardadır.",
+    "region": "kuzey",
+    "source": "Vikipedi: Svalbard",
+    "v": 4
+  },
+  {
+    "id": "geography-h-038",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Şemsiye biçimli ejderha kanı ağaçlarıyla tanınan Sokotra Adası hangi ülkeye bağlıdır?",
+    "options": [
+      "Yemen",
+      "Eritre",
+      "Umman",
+      "Somali"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arap Denizi'nde, Aden Körfezi'nin çıkışındadır.",
+    "region": "ortadogu",
+    "source": "Vikipedi: Sokotra",
+    "v": 4
+  },
+  {
+    "id": "geography-h-039",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kilimanjaro'dan sonra Afrika'nın en yüksek dağı hangisidir?",
+    "options": [
+      "Meru Dağı",
+      "Ras Daşen",
+      "Kenya Dağı",
+      "Tubkal"
+    ],
+    "correctIndex": 2,
+    "explanation": "Zirvesi yaklaşık 5.199 metredir.",
+    "region": "dunya",
+    "source": "Vikipedi: Kenya Dağı",
+    "v": 4
+  },
+  {
+    "id": "geography-h-040",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Fergana Vadisi Özbekistan ve Kırgızistan dışında hangi ülkeye uzanır?",
+    "options": [
+      "Türkmenistan",
+      "Afganistan",
+      "Tacikistan",
+      "Kazakistan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tacikistan'daki en büyük şehri Hucend'dir.",
+    "region": "horasan",
+    "source": "Vikipedi: Fergana Vadisi",
+    "v": 4
+  },
+  {
+    "id": "geography-h-041",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Hazar Denizi'ne dökülen Kura Irmağı hangi ülkede doğar?",
+    "options": [
+      "Türkiye",
+      "İran",
+      "Gürcistan",
+      "Ermenistan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kaynağı Kars-Ardahan yöresindedir.",
+    "region": "anadolu",
+    "source": "Vikipedi: Kura Nehri",
+    "v": 4
+  },
+  {
+    "id": "geography-h-042",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dünyanın ikinci yüksek dağı K2 hangi sıradağlardadır?",
+    "options": [
+      "Himalayalar",
+      "Hindukuş",
+      "Tanrı Dağları",
+      "Karakurum"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yüksekliği 8.611 metredir.",
+    "region": "dunya",
+    "source": "Vikipedi: K2",
+    "v": 4
   }
 ]

@@ -15,8 +15,8 @@ const LEVELS: Difficulty[] = ['easy', 'medium', 'hard'];
 const answer = (q: Question) => q.options[q.correctIndex];
 
 describe('sınav soruları', () => {
-  it('300 sorunun hepsi yüklenir; dört farklı şıkkı, açıklaması ve kaynağı vardır', () => {
-    expect(own).toHaveLength(300);
+  it('525 sorunun hepsi yüklenir; dört farklı şıkkı, açıklaması ve kaynağı vardır', () => {
+    expect(own).toHaveLength(525);
     const all = new Map(EXAMS.flatMap(examQuestions).map((q) => [q.id, q]));
     for (const { id } of own) expect(all.has(id), id).toBe(true);
     for (const q of all.values()) {

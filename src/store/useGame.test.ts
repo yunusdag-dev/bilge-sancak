@@ -14,7 +14,7 @@ const { newJourney } = await import('../utils/journey');
 const { BANNERS } = await import('../data/banners');
 const { REALMS } = await import('../data/realms');
 const { REALM_REGIONS } = await import('../data/regions');
-const { attackableRegions, canBuild, fortressCost, newGameState } = await import('../utils/engine');
+const { attackableRegions, canBuild, canSettle, fortressCost, newGameState } = await import('../utils/engine');
 const { isPlayableDuel, isPlayableGame } = await import('../utils/save');
 const { FORTRESS_MIN, JOKERS } = await import('../config/gameBalance');
 const S = () => useGame.getState();
@@ -38,6 +38,16 @@ function playOut(skill = 0.7, check = () => {}) {
     check();
   }
 }
+/** Sırası gelenin kurulabileceği yerler; hepsini oyuncu rastgele yerleştirir. */
+const openSeats = () => { const g = S().game!; return Object.keys(g.regions).filter((id) => canSettle(g, g.players[g.currentPlayer].id, id)); };
+const settleByHand = () => {
+  for (let n = 0; S().game!.phase === 'pickCapital'; n++) {
+    if (n >= S().game!.players.length) throw new Error('yerleşme bitmiyor');
+    if (!isPlayableGame(JSON.parse(JSON.stringify(S().game)))) throw new Error('kayıt açılamaz');
+    S().pickCapital(any(openSeats()), true);
+  }
+  expect(S().game!.players.every((p) => p.capitalId)).toBe(true);
+};
 const reload = async () => { useGame.setState({ screen: 'menu', scenes: [] }); const raw = memory.get('bilge-sancak-save')!; useGame.setState({ game: null, duel: null, parked: null, journey: newJourney() }); memory.set('bilge-sancak-save', raw); await useGame.persist.rehydrate(); };
 
 describe('Fetih Yolculuğu', () => {
@@ -48,6 +58,8 @@ describe('Fetih Yolculuğu', () => {
       for (let tries = 0; !S().journey.stars[c.id]; tries++) {
         expect(tries).toBeLessThan(25);
         expect(S().startChapter(c.id)).toBe(true);
+        expect(S().game!.phase).toBe('pickCapital');
+        if (tries % 2) S().settleOthers(); else settleByHand(); // iki yol da maçı başlatır
         playOut(1, () => {
           const n = S().game!;
           for (const [id, r] of Object.entries(n.regions)) if (!c.area.has(id) && r.owner) throw new Error(`${id} alan dışında alındı`);
@@ -66,6 +78,7 @@ describe('Fetih Yolculuğu', () => {
     for (let tries = 0; !S().journey.stars.ortadogu; tries++) {
       expect(tries).toBeLessThan(25);
       S().startChapter('ortadogu');
+      S().settleOthers();
       playOut(1, () => { if (!isPlayableGame(JSON.parse(JSON.stringify(S().game)))) throw new Error('kayıt açılamaz'); });
     }
     const g = S().game!;
@@ -92,6 +105,7 @@ describe('Fetih Yolculuğu', () => {
     const duel = plain({ game: S().game, duel: S().duel });
     S().goMenu();
     S().startChapter('ortadogu');
+    S().settleOthers();
     attack(attackableRegions(S().game!, 'p0')[0]);
     const chapter = plain({ game: S().game, duel: S().duel });
     expect(plain(keptGame(S(), 'duel'))).toEqual(duel.game);
@@ -116,6 +130,7 @@ describe('Fetih Yolculuğu', () => {
     S().pickCapital('paris');
     const duel = S().game;
     S().startChapter('ortadogu');
+    S().settleOthers();
     playOut(0); // hiç bilemeyen oyuncu
     expect(S().game!.phase).toBe('ended');
     S().resumeGame();
@@ -149,7 +164,8 @@ describe('Fetih Yolculuğu', () => {
 describe('maç baştan sona', () => {
   it.each(BANNERS.map((b, i) => [b.id, (['1v1', '1v3', '1v5'] as const)[i % 3]] as const))('%s %s: rastgele oynanınca hiçbir kural bozulmaz ve maç biter', (bannerId, mode) => {
     S().startGame({ mode, bannerId, botLevel: 'hard', length: 'short' });
-    S().pickCapital(any(Object.keys(S().game!.regions)));
+    if (Math.random() < 0.5) settleByHand();
+    else S().pickCapital(any(openSeats()));
     let steps = 0;
     while (S().game!.phase !== 'ended') {
       expect(++steps).toBeLessThan(3000); // takılıp kalan maç

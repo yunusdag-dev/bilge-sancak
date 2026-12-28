@@ -2090,5 +2090,725 @@
     "region": "dunya",
     "source": "Wikipedia: Sodium chloride",
     "v": 3
+  },
+  {
+    "id": "science-e-043",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünya, Güneş'e yakınlık sırasına göre kaçıncı gezegendir?",
+    "options": [
+      "Üçüncü",
+      "İkinci",
+      "Dördüncü",
+      "Beşinci"
+    ],
+    "correctIndex": 0,
+    "explanation": "Önünde Merkür ve Venüs vardır.",
+    "region": "dunya",
+    "source": "Vikipedi: Dünya",
+    "v": 4
+  },
+  {
+    "id": "science-e-044",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Saf su deniz seviyesinde kaç santigrat derecede donar?",
+    "options": [
+      "4",
+      "10",
+      "0",
+      "−10"
+    ],
+    "correctIndex": 2,
+    "explanation": "Aynı sıcaklıkta buz da erir.",
+    "region": "dunya",
+    "source": "Vikipedi: Erime noktası",
+    "v": 4
+  },
+  {
+    "id": "science-e-045",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Güneş ne tür bir gök cismidir?",
+    "options": [
+      "Kuyruklu yıldız",
+      "Gezegen",
+      "Yıldız",
+      "Uydu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Işığını kendi çekirdeğindeki tepkimelerle üretir.",
+    "region": "dunya",
+    "source": "Vikipedi: Güneş",
+    "v": 4
+  },
+  {
+    "id": "science-e-046",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Böceklerin kaç bacağı vardır?",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "4"
+    ],
+    "correctIndex": 0,
+    "explanation": "Örümcekler sekiz bacaklıdır, böcek sayılmaz.",
+    "region": "dunya",
+    "source": "Vikipedi: Böcek",
+    "v": 4
+  },
+  {
+    "id": "science-e-047",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "En küçük asal sayı kaçtır?",
+    "options": [
+      "3",
+      "0",
+      "1",
+      "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Çift olan tek asal sayıdır.",
+    "region": "dunya",
+    "source": "Vikipedi: Asal sayı",
+    "v": 4
+  },
+  {
+    "id": "science-e-048",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kutup ayıları doğal olarak hangi bölgede yaşar?",
+    "options": [
+      "Himalayalar",
+      "Arktik",
+      "Antarktika",
+      "Patagonya"
+    ],
+    "correctIndex": 1,
+    "explanation": "Penguenlerle doğada hiç karşılaşmazlar.",
+    "region": "kuzey",
+    "source": "Vikipedi: Kutup ayısı",
+    "v": 4
+  },
+  {
+    "id": "science-e-049",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünyanın en uzun boylu hayvanı hangisidir?",
+    "options": [
+      "Afrika fili",
+      "Zürafa",
+      "Deve",
+      "Gergedan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Erkekleri 5 metreyi aşabilir.",
+    "region": "dunya",
+    "source": "Vikipedi: Zürafa",
+    "v": 4
+  },
+  {
+    "id": "science-e-050",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Karada yaşayan en büyük hayvan hangisidir?",
+    "options": [
+      "Su aygırı",
+      "Zürafa",
+      "Gergedan",
+      "Afrika fili"
+    ],
+    "correctIndex": 3,
+    "explanation": "Erkekleri 6 tona ulaşabilir.",
+    "region": "dunya",
+    "source": "Vikipedi: Afrika savan fili",
+    "v": 4
+  },
+  {
+    "id": "science-e-051",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Nefes aldığımızda akciğerlerden kana geçen, hücrelerin kullandığı gaz hangisidir?",
+    "options": [
+      "Oksijen",
+      "Helyum",
+      "Azot",
+      "Karbondioksit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Havanın yaklaşık yüzde 21'ini oluşturur.",
+    "region": "dunya",
+    "source": "Vikipedi: Oksijen",
+    "v": 4
+  },
+  {
+    "id": "science-e-052",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Besinlerin büyük bölümü hangi organda kana emilir?",
+    "options": [
+      "Mide",
+      "Kalın bağırsak",
+      "İnce bağırsak",
+      "Yemek borusu"
+    ],
+    "correctIndex": 2,
+    "explanation": "İç yüzeyindeki villuslar emilimi artırır.",
+    "region": "dunya",
+    "source": "Vikipedi: İnce bağırsak",
+    "v": 4
+  },
+  {
+    "id": "science-e-053",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bilgisayarda RAM hangi görevi görür?",
+    "options": [
+      "Görüntü verme",
+      "Soğutma",
+      "Geçici bellek",
+      "Kalıcı depolama"
+    ],
+    "correctIndex": 2,
+    "explanation": "Elektrik kesilince içindekiler silinir.",
+    "region": "dunya",
+    "source": "Vikipedi: RAM",
+    "v": 4
+  },
+  {
+    "id": "science-e-054",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yılan, kertenkele ve kaplumbağa hangi hayvan sınıfındandır?",
+    "options": [
+      "Sürüngenler",
+      "Balıklar",
+      "Amfibiler",
+      "Memeliler"
+    ],
+    "correctIndex": 0,
+    "explanation": "Derileri pullarla kaplıdır.",
+    "region": "dunya",
+    "source": "Vikipedi: Sürüngenler",
+    "v": 4
+  },
+  {
+    "id": "science-e-055",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yarasa hangi hayvan sınıfındandır?",
+    "options": [
+      "Kuşlar",
+      "Sürüngenler",
+      "Böcekler",
+      "Memeliler"
+    ],
+    "correctIndex": 3,
+    "explanation": "Gerçek anlamda uçabilen tek memeli grubudur.",
+    "region": "dunya",
+    "source": "Vikipedi: Yarasa",
+    "v": 4
+  },
+  {
+    "id": "science-e-056",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünya kendi ekseni çevresindeki bir turunu yaklaşık kaç saatte tamamlar?",
+    "options": [
+      "48",
+      "24",
+      "36",
+      "12"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bu dönüş gece ile gündüzü oluşturur.",
+    "region": "dunya",
+    "source": "Vikipedi: Dünya'nın dönüşü",
+    "v": 4
+  },
+  {
+    "id": "science-e-057",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Güneş tutulmasında Dünya ile Güneş'in arasına hangi gök cismi girer?",
+    "options": [
+      "Merkür",
+      "Ay",
+      "Venüs",
+      "Mars"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yalnızca yeni ay evresinde gerçekleşebilir.",
+    "region": "dunya",
+    "source": "Vikipedi: Güneş tutulması",
+    "v": 4
+  },
+  {
+    "id": "science-e-058",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Hamamda suyun kaldırma kuvvetini fark edip \"Evreka!\" diye bağırdığı anlatılan bilgin kimdir?",
+    "options": [
+      "Öklid",
+      "Pisagor",
+      "Aristoteles",
+      "Arşimet"
+    ],
+    "correctIndex": 3,
+    "explanation": "Siraküzalı bir matematikçi ve mucitti.",
+    "region": "avrupa",
+    "source": "Vikipedi: Arşimet",
+    "v": 4
+  },
+  {
+    "id": "science-m-051",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Işığın boşluktaki hızı saniyede yaklaşık kaç kilometredir?",
+    "options": [
+      "300.000",
+      "30.000",
+      "3.000.000",
+      "150.000"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tam değeri saniyede 299.792.458 metredir.",
+    "region": "dunya",
+    "source": "Vikipedi: Işık hızı",
+    "v": 4
+  },
+  {
+    "id": "science-m-052",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yapraklara yeşil rengini veren madde hangisidir?",
+    "options": [
+      "Antosiyanin",
+      "Karoten",
+      "Klorofil",
+      "Melanin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fotosentez için ışığı soğurur.",
+    "region": "dunya",
+    "source": "Vikipedi: Klorofil",
+    "v": 4
+  },
+  {
+    "id": "science-m-053",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Saç ve tırnağın ana yapı maddesi olan protein hangisidir?",
+    "options": [
+      "Kolajen",
+      "Miyozin",
+      "Keratin",
+      "Elastin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Boynuz ve toynaklarda da bulunur.",
+    "region": "dunya",
+    "source": "Vikipedi: Keratin",
+    "v": 4
+  },
+  {
+    "id": "science-m-054",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yetişkin bir insanda normalde kaç kemik bulunur?",
+    "options": [
+      "206",
+      "226",
+      "306",
+      "186"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bebeklerde sayı daha fazladır, bazı kemikler sonra kaynaşır.",
+    "region": "dunya",
+    "source": "Vikipedi: İnsan iskeleti",
+    "v": 4
+  },
+  {
+    "id": "science-m-055",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dik üçgendeki a² + b² = c² bağıntısı hangi düşünürün adıyla anılır?",
+    "options": [
+      "Arşimet",
+      "Öklid",
+      "Thales",
+      "Pisagor"
+    ],
+    "correctIndex": 3,
+    "explanation": "Babilliler bu bağıntıyı daha önce biliyordu.",
+    "region": "dunya",
+    "source": "Vikipedi: Pisagor teoremi",
+    "v": 4
+  },
+  {
+    "id": "science-m-056",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Geometrinin temel kitabı \"Elemanlar\"ı yazan matematikçi kimdir?",
+    "options": [
+      "Pisagor",
+      "Öklid",
+      "Arşimet",
+      "Apollonios"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eser 13 kitaptan oluşur.",
+    "region": "dunya",
+    "source": "Vikipedi: Öklid'in Elementleri",
+    "v": 4
+  },
+  {
+    "id": "science-m-057",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1969'da insanları ilk kez Ay'a indiren uzay görevi hangisidir?",
+    "options": [
+      "Apollo 13",
+      "Apollo 11",
+      "Gemini 4",
+      "Apollo 8"
+    ],
+    "correctIndex": 1,
+    "explanation": "İniş 20 Temmuz 1969'da yapıldı.",
+    "region": "dunya",
+    "source": "Vikipedi: Apollo 11",
+    "v": 4
+  },
+  {
+    "id": "science-m-058",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Aralık 2021'de fırlatılan, Hubble'dan daha büyük aynalı uzay teleskobu hangisidir?",
+    "options": [
+      "Chandra",
+      "Kepler",
+      "Spitzer",
+      "James Webb"
+    ],
+    "correctIndex": 3,
+    "explanation": "Gözlemlerini kızılötesi ışıkta yapar.",
+    "region": "dunya",
+    "source": "Vikipedi: James Webb Uzay Teleskobu",
+    "v": 4
+  },
+  {
+    "id": "science-m-059",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İlk elektrik pilini 1800 dolaylarında yapan bilim insanı kimdir?",
+    "options": [
+      "Alessandro Volta",
+      "Luigi Galvani",
+      "Michael Faraday",
+      "Georg Ohm"
+    ],
+    "correctIndex": 0,
+    "explanation": "Volt birimi adını ondan alır.",
+    "region": "avrupa",
+    "source": "Vikipedi: Alessandro Volta",
+    "v": 4
+  },
+  {
+    "id": "science-m-060",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dinamitin mucidi kimdir?",
+    "options": [
+      "Antoine Lavoisier",
+      "Samuel Colt",
+      "Alfred Nobel",
+      "Robert Bunsen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Patentini 1867'de aldı.",
+    "region": "kuzey",
+    "source": "Vikipedi: Dinamit",
+    "v": 4
+  },
+  {
+    "id": "science-m-061",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Depremlerin büyüklüğünü ölçmek için 1935'te geliştirilen ölçek hangisidir?",
+    "options": [
+      "Fujita",
+      "Mercalli",
+      "Richter",
+      "Beaufort"
+    ],
+    "correctIndex": 2,
+    "explanation": "Logaritmiktir; her tam sayı on kat genlik demektir.",
+    "region": "dunya",
+    "source": "Vikipedi: Richter ölçeği",
+    "v": 4
+  },
+  {
+    "id": "science-m-062",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1903'te motorlu uçakla ilk kontrollü uçuşu yapan kardeşler kimlerdir?",
+    "options": [
+      "Wright Kardeşler",
+      "Montgolfier Kardeşler",
+      "Lumière Kardeşler",
+      "Grimm Kardeşler"
+    ],
+    "correctIndex": 0,
+    "explanation": "İlk uçuş Kitty Hawk yakınında 12 saniye sürdü.",
+    "region": "dunya",
+    "source": "Vikipedi: Wright Kardeşler",
+    "v": 4
+  },
+  {
+    "id": "science-h-037",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Küçük kan dolaşımını (akciğer dolaşımı) ilk tanımlayan 13. yüzyıl hekimi kimdir?",
+    "options": [
+      "Râzî",
+      "İbn Zühr",
+      "İbn Sina",
+      "İbnü'n-Nefîs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Şam'da doğdu, Kahire'de çalıştı.",
+    "region": "ortadogu",
+    "source": "Vikipedi: İbnü'n-Nefîs",
+    "v": 4
+  },
+  {
+    "id": "science-h-038",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"et-Tasrîf\" adlı eseriyle cerrahinin öncülerinden sayılan Endülüslü hekim kimdir?",
+    "options": [
+      "İdrîsî",
+      "Zehrâvî",
+      "İbn Rüşd",
+      "İbn Bacce"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eserinde yaklaşık 200 cerrahi alet çizimi vardır.",
+    "region": "avrupa",
+    "source": "Vikipedi: Zehrâvî",
+    "v": 4
+  },
+  {
+    "id": "science-h-039",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Neptün'ün yerini 1846'da hesapla öngören Fransız gök bilimci kimdir?",
+    "options": [
+      "Pierre-Simon Laplace",
+      "Urbain Le Verrier",
+      "Charles Messier",
+      "Jean-Dominique Cassini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gezegen, öngördüğü yerin 1 derece yakınında bulundu.",
+    "region": "avrupa",
+    "source": "Wikipedia: Urbain Le Verrier",
+    "v": 4
+  },
+  {
+    "id": "science-h-040",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Süperiletkenliği 1911'de keşfeden fizikçi kimdir?",
+    "options": [
+      "Pieter Zeeman",
+      "Lev Landau",
+      "Hendrik Lorentz",
+      "Heike Kamerlingh Onnes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cıvayı sıvı helyumla soğuturken buldu.",
+    "region": "avrupa",
+    "source": "Vikipedi: Süperiletkenlik",
+    "v": 4
+  },
+  {
+    "id": "science-h-041",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Işığın hızının sonlu olduğunu 1676'da Jüpiter'in uydusunu izleyerek gösteren gök bilimci kimdir?",
+    "options": [
+      "Ole Rømer",
+      "Tycho Brahe",
+      "Christiaan Huygens",
+      "Edmond Halley"
+    ],
+    "correctIndex": 0,
+    "explanation": "İo'nun tutulma zamanlarındaki kaymadan yola çıktı.",
+    "region": "kuzey",
+    "source": "Wikipedia: Ole Rømer",
+    "v": 4
+  },
+  {
+    "id": "science-h-042",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kütleçekim dalgalarını 2015'te ilk kez doğrudan saptayan gözlemevi hangisidir?",
+    "options": [
+      "CERN",
+      "ALMA",
+      "LIGO",
+      "Arecibo"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dalgalar iki kara deliğin birleşmesinden geliyordu.",
+    "region": "dunya",
+    "source": "Vikipedi: LIGO",
+    "v": 4
+  },
+  {
+    "id": "science-h-043",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Poincaré sanısını kanıtlayıp Fields Madalyası'nı reddeden matematikçi kimdir?",
+    "options": [
+      "Terence Tao",
+      "Maryam Mirzakhani",
+      "Grigori Perelman",
+      "Andrey Kolmogorov"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bir milyon dolarlık Milenyum Ödülü'nü de almadı.",
+    "region": "kuzey",
+    "source": "Vikipedi: Grigori Perelman",
+    "v": 4
+  },
+  {
+    "id": "science-h-044",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Periyodik tabloda Sn simgesiyle gösterilen element hangisidir?",
+    "options": [
+      "Kalay",
+      "Stronsiyum",
+      "Antimon",
+      "Selenyum"
+    ],
+    "correctIndex": 0,
+    "explanation": "Simge Latince \"stannum\"dan gelir.",
+    "region": "dunya",
+    "source": "Vikipedi: Kalay",
+    "v": 4
+  },
+  {
+    "id": "science-h-045",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1921'de insülini elde ederek diyabet tedavisini başlatan ikili kimlerdir?",
+    "options": [
+      "Florey ve Chain",
+      "Hershey ve Chase",
+      "Krebs ve Henseleit",
+      "Banting ve Best"
+    ],
+    "correctIndex": 3,
+    "explanation": "Çalışma Toronto Üniversitesi'nde yapıldı.",
+    "region": "dunya",
+    "source": "Wikipedia: Frederick Banting",
+    "v": 4
+  },
+  {
+    "id": "science-h-046",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Güneş atmosferinin, tam tutulmada parlak bir taç gibi görünen en dış katmanı hangisidir?",
+    "options": [
+      "Kromosfer",
+      "Korona",
+      "Radyasyon bölgesi",
+      "Fotosfer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sıcaklığı bir milyon dereceyi aşar.",
+    "region": "dunya",
+    "source": "Vikipedi: Taç küre",
+    "v": 4
+  },
+  {
+    "id": "science-h-047",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Karanlıkta salgılanan ve uyku düzenini ayarlayan hormon hangisidir?",
+    "options": [
+      "Tiroksin",
+      "Melatonin",
+      "Kortizol",
+      "Adrenalin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Beyindeki epifiz bezinden salgılanır.",
+    "region": "dunya",
+    "source": "Vikipedi: Melatonin",
+    "v": 4
+  },
+  {
+    "id": "science-h-048",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Java programlama dilinin tasarımcısı kimdir?",
+    "options": [
+      "Guido van Rossum",
+      "Bjarne Stroustrup",
+      "Brendan Eich",
+      "James Gosling"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dili Sun Microsystems'te çalışırken geliştirdi.",
+    "region": "dunya",
+    "source": "Vikipedi: James Gosling",
+    "v": 4
   }
 ]

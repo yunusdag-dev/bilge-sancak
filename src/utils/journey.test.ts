@@ -8,12 +8,12 @@ import { JOURNEY_LEVELS, JOURNEY_SEEN_MAX } from '../config/gameBalance';
 import { attackableRegions, canAttack, inPlay, regionCount } from './engine';
 import { openStage, startAttack } from './turn';
 import { examQuestions } from '../data/questions/exam';
-import { chooseBotAction } from './botAI';
+import { chooseBotAction, settleRest } from './botAI';
 import { isUnlocked, newChapterGame, newJourney, nextChapter, readJourney, recordChapter, starsOf } from './journey';
 import { withRng } from './rng';
 
 const levels = CHAPTERS.map((c) => JOURNEY_LEVELS[c.id]);
-const start = (id: string, banner = 'ottoman') => newChapterGame(id, banner, [], 'tr');
+const start = (id: string, banner = 'ottoman') => { const g = newChapterGame(id, banner, []); settleRest(g, 'tr'); return g; };
 
 describe('bölümler', () => {
   it.each(CHAPTERS.map((c) => [c.id, c] as const))('%s: alan tek parça, başkentler alanın içinde ve birbirine bitişik değil', (id, c) => {
@@ -124,11 +124,12 @@ describe('ilerleme', () => {
     g.usedQuestionIds = ['history-e-007'];
     const j = recordChapter({ ...newJourney(), seen: Array.from({ length: JOURNEY_SEEN_MAX }, (_, i) => `eski-${i}`) }, g);
     expect(j.seen).toHaveLength(JOURNEY_SEEN_MAX);
-    expect(newChapterGame('ortadogu', 'france', j.seen, 'tr').usedQuestionIds).toEqual(['history-e-007']);
+    expect(newChapterGame('ortadogu', 'france', j.seen).usedQuestionIds).toEqual(['history-e-007']);
   });
   it('sınavlı bölüm: sorular sınavdan, zorluk bölümden gelir; yıldız sayılır, genel soru listesi bozulmaz', () => {
     for (const c of CHAPTERS) for (const exam of ['kpss', 'tyt', 'ayt'] as const) {
-      const g = newChapterGame(c.id, 'ottoman', [], 'tr', exam);
+      const g = newChapterGame(c.id, 'ottoman', [], exam);
+      settleRest(g, 'tr');
       const ids = new Set(examQuestions(exam).map((q) => q.id));
       const target = attackableRegions(g, 'p0')[0];
       for (let i = 0; i < 15; i++) expect(ids.has(openStage(g, { attackerId: 'p0', regionId: target, fromId: g.players[0].capitalId!, stage: 1, siege: false }).question.id)).toBe(true);

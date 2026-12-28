@@ -1,12 +1,12 @@
 /** Bot-bot maçları: oyunun gerçek kural ve bot kodunu oynatır, denge sayılarını toplar. scripts/denge.mjs çalıştırır. */
 import { BANNERS } from '../src/data/banners';
 import type { Difficulty, GameLength, GameMode, GameState } from '../src/types';
-import { botReply, chooseBotCapital, watchDelay } from '../src/utils/botAI';
+import { botReply, chooseBotAction, settleRest, watchDelay } from '../src/utils/botAI';
 import { applyResult, canBuild, computeResult, fortCount, fortQuota, isStrategic, newGameState, regionCount, scoreOf, setCapital } from '../src/utils/engine';
 import { BOT_DECIDE_MS, WATCH } from '../src/config/gameBalance';
 import { newChapterGame, starsOf } from '../src/utils/journey';
-import { hash32, withRng } from '../src/utils/rng';
-import { run as playRound, type Ctx } from '../src/utils/round';
+import { hash32, random, withRng } from '../src/utils/rng';
+import { decide, duelOf, giveAnswer, giveOrder, giveUp, run as playRound, useJoker, type Ctx, type Table } from '../src/utils/round';
 import { openStage, startAttack } from '../src/utils/turn';
 
 /** Aynı bölgeye, kaleli ve kalesizken aynı koşulda tek hamlelik saldırılar: kalenin net savunma etkisi. */
@@ -35,13 +35,12 @@ export function run({ n, mode, length, level, from = 0, style = 'normal', chapte
   const add = (k: string, v = 1) => { o[k] = (o[k] ?? 0) + v; };
   for (let i = from; i < from + n; i++) withRng({ s: hash32(`denge:${i}`) }, () => {
     const banner = BANNERS[i % BANNERS.length].id;
-    const g: GameState = { ...(chapter ? newChapterGame(chapter, banner, [], 'tr') : newGameState(mode, banner, level, length)), simulated: true };
+    const g: GameState = { ...(chapter ? newChapterGame(chapter, banner, []) : newGameState(mode, banner, level, length)), simulated: true };
     // Bölümde `level` oyuncunun yerine oynayan botun seviyesidir; rakipler bölümün kendi seviyesinde kalır
     for (const p of g.players) if (!chapter || p.id === 'p0') Object.assign(p, { isBot: true, botLevel: level });
     const hero = g.players[chapter ? 0 : i % g.players.length]; // incelenen oyuncu; sıra üstünlüğü eşit dağılsın
     if (style === 'cekilmez') hero.retreats = 0;
-    if (!chapter) for (const p of g.players) setCapital(g, p.id, chooseBotCapital(g, p), 'tr');
-    g.phase = 'play';
+    settleRest(g, 'tr');
     let guard = 0;
     const table = { game: g, duels: [] };
     while (g.phase === 'play') {
@@ -91,6 +90,50 @@ export function run({ n, mode, length, level, from = 0, style = 'normal', chapte
     if (chapter) add(`yildiz${starsOf(g)}`);
     add(`devlet:${g.players.find((p) => p.id === g.winnerId)!.bannerId}`);
     for (const p of g.players) add(`katilan:${p.bannerId}`);
+  });
+  return o;
+}
+
+/** Gerçek oyuncunun ölçümdeki taklidi: bot kurallarından ayrı durur ki bot güçlenince oyuncu da güçlenmiş sayılmasın. */
+const PLAYERS = {
+  acemi: { easy: 0.7, medium: 0.5, hard: 0.3 },
+  ortalama: { easy: 0.85, medium: 0.66, hard: 0.45 },
+  usta: { easy: 0.96, medium: 0.86, hard: 0.7 },
+};
+export interface HumanSetup { n: number; mode: GameMode; length: GameLength; level: Difficulty; from?: number; player: keyof typeof PLAYERS; chapter?: string }
+
+/** Oyuncu botlara karşı: hamleler ve cevaplar oyundaki yolun aynısından geçer (emir, soru, joker, geri çekilme, gedik kararı). */
+export function runHuman({ n, mode, length, level, from = 0, player, chapter }: HumanSetup) {
+  const o: Record<string, number> = {};
+  const add = (k: string, v = 1) => { o[k] = (o[k] ?? 0) + v; };
+  for (let i = from; i < from + n; i++) withRng({ s: hash32(`insan:${i}`) }, () => {
+    const banner = BANNERS[i % BANNERS.length].id;
+    const g = chapter ? newChapterGame(chapter, banner, []) : newGameState(mode, banner, level, length);
+    settleRest(g, 'tr');
+    const me = g.players[0];
+    const tb: Table = { game: g, duels: [] };
+    const c: Ctx = { lang: 'tr', scenes: [], quiet: true };
+    for (let guard = 0; g.phase === 'play'; guard++) {
+      if (guard > 3000) throw new Error('maç bitmiyor');
+      c.scenes.length = 0;
+      const duel = duelOf(tb, 'p0');
+      if (duel?.result) decide(tb, 'p0', 'assault', c);
+      else if (duel) {
+        const knows = () => random() < PLAYERS[player][duel.question.difficulty];
+        let correct = knows();
+        if (!correct && useJoker(tb, 'p0', 'fifty', c)) correct = random() < 0.6;
+        const risky = duel.attackerId === 'p0' && (duel.phase === 'storm' || duel.phase === 'keep' || me.streak >= 2);
+        if (!correct && risky && random() < 0.5 && giveUp(tb, 'p0', c)) add('cekilme');
+        else giveAnswer(tb, 'p0', { correct, timeMs: 3500 + random() * 5000, choice: null }, c);
+      } else if (!giveOrder(tb, 'p0', chooseBotAction(g, { ...me, botLevel: 'medium' }))) giveOrder(tb, 'p0', { type: 'pass' });
+      playRound(tb, c);
+    }
+    add('mac');
+    if (g.winnerId === 'p0') add('kazanan');
+    if (!me.alive) add('elenen');
+    add(`yildiz${starsOf(g)}`);
+    const best = Math.max(...g.players.slice(1).map((p) => scoreOf(g, p)));
+    add('oran', scoreOf(g, me) / Math.max(1, best));
   });
   return o;
 }

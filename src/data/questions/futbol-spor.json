@@ -1716,5 +1716,635 @@
     "region": "anadolu",
     "source": "Wikipedia: Jereed",
     "v": 3
+  },
+  {
+    "id": "sports-e-034",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Basketbolda isabetli bir serbest atış kaç sayıdır?",
+    "options": [
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Atış sırasında rakip engelleyemez.",
+    "region": "dunya",
+    "source": "Vikipedi: Basketbol",
+    "v": 4
+  },
+  {
+    "id": "sports-e-035",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "NBA hangi sporun ligidir?",
+    "options": [
+      "Amerikan futbolu",
+      "Beyzbol",
+      "Basketbol",
+      "Buz hokeyi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kuzey Amerika'da 30 takımla oynanır.",
+    "region": "dunya",
+    "source": "Vikipedi: National Basketball Association",
+    "v": 4
+  },
+  {
+    "id": "sports-e-036",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Fenerbahçe'nin renkleri hangileridir?",
+    "options": [
+      "Sarı-kırmızı",
+      "Bordo-mavi",
+      "Sarı-lacivert",
+      "Siyah-beyaz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kulüp 1907'de Kadıköy'de kuruldu.",
+    "region": "anadolu",
+    "source": "Vikipedi: Fenerbahçe SK",
+    "v": 4
+  },
+  {
+    "id": "sports-e-037",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Beşiktaş'ın simgesi olan hayvan hangisidir?",
+    "options": [
+      "Kartal",
+      "Kanarya",
+      "Timsah",
+      "Aslan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lakap 1941'deki bir maçın tribününde doğdu.",
+    "region": "anadolu",
+    "source": "Vikipedi: Beşiktaş JK",
+    "v": 4
+  },
+  {
+    "id": "sports-e-038",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Trabzonspor'un renkleri hangileridir?",
+    "options": [
+      "Kırmızı-beyaz",
+      "Yeşil-beyaz",
+      "Siyah-beyaz",
+      "Bordo-mavi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kulüp 1967'de kuruldu.",
+    "region": "anadolu",
+    "source": "Vikipedi: Trabzonspor",
+    "v": 4
+  },
+  {
+    "id": "sports-e-039",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Formula 1'de yarışın bittiğini hangi bayrak gösterir?",
+    "options": [
+      "Sarı",
+      "Damalı",
+      "Kırmızı",
+      "Mavi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Siyah-beyaz karelidir.",
+    "region": "dunya",
+    "source": "Vikipedi: Yarış bayrakları",
+    "v": 4
+  },
+  {
+    "id": "sports-e-040",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Santos takımında parlayan efsane futbolcu Pelé hangi ülkedendir?",
+    "options": [
+      "Portekiz",
+      "Brezilya",
+      "Uruguay",
+      "Arjantin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kupaları 1958, 1962 ve 1970'te kazandı.",
+    "region": "dunya",
+    "source": "Vikipedi: Pelé",
+    "v": 4
+  },
+  {
+    "id": "sports-e-041",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Cristiano Ronaldo hangi ülkenin millî takımında oynamıştır?",
+    "options": [
+      "İtalya",
+      "İspanya",
+      "Brezilya",
+      "Portekiz"
+    ],
+    "correctIndex": 3,
+    "explanation": "2016'da Avrupa şampiyonu oldu.",
+    "region": "avrupa",
+    "source": "Vikipedi: Cristiano Ronaldo",
+    "v": 4
+  },
+  {
+    "id": "sports-e-042",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Karate hangi ülkede gelişmiştir?",
+    "options": [
+      "Japonya",
+      "Tayland",
+      "Brezilya",
+      "Moğolistan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kökeni Okinawa Adası'ndadır.",
+    "region": "dunya",
+    "source": "Vikipedi: Karate",
+    "v": 4
+  },
+  {
+    "id": "sports-e-043",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Futbolda penaltı noktası kaleye kaç metre uzaklıktadır?",
+    "options": [
+      "16",
+      "7",
+      "11",
+      "9"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yaklaşık 12 yarda karşılığıdır.",
+    "region": "dunya",
+    "source": "Vikipedi: Penaltı vuruşu",
+    "v": 4
+  },
+  {
+    "id": "sports-e-044",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Olimpiyatlarda ikinci olan sporcuya hangi madalya verilir?",
+    "options": [
+      "Platin",
+      "Bronz",
+      "Gümüş",
+      "Altın"
+    ],
+    "correctIndex": 2,
+    "explanation": "1896'da birinciler bu madalyayı almıştı.",
+    "region": "dunya",
+    "source": "Vikipedi: Olimpiyat madalyası",
+    "v": 4
+  },
+  {
+    "id": "sports-e-045",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Okçulukta hedefin tam ortası kaç puandır?",
+    "options": [
+      "10",
+      "5",
+      "9",
+      "12"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hedefin en içteki sarı halkasıdır.",
+    "region": "dunya",
+    "source": "Vikipedi: Okçuluk",
+    "v": 4
+  },
+  {
+    "id": "sports-e-046",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Voleybolda ilk dört setten birini kazanmak için en az kaç sayı gerekir?",
+    "options": [
+      "15",
+      "30",
+      "21",
+      "25"
+    ],
+    "correctIndex": 3,
+    "explanation": "Beşinci set ise 15 sayı üzerinden oynanır.",
+    "region": "dunya",
+    "source": "Vikipedi: Voleybol",
+    "v": 4
+  },
+  {
+    "id": "sports-e-047",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Geleneksel Kırkpınar yağlı güreşleri hangi ilimizde yapılır?",
+    "options": [
+      "Antalya",
+      "Edirne",
+      "Kırklareli",
+      "Balıkesir"
+    ],
+    "correctIndex": 1,
+    "explanation": "2010'da UNESCO'nun kültürel miras listesine girdi.",
+    "region": "anadolu",
+    "source": "Vikipedi: Kırkpınar Yağlı Güreşleri",
+    "v": 4
+  },
+  {
+    "id": "sports-m-041",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Teniste İngilizce \"love\" sözcüğü hangi puanı belirtir?",
+    "options": [
+      "On beş",
+      "Sıfır",
+      "Kırk",
+      "Eşitlik"
+    ],
+    "correctIndex": 1,
+    "explanation": "Oyuncunun o oyunda hiç puanı yoktur.",
+    "region": "dunya",
+    "source": "Wikipedia: Tennis scoring system",
+    "v": 4
+  },
+  {
+    "id": "sports-m-042",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2014 Dünya Kupası yarı finalinde Brezilya'yı 7-1 yenen ülke hangisidir?",
+    "options": [
+      "Hollanda",
+      "Kolombiya",
+      "Arjantin",
+      "Almanya"
+    ],
+    "correctIndex": 3,
+    "explanation": "Maç Belo Horizonte'de oynandı.",
+    "region": "dunya",
+    "source": "Vikipedi: 2014 FIFA Dünya Kupası",
+    "v": 4
+  },
+  {
+    "id": "sports-m-043",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye, EURO 2008 yarı finalinde hangi ülkeye 3-2 yenilmiştir?",
+    "options": [
+      "Almanya",
+      "Hollanda",
+      "İspanya",
+      "Rusya"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gol son dakikada Philipp Lahm'dan geldi.",
+    "region": "avrupa",
+    "source": "Vikipedi: 2008 Avrupa Futbol Şampiyonası",
+    "v": 4
+  },
+  {
+    "id": "sports-m-044",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2010 Dünya Basketbol Şampiyonası finalinde Türkiye'yi yenen ülke hangisidir?",
+    "options": [
+      "Litvanya",
+      "Sırbistan",
+      "ABD",
+      "İspanya"
+    ],
+    "correctIndex": 2,
+    "explanation": "Final İstanbul'da oynandı, millî takım ikinci oldu.",
+    "region": "anadolu",
+    "source": "Vikipedi: 2010 FIBA Dünya Basketbol Şampiyonası",
+    "v": 4
+  },
+  {
+    "id": "sports-m-045",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Busenaz Sürmeneli, Tokyo 2020'de hangi sporda altın madalya kazanmıştır?",
+    "options": [
+      "Tekvando",
+      "Karate",
+      "Boks",
+      "Güreş"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bu sporda olimpiyat altını alan ilk Türk oldu.",
+    "region": "anadolu",
+    "source": "Vikipedi: Busenaz Sürmeneli",
+    "v": 4
+  },
+  {
+    "id": "sports-m-046",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mete Gazoz, Tokyo 2020'de hangi sporda olimpiyat şampiyonu olmuştur?",
+    "options": [
+      "Okçuluk",
+      "Yüzme",
+      "Atıcılık",
+      "Eskrim"
+    ],
+    "correctIndex": 0,
+    "explanation": "Türkiye'nin bu spordaki ilk olimpiyat altınıdır.",
+    "region": "anadolu",
+    "source": "Vikipedi: Mete Gazoz",
+    "v": 4
+  },
+  {
+    "id": "sports-m-047",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Formula 1'de Michael Schumacher'in yedi şampiyonluk rekoruna 2020'de ortak olan pilot kimdir?",
+    "options": [
+      "Sebastian Vettel",
+      "Fernando Alonso",
+      "Max Verstappen",
+      "Lewis Hamilton"
+    ],
+    "correctIndex": 3,
+    "explanation": "Şampiyonluğu İstanbul'daki yarışta garantiledi.",
+    "region": "dunya",
+    "source": "Vikipedi: Lewis Hamilton",
+    "v": 4
+  },
+  {
+    "id": "sports-m-048",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Teniste tek kadınlarda 23 Grand Slam şampiyonluğu kazanan ABD'li oyuncu kimdir?",
+    "options": [
+      "Billie Jean King",
+      "Serena Williams",
+      "Martina Navratilova",
+      "Chris Evert"
+    ],
+    "correctIndex": 1,
+    "explanation": "Açık Dönem'in kadınlar rekorudur.",
+    "region": "dunya",
+    "source": "Vikipedi: Serena Williams",
+    "v": 4
+  },
+  {
+    "id": "sports-m-049",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Paris 2024'te eli cebinde atış yapmasıyla dünyada tanınan madalyalı Türk atıcı kimdir?",
+    "options": [
+      "Yusuf Göktuğ Ergin",
+      "Yusuf Dikeç",
+      "İsmail Keleş",
+      "Oğuz Tunç"
+    ],
+    "correctIndex": 1,
+    "explanation": "Şevval İlayda Tarhan ile gümüş madalya aldı.",
+    "region": "anadolu",
+    "source": "Vikipedi: Yusuf Dikeç",
+    "v": 4
+  },
+  {
+    "id": "sports-m-050",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2023 Kadınlar Avrupa Voleybol Şampiyonası finalinde Türkiye'nin yendiği ülke hangisidir?",
+    "options": [
+      "İtalya",
+      "Hollanda",
+      "Polonya",
+      "Sırbistan"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bu, takımın ilk Avrupa şampiyonluğuydu.",
+    "region": "avrupa",
+    "source": "Wikipedia: 2023 Women's European Volleyball Championship",
+    "v": 4
+  },
+  {
+    "id": "sports-h-031",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Mehmet Okur 2004'te hangi takımla NBA şampiyonu olmuştur?",
+    "options": [
+      "Detroit Pistons",
+      "San Antonio Spurs",
+      "Los Angeles Lakers",
+      "Utah Jazz"
+    ],
+    "correctIndex": 0,
+    "explanation": "NBA şampiyonluğu yaşayan ilk Türk oyuncudur.",
+    "region": "dunya",
+    "source": "Vikipedi: Mehmet Okur",
+    "v": 4
+  },
+  {
+    "id": "sports-h-032",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1996, 2000 ve 2004 Olimpiyatları'nın üçünde de altın alan Türk halterci kimdir?",
+    "options": [
+      "Hafız Süleymanoğlu",
+      "Naim Süleymanoğlu",
+      "Halil Mutlu",
+      "Taner Sağır"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yarışlara 54 ve 56 kiloda çıktı.",
+    "region": "anadolu",
+    "source": "Vikipedi: Halil Mutlu",
+    "v": 4
+  },
+  {
+    "id": "sports-h-033",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Asrın güreşçisi\" seçilen, iki olimpiyat altını sahibi Türk güreşçi kimdir?",
+    "options": [
+      "Rıza Kayaalp",
+      "Mahmut Demir",
+      "Hamza Yerlikaya",
+      "Şeref Eroğlu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Altınları 1996 Atlanta ve 2000 Sidney'de aldı.",
+    "region": "anadolu",
+    "source": "Vikipedi: Hamza Yerlikaya",
+    "v": 4
+  },
+  {
+    "id": "sports-h-034",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1934 FIFA Dünya Kupası'na ev sahipliği yapıp kupayı kazanan ülke hangisidir?",
+    "options": [
+      "İtalya",
+      "Uruguay",
+      "İsviçre",
+      "Fransa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Finalde Çekoslovakya'yı yendi.",
+    "region": "avrupa",
+    "source": "Vikipedi: 1934 FIFA Dünya Kupası",
+    "v": 4
+  },
+  {
+    "id": "sports-h-035",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1950 Dünya Kupası'nın son maçında Brezilya'yı Maracanã'da yenerek şampiyon olan ülke hangisidir?",
+    "options": [
+      "İspanya",
+      "Arjantin",
+      "İsveç",
+      "Uruguay"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yenilgi \"Maracanazo\" adıyla anılır.",
+    "region": "dunya",
+    "source": "Vikipedi: 1950 FIFA Dünya Kupası",
+    "v": 4
+  },
+  {
+    "id": "sports-h-036",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Ballon d'Or ödülünü kazanan tek kaleci kimdir?",
+    "options": [
+      "Gianluigi Buffon",
+      "Lev Yaşin",
+      "Dino Zoff",
+      "Oliver Kahn"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ödülü 1963'te aldı; lakabı \"Kara Örümcek\"tir.",
+    "region": "kuzey",
+    "source": "Vikipedi: Lev Yaşin",
+    "v": 4
+  },
+  {
+    "id": "sports-h-037",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1972'de Reykjavik'teki \"Yüzyılın Maçı\"nda Bobby Fischer'ın yendiği satranç şampiyonu kimdir?",
+    "options": [
+      "Tigran Petrosyan",
+      "Boris Spasski",
+      "Mihail Tal",
+      "Anatoli Karpov"
+    ],
+    "correctIndex": 1,
+    "explanation": "Maç, Soğuk Savaş'ın simge karşılaşmalarından sayılır.",
+    "region": "kuzey",
+    "source": "Vikipedi: Boris Spasski",
+    "v": 4
+  },
+  {
+    "id": "sports-h-038",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Teniste dört büyük turnuvanın tamamını aynı yıl içinde iki kez kazanan erkek oyuncu kimdir?",
+    "options": [
+      "Roy Emerson",
+      "Björn Borg",
+      "Pete Sampras",
+      "Rod Laver"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bunu 1962 ve 1969'da başardı.",
+    "region": "dunya",
+    "source": "Vikipedi: Rod Laver",
+    "v": 4
+  },
+  {
+    "id": "sports-h-039",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İspanya Bisiklet Turu'nda (Vuelta) 2010'dan beri genel klasman lideri hangi renk mayoyu giyer?",
+    "options": [
+      "Kırmızı",
+      "Sarı",
+      "Pembe",
+      "Yeşil"
+    ],
+    "correctIndex": 0,
+    "explanation": "Daha önce lider altın rengi mayo giyiyordu.",
+    "region": "avrupa",
+    "source": "Wikipedia: Vuelta a España",
+    "v": 4
+  },
+  {
+    "id": "sports-h-040",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Galatasaray 1988-89 Şampiyon Kulüpler Kupası yarı finalinde hangi takıma elenmiştir?",
+    "options": [
+      "Real Madrid",
+      "PSV Eindhoven",
+      "Steaua Bükreş",
+      "Milan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Çeyrek finalde Monaco'yu elemişti.",
+    "region": "avrupa",
+    "source": "Wikipedia: 1988–89 European Cup",
+    "v": 4
+  },
+  {
+    "id": "sports-h-041",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Sırıkla atlamada 6 metreyi geçen ilk atlet kimdir?",
+    "options": [
+      "Thierry Vigneron",
+      "Armand Duplantis",
+      "Sergey Bubka",
+      "Renaud Lavillenie"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bunu 1985'te Paris'te başardı.",
+    "region": "kuzey",
+    "source": "Vikipedi: Sergey Bubka",
+    "v": 4
   }
 ]

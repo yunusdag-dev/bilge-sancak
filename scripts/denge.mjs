@@ -1,4 +1,5 @@
-// Denge raporu: npm run denge -- [maç sayısı]. İşi birkaç sürece böler; her maçın zarı sabittir, sonuç tekrarlanabilir.
+// Denge raporu: npm run denge -- [maç sayısı] [insan|devlet]. insan: yalnızca oyuncunun botlara karşı kazanma oranı, devlet: yalnızca devletlerin kendi aralarındaki dengesi.
+// İşi birkaç sürece böler; her maçın zarı sabittir, sonuç tekrarlanabilir.
 import { fork } from 'node:child_process';
 import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -7,11 +8,13 @@ const self = fileURLToPath(import.meta.url);
 if (process.send) {
   const { createServer } = await import('vite');
   const vite = await createServer({ configFile: false, root: fileURLToPath(new URL('..', import.meta.url)), server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true }, appType: 'custom', logLevel: 'error' });
-  const { run, fortTest } = await vite.ssrLoadModule('/scripts/denge-maclari.ts');
-  process.on('message', (job) => process.send(job.kaleDeneyi ? fortTest(job.kaleDeneyi, job.level) : run(job)));
+  const { run, runHuman, fortTest } = await vite.ssrLoadModule('/scripts/denge-maclari.ts');
+  process.on('message', (job) => process.send(job.kaleDeneyi ? fortTest(job.kaleDeneyi, job.level) : job.player ? runHuman(job) : run(job)));
   process.send('hazir');
 } else {
   const N = Number(process.argv[2]) || 600;
+  const ONLY_HUMAN = process.argv.includes('insan');
+  const ONLY_STATES = process.argv.includes('devlet');
   const SETS = [
     ['1v1 orta, 30 tur', { mode: '1v1', length: 'normal', level: 'medium' }],
     ['1v2 orta, 30 tur', { mode: '1v2', length: 'normal', level: 'medium' }],
@@ -25,13 +28,20 @@ if (process.send) {
   ];
   const CHAPTERS = ['ortadogu', 'horasan', 'anadolu', 'kuzey', 'avrupa', 'cihan'];
   const HEROES = ['easy', 'medium', 'hard'];
+  const PLAYERS = ['acemi', 'ortalama', 'usta'];
   const DUELS = SETS.length;
   for (const chapter of CHAPTERS) for (const level of HEROES) SETS.push([`${chapter} / ${level}`, { mode: '1v1', length: 'normal', level, chapter }]);
   const CHUNK = 50;
-  const jobs = SETS.flatMap(([, s], k) => Array.from({ length: Math.ceil(N / CHUNK) }, (_, c) => ({ k, job: { ...s, n: Math.min(CHUNK, N - c * CHUNK), from: c * CHUNK } })));
+  const HUMAN = [
+    ...['easy', 'medium', 'hard'].flatMap((level) => ['1v1', '1v3', '1v5'].map((mode) => [`düello ${mode} ${level}`, { mode, level, length: 'normal' }])),
+    ...CHAPTERS.map((chapter) => [chapter, { mode: '1v1', level: 'medium', length: 'normal', chapter }]),
+  ];
+  const humanJobs = HUMAN.flatMap(([, s], h) => PLAYERS.flatMap((player, p) => Array.from({ length: Math.ceil(N / CHUNK) }, (_, c) => ({ k: 1000 + h * 3 + p, job: { ...s, player, n: Math.min(CHUNK, N - c * CHUNK), from: c * CHUNK } }))));
+  const jobs = ONLY_HUMAN ? [] : SETS.flatMap(([, s], k) => ONLY_STATES && (s.chapter || s.style) ? [] : Array.from({ length: Math.ceil(N / CHUNK) }, (_, c) => ({ k, job: { ...s, n: Math.min(CHUNK, N - c * CHUNK), from: c * CHUNK } })));
   const LEVELS = ['easy', 'medium', 'hard'];
-  jobs.push(...LEVELS.map((level, i) => ({ k: SETS.length + i, job: { kaleDeneyi: 4000, level } })));
-  const sums = [...SETS, ...LEVELS].map(() => ({}));
+  if (!ONLY_HUMAN && !ONLY_STATES) jobs.push(...LEVELS.map((level, i) => ({ k: SETS.length + i, job: { kaleDeneyi: 4000, level } })));
+  if (!ONLY_STATES) jobs.push(...humanJobs);
+  const sums = Object.fromEntries([...[...SETS, ...LEVELS].keys(), ...HUMAN.flatMap((_, h) => [0, 1, 2].map((p) => 1000 + h * 3 + p))].map((k) => [k, {}]));
   await Promise.all(Array.from({ length: Math.max(1, Math.min(6, availableParallelism() - 2)) }, () => new Promise((ok, no) => {
     const w = fork(self);
     let cur = null;
@@ -45,6 +55,16 @@ if (process.send) {
     w.on('close', () => ok());
   })));
   const pct = (a, b) => (b ? `%${((100 * (a ?? 0)) / b).toFixed(1)}` : '-');
+  if (ONLY_STATES) {
+    console.table(Object.fromEntries(SETS.map(([name], k) => [name, k]).filter(([, k]) => sums[k].mac).map(([name, k]) => [name, Object.fromEntries(Object.keys(sums[k]).filter((x) => x.startsWith('katilan:')).sort().map((x) => [x.slice(8), pct(sums[k][`devlet:${x.slice(8)}`], sums[k][x])]))])));
+    process.exit(0);
+  }
+  console.log('\nOyuncu botlara karşı: kazanma oranı (elenme oranı, puanın en iyi rakibe oranı)');
+  console.table(Object.fromEntries(HUMAN.map(([name], h) => [name, Object.fromEntries(PLAYERS.map((p, j) => {
+    const o = sums[1000 + h * 3 + j];
+    return [p, `${pct(o.kazanan, o.mac)} (${pct(o.elenen, o.mac)}, ${(o.oran / o.mac).toFixed(2)})`];
+  }))])));
+  if (ONLY_HUMAN) process.exit(0);
   console.table(Object.fromEntries(SETS.map(([name], k) => {
     const o = sums[k];
     return [name, {

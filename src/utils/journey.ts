@@ -1,9 +1,9 @@
 /** Fetih Yolculuğu'nun kuralları: bölüm maçının kurulması, yıldızlar ve ilerleme. */
-import type { Exam, GameState, Lang } from '../types';
-import { BANNERS, getBanner } from '../data/banners';
+import type { Exam, GameState } from '../types';
+import { BANNERS } from '../data/banners';
 import { CHAPTERS, CHAPTER_MAP, type Chapter } from '../data/journey';
 import { JOURNEY_LEVELS, JOURNEY_SEEN_MAX, STAR_LEAD } from '../config/gameBalance';
-import { newMatchState, scoreOf, setCapital } from './engine';
+import { newMatchState, scoreOf } from './engine';
 import { levelOf } from '../data/questions/journey';
 import { EXAMS } from '../data/questions/exam';
 
@@ -39,17 +39,13 @@ export function readJourney(raw: unknown): Journey {
   return j;
 }
 
-/** Bölümün maçı. Başkentler hazır yerleşir, oyuncu doğrudan ilk hamlesini yapar. seen: seçilen soru türünde sorulmuş olanlar. */
-export function newChapterGame(id: string, bannerId: string, seen: string[], lang: Lang, exam: Exam | null = null): GameState {
+/** Bölümün maçı. Başkentlerin yeri önerilir; oyuncu olduğu gibi başlar ya da değiştirir. seen: seçilen soru türünde sorulmuş olanlar. */
+export function newChapterGame(id: string, bannerId: string, seen: string[], exam: Exam | null = null): GameState {
   const chapter = CHAPTER_MAP[id]!;
   const level = JOURNEY_LEVELS[id];
   const g = newMatchState([bannerId], level.bots, level.botLevel, 'normal', chapter.rivals?.filter((b) => b !== bannerId));
   Object.assign(g, { chapter: id, maxRounds: level.rounds, usedQuestionIds: exam ? seen : seen.filter((q) => levelOf(q)), ...(exam ? { exam } : {}) });
-  g.players.forEach((p, i) => {
-    p.retreats = level.retreats;
-    setCapital(g, p.id, chapter.seats?.[i] ?? getBanner(p.bannerId).home, lang);
-  });
-  g.phase = 'play';
+  for (const p of g.players) p.retreats = level.retreats;
   return g;
 }
 

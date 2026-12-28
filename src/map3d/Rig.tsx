@@ -160,8 +160,11 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: 
 
   useEffect(() => {
     order.current = REGIONS.map((_, i) => i).filter((i) => priority(REGIONS[i].id) < Infinity).sort((a, b) => priority(REGIONS[a].id) - priority(REGIONS[b].id));
+    // Harita kapanmadan yeni bölüme geçilince bölüm dışında kalan adlar eski yerinde asılı kalmasın
+    const live = new Set(order.current);
+    labels.current.forEach((el, i) => { if (el && !live.has(i)) el.style.visibility = 'hidden'; });
     invalidate();
-  }, [priority, invalidate]);
+  }, [priority, invalidate, labels]);
 
   useFrame(({ scene }, delta) => {
     const c = controls.current;

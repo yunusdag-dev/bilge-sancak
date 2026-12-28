@@ -3,7 +3,7 @@ import type { DuelState, GameState } from '../types';
 import { BANNERS, getBanner } from '../data/banners';
 import { REALMS, GREAT_CITIES } from '../data/realms';
 import { REALM_REGIONS, REGIONS, REGION_MAP } from '../data/regions';
-import { chooseBotCapital } from './botAI';
+import { chooseBotCapital, settleRest } from './botAI';
 import {
   applyResult, build, canBuild, computeResult, duelSeconds, endRound, fireCatapult, joinVassal, fortressCost, frontRunner,
   answersNeeded, heldRealms, incomeOf, newGameState, pickDifficulty, raid, regionCount, setCapital, siegePhase,
@@ -30,6 +30,7 @@ beforeEach(() => {
   g = newGameState('1v1', 'france', 'medium', 'normal');
   setCapital(g, 'p0', 'istanbul', 'tr');
   setCapital(g, 'p1', 'paris', 'tr');
+  for (const r of Object.values(g.regions)) if (!r.isCapital) r.owner = null; // sınamalar tek bölgeyle başlar
   g.phase = 'play';
 });
 
@@ -257,16 +258,17 @@ describe('devletler', () => {
   });
   it('altı kişilik maçta herkes ayrı devletle, kendi başkentinde başlar', () => {
     const s = newGameState('1v5', 'ottoman', 'medium', 'normal');
-    for (const p of s.players) setCapital(s, p.id, p.isBot ? chooseBotCapital(s, p) : 'istanbul', 'tr');
-    expect(s.players.map((p) => p.capitalId).sort()).toEqual(BANNERS.map((b) => b.home).sort());
+    settleRest(s, 'tr');
+    // Viyana, Paris'e iki adım: Habsburg kendi başka toprağından başlar, ötekiler tarihî başkentinden
+    for (const p of s.players) expect(p.bannerId === 'habsburg' ? getBanner('habsburg').lands : [getBanner(p.bannerId).home]).toContain(p.capitalId);
   });
-  it('tarihî başkent başkasındaysa bot başka yere geçer, ata toprağı almaz', () => {
+  it('tarihî başkent başkasındaysa bot başka yere geçer ama toprak sayısı eksilmez', () => {
     const s = as('france', 'ottoman');
     setCapital(s, 'p0', 'istanbul', 'tr');
     const cap = chooseBotCapital(s, s.players[1]);
     expect(cap).not.toBe('istanbul');
     setCapital(s, 'p1', cap, 'tr');
-    expect(regionCount(s, 'p1')).toBe(1);
+    expect(regionCount(s, 'p1')).toBe(getBanner('ottoman').lands.length + 1);
   });
   it('uzmanlık kategorisi altını artırır', () => {
     const s = as('france');

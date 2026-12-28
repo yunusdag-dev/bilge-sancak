@@ -3,7 +3,7 @@
  * uygular ve birebir aynı haritaya ulaşır. Sunucu haritayı hiç görmez.
  */
 import type { DuelJoker, Exam, GameLength, GameState, JokerKind, Lang, Scene, Tactic } from '../types';
-import { chooseBotCapital } from '../utils/botAI';
+import { chooseBotCapital, settleRest } from '../utils/botAI';
 import { canSettle, markReport, mkFx, newMatchState, setCapital } from '../utils/engine';
 import { BANNERS } from '../data/banners';
 import { REGIONS } from '../data/regions';
@@ -13,7 +13,7 @@ import { hash32, withRng, type Rng } from '../utils/rng';
 import { botTakesOver, buy, canOrder, decide, duelOf, giveAnswer, giveOrder, giveUp, run, useJoker, type Ctx, type Table } from '../utils/round';
 
 /** Kurallar değişince artırılır; farklı sürümler aynı odaya giremez. */
-export const PROTO = 9;
+export const PROTO = 11;
 
 export interface MatchConfig {
   seed: number;
@@ -160,9 +160,7 @@ function nextCapital(m: Match, lang: Lang) {
     g.currentPlayer = waiting;
     return;
   }
-  for (const bot of g.players.filter((x) => !x.capitalId)) setCapital(g, bot.id, chooseBotCapital(g, bot), lang);
-  g.phase = 'play';
-  g.currentPlayer = 0;
+  settleRest(g, lang);
 }
 
 /**

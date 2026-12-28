@@ -1,13 +1,13 @@
 /** Başkente giden yol: çevreyi sarma, kuşatma parası, ordunun dinlenmesi ve başkentlerin arası. Bir de soruların karışması. */
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { GameState } from '../types';
-import { BANNERS } from '../data/banners';
+import type { GameMode, GameState } from '../types';
+import { BANNERS, getBanner } from '../data/banners';
 import { questionsAt, difficultyOf } from '../data/questions';
 import { REGIONS, REGION_MAP, SEA_ROUTES } from '../data/regions';
-import { CAPITAL_GAP, CAPITAL_SIEGE } from '../config/gameBalance';
-import { chooseBotAction, chooseBotCapital } from './botAI';
-import { applyResult, attackBlock, attackCost, attackableRegions, canSettle, computeResult, endRound, newGameState, setCapital, siegeRing } from './engine';
-import { hash32, withRng } from './rng';
+import { CAPITAL_GAP, CAPITAL_ROOM, CAPITAL_SIEGE } from '../config/gameBalance';
+import { chooseBotAction, chooseBotCapital, settleRest, toSettle } from './botAI';
+import { applyResult, attackBlock, attackCost, attackableRegions, canSettle, computeResult, endRound, newGameState, setCapital, settleBlocks, siegeRing } from './engine';
+import { hash32, random, withRng } from './rng';
 import { openStage, startAttack } from './turn';
 
 const right = { correct: true, timeMs: 1000, choice: 0 };
@@ -20,6 +20,7 @@ beforeEach(() => {
   setCapital(g, 'p0', 'castile', 'tr');
   setCapital(g, 'p1', 'paris', 'tr');
   setCapital(g, 'p2', 'cairo', 'tr');
+  for (const r of Object.values(g.regions)) if (!r.isCapital) r.owner = null; // sınamalar tek bölgeyle başlar
   g.phase = 'play';
   g.players[0].gold = 1000;
   g.regions.aquitaine.owner = 'p0';
@@ -94,20 +95,33 @@ describe('başkente giden yol', () => {
     g.players[1].gold = 0;
     expect(chooseBotAction(g, g.players[1]).type).toBe('pass');
   });
-  it('başkentler arasında en az üç adım kalır; yalnızca tarihî başkentler iki adım olabilir', () => {
-    expect(canSettle(g, 'p2', 'provence')).toBe(false); // Paris'e bitişik
-    const homes = new Set(BANNERS.map((b) => b.home));
-    for (let i = 0; i < 60; i++) withRng({ s: hash32(`yer${i}`) }, () => {
-      const s = newGameState('1v5', BANNERS[i % 6].id, 'medium', 'normal');
-      setCapital(s, 'p0', REGIONS[(i * 7) % REGIONS.length].id, 'tr'); // insan ilk başkenti istediği yere kurar
-      for (const p of s.players.slice(1)) {
-        const at = chooseBotCapital(s, p);
-        expect(canSettle(s, p.id, at)).toBe(true);
-        setCapital(s, p.id, at, 'tr');
+  it('başkent nereye kurulursa kurulsun devletler uzak, topraklar ayrık, başkentler köşede değil ve toprak sayısı tam', () => {
+    for (let i = 0; i < 180; i++) withRng({ s: hash32(`yer${i}`) }, () => {
+      const s = newGameState(`1v${(i % 5) + 1}` as GameMode, BANNERS[i % 6].id, 'medium', 'normal');
+      // Üç maçtan birinde herkesi "oyuncu" rastgele yerleştirir, birinde yalnızca kendini, birinde hiç kimseyi
+      for (let p = toSettle(s)[0]; p && (i % 3 === 0 || (i % 3 === 1 && p.id === 'p0')); [p] = toSettle(s)) {
+        const open = Object.keys(s.regions).filter((id) => canSettle(s, p.id, id));
+        expect(open.length).toBeGreaterThan(0);
+        setCapital(s, p.id, open[Math.floor(random() * open.length)], 'tr');
       }
-      const caps = s.players.map((p) => p.capitalId!);
-      for (const a of caps) for (const b of caps) if (a < b) expect(steps(a, b), `${a}-${b}`).toBeGreaterThanOrEqual(homes.has(a) || homes.has(b) ? 2 : CAPITAL_GAP);
+      settleRest(s, 'tr');
+      for (const p of s.players) {
+        const label = `${i} ${p.bannerId} ${p.capitalId}`;
+        const mine = Object.keys(s.regions).filter((id) => s.regions[id].owner === p.id);
+        expect(mine.length, label).toBe(getBanner(p.bannerId).lands.length + 1);
+        expect(REGION_MAP[p.capitalId!].neighbors.length, label).toBeGreaterThanOrEqual(CAPITAL_ROOM);
+        for (const id of mine) for (const n of REGION_MAP[id].neighbors) expect([null, p.id], `${label} ${id}-${n}`).toContain(s.regions[n].owner);
+        for (const q of s.players) if (p.id < q.id) expect(steps(p.capitalId!, q.capitalId!), `${label} ${q.capitalId}`).toBeGreaterThanOrEqual(CAPITAL_GAP.historic);
+      }
     });
+  });
+  it('köşeye, dolu yere ve başka devletin dibine başkent kurulamaz', () => {
+    const s = newGameState('1v1', 'ottoman', 'medium', 'normal');
+    setCapital(s, 'p0', 'istanbul', 'tr');
+    const blocks = settleBlocks(s, 'p1');
+    expect(blocks).toMatchObject({ istanbul: 'taken', aegean: 'taken', central: 'close' });
+    const corner = REGIONS.find((r) => r.neighbors.length < CAPITAL_ROOM && !s.regions[r.id].owner)!;
+    expect(blocks[corner.id]).toBe('room');
   });
   it('tarihî başlangıçta kimse ilk turda rakip başkente saldıramaz', () => {
     const s = newGameState('1v5', 'ottoman', 'medium', 'normal');

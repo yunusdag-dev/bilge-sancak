@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBoard } from '../multiplayer/board';
-import { attackableRegions, inPlay, nearestOwnedNeighbor, pName } from '../utils/engine';
+import { attackableRegions, inPlay, nearestOwnedNeighbor, pName, settleBlocks } from '../utils/engine';
 import { REALM_MAP } from '../data/realms';
 import { getBanner } from '../data/banners';
-import { thinkDelay } from '../utils/botAI';
+import { chooseBotCapital, thinkDelay } from '../utils/botAI';
+import { CapitalChoice } from './CapitalChoice';
 import { conquestConfetti, grandConfetti } from '../utils/effects';
 import type { FxEvent } from '../types';
 import { FLIGHT, INTRO, lifeOf, plantAt, TRAVEL, walks } from '../map3d/timing';
@@ -26,7 +27,7 @@ const holdOf = (fx: FxEvent, mine: boolean) =>
 
 /** Harita ekranı: gerçekçi harita + taktik sefer önizlemesi + Orta Çağ sesleri + düello. */
 export function MapScreen() {
-  const { game, lang, duel, watch: seen, scene, planning, late, stand, timeUp, wake, fx, nextScene, clearFx, realmNotice, clearRealmNotice, goMenu, myId, online, link } = useBoard();
+  const { game, lang, duel, watch: seen, scene, planning, late, stand, timeUp, wake, fx, nextScene, clearFx, realmNotice, clearRealmNotice, goMenu, settleOthers, myId, online, link } = useBoard();
   const [focus, setFocus] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [hurry, setHurry] = useState(false); // "Hızlı geç": sıra bana gelene dek rakiplerin soruları oynatılmaz
@@ -73,10 +74,14 @@ export function MapScreen() {
   );
 
   const dimmed = useMemo(() => {
+    if (game?.phase === 'pickCapital' && (!online || game.players[game.currentPlayer].id === myId)) {
+      const blocks = settleBlocks(game, game.players[game.currentPlayer].id); // başkent kurulamayan yer sönük görünür
+      return new Set(Object.keys(blocks).filter((id) => blocks[id] && game.regions[id].owner === null && inPlay(game, id)));
+    }
     if (!game || !myTurn) return null;
     const open = new Set(attackable);
     return new Set(Object.keys(game.regions).filter((id) => game.regions[id].owner !== myId && !open.has(id) && inPlay(game, id)));
-  }, [game, myTurn, myId, attackable]);
+  }, [game, myTurn, myId, online, attackable]);
 
   // Rakibin seferi: birlik hedefe yürür ve sorusu bitene dek orada bekler. Aynı kuşatmanın sonraki sorusunda baştan yürümez.
   const camped = useRef<string | null>(null);
@@ -180,11 +185,17 @@ export function MapScreen() {
   // Başkent seçilince ve düello başlayınca harita oraya gider; düello bitince yerinde kalır
   const myCapital = me?.capitalId ?? null;
   const picking = game?.phase === 'pickCapital';
-  const home = getBanner(me?.bannerId ?? '').home;
+  const settler = picking ? (online ? myId : game!.players[game!.currentPlayer].id) : null;
+  // Bota karşı maç başlamadan sorulur: başkentleri oyun mu belirlesin, oyuncu mu?
+  const [choosing, setChoosing] = useState(false);
+  useEffect(() => { if (!picking) setChoosing(false); }, [picking]);
+  const asking = picking && !online && !choosing && settler === myId;
   useEffect(() => {
-    setFocus(myCapital ?? (picking ? home : null));
-    if (picking) setSelected(home); // tarihî başkent önerilir; oyuncu başka yer seçebilir
-  }, [myCapital, picking, home]);
+    // Sırası gelenin en uygun başkenti önerilir; oyuncu başka yer seçebilir
+    const seat = settler && game ? chooseBotCapital(game, game.players.find((p) => p.id === settler)!) : null;
+    setFocus(seat ?? myCapital);
+    if (seat) setSelected(seat);
+  }, [myCapital, settler]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (duel) setFocus(duel.regionId);
   }, [duel?.regionId]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -250,6 +261,7 @@ export function MapScreen() {
         )}
         {watch && !duel && !(hurry && watch.id > 0) && <RivalWatch key={`${watch.id}-${watch.steps[0]?.question.question ?? watch.regionId}`} watch={watch} arrivesAt={march?.arrivesAt ?? 0} onSkip={() => setHurry(true)} />}
       </div>
+      {asking && <CapitalChoice game={game} lang={lang} onAuto={settleOthers} onPick={() => setChoosing(true)} onBack={goMenu} />}
       <RegionActionPanel selectedId={selected} attackable={attackable} clock={clock} onDone={() => setSelected(null)} />
       {duel && !intro && <DuelModal />}
     </div>

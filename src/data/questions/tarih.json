@@ -3056,5 +3056,725 @@
     "region": "horasan",
     "source": "Wikipedia: Orkhon inscriptions",
     "v": 3
+  },
+  {
+    "id": "history-e-059",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı Devleti'nin son padişahı kimdir?",
+    "options": [
+      "II. Abdülhamid",
+      "Abdülaziz",
+      "VI. Mehmed (Vahdettin)",
+      "V. Mehmed (Reşad)"
+    ],
+    "correctIndex": 2,
+    "explanation": "1922'de saltanat kaldırılınca ülkeden ayrıldı.",
+    "region": "anadolu",
+    "source": "Vikipedi: VI. Mehmed",
+    "v": 4
+  },
+  {
+    "id": "history-e-060",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İstanbul hangi yıl fethedilmiştir?",
+    "options": [
+      "1453",
+      "1299",
+      "1402",
+      "1517"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kuşatma 6 Nisan'da başladı, şehir 29 Mayıs'ta düştü.",
+    "region": "anadolu",
+    "source": "Vikipedi: İstanbul'un Fethi",
+    "v": 4
+  },
+  {
+    "id": "history-e-061",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Cumhuriyet Bayramı hangi gün kutlanır?",
+    "options": [
+      "23 Nisan",
+      "30 Ağustos",
+      "19 Mayıs",
+      "29 Ekim"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cumhuriyet 29 Ekim 1923'te ilan edildi.",
+    "region": "anadolu",
+    "source": "Vikipedi: Cumhuriyet Bayramı",
+    "v": 4
+  },
+  {
+    "id": "history-e-062",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "30 Ağustos Zafer Bayramı hangi savaşın kazanılmasını kutlar?",
+    "options": [
+      "Çanakkale Savaşı",
+      "Başkomutanlık Meydan Muharebesi",
+      "II. İnönü Muharebesi",
+      "Sakarya Meydan Muharebesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "1922'de Dumlupınar'da kazanıldı.",
+    "region": "anadolu",
+    "source": "Vikipedi: 30 Ağustos Zafer Bayramı",
+    "v": 4
+  },
+  {
+    "id": "history-e-063",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "II. Dünya Savaşı sırasında Almanya'yı yöneten diktatör kimdir?",
+    "options": [
+      "Josef Stalin",
+      "Adolf Hitler",
+      "Benito Mussolini",
+      "Francisco Franco"
+    ],
+    "correctIndex": 1,
+    "explanation": "1933'te şansölye oldu, 1945'te Berlin'de öldü.",
+    "region": "avrupa",
+    "source": "Vikipedi: Adolf Hitler",
+    "v": 4
+  },
+  {
+    "id": "history-e-064",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "II. Dünya Savaşı hangi yıl sona ermiştir?",
+    "options": [
+      "1939",
+      "1918",
+      "1950",
+      "1945"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avrupa'da mayısta, Asya'da eylülde bitti.",
+    "region": "dunya",
+    "source": "Vikipedi: II. Dünya Savaşı",
+    "v": 4
+  },
+  {
+    "id": "history-e-065",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "1941'de Pearl Harbor baskınını yaparak ABD'nin savaşa girmesine yol açan ülke hangisidir?",
+    "options": [
+      "Japonya",
+      "İtalya",
+      "Sovyetler Birliği",
+      "Almanya"
+    ],
+    "correctIndex": 0,
+    "explanation": "Baskın 7 Aralık 1941'de Hawaii'deki deniz üssüne yapıldı.",
+    "region": "dunya",
+    "source": "Vikipedi: Pearl Harbor Saldırısı",
+    "v": 4
+  },
+  {
+    "id": "history-e-066",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Veni, vidi, vici\" (Geldim, gördüm, yendim) sözü kime aittir?",
+    "options": [
+      "Hannibal",
+      "Augustus",
+      "Julius Caesar",
+      "Neron"
+    ],
+    "correctIndex": 2,
+    "explanation": "MÖ 47'de Zile yakınında kazandığı savaştan sonra söyledi.",
+    "region": "anadolu",
+    "source": "Vikipedi: Veni, vidi, vici",
+    "v": 4
+  },
+  {
+    "id": "history-e-067",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Efsaneye göre dişi bir kurdun emzirdiği, Roma'yı kuran ikizler kimlerdir?",
+    "options": [
+      "Castor ve Pollux",
+      "Apollon ve Artemis",
+      "Romulus ve Remus",
+      "Hektor ve Paris"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kentin adı da Romulus'a bağlanır.",
+    "region": "avrupa",
+    "source": "Vikipedi: Romulus ve Remus",
+    "v": 4
+  },
+  {
+    "id": "history-e-068",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı'da önemli devlet işlerinin görüşüldüğü kurula ne ad verilirdi?",
+    "options": [
+      "Divan-ı Hümayun",
+      "Harem-i Hümayun",
+      "Darphane-i Âmire",
+      "Enderun Mektebi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Başkanlığını Fatih'ten sonra sadrazam yürüttü.",
+    "region": "anadolu",
+    "source": "Vikipedi: Dîvân-ı Hümâyun",
+    "v": 4
+  },
+  {
+    "id": "history-e-069",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çin Seddi esas olarak hangi amaçla yapılmıştır?",
+    "options": [
+      "Tapınakları birleştirme",
+      "Taşkınları önleme",
+      "Kente su taşıma",
+      "Akınlara karşı savunma"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kuzeydeki göçebe topluluklara karşı yapıldı.",
+    "region": "dunya",
+    "source": "Vikipedi: Çin Seddi",
+    "v": 4
+  },
+  {
+    "id": "history-e-070",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Irk ayrımcılığına karşı mücadele edip Güney Afrika'nın ilk siyahi devlet başkanı olan kimdir?",
+    "options": [
+      "Desmond Tutu",
+      "Nelson Mandela",
+      "Kofi Annan",
+      "Robert Mugabe"
+    ],
+    "correctIndex": 1,
+    "explanation": "27 yıl hapis yattı, 1994'te başkan seçildi.",
+    "region": "dunya",
+    "source": "Vikipedi: Nelson Mandela",
+    "v": 4
+  },
+  {
+    "id": "history-e-071",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "1963'te \"Bir hayalim var\" konuşmasını yapan insan hakları savunucusu kimdir?",
+    "options": [
+      "Jesse Jackson",
+      "Martin Luther King",
+      "Booker T. Washington",
+      "Malcolm X"
+    ],
+    "correctIndex": 1,
+    "explanation": "Konuşmayı Washington'daki Lincoln Anıtı önünde yaptı.",
+    "region": "dunya",
+    "source": "Vikipedi: Bir Hayalim Var",
+    "v": 4
+  },
+  {
+    "id": "history-e-072",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Fransa kraliçesi Marie Antoinette 1793'te nasıl idam edilmiştir?",
+    "options": [
+      "Zehirlenerek",
+      "Kurşuna dizilerek",
+      "Asılarak",
+      "Giyotinle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kocası XVI. Louis de aynı yıl aynı biçimde idam edildi.",
+    "region": "avrupa",
+    "source": "Vikipedi: Marie Antoinette",
+    "v": 4
+  },
+  {
+    "id": "history-e-073",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "1453'te ağzı zincirle kapalı Haliç'e Osmanlı gemileri nasıl indirilmiştir?",
+    "options": [
+      "Karadan kızaklarla çekilerek",
+      "Zincir eritilerek",
+      "Tünel kazılarak",
+      "Parçalanıp içeride kurularak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gemiler 22 Nisan'da tepeleri aşarak indirildi.",
+    "region": "anadolu",
+    "source": "Vikipedi: İstanbul'un Fethi",
+    "v": 4
+  },
+  {
+    "id": "history-e-074",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünya çevresindeki ilk deniz yolculuğunu 1519'da başlatan Portekizli denizci kimdir?",
+    "options": [
+      "Bartolomeu Dias",
+      "Pedro Álvares Cabral",
+      "Ferdinand Macellan",
+      "Vasco da Gama"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yolculuk sırasında 1521'de Filipinler'de öldürüldü.",
+    "region": "dunya",
+    "source": "Vikipedi: Ferdinand Macellan",
+    "v": 4
+  },
+  {
+    "id": "history-m-078",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kolomb'un 1492 seferindeki gemiler Santa María, Pinta ve hangisidir?",
+    "options": [
+      "Trinidad",
+      "Victoria",
+      "Niña",
+      "Mayflower"
+    ],
+    "correctIndex": 2,
+    "explanation": "Santa María karaya oturunca Kolomb dönüşü bu gemiyle yaptı.",
+    "region": "dunya",
+    "source": "Wikipedia: Niña (ship)",
+    "v": 4
+  },
+  {
+    "id": "history-m-079",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ankara hangi tarihte başkent olmuştur?",
+    "options": [
+      "13 Ekim 1923",
+      "29 Ekim 1923",
+      "23 Nisan 1920",
+      "3 Mart 1924"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cumhuriyetin ilanından on altı gün önce kabul edildi.",
+    "region": "anadolu",
+    "source": "Vikipedi: Ankara",
+    "v": 4
+  },
+  {
+    "id": "history-m-080",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kurtuluş Savaşı'nda cepheye mermi taşırken donarak ölen Kastamonulu kadın kahraman kimdir?",
+    "options": [
+      "Kara Fatma",
+      "Gördesli Makbule",
+      "Nene Hatun",
+      "Şerife Bacı"
+    ],
+    "correctIndex": 3,
+    "explanation": "İnebolu'dan Kastamonu'ya mermi taşıyordu.",
+    "region": "anadolu",
+    "source": "Vikipedi: Şerife Bacı",
+    "v": 4
+  },
+  {
+    "id": "history-m-081",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "93 Harbi'nde (1877-1878) Plevne'yi Ruslara karşı savunan komutan kimdir?",
+    "options": [
+      "Süleyman Hüsnü Paşa",
+      "Gazi Osman Paşa",
+      "Ahmed Muhtar Paşa",
+      "Şükrü Paşa"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kenti yaklaşık beş ay savundu.",
+    "region": "avrupa",
+    "source": "Vikipedi: Gazi Osman Paşa",
+    "v": 4
+  },
+  {
+    "id": "history-m-082",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "711'de Kuzey Afrika'dan geçerek İberya'nın fethini başlatan komutan kimdir?",
+    "options": [
+      "Ukbe bin Nâfi",
+      "Târık bin Ziyâd",
+      "Hâlid bin Velîd",
+      "Amr bin Âs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cebelitarık'ın adı onun adından gelir.",
+    "region": "avrupa",
+    "source": "Vikipedi: Tarık bin Ziyad",
+    "v": 4
+  },
+  {
+    "id": "history-m-083",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1946'daki konuşmasıyla \"Demir Perde\" sözünü yaygınlaştıran devlet adamı kimdir?",
+    "options": [
+      "Josef Stalin",
+      "Charles de Gaulle",
+      "Harry Truman",
+      "Winston Churchill"
+    ],
+    "correctIndex": 3,
+    "explanation": "Konuşmayı ABD'nin Fulton kentinde yaptı.",
+    "region": "avrupa",
+    "source": "Vikipedi: Demir Perde",
+    "v": 4
+  },
+  {
+    "id": "history-m-084",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "6 Haziran 1944'te Müttefiklerin Batı Avrupa'ya büyük çıkarmayı yaptığı kıyı hangisidir?",
+    "options": [
+      "Normandiya",
+      "Anzio",
+      "Sicilya",
+      "Dunkerque"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tarihteki en büyük deniz çıkarması sayılır.",
+    "region": "avrupa",
+    "source": "Vikipedi: Normandiya Çıkarması",
+    "v": 4
+  },
+  {
+    "id": "history-m-085",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kanuni Sultan Süleyman'ın 1522'de şövalyelerden aldığı ada hangisidir?",
+    "options": [
+      "Kıbrıs",
+      "Malta",
+      "Rodos",
+      "Girit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Şövalyeler sonra Malta'ya yerleşti.",
+    "region": "avrupa",
+    "source": "Vikipedi: Rodos Kuşatması (1522)",
+    "v": 4
+  },
+  {
+    "id": "history-m-086",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osmanlı'nın 1565'te kuşatıp alamadığı ada hangisidir?",
+    "options": [
+      "Kıbrıs",
+      "Midilli",
+      "Malta",
+      "Rodos"
+    ],
+    "correctIndex": 2,
+    "explanation": "Turgut Reis bu kuşatmada öldü.",
+    "region": "avrupa",
+    "source": "Vikipedi: Malta Kuşatması",
+    "v": 4
+  },
+  {
+    "id": "history-m-087",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1773'te Boston limanında vergiyi protesto eden kolonicilerin denize döktüğü ürün neydi?",
+    "options": [
+      "Çay",
+      "Tütün",
+      "Kahve",
+      "Şeker"
+    ],
+    "correctIndex": 0,
+    "explanation": "Olay Amerikan Devrimi'ne giden yolu hızlandırdı.",
+    "region": "dunya",
+    "source": "Vikipedi: Boston Çay Partisi",
+    "v": 4
+  },
+  {
+    "id": "history-m-088",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Rusya 1867'de Alaska'yı hangi ülkeye satmıştır?",
+    "options": [
+      "Büyük Britanya",
+      "Kanada",
+      "Fransa",
+      "ABD"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bedeli 7,2 milyon dolardı.",
+    "region": "kuzey",
+    "source": "Wikipedia: Alaska Purchase",
+    "v": 4
+  },
+  {
+    "id": "history-m-089",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1979'da İran'da monarşiyi yıkan devrimin önderi kimdir?",
+    "options": [
+      "Rıza Pehlevi",
+      "Ruhullah Humeyni",
+      "Ali Şeriati",
+      "Muhammed Musaddık"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sürgünden Şubat 1979'da döndü.",
+    "region": "horasan",
+    "source": "Vikipedi: Ruhullah Humeyni",
+    "v": 4
+  },
+  {
+    "id": "history-h-048",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Macellan ölünce dünya turunu 1522'de tamamlayan kaptan kimdir?",
+    "options": [
+      "Francisco Pizarro",
+      "Juan Sebastián Elcano",
+      "Hernán Cortés",
+      "Amerigo Vespucci"
+    ],
+    "correctIndex": 1,
+    "explanation": "İspanya'ya Victoria adlı gemiyle döndü.",
+    "region": "dunya",
+    "source": "Wikipedia: Juan Sebastián Elcano",
+    "v": 4
+  },
+  {
+    "id": "history-h-049",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "I. Dünya Savaşı'nda Medine'yi kuşatmaya karşı 1919'a kadar savunan Osmanlı komutanı kimdir?",
+    "options": [
+      "Cemal Paşa",
+      "Halil Paşa",
+      "Esad Paşa",
+      "Fahreddin Paşa"
+    ],
+    "correctIndex": 3,
+    "explanation": "\"Çöl Kaplanı\" lakabıyla anılır.",
+    "region": "ortadogu",
+    "source": "Vikipedi: Ömer Fahreddin Türkkan",
+    "v": 4
+  },
+  {
+    "id": "history-h-050",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Büyük İskender'in MÖ 331'de III. Darius'u kesin olarak yendiği savaş hangisidir?",
+    "options": [
+      "Gaugamela",
+      "Hydaspes",
+      "Khaironeia",
+      "Granikos"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bugünkü Irak'ın kuzeyinde yapıldı.",
+    "region": "ortadogu",
+    "source": "Vikipedi: Gaugamela Muharebesi",
+    "v": 4
+  },
+  {
+    "id": "history-h-051",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1261'de Konstantinopolis'i Latinlerden geri alan Bizans hükümdarı kimdir?",
+    "options": [
+      "II. Basileios",
+      "XI. Konstantinos Palaiologos",
+      "VIII. Mihail Palaiologos",
+      "I. Aleksios Komnenos"
+    ],
+    "correctIndex": 2,
+    "explanation": "Son Bizans hanedanını kurdu.",
+    "region": "anadolu",
+    "source": "Vikipedi: VIII. Mihail",
+    "v": 4
+  },
+  {
+    "id": "history-h-052",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Timur'un 1395'te Terek Irmağı kıyısında yendiği Altın Orda hanı kimdir?",
+    "options": [
+      "Batu",
+      "Berke",
+      "Toktamış",
+      "Özbek"
+    ],
+    "correctIndex": 2,
+    "explanation": "Daha önce tahta çıkmak için Timur'dan destek almıştı.",
+    "region": "kuzey",
+    "source": "Vikipedi: Toktamış Han",
+    "v": 4
+  },
+  {
+    "id": "history-h-053",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1380 Kulikovo Savaşı'nda Altın Orda ordusunu yenen Moskova prensi kimdir?",
+    "options": [
+      "Dmitri Donskoy",
+      "I. İvan Kalita",
+      "I. Vasili",
+      "III. İvan"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"Donskoy\" lakabını Don Irmağı yakınındaki bu zaferden aldı.",
+    "region": "kuzey",
+    "source": "Vikipedi: Dmitri Donskoy",
+    "v": 4
+  },
+  {
+    "id": "history-h-054",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1055'te Bağdat'a girerek Abbasi halifesini Büveyhî baskısından kurtaran Selçuklu sultanı kimdir?",
+    "options": [
+      "Sultan Sencer",
+      "Alp Arslan",
+      "Melikşah",
+      "Tuğrul Bey"
+    ],
+    "correctIndex": 3,
+    "explanation": "Halife ona sultan unvanını verdi.",
+    "region": "ortadogu",
+    "source": "Vikipedi: Tuğrul",
+    "v": 4
+  },
+  {
+    "id": "history-h-055",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1555'te Kutsal Roma İmparatorluğu'nda Lutherciliği resmen tanıyan barış hangisidir?",
+    "options": [
+      "Passarowitz Barışı",
+      "Augsburg Barışı",
+      "Utrecht Barışı",
+      "Prag Barışı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Her prens kendi topraklarının mezhebini seçebilecekti.",
+    "region": "avrupa",
+    "source": "Vikipedi: Augsburg Barışı",
+    "v": 4
+  },
+  {
+    "id": "history-h-056",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1572'de Fransa'da binlerce Protestan'ın öldürüldüğü katliam hangi yortunun adıyla anılır?",
+    "options": [
+      "Aziz Valentin",
+      "Aziz Bartalmay",
+      "Aziz Patrik",
+      "Aziz Nikola"
+    ],
+    "correctIndex": 1,
+    "explanation": "Olaylar 23-24 Ağustos gecesi Paris'te başladı.",
+    "region": "avrupa",
+    "source": "Vikipedi: Aziz Bartalmay Yortusu Kıyımı",
+    "v": 4
+  },
+  {
+    "id": "history-h-057",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "ABD 1803'te Louisiana topraklarını hangi ülkeden satın almıştır?",
+    "options": [
+      "Meksika",
+      "İspanya",
+      "Büyük Britanya",
+      "Fransa"
+    ],
+    "correctIndex": 3,
+    "explanation": "Anlaşma ülkenin yüzölçümünü yaklaşık iki katına çıkardı.",
+    "region": "dunya",
+    "source": "Wikipedia: Louisiana Purchase",
+    "v": 4
+  },
+  {
+    "id": "history-h-058",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1538'de Hindistan'daki Diu'yu kuşatan Osmanlı donanmasının komutanı kimdir?",
+    "options": [
+      "Hadım Süleyman Paşa",
+      "Piri Reis",
+      "Seydi Ali Reis",
+      "Kılıç Ali Paşa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sefere Mısır'dan, Süveyş'ten çıkmıştı.",
+    "region": "dunya",
+    "source": "Vikipedi: Hadım Süleyman Paşa",
+    "v": 4
+  },
+  {
+    "id": "history-h-059",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Japonya'da 1603'te başlayıp 1868'e kadar süren şogunluk hangisidir?",
+    "options": [
+      "Kamakura",
+      "Toyotomi",
+      "Tokugawa",
+      "Aşikaga"
+    ],
+    "correctIndex": 2,
+    "explanation": "Döneme, yönetim merkezinin adından Edo Dönemi de denir.",
+    "region": "dunya",
+    "source": "Wikipedia: Tokugawa shogunate",
+    "v": 4
   }
 ]

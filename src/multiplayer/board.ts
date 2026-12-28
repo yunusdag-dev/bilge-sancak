@@ -29,7 +29,9 @@ export interface Board {
   goMenu: () => void;
   clearFx: () => void;
   clearRealmNotice: () => void;
-  pickCapital: (regionId: string) => void;
+  /** rivalsToo yalnızca bota karşı: rakiplerin başkentini de ben seçerim. */
+  pickCapital: (regionId: string, rivalsToo?: boolean) => void;
+  settleOthers: () => void;
   order: (o: Order) => boolean;
   playJoker: (kind: DuelJoker) => boolean;
   buyJoker: (kind: JokerKind) => boolean;
@@ -82,6 +84,7 @@ export function useBoard(): Board {
     clearFx: net.clearFx,
     clearRealmNotice: net.clearRealmNotice,
     pickCapital: (id) => { net.act(['c', id]); },
+    settleOthers: () => {},
     order: (o) => net.act(o.type === 'attack' ? ['a', o.regionId, o.catapult ? 1 : 0] : o.type === 'build' ? ['b', o.regionId] : ['p']),
     playJoker: (kind) => net.act(['j', kind]),
     buyJoker: (kind) => net.act(['s', kind]),

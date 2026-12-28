@@ -3,7 +3,7 @@
  * Verilen GameState kopyasını değiştirir; kopyayı almak çağıranın işidir.
  */
 import type {
-  AnswerResult, Difficulty, DuelOutcome, DuelResult, DuelState, Exam, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player, Question, SiegePhase, StatePerk, Tactic,
+  AnswerResult, Banner, Difficulty, DuelOutcome, DuelResult, DuelState, Exam, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player, Question, SiegePhase, StatePerk, Tactic,
 } from '../types';
 import { BANNERS, getBanner } from '../data/banners';
 import { CHAPTER_MAP } from '../data/journey';
@@ -12,7 +12,7 @@ import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { outcomeKey, t } from './i18n';
 import { random, shuffle } from './rng';
 import {
-  BOT_GUARD_HARDER, CAPITAL_GAP, CAPITAL_LOOT, CAPITAL_SHIELDS, CAPITAL_SIEGE, CITY_INCOME, DUEL_SECONDS, EXAM_SECONDS, EXAM_SPORTS_AS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION,
+  BOT_GUARD_HARDER, CAPITAL_GAP, CAPITAL_LOOT, CAPITAL_ROOM, CAPITAL_SHIELDS, CAPITAL_SIEGE, CITY_INCOME, DUEL_SECONDS, EXAM_SECONDS, EXAM_SPORTS_AS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION,
   JOKER_EVERY, PHASE_PAY, QUESTION_MIX, RAID_GOLD, REALM_SCORE, RETREATS, REWARDS, ROUNDS, START_GOLD, START_JOKERS,
   JOURNEY_LEVELS, VASSAL_FEW_PLAYERS,
 } from '../config/gameBalance';
@@ -153,9 +153,28 @@ export function newGameState(mode: GameMode, bannerId: string, botLevel: Difficu
   return { ...newMatchState([bannerId], Number(mode[2]), botLevel, length), mode, ...(exam ? { exam } : {}) };
 }
 
+/** Verilen bölgelerden bütün haritaya bölge adımı uzaklığı. */
+function stepsFrom(from: string[], within: (id: string) => boolean = () => true): Map<string, number> {
+  const steps = new Map(from.map((id) => [id, 0]));
+  for (const [id, k] of steps) for (const n of REGION_MAP[id].neighbors) if (!steps.has(n) && within(n)) steps.set(n, k + 1);
+  return steps;
+}
+
+/** Rakipler sırayla seçilir: tarihî başkenti seçilmişlere uzak olan devlet öne alınır, yer kalırsa yakın olanlar da gelir. */
+function farRivals(humans: string[], pool: Banner[]): Banner[] {
+  const near: Banner[] = [];
+  const homes = humans.map((id) => getBanner(id).home);
+  const far = pool.filter((b) => {
+    const ok = (stepsFrom(homes).get(b.home) ?? 0) >= CAPITAL_GAP.many;
+    if (ok) homes.push(b.home); else near.push(b);
+    return ok;
+  });
+  return [...far, ...near];
+}
+
 /** İnsanlar verilen sırayla p0, p1…; ardından kalan sancaklardan rastgele botlar (`rivals` verilirse o sırayla). */
 export function newMatchState(humans: string[], bots: number, botLevel: Difficulty, length: GameLength, rivals?: string[]): GameState {
-  const others = rivals?.map(getBanner) ?? shuffle(BANNERS.filter((b) => !humans.includes(b.id)));
+  const others = rivals?.map(getBanner) ?? farRivals(humans, shuffle(BANNERS.filter((b) => !humans.includes(b.id))));
   const mk = (id: string, banner: string, isBot: boolean): Player => {
     // Botlar yalnızca devletlerinin ve diyarlarının verdiği jokerleri kullanır
     const jokers = isBot ? { fifty: 0, time: 0, swap: 0, double: 0, catapult: 0 } : { ...START_JOKERS };
@@ -179,32 +198,69 @@ export function newMatchState(humans: string[], bots: number, botLevel: Difficul
   };
 }
 
-/** Bir bölgenin en yakın başkente bölge adımı uzaklığı. */
-function capitalGap(g: GameState, regionId: string): { steps: number; at: string[] } {
-  const steps = new Map([[regionId, 0]]);
-  const at: string[] = [];
-  let found = Infinity;
-  for (const [id, k] of steps) {
-    if (k > found) break;
-    if (g.regions[id].isCapital) { found = k; at.push(id); }
-    for (const n of REGION_MAP[id].neighbors) if (!steps.has(n) && inPlay(g, n)) steps.set(n, k + 1);
-  }
-  return { steps: found, at };
+/** Bölümün hazır başkentleri; yoksa herkes tarihî topraklarına kurulur. */
+const seatsOf = (g: GameState) => CHAPTER_MAP[g.chapter ?? '']?.seats;
+/** Devletin önerilen başkentleri, tercih sırasıyla: bölümün hazır yeri ya da tarihî başkenti ve ata toprakları. */
+export function historicSeats(g: GameState, p: Player): string[] {
+  const { home, lands } = getBanner(p.bannerId);
+  const seats = seatsOf(g);
+  return seats ? [seats[g.players.indexOf(p)] ?? home].filter((id) => inPlay(g, id)) : [home, ...lands];
 }
 
-/** Oyuncu burayı başkent yapabilir mi? Kendi tarihî başkenti, başka bir başkente bitişik olmadıkça hep açıktır. */
-export function canSettle(g: GameState, pid: string, regionId: string): boolean {
-  if (!g.regions[regionId] || g.regions[regionId].owner !== null) return false;
-  const { steps } = capitalGap(g, regionId);
-  return steps >= CAPITAL_GAP || (steps > 1 && getBanner(player(g, pid)!.bannerId).home === regionId);
+/** Burası neden başkent olamıyor? taken: sahipli ya da bölüm dışı, close: başka bir devlete yakın, room: köşede, çok az komşusu var. */
+export type SettleBlock = 'taken' | 'close' | 'room';
+
+/** Başkent kurmanın TEK doğrulaması: oyuncu, bot, elle yerleştirilen rakip ve arkadaş hep buradan geçer. Kurulabilen bölgede null. */
+export function settleBlocks(g: GameState, pid: string): Record<string, SettleBlock | null> {
+  const ids = Object.keys(g.regions);
+  const caps = ids.filter((id) => g.regions[id].isCapital);
+  const steps = stepsFrom(caps, (id) => inPlay(g, id));
+  const far = (id: string) => (caps.length ? steps.get(id) ?? Infinity : Infinity);
+  const around = (id: string) => REGION_MAP[id].neighbors.filter((n) => inPlay(g, n));
+  const free = (id: string) => inPlay(g, id) && g.regions[id].owner === null;
+  const apart = (id: string) => free(id) && around(id).every((n) => g.regions[n].owner === null);
+  const roomy = (id: string) => around(id).length >= CAPITAL_ROOM;
+  const best = Math.max(0, ...ids.filter((id) => apart(id) && roomy(id)).map(far));
+  if (!best) return Object.fromEntries(ids.map((id) => [id, free(id) ? null : 'taken'])); // harita doldu: boş olan her yer olur
+  const gap = Math.min(best, g.chapter && seatsOf(g) ? CAPITAL_GAP.chapter : g.players.length <= 3 ? CAPITAL_GAP.few : CAPITAL_GAP.many);
+  const own = historicSeats(g, player(g, pid)!);
+  const ownGap = Math.min(gap, seatsOf(g) ? CAPITAL_GAP.seat : CAPITAL_GAP.historic);
+  return Object.fromEntries(ids.map((id) => [id,
+    !free(id) ? 'taken' : !roomy(id) ? 'room' : apart(id) && far(id) >= (own.includes(id) ? ownGap : gap) ? null : 'close']));
+}
+export const canSettle = (g: GameState, pid: string, regionId: string): boolean => settleBlocks(g, pid)[regionId] === null;
+
+/**
+ * Başlangıç toprakları. Sayı devlete göre sabittir: başkent nereye kurulursa kurulsun devlet zayıflamaz.
+ * Ata toprağı alınamıyorsa (dolu ya da başka bir devlete bitişik) yerine başkente en yakın uygun bölge gelir.
+ */
+function grantLands(g: GameState, p: Player) {
+  const { home, lands } = getBanner(p.bannerId);
+  const mine = [p.capitalId!];
+  const waiting = new Set(g.players.filter((x) => !x.capitalId).flatMap((x) => historicSeats(g, x)));
+  const free = (id: string) => inPlay(g, id) && g.regions[id].owner === null && REGION_MAP[id].neighbors.every((n) => g.regions[n].owner === null || g.regions[n].owner === p.id);
+  // Henüz yerleşmeyen devletin tarihî topraklarından uzak durulur; başka yer kalmadıysa önce dibi, sonra kendisi de alınabilir
+  const open = (id: string) => free(id) && !waiting.has(id) && !REGION_MAP[id].neighbors.some((n) => waiting.has(n));
+  const tiers = [open, (id: string) => free(id) && !waiting.has(id), free];
+  const take = (id: string) => { g.regions[id].owner = p.id; mine.push(id); };
+  const family = [home, ...lands];
+  if (family.includes(p.capitalId!)) for (const id of family) if (mine.length <= lands.length && open(id)) take(id);
+  const steps = stepsFrom([p.capitalId!]);
+  while (mine.length <= lands.length) {
+    const border = [...new Set(mine.flatMap((id) => REGION_MAP[id].neighbors))];
+    // Çevresi kapandıysa (denizle ya da rakiple) toprağın devamı en yakın uygun yerden gelir
+    const [next] = ([...tiers.map((ok) => border.filter(ok)), Object.keys(g.regions).filter(free)].find((ids) => ids.length) ?? [])
+      .sort((x, y) => steps.get(x)! - steps.get(y)! || distance(REGION_MAP[x], REGION_MAP[mine[0]]) - distance(REGION_MAP[y], REGION_MAP[mine[0]]) || (x < y ? -1 : 1));
+    if (!next) break;
+    take(next);
+  }
 }
 
 export function setCapital(g: GameState, pid: string, regionId: string, lang: Lang) {
   const p = player(g, pid)!;
   Object.assign(g.regions[regionId], { owner: pid, shields: CAPITAL_SHIELDS, isCapital: true, hasFortress: false });
   p.capitalId = regionId;
-  const { home, lands } = getBanner(p.bannerId);
-  if (regionId === home && !CHAPTER_MAP[g.chapter ?? '']?.seats) for (const id of lands) if (!g.regions[id].owner) g.regions[id].owner = pid;
+  if (!seatsOf(g)) grantLands(g, p); // bölümlerde herkes tek bölgeyle, eşit başlar
   pushLog(g, t(lang, 'log_capital', { a: pName(lang, p), r: rName(lang, regionId) }));
 }
 

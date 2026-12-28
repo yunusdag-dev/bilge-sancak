@@ -1582,7 +1582,7 @@
     "category": "general",
     "difficulty": "medium",
     "lang": "tr",
-    "question": "Marsepan (badem ezmesi) şekerle birlikte hangi yemişten yapılır?",
+    "question": "Marsepan, şekerle birlikte hangi yemişin ezilmesiyle yapılır?",
     "options": [
       "Fındık",
       "Badem",
@@ -1848,5 +1848,635 @@
     "region": "dunya",
     "source": "Wikipedia: International Bank Account Number",
     "v": 3
+  },
+  {
+    "id": "general-e-034",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türk bayrağında hangi iki simge bulunur?",
+    "options": [
+      "Ay ve güneş",
+      "Ay ve yıldız",
+      "Kartal ve yıldız",
+      "Güneş ve yıldız"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ölçüleri 1983 tarihli Türk Bayrağı Kanunu ile belirlidir.",
+    "region": "anadolu",
+    "source": "Vikipedi: Türk bayrağı",
+    "v": 4
+  },
+  {
+    "id": "general-e-035",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir düzine kaç adettir?",
+    "options": [
+      "24",
+      "12",
+      "10",
+      "6"
+    ],
+    "correctIndex": 1,
+    "explanation": "On iki düzineye \"grosa\" denir.",
+    "region": "dunya",
+    "source": "Vikipedi: Düzine",
+    "v": 4
+  },
+  {
+    "id": "general-e-036",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir Türk lirasının yüzde birine ne ad verilir?",
+    "options": [
+      "Akçe",
+      "Mangır",
+      "Metelik",
+      "Kuruş"
+    ],
+    "correctIndex": 3,
+    "explanation": "100 kuruş 1 lira eder.",
+    "region": "anadolu",
+    "source": "Vikipedi: Kuruş",
+    "v": 4
+  },
+  {
+    "id": "general-e-037",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Rusya'nın para birimi nedir?",
+    "options": [
+      "Ruble",
+      "Grivna",
+      "Leva",
+      "Zloti"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bir ruble 100 kapiktir.",
+    "region": "kuzey",
+    "source": "Vikipedi: Rus rublesi",
+    "v": 4
+  },
+  {
+    "id": "general-e-038",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'de ambulans, polis ve itfaiyeye ulaşılan tek acil çağrı numarası hangisidir?",
+    "options": [
+      "156",
+      "155",
+      "112",
+      "110"
+    ],
+    "correctIndex": 2,
+    "explanation": "Eski numaralar tek numarada birleştirildi.",
+    "region": "anadolu",
+    "source": "Vikipedi: 112 (acil telefon numarası)",
+    "v": 4
+  },
+  {
+    "id": "general-e-039",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'de 06 plaka kodu hangi ile aittir?",
+    "options": [
+      "Antalya",
+      "Amasya",
+      "Ankara",
+      "Adana"
+    ],
+    "correctIndex": 2,
+    "explanation": "İlk kodlar alfabe sırasına göre verildi.",
+    "region": "anadolu",
+    "source": "Vikipedi: Türkiye taşıt plaka kodu",
+    "v": 4
+  },
+  {
+    "id": "general-e-040",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Ulusal Egemenlik ve Çocuk Bayramı hangi gün kutlanır?",
+    "options": [
+      "23 Nisan",
+      "29 Ekim",
+      "30 Ağustos",
+      "19 Mayıs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Meclisin açıldığı günün yıl dönümüdür.",
+    "region": "anadolu",
+    "source": "Vikipedi: 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı",
+    "v": 4
+  },
+  {
+    "id": "general-e-041",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'de Öğretmenler Günü hangi gün kutlanır?",
+    "options": [
+      "18 Mart",
+      "10 Kasım",
+      "5 Ekim",
+      "24 Kasım"
+    ],
+    "correctIndex": 3,
+    "explanation": "Atatürk'ün 1928'de başöğretmenliği kabul ettiği gündür.",
+    "region": "anadolu",
+    "source": "Vikipedi: Öğretmenler Günü",
+    "v": 4
+  },
+  {
+    "id": "general-e-042",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'de Anneler Günü mayıs ayının hangi pazarında kutlanır?",
+    "options": [
+      "Birinci",
+      "İkinci",
+      "Üçüncü",
+      "Son"
+    ],
+    "correctIndex": 1,
+    "explanation": "ABD'de de aynı gün kutlanır.",
+    "region": "anadolu",
+    "source": "Vikipedi: Anneler Günü",
+    "v": 4
+  },
+  {
+    "id": "general-e-043",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Joker sayılmazsa bir iskambil destesinde kaç kâğıt vardır?",
+    "options": [
+      "54",
+      "52",
+      "40",
+      "48"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dört takımın her birinde 13 kâğıt bulunur.",
+    "region": "dunya",
+    "source": "Vikipedi: İskambil oyunu",
+    "v": 4
+  },
+  {
+    "id": "general-e-044",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir oyun zarında karşılıklı iki yüzün toplamı kaçtır?",
+    "options": [
+      "9",
+      "6",
+      "8",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "1'in karşısında 6, 2'nin karşısında 5 vardır.",
+    "region": "dunya",
+    "source": "Vikipedi: Zar",
+    "v": 4
+  },
+  {
+    "id": "general-e-045",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tavlada her oyuncunun kaç pulu vardır?",
+    "options": [
+      "15",
+      "12",
+      "16",
+      "10"
+    ],
+    "correctIndex": 0,
+    "explanation": "Oyun tahtasında 24 hane bulunur.",
+    "region": "dunya",
+    "source": "Vikipedi: Tavla",
+    "v": 4
+  },
+  {
+    "id": "general-e-046",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kruvasan en çok hangi ülkenin mutfağıyla özdeşleşmiştir?",
+    "options": [
+      "İspanya",
+      "Hollanda",
+      "Fransa",
+      "İtalya"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adı Fransızca \"hilal\" anlamındaki sözcükten gelir.",
+    "region": "avrupa",
+    "source": "Vikipedi: Kruvasan",
+    "v": 4
+  },
+  {
+    "id": "general-e-047",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kurban Bayramı kaç gün sürer?",
+    "options": [
+      "7",
+      "3",
+      "4",
+      "2"
+    ],
+    "correctIndex": 2,
+    "explanation": "Zilhicce ayının onuncu günü başlar.",
+    "region": "dunya",
+    "source": "Vikipedi: Kurban Bayramı",
+    "v": 4
+  },
+  {
+    "id": "general-m-047",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İnternet adreslerindeki \".de\" uzantısı hangi ülkeye aittir?",
+    "options": [
+      "Almanya",
+      "Danimarka",
+      "Dominika",
+      "Hollanda"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ülkenin kendi dilindeki adı olan \"Deutschland\"dan gelir.",
+    "region": "avrupa",
+    "source": "Vikipedi: .de",
+    "v": 4
+  },
+  {
+    "id": "general-m-048",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünya Çevre Günü hangi gün kutlanır?",
+    "options": [
+      "22 Mart",
+      "16 Eylül",
+      "22 Nisan",
+      "5 Haziran"
+    ],
+    "correctIndex": 3,
+    "explanation": "1972'deki Stockholm Konferansı'nın başladığı gündür.",
+    "region": "dunya",
+    "source": "Vikipedi: Dünya Çevre Günü",
+    "v": 4
+  },
+  {
+    "id": "general-m-049",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Eritilmiş peynire ekmek batırılarak yenen fondü hangi ülkenin ulusal yemeğidir?",
+    "options": [
+      "Portekiz",
+      "İsviçre",
+      "Belçika",
+      "Danimarka"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ortak kaptan uzun çatallarla yenir.",
+    "region": "avrupa",
+    "source": "Vikipedi: Fondü",
+    "v": 4
+  },
+  {
+    "id": "general-m-050",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Polonya'nın para birimi nedir?",
+    "options": [
+      "Avro",
+      "Zloti",
+      "Forint",
+      "Koruna"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sözcük \"altın\" anlamına gelir.",
+    "region": "kuzey",
+    "source": "Vikipedi: Polonya zlotisi",
+    "v": 4
+  },
+  {
+    "id": "general-m-051",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Çin takviminin on iki hayvanından biri olmayan hangisidir?",
+    "options": [
+      "Kaplan",
+      "Tavşan",
+      "Fare",
+      "Kedi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vietnam takviminde ise tavşanın yerini alır.",
+    "region": "dunya",
+    "source": "Wikipedia: Chinese zodiac",
+    "v": 4
+  },
+  {
+    "id": "general-m-052",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2020'de Avrupa Birliği'nden ayrılan ülke hangisidir?",
+    "options": [
+      "Birleşik Krallık",
+      "İzlanda",
+      "Norveç",
+      "İsviçre"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ayrılma sürecine \"Brexit\" adı verildi.",
+    "region": "avrupa",
+    "source": "Vikipedi: Birleşik Krallık'ın Avrupa Birliği'nden ayrılması",
+    "v": 4
+  },
+  {
+    "id": "general-m-053",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Nobel Barış Ödülü her yıl hangi şehirde verilir?",
+    "options": [
+      "Stockholm",
+      "Kopenhag",
+      "Oslo",
+      "Cenevre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Diğer Nobel ödülleri Stockholm'de verilir.",
+    "region": "kuzey",
+    "source": "Vikipedi: Nobel Barış Ödülü",
+    "v": 4
+  },
+  {
+    "id": "general-m-054",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir kara mili yaklaşık kaç kilometredir?",
+    "options": [
+      "1,3",
+      "2,1",
+      "1,6",
+      "1,2"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tam değeri 1,609344 kilometredir.",
+    "region": "dunya",
+    "source": "Vikipedi: Mil (birim)",
+    "v": 4
+  },
+  {
+    "id": "general-m-055",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Eşyaların yerleşimiyle uyum arayan Feng Shui öğretisi hangi ülkede doğmuştur?",
+    "options": [
+      "Çin",
+      "Endonezya",
+      "Japonya",
+      "Hindistan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sözcükler \"rüzgâr\" ve \"su\" anlamına gelir.",
+    "region": "dunya",
+    "source": "Vikipedi: Feng şui",
+    "v": 4
+  },
+  {
+    "id": "general-m-056",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kusursuz bir ada toplumunu anlatan \"Ütopya\"nın yazarı kimdir?",
+    "options": [
+      "Francis Bacon",
+      "Erasmus",
+      "John Locke",
+      "Thomas More"
+    ],
+    "correctIndex": 3,
+    "explanation": "Eser 1516'da Latince yayımlandı.",
+    "region": "avrupa",
+    "source": "Vikipedi: Ütopya (roman)",
+    "v": 4
+  },
+  {
+    "id": "general-m-057",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hükümdarlara iktidarı koruma öğütleri veren \"Prens\"in yazarı kimdir?",
+    "options": [
+      "Jean Bodin",
+      "Niccolò Machiavelli",
+      "Baldassare Castiglione",
+      "Thomas Hobbes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Floransalı bir devlet adamıydı.",
+    "region": "avrupa",
+    "source": "Vikipedi: Prens (kitap)",
+    "v": 4
+  },
+  {
+    "id": "general-h-033",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Güneş Ülkesi\" adlı ütopyanın yazarı kimdir?",
+    "options": [
+      "Giordano Bruno",
+      "Tommaso Campanella",
+      "Thomas More",
+      "Francis Bacon"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kitabı Napoli'de hapisteyken yazdı.",
+    "region": "avrupa",
+    "source": "Vikipedi: Tommaso Campanella",
+    "v": 4
+  },
+  {
+    "id": "general-h-034",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İnternet adreslerindeki \".ch\" uzantısı hangi ülkeye aittir?",
+    "options": [
+      "Çin",
+      "Şili",
+      "Çekya",
+      "İsviçre"
+    ],
+    "correctIndex": 3,
+    "explanation": "Latince \"Confoederatio Helvetica\"dan gelir.",
+    "region": "avrupa",
+    "source": "Vikipedi: .ch",
+    "v": 4
+  },
+  {
+    "id": "general-h-035",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "John Nash'in adıyla anılan denge kavramı hangi alana aittir?",
+    "options": [
+      "Oyun kuramı",
+      "Kuantum fiziği",
+      "Gök bilimi",
+      "Termodinamik"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nash 1994'te Nobel Ekonomi Ödülü'nü paylaştı.",
+    "region": "dunya",
+    "source": "Vikipedi: Nash dengesi",
+    "v": 4
+  },
+  {
+    "id": "general-h-036",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Hızlı ve Yavaş Düşünme\" kitabının Nobel ödüllü yazarı kimdir?",
+    "options": [
+      "Malcolm Gladwell",
+      "Richard Thaler",
+      "Daniel Kahneman",
+      "Steven Pinker"
+    ],
+    "correctIndex": 2,
+    "explanation": "Psikolog olduğu hâlde 2002 Nobel Ekonomi Ödülü'nü aldı.",
+    "region": "dunya",
+    "source": "Wikipedia: Thinking, Fast and Slow",
+    "v": 4
+  },
+  {
+    "id": "general-h-037",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "OECD'nin 15 yaşındaki öğrencilerin becerilerini ölçen araştırmasının adı nedir?",
+    "options": [
+      "TIMSS",
+      "PIRLS",
+      "PISA",
+      "TOEFL"
+    ],
+    "correctIndex": 2,
+    "explanation": "İlk kez 2000'de uygulandı.",
+    "region": "dunya",
+    "source": "Vikipedi: Uluslararası Öğrenci Değerlendirme Programı",
+    "v": 4
+  },
+  {
+    "id": "general-h-038",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Uluslararası Ceza Mahkemesi'ni kuran 1998 tarihli belge hangisidir?",
+    "options": [
+      "Roma Statüsü",
+      "Cenevre Sözleşmesi",
+      "Viyana Sözleşmesi",
+      "Lahey Sözleşmesi"
+    ],
+    "correctIndex": 0,
+    "explanation": "2002'de yürürlüğe girdi.",
+    "region": "dunya",
+    "source": "Vikipedi: Roma Statüsü",
+    "v": 4
+  },
+  {
+    "id": "general-h-039",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Etiyopya'nın para birimi nedir?",
+    "options": [
+      "Cedi",
+      "Naira",
+      "Nakfa",
+      "Birr"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sözcük Amharcada \"gümüş\" anlamına gelir.",
+    "region": "dunya",
+    "source": "Wikipedia: Ethiopian birr",
+    "v": 4
+  },
+  {
+    "id": "general-h-040",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Eichmann davası üzerine \"kötülüğün sıradanlığı\" kavramını ortaya atan düşünür kimdir?",
+    "options": [
+      "Simone de Beauvoir",
+      "Hannah Arendt",
+      "Rosa Luxemburg",
+      "Simone Weil"
+    ],
+    "correctIndex": 1,
+    "explanation": "Davayı Kudüs'te The New Yorker için izledi.",
+    "region": "avrupa",
+    "source": "Vikipedi: Hannah Arendt",
+    "v": 4
+  },
+  {
+    "id": "general-h-041",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Sonuçların yaklaşık yüzde 80'inin nedenlerin yüzde 20'sinden doğduğunu söyleyen ilke hangisidir?",
+    "options": [
+      "Peter ilkesi",
+      "Pareto ilkesi",
+      "Goodhart yasası",
+      "Murphy yasası"
+    ],
+    "correctIndex": 1,
+    "explanation": "80-20 kuralı diye de bilinir.",
+    "region": "dunya",
+    "source": "Vikipedi: Pareto ilkesi",
+    "v": 4
+  },
+  {
+    "id": "general-h-042",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Bir iş, kendisine ayrılan süreyi dolduracak kadar uzar\" diyen yasa hangisidir?",
+    "options": [
+      "Gresham yasası",
+      "Murphy yasası",
+      "Moore yasası",
+      "Parkinson yasası"
+    ],
+    "correctIndex": 3,
+    "explanation": "1955'te The Economist'te çıkan bir yazıya dayanır.",
+    "region": "dunya",
+    "source": "Wikipedia: Parkinson's Law",
+    "v": 4
   }
 ]

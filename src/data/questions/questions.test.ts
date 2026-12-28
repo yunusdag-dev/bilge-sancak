@@ -3,7 +3,8 @@ import { questionsAt, questionStats } from './index';
 
 describe('soru paketi', () => {
   it('hiçbir soru elenmeden yüklenir ve tekrar içermez', () => {
-    expect(questionsAt()).toHaveLength(800);
+    expect(questionsAt()).toHaveLength(1025);
+    expect(questionsAt(3)).toHaveLength(800);
     expect(questionsAt(2)).toHaveLength(600);
     expect(questionsAt(1)).toHaveLength(432); // eski sürümle oynanan arkadaş maçı aynı kalır
     expect(new Set(questionsAt().map((q) => q.question)).size).toBe(questionsAt().length);

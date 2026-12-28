@@ -65,7 +65,8 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed,
   const trail = useRef('');
   if (fx?.kind === 'march') trail.current = fx.regionId;
   const rival = !!fx && !mine && !!follow && fx.regionId === trail.current;
-  const followed = fx && (mine || rival || (fx.regionId === focusId && fx.kind !== 'march')) ? fx : null;
+  // Başkentler seçilirken kamera sıradaki devletin önerilen yerine gider, dikilen sancağı beklemez
+  const followed = fx && game.phase !== 'pickCapital' && (mine || rival || (fx.regionId === focusId && fx.kind !== 'march')) ? fx : null;
   const theme = mapTheme(useGame((s) => s.activeTheme));
   const box = useRef<HTMLDivElement>(null);
   const api = useRef<MapApi | null>(null);

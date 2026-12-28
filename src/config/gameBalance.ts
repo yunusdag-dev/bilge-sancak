@@ -38,17 +38,17 @@ export const PHASE_PAY: Record<SiegePhase, number> = { fort: 1, breach: 0.5, kee
 export const STREAK_MULTIPLIER: [streak: number, multiplier: number][] = [[4, 1.5], [3, 1.3], [2, 1.15]];
 /** Sorunun kolay ve orta çıkma olasılığı (kalanı zor). Kale belirgin biçimde zor; başkentte her adım bir öncekinden zor. */
 export const QUESTION_MIX = {
-  strong: { easy: 0.15, medium: 0.5 },
-  breach: { easy: 0.5, medium: 0.38 },
-  storm: { easy: 0.35, medium: 0.45 },
-  contest: { easy: 0.4, medium: 0.42 },
-  capital: { breach: { easy: 0.3, medium: 0.55 }, keep: { easy: 0.1, medium: 0.6 }, storm: { easy: 0, medium: 0.45 } },
+  strong: { easy: 0.1, medium: 0.5 },
+  breach: { easy: 0.42, medium: 0.43 },
+  storm: { easy: 0.28, medium: 0.48 },
+  contest: { easy: 0.33, medium: 0.45 },
+  capital: { breach: { easy: 0.25, medium: 0.55 }, keep: { easy: 0.05, medium: 0.6 }, storm: { easy: 0, medium: 0.4 } },
 };
 /**
  * Bota saldıran oyuncunun kolay soru olasılığından düşülür. Bota karşı sonucu hız değil bilgi belirler (engine.ts: outpaced);
  * zor bot bu yüzden hızıyla değil, toprağını daha zor sorularla koruyarak zorlar. Yolculukta bölümün kendi değeri geçerlidir.
  */
-export const BOT_GUARD_HARDER: ByLevel<number> = { easy: -0.1, medium: 0.1, hard: 0.25 };
+export const BOT_GUARD_HARDER: ByLevel<number> = { easy: -0.1, medium: 0.14, hard: 0.33 };
 /**
  * Biri en yakın rakibini `lead` kat geçerse saldırı soruları zorlaşır (kolay soru olasılığından `harder` düşülür).
  * İlk turlarda sayılmaz: devletler farklı büyüklükte başlar. Öndeki durdurulmaz ama yavaşlar: maç son turlara kadar açık kalır. Kural herkese aynıdır, bot öndeyse ona da uygulanır.
@@ -100,8 +100,14 @@ export const CAPITAL_SIEGE = {
   /** Başkenti alan ordu bu kadar tur saldıramaz; kale dikebilir. Fetheden hemen ikinci başkente yürüyemesin. */
   restTurns: 1,
 };
-/** Yeni başkentler birbirinden en az bu kadar bölge adımı uzağa kurulur. Tarihî başkentler yan yana olmadıkça yerinde kalır. */
-export const CAPITAL_GAP = 3;
+/**
+ * Başkentler arasındaki en az bölge adımı. Az kişilik maçta harita boştur, devletler daha da uzak başlar (few: en çok 3 devlet).
+ * historic: devletin kendi tarihî toprağındaki başkenti (Paris ile Viyana arası 2 adımdır; ikisinden biri kendi başka toprağına geçer).
+ * chapter: yolculuğun haritası küçüktür; seat: bölümün hazır yerleri. Yer kalmazsa sınır kendiliğinden bir adım iner.
+ */
+export const CAPITAL_GAP = { few: 5, many: 4, historic: 3, chapter: 3, seat: 2 };
+/** Başkentin en az bu kadar komşusu olur: köşedeki başkent iki bölgeyle sarılıp erkenden düşüyordu. */
+export const CAPITAL_ROOM = 3;
 /** Düşen başkentin hazinesinden alana geçen pay. Üst sınır kuşatma parasını aşmaz: başkent almak para kazanma yolu olmasın. */
 export const CAPITAL_LOOT = { share: 0.5, max: 300 };
 /** Ortalama bir soru ödülü kadar: bölgeyi almak genelde daha iyi, ama yağma da boş hamle değil. */
@@ -145,9 +151,16 @@ export const JOKER_EVERY = 3;
 
 /** Botun soruyu bilme olasılığı: [bot seviyesi][soru zorluğu]. Zor bot bile her şeyi bilmez. */
 export const BOT_ACCURACY: ByLevel<ByLevel<number>> = {
-  easy: { easy: 0.8, medium: 0.6, hard: 0.38 },
-  medium: { easy: 0.93, medium: 0.74, hard: 0.52 },
-  hard: { easy: 0.97, medium: 0.87, hard: 0.72 },
+  easy: { easy: 0.82, medium: 0.63, hard: 0.41 },
+  medium: { easy: 0.94, medium: 0.76, hard: 0.55 },
+  hard: { easy: 0.97, medium: 0.89, hard: 0.75 },
+};
+/**
+ * Botun kuşatma aklı (hedef puanına eklenir; boş toprak 1,5 puandır). Kolay bot bunları düşünmez.
+ * relief: başkentini saran bölgeyi geri almak; ring: rakip başkentin çevresinde yer tutmak; crown: çevresi sarılmış başkente yürümek.
+ */
+export const BOT_SIEGE: ByLevel<{ relief: number; ring: number; crown: number }> = {
+  easy: { relief: 0, ring: 0, crown: 0.5 }, medium: { relief: 1.2, ring: 0.5, crown: 1 }, hard: { relief: 2.5, ring: 1.2, crown: 2.5 },
 };
 /** Botun cevap süresi (saniye, en az–en çok). Aralık geniş: aynı bot her soruda aynı hızda olmasın. */
 export const BOT_ANSWER_SECONDS: ByLevel<[number, number]> = { easy: [5, 10], medium: [3.3, 7.8], hard: [2.3, 5.8] };
@@ -215,12 +228,12 @@ export interface JourneyLevel {
  * Bölgeye özgü sorular çoğunlukta; tamamı olsaydı bölümü tekrar oynayan aynı soruları görürdü.
  */
 export const JOURNEY_LEVELS: Record<string, JourneyLevel> = {
-  ortadogu: { rounds: 12, retreats: 2, bots: 1, botLevel: 'easy', knows: { easy: 0.76, medium: 0.55, hard: 0.33 }, harder: -0.2, localShare: 0.75, categories: ['history', 'geography', 'general'] },
-  horasan: { rounds: 14, retreats: 2, bots: 2, botLevel: 'easy', knows: { easy: 0.8, medium: 0.59, hard: 0.37 }, harder: -0.1, localShare: 0.75, categories: ['history', 'geography', 'general', 'art'] },
-  anadolu: { rounds: 16, retreats: 2, bots: 2, botLevel: 'medium', knows: { easy: 0.83, medium: 0.63, hard: 0.4 }, harder: 0, localShare: 0.75, categories: ['history', 'geography', 'general', 'art', 'sports'] },
-  kuzey: { rounds: 18, retreats: 2, bots: 3, botLevel: 'medium', knows: { easy: 0.85, medium: 0.65, hard: 0.43 }, harder: 0.05, localShare: 0.7, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
-  avrupa: { rounds: 22, retreats: 2, bots: 4, botLevel: 'medium', knows: { easy: 0.88, medium: 0.68, hard: 0.46 }, harder: 0.1, localShare: 0.7, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
-  cihan: { rounds: 30, retreats: 2, bots: 3, botLevel: 'hard', knows: { easy: 0.9, medium: 0.71, hard: 0.49 }, harder: 0.15, localShare: 0, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
+  ortadogu: { rounds: 12, retreats: 2, bots: 1, botLevel: 'easy', knows: { easy: 0.78, medium: 0.58, hard: 0.36 }, harder: -0.17, localShare: 0.75, categories: ['history', 'geography', 'general'] },
+  horasan: { rounds: 14, retreats: 2, bots: 2, botLevel: 'easy', knows: { easy: 0.83, medium: 0.64, hard: 0.42 }, harder: -0.08, localShare: 0.75, categories: ['history', 'geography', 'general', 'art'] },
+  anadolu: { rounds: 16, retreats: 2, bots: 2, botLevel: 'medium', knows: { easy: 0.86, medium: 0.68, hard: 0.46 }, harder: 0, localShare: 0.75, categories: ['history', 'geography', 'general', 'art', 'sports'] },
+  kuzey: { rounds: 18, retreats: 2, bots: 3, botLevel: 'medium', knows: { easy: 0.89, medium: 0.72, hard: 0.5 }, harder: 0.05, localShare: 0.7, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
+  avrupa: { rounds: 22, retreats: 2, bots: 4, botLevel: 'medium', knows: { easy: 0.92, medium: 0.75, hard: 0.54 }, harder: 0.1, localShare: 0.7, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
+  cihan: { rounds: 30, retreats: 2, bots: 3, botLevel: 'hard', knows: { easy: 0.95, medium: 0.8, hard: 0.6 }, harder: 0.2, localShare: 0, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
 };
 /** Yıldızlar: kazanmak 1; en yakın rakibin puanının bu katına ulaşmak 2 ve 3. Bölümü tekrar oynamanın nedeni. */
 export const STAR_LEAD: [two: number, three: number] = [1.5, 2.2];

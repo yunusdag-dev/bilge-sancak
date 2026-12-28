@@ -1,10 +1,10 @@
-import type { Difficulty, GameState, Order, Player, AnswerResult, Question, SiegePhase } from '../types';
+import type { Difficulty, GameState, Lang, Order, Player, AnswerResult, Question, SiegePhase } from '../types';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { attackableRegions, canBuild, canSettle, distance, duelSeconds, fortressCost, isStrategic, realmProgress, resting, scoreOf, spendJoker } from './engine';
+import { attackableRegions, canBuild, distance, duelSeconds, fortressCost, historicSeats, isStrategic, realmProgress, resting, scoreOf, setCapital, settleBlocks, siegeRing, spendJoker } from './engine';
 import {
   BOT_ACCURACY, BOT_ANSWER_SECONDS, BOT_BUILD_CHANCE, BOT_DECIDE_FULL_SPEED, BOT_DECIDE_MS, BOT_EXTRA_SECOND_ACCURACY, BOT_RETREAT_CHANCE,
-  BOT_CONTEST_SECONDS, BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, EXAM_SECONDS, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
+  BOT_CONTEST_SECONDS, BOT_SIEGE, BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, EXAM_SECONDS, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
 } from '../config/gameBalance';
 import { random } from './rng';
 
@@ -99,11 +99,15 @@ export function chooseBotAction(game: GameState, bot: Player): Order {
   if (level === 'easy' && random() < 0.35) return attack(targets[Math.floor(random() * targets.length)]);
 
   const leader = [...game.players].filter((p) => p.alive && p.id !== bot.id).sort((a, b) => scoreOf(game, b) - scoreOf(game, a))[0];
+  const siege = BOT_SIEGE[level];
+  const siegeOpen = (id: string) => { const { have, need } = siegeRing(game, bot.id, id); return have < need; };
   const scored = targets.map((id) => {
     const s = game.regions[id];
     let v = 4 - s.shields * (level === 'hard' ? 1.2 : 0.8) + random() * 1.5;
     if (s.owner === null) v += 1.5; // tarafsız toprak kolay lokma
-    if (s.isCapital) v += level === 'hard' ? 2.5 : 0.5;
+    if (s.isCapital) v += siege.crown;
+    if (cap && s.owner && REGION_MAP[cap].neighbors.includes(id)) v += siege.relief; // başkentimin çevresini aç
+    if (REGION_MAP[id].neighbors.some((n) => n !== cap && game.regions[n].isCapital && siegeOpen(n))) v += siege.ring; // rakip başkenti sar
     if (s.owner === leader?.id) v += level === 'hard' ? 1.2 : 0.6; // öne geçeni durdur
     if (s.isCapital && s.owner && s.shields === 1) v += level === 'hard' ? 2 : 1.5; // düşmek üzere olan başkent
     if (s.hasFortress && !bot.jokers.catapult) v -= 1.5;
@@ -117,18 +121,30 @@ export function chooseBotAction(game: GameState, bot: Player): Order {
   return attack(scored[0].id);
 }
 
-/** Başlangıç başkenti: kurulabiliyorsa tarihî başkenti, değilse rakiplere en uzak uygun bölge. */
+/** Önerilen başkent: tarihî başkenti, o olmuyorsa kendi başka bir toprağı, o da olmuyorsa rakiplere en uzak uygun bölge. */
 export function chooseBotCapital(game: GameState, bot: Player): string {
-  const { home } = getBanner(bot.bannerId);
-  if (canSettle(game, bot.id, home)) return home;
+  const blocks = settleBlocks(game, bot.id);
+  const own = historicSeats(game, bot).find((id) => blocks[id] === null);
+  if (own) return own;
   const caps = Object.entries(game.regions).filter(([, s]) => s.isCapital).map(([id]) => REGION_MAP[id]);
-  const empty = Object.keys(game.regions).filter((id) => game.regions[id].owner === null);
-  const apart = empty.filter((id) => canSettle(game, bot.id, id));
-  const free = (apart.length ? apart : empty).map((id) => REGION_MAP[id]);
-  const scored = free.map((r) => {
+  const scored = Object.keys(blocks).filter((id) => blocks[id] === null).map((id) => REGION_MAP[id]).map((r) => {
     const d = caps.length ? Math.min(...caps.map((c) => distance(c, r))) : 100;
     return { id: r.id, v: Math.min(d, 400) + r.neighbors.length * 12 + random() * 40 };
   });
   scored.sort((a, b) => b.v - a.v);
   return scored[0].id;
+}
+
+/**
+ * Başkenti olmayanlar, yerleşme sırasıyla: önce insanlar, sonra botlar. Toprağı az olan bot önce yerleşir;
+ * çok topraklı devletin (Habsburg) tarihî başkenti tutulmuşsa gideceği başka bir toprağı vardır.
+ */
+export const toSettle = (g: GameState): Player[] => g.players.filter((p) => !p.capitalId)
+  .sort((a, b) => +a.isBot - +b.isBot || (a.isBot ? getBanner(a.bannerId).lands.length - getBanner(b.bannerId).lands.length : 0));
+
+/** Kalan herkes önerilen yerine yerleşir ve maç başlar. */
+export function settleRest(g: GameState, lang: Lang) {
+  for (const p of toSettle(g)) setCapital(g, p.id, chooseBotCapital(g, p), lang);
+  g.phase = 'play';
+  g.currentPlayer = 0;
 }

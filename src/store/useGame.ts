@@ -5,7 +5,7 @@ import type { Difficulty, DuelJoker, DuelState, Exam, FxEvent, GameLength, GameM
 import { canSettle, markReport, mkFx, newGameState, setCapital } from '../utils/engine';
 import { buy, canOrder, decide, duelOf, forViewer, giveAnswer, giveOrder, giveUp, nextScene, run, useJoker, type Ctx, type Table } from '../utils/round';
 import { CHEST_PER_MATCH, RETREATS, ROUNDS, WEEKLY_CHEST } from '../config/gameBalance';
-import { chooseBotCapital } from '../utils/botAI';
+import { settleRest, toSettle } from '../utils/botAI';
 import { getBanner } from '../data/banners';
 import { t } from '../utils/i18n';
 import { applyAudioSettings } from '../utils/sound';
@@ -75,7 +75,9 @@ interface Store {
   setJourneyBanner: (bannerId: string) => void;
   setJourneyExam: (exam: Exam | null) => void;
   startChapter: (id: string) => boolean;
-  pickCapital: (regionId: string) => void;
+  /** Sırası gelenin başkenti: önce benim. rivalsToo: rakiplerinkini de tek tek ben seçeceğim, yoksa gerisi kendiliğinden yerleşir. */
+  pickCapital: (regionId: string, rivalsToo?: boolean) => void;
+  settleOthers: () => void; // kalanlar kendiliğinden yerleşsin ve maç başlasın
   order: (o: Order) => boolean; // bu turun emri; rakipler de verince hepsi birden açılır
   playJoker: (kind: DuelJoker) => boolean;
   buyJoker: (kind: JokerKind) => boolean;
@@ -210,26 +212,31 @@ export const useGame = create<Store>()(
         setJourneyBanner: (bannerId) => set({ journey: { ...get().journey, bannerId } }),
         setJourneyExam: (exam) => set({ journey: { ...get().journey, exam } }),
         startChapter: (id) => {
-          const { journey, lang, seenExam } = get();
+          const { journey, seenExam } = get();
           if (!isUnlocked(journey, id)) return false;
           get().setMusicTrack(getBanner(journey.bannerId).track);
           set({
-            parked: parkFor(get(), 'journey'), game: newChapterGame(id, journey.bannerId, journey.exam ? seenExam : journey.seen, lang, journey.exam),
+            parked: parkFor(get(), 'journey'), game: newChapterGame(id, journey.bannerId, journey.exam ? seenExam : journey.seen, journey.exam),
             screen: 'game', duel: null, fx: null, realmNotice: null, scenes: [],
           });
           return true;
         },
 
-        pickCapital: (regionId) => {
+        pickCapital: (regionId, rivalsToo = false) => {
           const lang = get().lang;
           mutate((g) => {
-            if (g.phase !== 'pickCapital' || !canSettle(g, 'p0', regionId)) return;
-            setCapital(g, 'p0', regionId, lang);
-            for (const bot of g.players.filter((p) => p.isBot)) setCapital(g, bot.id, chooseBotCapital(g, bot), lang);
-            g.phase = 'play';
-            g.currentPlayer = 0;
-            return mkFx('capture', regionId, g.players[0].bannerId);
+            const p = g.players[g.currentPlayer];
+            if (g.phase !== 'pickCapital' || !canSettle(g, p.id, regionId)) return;
+            setCapital(g, p.id, regionId, lang);
+            const [next] = toSettle(g);
+            if (next && rivalsToo) g.currentPlayer = g.players.indexOf(next);
+            else settleRest(g, lang);
+            return mkFx('capture', regionId, p.bannerId);
           });
+        },
+        settleOthers: () => {
+          const lang = get().lang;
+          mutate((g) => { if (g.phase === 'pickCapital') settleRest(g, lang); });
         },
 
         order: (o) => play((tb) => giveOrder(tb, ME, o)),
