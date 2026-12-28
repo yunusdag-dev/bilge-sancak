@@ -4,7 +4,7 @@
  * Metin değişirse NOTICE_V artırılır; oyuncular yeni metni bir kez daha görür.
  * Kurul'un 18/02/2026 tarihli 2026/347 sayılı ilke kararı: aydınlatma ile rıza ayrı metin ve ayrı beyan olmalı.
  */
-export const NOTICE_V = 3; // 2: açık odalar, sıralama ve haftalık ödül; 3: kullanıcı adı ve arkadaşlar
+export const NOTICE_V = 4; // 2: açık odalar, sıralama ve haftalık ödül; 3: kullanıcı adı ve arkadaşlar; 4: Google ile giriş
 export const NOTICE_DATE = '28.12.2026';
 
 export type LegalLang = 'tr' | 'en';
@@ -18,8 +18,14 @@ export function notice(lang: LegalLang, c: Controller): Section[] {
       'Maç kaydın, ayarların, yaş grubu seçimin ve reklam tercihin yalnızca telefonunda durur; bize gönderilmez.',
       'Yeni soru olup olmadığına günde en çok bir kez bakılır. Bu sırada dosyayı barındıran GitHub (ABD) internet adresini (IP) görür. Hukuki sebep: soruları güncel tutmaktaki meşru menfaat (KVKK m. 5/2-f).',
     ] },
+    { h: 'Google ile giriş', p: [
+      'Arkadaş maçı, rastgele rakip, arkadaş listesi ve sıralama için Google hesabınla giriş yapman gerekir. Bota karşı oynamak için gerekmez.',
+      'Giriş yapınca Google bize şunları iletir: e-posta adresin, hesabındaki ad, profil fotoğrafının adresi ve Google hesap numaran. Şifreni görmeyiz.',
+      'Amaç: seni tanımak, puanını ve arkadaş listeni sana ait tutmak. Hukuki sebep: istediğin hizmetin sunulması için zorunlu olması (KVKK m. 5/2-c). Hesap açmak, sahte oyuncuları ve hileyi önlemeye de yarar. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).',
+      'Bu bilgileri diğer oyuncular görmez; reklam ya da tanıtım için kullanılmaz. Almanya\'daki Supabase sunucusunda tutulur, yani yurt dışına aktarılır. Giriş sayfası Google\'ındır ve Google kendi politikasına göre veri işler.',
+    ] },
     { h: 'Çok oyunculu maçta', p: [
-      'İşlenen veriler: takma adın, sancağın, rastgele üretilen oyuncu numaran, oda bilgisi, galibiyet ve mağlubiyet sayın, maç sonucu, bağlantı zamanı ve IP adresin. Gerçek ad, telefon ya da konum istenmez.',
+      'İşlenen veriler: takma adın, sancağın, rastgele üretilen oyuncu numaran, oda bilgisi, galibiyet ve mağlubiyet sayın, maç sonucu, bağlantı zamanı ve IP adresin. Telefon numarası ya da konum istenmez.',
       'Amaç: odayı kurmak, hamleleri rakibine iletmek ve sonucu kaydetmek. Hukuki sebep: istediğin hizmetin sunulması için zorunlu olması (KVKK m. 5/2-c).',
       'Oda açma ve kod deneme sayın, kötüye kullanımı önlemek için kısa süre tutulur. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).',
       'Takma adını ve sancağını aynı odadaki oyuncular görür. Herkese açık odaya ya da rastgele odaya girersen bunlar tanımadığın kişiler olabilir.',
@@ -42,8 +48,8 @@ export function notice(lang: LegalLang, c: Controller): Section[] {
     ] },
     { h: 'Ne kadar saklanır?', p: [
       'Odalar: maç bitince ya da son hareketten en geç 15 dakika sonra silinir. Maç sonuçları: 90 gün. Haftalık puanlar: 8 hafta. Haftalık ödül kayıtları: 13 hafta. Kötüye kullanım sayaçları: yaklaşık 2 saat.',
-      'Oyuncu numaran, takma adın, toplam puanın, madalyaların ve galibiyet sayın: 30 gün çevrimiçi oynamazsan silinir.',
-      'Kullanıcı adın ve arkadaş listen: hesabın silinene dek; giriş yapmadıysan uygulamayı 30 gün açmazsan silinir. Yanıtlanmayan istekler: 90 gün. Oda davetleri: oda silinince.',
+      'Hesabın (Google\'dan gelen bilgiler, oyuncu numaran, takma adın, kullanıcı adın, arkadaş listen, toplam puanın, madalyaların ve galibiyet sayın): sen silene dek. Çevrimiçi bölümü bir yıl hiç kullanmazsan kendiliğinden silinir. Eski sürümlerden kalan misafir kayıtları 30 günde silinir.',
+      'Yanıtlanmayan arkadaşlık istekler: 90 gün. Oda davetleri: oda silinince.',
       'IP adresini içeren bağlantı ve güvenlik günlükleri: en çok 30 gün. Verilerini kendin silsen de bu günlükler süre sonunda silinir.',
       'Google, reklam verilerini kendi politikasındaki sürelerle saklar.',
     ] },
@@ -58,8 +64,14 @@ export function notice(lang: LegalLang, c: Controller): Section[] {
       'Your saved match, settings, age group and ad choice stay on your phone and are not sent to us.',
       'The game checks for new questions at most once a day. GitHub (USA), which hosts that file, sees your IP address when it does. Legal basis: legitimate interest in keeping questions up to date (KVKK art. 5/2-f).',
     ] },
+    { h: 'Signing in with Google', p: [
+      'You need to sign in with your Google account for friend matches, random rivals, the friend list and the leaderboard. Playing against bots does not need it.',
+      'When you sign in, Google gives us your email address, the name on your account, the address of your profile photo and your Google account number. We never see your password.',
+      'Purpose: to recognise you and keep your points and friend list yours. Legal basis: necessary to provide the service you asked for (KVKK art. 5/2-c). Accounts also help prevent fake players and cheating. Legal basis: legitimate interest (KVKK art. 5/2-f).',
+      'Other players do not see this information, and it is not used for ads or marketing. It is stored on the Supabase server in Germany, so it is transferred outside Türkiye. The sign-in page belongs to Google, which processes data under its own policy.',
+    ] },
     { h: 'Multiplayer matches', p: [
-      'Data processed: nickname, banner, a randomly generated player number, room details, win and loss counts, match result, connection time and IP address. We never ask for your real name, phone number or location.',
+      'Data processed: nickname, banner, a randomly generated player number, room details, win and loss counts, match result, connection time and IP address. We never ask for your phone number or location.',
       'Purpose: to create the room, deliver moves to your opponent and record the result. Legal basis: necessary to provide the service you asked for (KVKK art. 5/2-c).',
       'The number of rooms you open and codes you try is kept briefly to prevent abuse. Legal basis: legitimate interest (KVKK art. 5/2-f).',
       'Players in the same room see your nickname and banner. If you join an open or random room, they may be people you do not know.',
@@ -82,8 +94,8 @@ export function notice(lang: LegalLang, c: Controller): Section[] {
     ] },
     { h: 'How long is it kept?', p: [
       'Rooms: deleted when the match ends or at most 15 minutes after the last activity. Match results: 90 days. Weekly points: 8 weeks. Weekly reward records: 13 weeks. Abuse counters: about 2 hours.',
-      'Player number, nickname, total points, medals and win counts: deleted if you do not play online for 30 days.',
-      'Username and friend list: until your account is deleted; if you have not signed in, they are deleted after 30 days without opening the app. Unanswered requests: 90 days. Room invitations: deleted with the room.',
+      'Your account (information from Google, player number, nickname, username, friend list, total points, medals and win counts): until you delete it. It is deleted automatically if you do not use the online part for one year. Guest records from older versions are deleted after 30 days.',
+      'Unanswered friend requests: 90 days. Room invitations: deleted with the room.',
       'Connection and security logs containing your IP address: up to 30 days. If you delete your data yourself, these logs still expire at the end of that period.',
       'Google keeps ad data for the periods in its own policy.',
     ] },

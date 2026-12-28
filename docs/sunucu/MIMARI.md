@@ -59,7 +59,7 @@ flowchart LR
 
 ## 4. Veritabanı
 
-İlk şema: [sema.sql](sema.sql); üstüne sırayla [0002-oda-ve-siralama.sql](0002-oda-ve-siralama.sql) (bölüm 10) ve [0003-arkadaslar.sql](0003-arkadaslar.sql) (bölüm 11) uygulanır. Tablolar: `profiles`, `match_rooms`, `room_players`, `match_results`, `cloud_saves`, `rate_limits`. E-posta yalnızca Supabase'in kendi `auth.users` tablosundadır.
+İlk şema: [sema.sql](sema.sql); üstüne sırayla [0002-oda-ve-siralama.sql](0002-oda-ve-siralama.sql) (bölüm 10), [0003-arkadaslar.sql](0003-arkadaslar.sql) (bölüm 11) ve [0004-saglamlastirma.sql](0004-saglamlastirma.sql) (bölüm 12), [0005-kilit-sirasi.sql](0005-kilit-sirasi.sql) (kilit sırası) uygulanır. Tablolar: `profiles`, `match_rooms`, `room_players`, `match_results`, `cloud_saves`, `rate_limits`. E-posta yalnızca Supabase'in kendi `auth.users` tablosundadır.
 
 - Telefon tablolara doğrudan yazamaz; yalnızca izinli işlevleri çağırır.
 - Sonuç, odadaki herkes aynı kazananı bildirince yazılır. Yarım kalan maç istatistiğe işlenmez.
@@ -72,7 +72,7 @@ flowchart LR
 
 **Akış**
 1. Ev sahibi `create_room` çağırır, kodu paylaşır.
-2. Arkadaşı `join_room` çağırır; koltuk alır. Misafir de oynayabilir (anonim oturum yalnızca bu anda açılır).
+2. Arkadaşı `join_room` çağırır; koltuk alır. Google ile giriş yapmış olmalı (bölüm 13).
 3. İkisi de Realtime'a bağlanır. Ev sahibi `start_room` der, seed'i sunucu üretir.
 4. Hamleler doğrudan telefondan telefona yayınlanır. Veritabanına yalnızca 2 dakikada bir "oda yaşıyor" çağrısı gider.
 5. Maç biter: herkes `finish_room` çağırır, bağlantı kapanır.
@@ -124,7 +124,7 @@ export interface Backend {
   saves: SaveService;
 }
 export interface AuthService {
-  /** Oturum yoksa misafir oturumu açar. Yalnızca çevrimiçi işlerden önce çağrılır. */
+  /** Giriş zorunluysa üyelik arar, değilse misafir oturumu açar. Yalnızca çevrimiçi işlerden önce çağrılır. */
   ensureSession(): Promise<Session>;
   signIn(provider: 'google' | 'apple'): Promise<void>;
   signOut(): Promise<void>;
@@ -180,8 +180,8 @@ Hetzner CX23: 5,49 € + IPv4 0,50 €, KDV hariç; Haziran 2026 fiyatı, almada
 
 **Önlemler**
 - Kart bilgisi girilmez: Ücretsiz katman aşımda para kesmez. Pro'ya geçilirse "Spend Cap" açık kalır.
-- 190 oyuncuda yeni oda kapanır ve oyuncuya "sunucu dolu, birazdan dene" denir. Bot maçları etkilenmez.
-- Kişi başı 1 açık oda; 10 dakikada en fazla 10 oda açma, 20 kod deneme; saatte 6 yedek.
+- 190 bağlı oyuncuda yeni oda kapanır ve oyuncuya "sunucu dolu, birazdan dene" denir. Bot maçları etkilenmez.
+- Kişi başı 1 açık oda; 10 dakikada en fazla 10 oda açma, 20 kod deneme; saatte 6 yedek. Kalan bütün çağrılar ortak sayaçta: 10 dakikada 900.
 - Presence ve veritabanı dinleme (Postgres Changes) kullanılmaz; ikisi de mesaj sayısını şişirir.
 - Telefon tarafında saniyede en fazla 5 paket; hatalı döngü kotayı bitiremez.
 - Misafir oturumu ağ (IP) başına saatte 30 ile sınırlıdır (Supabase varsayılanı).
@@ -206,18 +206,32 @@ Arkadaş maçında ilk sürüm 2 insan (isteğe bağlı botlarla) olur; şema ve
 **Rastgele oda:** `quick_match` bekleyen bir açık odaya oturtur; yoksa açık oda kurar. İkinci oyuncu gelince 20 saniyelik geri sayım başlar. Ev sahibi başlatmazsa 34. saniyeden sonra sıradaki oyuncu başlatır.
 **Oda sahipliği:** Ev sahibi çıkarsa oda kapanmaz, sıradaki oyuncuya geçer. Maç başlarken koltuklar 0'dan sıralanır; koltuğu değişen telefon yeni kanalına bağlanır.
 **Puan:** Yalnızca en az iki gerçek oyunculu ve sonucu onaylanmış maç puan verir. 3 dakikadan uzun süredir sessiz olan oyuncunun onayı beklenmez, ona puan da yazılmaz.
-**Sınırlar:** 2 dakikadan kısa maç puan vermez; aynı rakiple günde 3, toplamda günde 20 maç sayılır.
+**Sınırlar:** Kısa maç 4, normal maç 8, uzun maç 12 dakikadan önce biterse puan vermez (`RANKED.minMinutes`); aynı rakiple günde 3, toplamda günde 20 maç sayılır.
 **Hafta:** Pazartesi 00.00 (Türkiye). İlk üçün ödülü `weekly_rewards` tablosuna yazılır, oyuncu uygulamada sandığını açınca teslim edilir.
 **Gizlilik:** Ad, oyuncu istemedikçe `null` döner. Hesap numarası hiçbir zaman gönderilmez; bildirim için rastgele üretilmiş `tag` kullanılır.
 **Bilinen sınır:** Doğru cevap ve süre telefonda ölçülür. Bu yüzden ödüller yalnızca oyun içidir ve bota karşı maçta kullanılır; paraya çevrilebilen ödül verilmemelidir.
 
 ## 11. Arkadaşlar (0003)
 
-**Kullanıcı adı:** `profiles.handle`, 3-16 karakter, küçük harf. Misafir de alabilir; hesap yoksa o anda misafir hesabı açılır. Resmî görünen ve uygunsuz adlar reddedilir.
+**Kullanıcı adı:** `profiles.handle`, 3-16 karakter, küçük harf. Resmî görünen ve uygunsuz adlar reddedilir.
 **Arkadaşlık:** İki kişi arasında tek satır. Karşı taraf da eklerse (kabul) kurulur. Engelleyen kişi "bulunamadı" görünür.
 **Çevrimiçi:** Presence kullanılmaz. Uygulama açıkken `friends_view` çağrılır (panelde 10, menüde 20, bot maçında 25 saniyede bir); aynı çağrı `seen_at` alanını tazeler. 75 saniye sessiz kalan çevrimdışı sayılır. Realtime mesajı harcamaz. Kullanıcı adı almayan oyuncu hiç istek atmaz.
 **Davet:** `invite_friend` yalnızca bekleme odasındaki oyuncudan arkadaşına çalışır. Karşı taraf uygulaması açıksa en geç bir yoklama sonra görür. Uygulama kapalıyken bildirim gitmez (anlık bildirim altyapısı yok); o durumda kodla davet kullanılır.
 **Yük (hesap):** 100 kişi aynı anda menüdeyse saniyede 5 kısa sorgu.
+
+## 12. Sayım, onay ve sınırlar (0004)
+
+**Yer sayımı:** Koltuk değil, son 3 dakikada ses vermiş farklı oyuncu sayılır. Başka odaya geçen ya da "Odadan çık" diyen oyuncu eski maçına dönemez ve sonucunu bildiremez; bağlantısı kopan oyuncu koduyla döner.
+**Sonuç:** İki kişilik maçta iki taraf aynı kazananı bildirmeli. Üç ve daha çok kişide çoğunluk yeter. Anlaşma yoksa maç bir dakika sonra kazanansız kapanır; herkes yalnızca katılım puanı alır.
+**Ad bildirimi:** Her bildirim kaydedilir; adın gizlenmesi için puanlı maç bitirmiş üç oyuncu gerekir.
+**Hatalar:** Beklenen hatalar yanıtla (`{ error }`) döner. Fırlatılan hata deneme sayacını da geri alır.
+
+## 13. Üyelik (0006) ve maç güvenliği (PROTO 9)
+
+**Giriş:** Arkadaş maçı, rastgele rakip, arkadaşlar ve sıralama Google girişi ister (`VITE_AUTH_PROVIDERS`). Bota karşı oyun hiçbir zaman istemez. 0006 kurulunca sunucu da misafir oturumunu `sign_in` hatasıyla geri çevirir; `delete_account` misafire de açık kalır. Eski misafir, girişte kaydını hesabına taşır (panelde "Allow manual linking" açıksa).
+**Hamle listesi:** Bir oyuncunun hamlesi yalnızca kendi hattından geçerlidir. Başkasının listesinden, sahibinin de bildirdiği ya da sahibi gerçekten susmuşsa gelen hamleler alınır (`match.ts`, `trusted`).
+**Oyalama:** Maç bir koltuğu bekliyorsa her telefon süre tutar. Süre ve 60 saniyelik pay dolunca koltuğa bot geçer; oyuncu en çok 6 kez dönebilir (`TAKEOVER`).
+**Biçim denetimi:** Ağdan gelen her paket motora ulaşmadan `isMove` / `isLog` denetiminden geçer.
 
 ## Kaynaklar
 - Supabase: [Realtime limitleri](https://supabase.com/docs/guides/realtime/limits), [mesaj ücreti](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-messages), [bağlantı ücreti](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-peak-connections), [harcama sınırı](https://supabase.com/docs/guides/platform/cost-control), [kanal yetkisi](https://supabase.com/docs/guides/realtime/authorization), [fiyatlar](https://supabase.com/pricing)

@@ -142,3 +142,12 @@ it('kopan oyuncu geri dönünce rakibi soruyu değiştirse de düello sonuçlan�
   }
   expect(applyMove(m, 0, ['q', 1, 2000], 'tr')).not.toBeNull();
 });
+
+it('uydurma joker adıyla altın ya da joker kazanılamaz', () => {
+  const m = createMatch(cfg(5, 2, 0));
+  while (m.game.phase === 'pickCapital') step(m);
+  const before = digest(m);
+  for (const bad of ['__proto__', 'constructor', 'yok']) expect(applyMove(m, 0, ['s', bad] as unknown as Move, 'tr')).toBeNull();
+  expect(digest(m)).toBe(before);
+  expect(Number.isFinite(m.game.players[0].gold)).toBe(true);
+});

@@ -72,7 +72,7 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed,
     const s = game.regions[id];
     if (!inPlay(game, id)) return Infinity; // yazısı hiç gösterilmez
     return id === selectedId || id === target ? 0 : s.isCapital ? 1 : s.breach || s.hasFortress ? 2 : GREAT_CITIES.has(id) ? 3 : 4;
-  }, [game.regions, game.chapter, selectedId, target]);
+  }, [game.regions, game.chapter, selectedId, target]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Telefon ekran kartını geri alırsa harita baştan kurulur. Oyun ekrandayken olduysa yük fazladır: bu oturumda hafif görünümle sürer.
   // Uygulama arka plandayken olduysa dönünce aynı görünümle kurulur. Tekrarlarsa düz haritaya geçilir.

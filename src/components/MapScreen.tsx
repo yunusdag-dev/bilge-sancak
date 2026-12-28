@@ -26,7 +26,7 @@ const holdOf = (fx: FxEvent, mine: boolean) =>
 
 /** Harita ekranı: gerçekçi harita + taktik sefer önizlemesi + Orta Çağ sesleri + düello. */
 export function MapScreen() {
-  const { game, lang, duel, watch: seen, scene, planning, late, order, fx, nextScene, clearFx, realmNotice, clearRealmNotice, goMenu, myId, online, link } = useBoard();
+  const { game, lang, duel, watch: seen, scene, planning, late, stand, timeUp, wake, fx, nextScene, clearFx, realmNotice, clearRealmNotice, goMenu, myId, online, link } = useBoard();
   const [focus, setFocus] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [hurry, setHurry] = useState(false); // "Hızlı geç": sıra bana gelene dek rakiplerin soruları oynatılmaz
@@ -53,7 +53,7 @@ export function MapScreen() {
   const watch = busy ? null : seen;
   useEffect(() => { if (!busy && (scene?.kind === 'open' || scene?.kind === 'fx')) nextScene(); }, [busy, scene?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Arkadaşım hazırsa onu sonsuza dek bekletmem: süre dolunca o tur pas geçilir. Uygulama arkadayken saymaz.
+  // Arkadaşlarımı sonsuza dek bekletmem: süre dolunca o tur pas geçilir, başkent kendiliğinden seçilir. Uygulama arkadayken saymaz.
   const [clock, setClock] = useState<number | null>(null);
   useEffect(() => {
     if (!late) return setClock(null);
@@ -63,7 +63,7 @@ export function MapScreen() {
       if (document.hidden) return;
       left = Math.max(0, left - 1);
       setClock(left);
-      if (!left) order({ type: 'pass' });
+      if (!left) timeUp();
     }, 1000);
     return () => clearInterval(id);
   }, [late]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -186,7 +186,7 @@ export function MapScreen() {
     if (realmNotice.playerId === myId) sfx.fanfare();
     const id = setTimeout(clearRealmNotice, 5000);
     return () => clearTimeout(id);
-  }, [realmNotice, clearRealmNotice]);
+  }, [realmNotice, clearRealmNotice, myId]);
 
   if (!game) return null;
   const noticeRealm = realmNotice && REALM_MAP[realmNotice.realmId];
@@ -228,6 +228,12 @@ export function MapScreen() {
             </motion.div>
           )}
         </AnimatePresence>
+        {stand && (
+          <button type="button" disabled={stand === 'over'} onClick={() => { sfx.click(); wake(); }}
+            className="absolute inset-x-4 top-20 z-10 mx-auto max-w-sm rounded-xl border-2 border-amber-500 bg-[#2a1d14] px-4 py-3 text-center text-sm font-bold text-amber-100 shadow-2xl">
+            {t(lang, stand === 'back' ? 'botPlaysBack' : 'botPlaysOver')}
+          </button>
+        )}
         {scene?.kind === 'reveal' && (
           <RevealCard key={scene.id} game={game} orders={scene.orders!} lang={lang} myId={myId} onOpen={() => setOpened(scene.id)} onDone={nextScene}
             thinkMs={online ? 0 : thinkDelay(game.players.find((p) => p.isBot)?.botLevel ?? 'medium')} />

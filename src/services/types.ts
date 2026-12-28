@@ -37,7 +37,7 @@ export interface RoomLink {
   close(): void;
 }
 
-export type RoomFailure = 'notFound' | 'full' | 'started' | 'version' | 'serverFull' | 'rateLimited' | 'offline'
+export type RoomFailure = 'notFound' | 'full' | 'started' | 'version' | 'serverFull' | 'rateLimited' | 'offline' | 'signIn'
   | 'taken' | 'badHandle' | 'noUser' | 'self' | 'friendLimit'; // kullanıcı adı ve arkadaşlık
 export class RoomError extends Error {
   reason: RoomFailure;

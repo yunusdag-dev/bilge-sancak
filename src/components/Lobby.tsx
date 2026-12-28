@@ -9,7 +9,8 @@ import { BANNERS } from '../data/banners';
 import type { GameLength } from '../types';
 import { sfx } from '../utils/sound';
 import { haptic, useBack } from '../utils/native';
-import { useAuth } from '../utils/auth';
+import { useNeedsSignIn } from '../utils/auth';
+import { SignInScreen } from './Account';
 import { EXAM_NAMES, t } from '../utils/i18n';
 import { ROUNDS } from '../config/gameBalance';
 import { BannerFlag } from './Banner';
@@ -33,10 +34,16 @@ function useCountdown(at: number | null): number | null {
 
 /** Çok oyunculu: rastgele oda ara, oda kurup davet et ya da kodla katıl. */
 export function Lobby() {
+  const lang = useGame((s) => s.lang);
+  const inRoom = useNet((s) => !!s.room);
+  return useNeedsSignIn() && !inRoom ? <SignInScreen title={t(lang, 'multiplayer')} /> : <Rooms />;
+}
+
+function Rooms() {
   const { lang, goMenu } = useGame();
-  const { room, busy, error, setup, hostExam, startsAt, create, quick, join, setBanner, setExam, start, resume, leave } = useNet();
+  const { room, busy, error, setup, hostExam, startsAt, create, quick, join, setBanner, setExam, start, resume, leave, suspend } = useNet();
   const invited = useInvite((s) => s.code);
-  const [name, setName] = useState(() => readMe()?.name ?? useAuth.getState().name?.slice(0, 16) ?? '');
+  const [name, setName] = useState(() => readMe()?.name ?? '');
   const [code, setCode] = useState('');
   const [bannerId, setBannerId] = useState(() => readMe()?.banner ?? BANNERS[0].id);
   const [making, setMaking] = useState(false);
@@ -53,6 +60,7 @@ export function Lobby() {
   const back = () => {
     sfx.click();
     if (room) { leave(); setMaking(false); }
+    else if (busy) suspend(); // oda aranırken vazgeçti: ekran açılır, yarım kalan katılma geri alınır
     else if (making) setMaking(false);
     else goMenu();
   };

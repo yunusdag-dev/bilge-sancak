@@ -6,7 +6,7 @@ const h = vi.hoisted(() => {
   const mem = new Map<string, string>();
   vi.stubGlobal('localStorage', { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v), removeItem: (k: string) => void mem.delete(k) });
   vi.stubGlobal('document', { hidden: false });
-  return { mem, users: 0, hub: new Map<string, Set<{ onmessage: ((e: { data: unknown }) => void) | null }>>() };
+  return { mem, users: 0, loss: 0, hub: new Map<string, Set<{ onmessage: ((e: { data: unknown }) => void) | null }>>() };
 });
 const services = async () => {
   const { localBackend } = await import('../services/local');
@@ -14,7 +14,7 @@ const services = async () => {
     const all = h.hub.get(name) ?? h.hub.set(name, new Set()).get(name)!;
     const me: Channel = {
       onmessage: null,
-      postMessage: (m) => { const data = structuredClone(m); for (const c of [...all]) if (c !== me) queueMicrotask(() => c.onmessage?.({ data })); },
+      postMessage: (m) => { const data = structuredClone(m); for (const c of [...all]) if (c !== me && Math.random() >= h.loss) queueMicrotask(() => c.onmessage?.({ data })); },
       close: () => void all.delete(me),
     };
     all.add(me);
@@ -28,7 +28,7 @@ const client = async () => { vi.resetModules(); vi.doMock('../services', service
 const wait = (ms: number) => vi.advanceTimersByTimeAsync(ms);
 const me = (name: string) => ({ name, banner: 'ottoman' });
 
-beforeEach(() => { h.mem.clear(); h.hub.clear(); vi.useFakeTimers(); });
+beforeEach(() => { h.loss = 0; h.mem.clear(); h.hub.clear(); vi.useFakeTimers(); });
 afterEach(() => vi.useRealTimers());
 
 it('rastgele arama bekleyen odayı bulur, sancakları ayırır ve maç kendiliğinden başlar', async () => {
@@ -245,3 +245,137 @@ it('ben kendi sorumdayken biten başka savaşlar araya girmez, sorum bitince oyn
   expect(a.getState().aside).toEqual([]);
   for (const x of [a, b, c]) x.getState().leave();
 });
+
+// ---------- hile, oyalama, kötü bağlantı ----------
+
+type Client = Awaited<ReturnType<typeof client>>;
+const log = (x: Client) => x.getState().match!.log;
+const seatOf = (x: Client) => x.getState().seat;
+/** Bir koltuğun hattından elle paket yollar: değiştirilmiş bir uygulamanın yapabileceği her şey. */
+const inject = (seat: number, packet: unknown) => { for (const set of h.hub.values()) for (const c of set) c.onmessage?.({ data: { seat, packet } }); };
+/** Telefonlar tek bir sahte depoyu paylaşır; her birinin kendi kaydı burada tutulur. */
+const pause = (x: Client) => {
+  const { room, seat, match } = x.getState();
+  const saved = JSON.stringify({ code: room!.code, roomId: room!.id, seat, cfg: match!.cfg, log: match!.log, proto: PROTO });
+  x.getState().suspend();
+  return async () => { h.mem.set('bilge-sancak-oda', saved); await x.getState().resume(); };
+};
+const { PROTO, digest: sum } = await import('./match');
+const agree = (all: Client[]) => new Set(all.map((x) => sum(x.getState().match!))).size === 1;
+const drop = (x: Client) => { x.setState({ scenes: [], aside: [], fx: null }); };
+
+it('rakip benim adıma hamle yazamaz, kendi eski hamlesini değiştiremez, ben buradayken koltuğuma bot koyamaz', async () => {
+  const [a, b] = await begin();
+  const before = structuredClone(log(a));
+  for (const forged of [[0, 'p'], [0, 't'], [0, 'u']]) {
+    inject(1, ['l', [...before, forged]]);
+    expect(log(a)).toEqual(before);
+  }
+  const mine = before.find((e) => e[0] === 1 && e[1] === 'c')!;
+  const other = Object.keys(a.getState().match!.game.regions).find((id) => id !== mine[2] && !before.some((e) => e[2] === id))!;
+  inject(1, ['l', [...before.map((e) => (e === mine ? [1, 'c', other] : e)), [1, 'p']]]);
+  expect(log(a)).toEqual(before);
+  inject(1, ['l', [...before, [1, 'p']]]); // kendi yeni hamlesi geçerli
+  expect(log(a)).toEqual([...before, [1, 'p']]);
+  a.getState().leave(); b.getState().leave();
+});
+
+it('rakip üçüncü oyuncunun ağzından hamle uyduramaz; o da bildirince kabul edilir', async () => {
+  const [a, b, c] = await begin(['Ali', 'Can', 'Ece']);
+  const before = structuredClone(log(a));
+  inject(1, ['l', [...before, [2, 'p'], [1, 'p']]]);
+  expect(log(a)).toEqual([...before, [1, 'p']]); // yalnızca kendi hamlesi işlendi
+  inject(2, ['l', [...before, [2, 'p']]]);
+  inject(1, ['l', [...before, [2, 'p'], [1, 'p']]]);
+  expect(log(a)).toEqual([...before, [1, 'p'], [2, 'p']]);
+  for (const x of [a, b, c]) x.getState().leave();
+});
+
+it('bozuk paketler maçı etkilemez, uygulamayı düşürmez', async () => {
+  const [a, b] = await begin();
+  const before = sum(a.getState().match!);
+  for (const p of [null, 5, [], ['m'], ['m', 1, 'a', '__proto__', 0], ['m', 1, 's', '__proto__'], ['m', 1, 'q', 1, null], ['m', NaN, 'p'], ['m', 1, 'constructor'], ['l', [null]], ['l', [[1]]], ['l', {}],
+    ['l', [[7, 'p']]], ['k', 'yok'], ['i', '9', {}], ['yok']]) expect(() => inject(1, p)).not.toThrow();
+  expect(sum(a.getState().match!)).toBe(before);
+  expect(a.getState().act(['p'])).toBe(true);
+  expect(b.getState().act(['p'])).toBe(true);
+  await wait(20);
+  expect(agree([a, b])).toBe(true);
+  a.getState().leave(); b.getState().leave();
+});
+
+it('bağlı kalıp emir vermeyen rakibin yerine iki dakikada bot geçer; maç iptal olmaz, dönünce yerini alır', async () => {
+  const [a, b] = await begin();
+  expect(a.getState().act(['p'])).toBe(true);
+  await wait(110_000);
+  expect(a.getState().match!.game.round).toBe(1);
+  await wait(20_000);
+  expect(a.getState().match!.game.round).toBeGreaterThan(1);
+  expect(log(a).some((e) => e[0] === 1 && e[1] === 't')).toBe(true);
+  await wait(1000);
+  expect(b.getState().match!.game.players[1].isBot).toBe(false); // telefonu açık: yerini kendiliğinden aldı
+  expect(agree([a, b])).toBe(true);
+  expect([a.getState().error, b.getState().error]).toEqual([null, null]);
+  a.getState().leave(); b.getState().leave();
+});
+
+it('başkentini seçmeyen ilk oyuncu da maçı kilitleyemez', async () => {
+  const [a, b] = [await client(), await client()];
+  await a.getState().create(me('Ali'), false);
+  await b.getState().join(me('Can'), a.getState().room!.code);
+  await a.getState().start();
+  await wait(3000);
+  await wait(130_000);
+  expect(b.getState().match!.game.players[0].capitalId).not.toBeNull();
+  expect(agree([a, b])).toBe(true);
+  a.getState().leave(); b.getState().leave();
+});
+
+it('süresi üst üste dolan oyuncu koltuğunu bota bırakır, dokununca geri alır; dönüş hakkı sınırsız değildir', async () => {
+  const [a, b] = await begin();
+  a.getState().timeUp();
+  expect(log(a).slice(-1)[0]).toEqual([0, 'p']);
+  b.getState().act(['p']);
+  await wait(20);
+  a.getState().timeUp();
+  expect(a.getState()).toMatchObject({ resting: true });
+  expect(a.getState().match!.game.players[0].isBot).toBe(true);
+  a.getState().wake();
+  expect(a.getState().match!.game.players[0].isBot).toBe(false);
+  await wait(20);
+  expect(agree([a, b])).toBe(true);
+  for (let i = 0; i < 5; i++) { expect(a.getState().act(['t'])).toBe(true); a.getState().wake(); }
+  expect(a.getState().match!.game.players[0].isBot).toBe(true);
+  await wait(20);
+  expect(agree([a, b])).toBe(true);
+  a.getState().leave(); b.getState().leave();
+});
+
+it.each([2, 3])('%i telefon kötü bağlantıda: paketler kaybolur, oyuncular kopup döner; sonunda herkes aynı maçı görür', async (n) => {
+  const { mayAct, randomMove } = await import('./testkit');
+  for (let game = 0; game < 4; game++) {
+    const all = await begin(['Ali', 'Can', 'Ece'].slice(0, n));
+    const back = new Map<Client, () => Promise<void>>();
+    for (let i = 0; i < 260; i++) {
+      h.loss = 0.15;
+      for (const x of all) {
+        const m = x.getState().match;
+        if (!m) continue;
+        drop(x);
+        const seat = seatOf(x);
+        if (m.game.phase !== 'ended' && mayAct(m, seat) && Math.random() < 0.5) x.getState().act(randomMove(m, seat));
+        if (m.game.phase !== 'ended' && !back.size && Math.random() < 0.01) back.set(x, pause(x));
+      }
+      for (const [x, go] of back) if (Math.random() < 0.06) { h.loss = 0; back.delete(x); await go(); }
+      await wait(1000);
+    }
+    h.loss = 0;
+    for (const go of back.values()) await go();
+    await wait(150_000);
+    const live = all.filter((x) => x.getState().match);
+    expect(live, 'maç kimsede düşmedi').toHaveLength(n);
+    expect(agree(live), `${game}. maç: ${live.map((x) => log(x).length)}`).toBe(true);
+    for (const x of all) x.getState().leave();
+    h.hub.clear();
+  }
+}, 60_000);

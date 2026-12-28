@@ -9,6 +9,7 @@ describe('giriş dönüşü', () => {
   it('vazgeçme ile hatayı ayırır, ilgisiz adresi yok sayar', () => {
     expect(parseCallback('com.bilgesancak.app://giris?error=access_denied')).toEqual({ error: 'cancelled' });
     expect(parseCallback('com.bilgesancak.app://giris?error=server_error')).toEqual({ error: 'failed' });
+    expect(parseCallback('com.bilgesancak.app://giris?error=server_error&error_code=identity_already_exists')).toEqual({ error: 'linked' });
     expect(parseCallback('https://oyun.test/')).toBeNull();
     expect(parseCallback('bozuk')).toBeNull();
   });

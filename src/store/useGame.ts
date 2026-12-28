@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import { DEFAULT_THEME, type MapThemeId } from '../themes/mapThemes';
 import type { Difficulty, DuelJoker, DuelState, Exam, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Order, Scene, Tactic } from '../types';
 import { canSettle, markReport, mkFx, newGameState, setCapital } from '../utils/engine';
@@ -87,6 +87,13 @@ interface Store {
   clearFx: () => void;
   clearRealmNotice: () => void;
 }
+
+/** Telefonun yeri dolduysa kayıt yazılamaz ama maç durmaz. */
+const disk = createJSONStorage(() => ({
+  getItem: (k) => localStorage.getItem(k),
+  setItem: (k, v) => { try { localStorage.setItem(k, v); } catch { /* yer yok */ } },
+  removeItem: (k) => localStorage.removeItem(k),
+}));
 
 export const useGame = create<Store>()(
   persist(
@@ -259,6 +266,7 @@ export const useGame = create<Store>()(
     },
     {
       name: 'bilge-sancak-save',
+      storage: disk,
       version: 8,
       // Devletler ve müzik listesi değişti: eski maç açılamaz, dil ve ses ayarları korunur.
       // 5: fetih iki aşamalı oldu; maç sürer, yarım kalan soru yeni kurallarla baştan sorulur.

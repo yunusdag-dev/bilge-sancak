@@ -16,6 +16,7 @@ interface Ranks {
   report(tag: string): Promise<boolean>;
   checkRewards(): Promise<void>;
   openChest(): void;
+  reset(): void; // hesap değişti: öncekinin tablosu ve ödülleri görünmesin
 }
 
 let checked = false;
@@ -59,6 +60,11 @@ export const useRanks = create<Ranks>()((set, get) => ({
       for (const r of all) if (taken.includes(r.week)) void backend().ranks.claim(r.week).catch(() => {});
       set({ rewards: all.filter((r) => !taken.includes(r.week)) });
     } catch { checked = false; }
+  },
+
+  reset() {
+    checked = false;
+    set({ boards: {}, error: null, rewards: [] });
   },
 
   openChest() {

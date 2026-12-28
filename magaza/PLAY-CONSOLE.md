@@ -34,7 +34,7 @@ HARİTAYA HÜKMET
 • Kullanıcı adı al, arkadaşlarını ekle, çevrimiçi olanı odana çağır; istersen 6 karakterli kodla ya da rastgele rakiple oyna
 • Haftalık puan tablosunda yüksel
 
-Üyelik gerekmez. Oyun ücretsizdir ve reklam içerir; soru ya da harita sırasında reklam çıkmaz.
+Bota karşı oynamak için üyelik gerekmez; arkadaş maçı, arkadaş listesi ve sıralama için Google ile giriş yapılır. Oyun ücretsizdir ve reklam içerir; soru ya da harita sırasında reklam çıkmaz.
 
 Bilge Sancak bağımsız bir oyundur. ÖSYM ya da başka bir resmî kurumla bağlantısı, onayı veya iş birliği yoktur. Sorular çıkmış sınav sorusu değildir. Sınavla ilgili resmî bilgi için: https://www.osym.gov.tr
 
@@ -52,11 +52,11 @@ Bilge Sancak bağımsız bir oyundur. ÖSYM ya da başka bir resmî kurumla bağ
 |---|---|
 | Gizlilik politikası | https://yunusdag-dev.github.io/bilge-sancak/gizlilik/ |
 | Reklam içeriyor mu? | Evet |
-| Uygulama erişimi | Kısıtlama yok, giriş gerekmez |
+| Uygulama erişimi | Bir bölümü giriş ister. Açıklama: "Main game (bot matches and Path of Conquest) needs no sign-in. Multiplayer, Friends and Leaderboard need Google sign-in; any Google account works: Main menu > Multiplayer > Continue with Google." |
 | Hedef yaş | 13-15, 16-17, 18 ve üstü (13 altını seçme) |
 | Reklam kimliği kullanıyor mu? | Evet, reklam için |
 | Haber, sağlık, finans, devlet uygulaması mı? | Hayır |
-| Hesap oluşturuluyor mu? | Evet: kullanıcı adı (giriş ya da şifre yok). Hesap silme: uygulamada Gizlilik > Verilerimi sil; adres aşağıda |
+| Hesap oluşturuluyor mu? | Evet: Google ile giriş (OAuth), yalnızca çevrimiçi bölüm için. Hesap silme: uygulamada Gizlilik > Verilerimi sil; adres aşağıda |
 
 **İçerik derecelendirme anketi:** tür "Oyun". Kan, gerçekçi şiddet, cinsellik, küfür, uyuşturucu, kumar: Hayır. Hafif şiddet sorulursa: harita üzerinde simgesel fetih var, insan ya da kan gösterilmiyor. Kullanıcılar etkileşir mi: Evet (aynı odadakiler ve puan tablosu takma adı, arkadaşlar kullanıcı adını görür; sohbet yok, engelleme ve ad bildirme var). Konum paylaşımı: Hayır. Satın alma: Hayır.
 
@@ -66,7 +66,9 @@ Aktarımda şifreleniyor: **Evet**. Kullanıcı silme isteyebilir: **Evet**. Sil
 
 | Veri türü | Toplanıyor | Paylaşılıyor | Amaç | Zorunlu mu? |
 |---|---|---|---|---|
-| Kullanıcı kimlikleri (rastgele oyuncu numarası, takma ad, kullanıcı adı) | Evet | Hayır | Uygulama işlevi, hesap yönetimi | İsteğe bağlı (yalnızca çevrimiçi oyun ve arkadaşlar) |
+| Ad (Google hesabındaki) | Evet | Hayır | Hesap yönetimi | İsteğe bağlı (yalnızca çevrimiçi bölüm) |
+| E-posta adresi | Evet | Hayır | Hesap yönetimi, sahtecilik önleme | İsteğe bağlı (yalnızca çevrimiçi bölüm) |
+| Kullanıcı kimlikleri (Google hesap numarası, rastgele oyuncu numarası, takma ad, kullanıcı adı) | Evet | Hayır | Uygulama işlevi, hesap yönetimi | İsteğe bağlı (yalnızca çevrimiçi oyun ve arkadaşlar) |
 | Uygulama etkinliği, diğer işlemler (arkadaş listesi, istek, engel, oda daveti, son görülme anı) | Evet | Hayır | Uygulama işlevi | İsteğe bağlı (yalnızca kullanıcı adı alan) |
 | Uygulama etkileşimleri (maç sonucu; reklam etkileşimi) | Evet | Evet (Google) | Uygulama işlevi, reklam | Zorunlu |
 | Yaklaşık konum (Google, IP adresinden tahmin eder) | Evet | Evet (Google) | Reklam, sahtecilik önleme | Zorunlu |
@@ -77,11 +79,11 @@ Aktarımda şifreleniyor: **Evet**. Kullanıcı silme isteyebilir: **Evet**. Sil
 
 1. Uygulama oluştur: ad, Türkçe, Oyun, Ücretsiz.
 2. Yukarıdaki formları doldur.
-3. Test > Kapalı test: `bilge-sancak-0.9.7.aab` dosyasını yükle, Play App Signing'i kabul et.
+3. Test > Kapalı test: `bilge-sancak-0.9.10.aab` dosyasını yükle, Play App Signing'i kabul et.
 4. En az 12 test oyuncusunun e-postasını ekle, katılım bağlantısını gönder. 14 gün kesintisiz testte kalmalılar.
 5. 14 gün sonunda "Üretime erişim" için başvur.
 6. Yayınlanınca AdMob'da uygulamayı mağaza kaydına bağla.
 
-## Sürüm notu (0.9.7)
+## Sürüm notu (0.9.10)
 
 İlk sürüm: üç boyutlu harita, altı devlet, aynı anda açılan hamleler, bota karşı ve arkadaşla oyun, Fetih Yolculuğu, KPSS/TYT/AYT sınav modu, dik ya da yan oynama, 1100'den fazla soru.

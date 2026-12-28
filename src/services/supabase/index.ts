@@ -1,16 +1,21 @@
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { RoomError, type Backend, type Packet, type FriendsView, type RoomFailure, type RoomLink, type BoardView, type MatchPoints, type RoomView, type WeeklyReward } from '../types';
-import { supabase } from './client';
+import { within } from '../within';
+import { signInRequired, supabase } from './client';
 
 const FAIL: Record<string, RoomFailure> = {
   not_found: 'notFound', full: 'full', started: 'started', version: 'version', server_full: 'serverFull', rate_limited: 'rateLimited',
   taken: 'taken', bad_handle: 'badHandle', no_user: 'noUser', self: 'self', friend_limit: 'friendLimit',
+  sign_in: 'signIn',
 };
 
 async function session() {
   const sb = await supabase();
-  const { data } = await sb.auth.getSession();
-  if (!data.session) {
+  const { data, error } = await sb.auth.getSession();
+  if (signInRequired) {
+    if (error?.name === 'AuthRetryableFetchError') throw new RoomError('offline');
+    if (!data.session || data.session.user.is_anonymous) throw new RoomError('signIn');
+  } else if (!data.session) {
     const { error } = await sb.auth.signInAnonymously();
     if (error) throw new RoomError(error.status === 429 ? 'rateLimited' : 'offline');
   }
@@ -18,7 +23,8 @@ async function session() {
 }
 
 /** Sunucu işlevini çağırır; hataları oyunun anladığı nedenlere çevirir. */
-async function call<T>(fn: string, args: Record<string, unknown>): Promise<T> {
+const call = <T>(fn: string, args: Record<string, unknown>): Promise<T> => within(ask<T>(fn, args));
+async function ask<T>(fn: string, args: Record<string, unknown>): Promise<T> {
   const sb = await session();
   const { data, error } = await sb.rpc(fn, args);
   if (error) throw new RoomError(Object.entries(FAIL).find(([k]) => error.message.includes(k))?.[1] ?? 'offline');
@@ -29,8 +35,8 @@ async function call<T>(fn: string, args: Record<string, unknown>): Promise<T> {
 
 /** Her koltuğun kendi kanalı: herkes hepsini dinler, yalnızca kendi kanalına yazar (RLS denetler). */
 async function connect(room: RoomView): Promise<RoomLink> {
-  const sb = await session();
-  await sb.realtime.setAuth();
+  const sb = await within(session());
+  await within(sb.realtime.setAuth());
   const me = room.players.find((p) => p.me)!.seat;
   let onPacket: (seat: number, p: Packet) => void = () => {};
   let onStatus: (s: 'open' | 'lost') => void = () => {};
@@ -59,11 +65,19 @@ async function connect(room: RoomView): Promise<RoomLink> {
   };
 }
 
-/** Hiç çevrimiçi oynamamış kişinin sunucuda verisi yoktur; boşuna hesap açılmaz. */
-const joined = () => Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k));
+const token = () => {
+  const key = Object.keys(localStorage).find((k) => /^sb-.*-auth-token$/.test(k));
+  return key ? localStorage.getItem(key) : null;
+};
+/** Hiç çevrimiçi oynamamış kişinin sunucuda verisi yoktur; onun adına hiçbir istek atılmaz. */
+const joined = () => {
+  const saved = token();
+  if (!saved || !signInRequired) return !!saved;
+  try { return JSON.parse(saved).user?.is_anonymous === false; } catch { return false; }
+};
 
-async function deleteAccount() {
-  if (!joined()) return;
+async function dropAccount() {
+  if (!token()) return;
   const sb = await supabase();
   const { data, error } = await sb.auth.getSession();
   if (!data.session) {
@@ -76,7 +90,7 @@ async function deleteAccount() {
 
 export const supabaseBackend: Backend = {
   online: true,
-  deleteAccount,
+  deleteAccount: () => within(dropAccount()),
   rooms: {
     setProfile: (p) => call<void>('save_profile', { p_name: p.name, p_banner: p.banner }),
     create: (o) => call('create_room', { p_length: o.length, p_proto: o.proto, p_questions_v: o.qv, p_open: o.open }),
@@ -111,8 +125,8 @@ export const supabaseBackend: Backend = {
   saves: {
     backup: (payload, saveV) => call<void>('backup_save', { p_payload: payload, p_save_v: saveV }),
     async restore() {
-      const sb = await session();
-      const { data } = await sb.from('cloud_saves').select('payload, save_v').maybeSingle();
+      const sb = await within(session());
+      const { data } = await within(Promise.resolve(sb.from('cloud_saves').select('payload, save_v').maybeSingle()));
       return data ? { payload: data.payload as string, saveV: data.save_v as number } : null;
     },
   },

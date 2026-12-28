@@ -20,7 +20,7 @@ export const useAds = create<{ ready: boolean; busy: boolean; privacy: boolean }
 const memory = (): AdMemory => {
   try { return { matches: 0, lastAdAt: 0, ...JSON.parse(localStorage.getItem(MEMORY) ?? '{}') }; } catch { return { matches: 0, lastAdAt: 0 }; }
 };
-const remember = (m: Partial<AdMemory>) => localStorage.setItem(MEMORY, JSON.stringify({ ...memory(), ...m }));
+const remember = (m: Partial<AdMemory>) => { try { localStorage.setItem(MEMORY, JSON.stringify({ ...memory(), ...m })); } catch { /* depolama dolu */ } };
 
 let started: Promise<boolean> | null = null;
 /** İzin formu (gereken ülkelerde) ve SDK kurulumu; bir kez. */

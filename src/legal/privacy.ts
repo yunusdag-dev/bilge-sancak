@@ -29,7 +29,7 @@ export function parseChoice(raw: string | null): PrivacyChoice {
 export const usePrivacy = create<PrivacyChoice>()(() => parseChoice(localStorage.getItem(KEY)));
 const save = (p: Partial<PrivacyChoice>) => {
   usePrivacy.setState(p);
-  localStorage.setItem(KEY, JSON.stringify(usePrivacy.getState()));
+  try { localStorage.setItem(KEY, JSON.stringify(usePrivacy.getState())); } catch { /* yazılamadı: sonraki açılışta yeniden sorulur */ }
 };
 
 /** Aydınlatma okundu. 18 yaşından küçüklere rıza hiç sorulmaz. */

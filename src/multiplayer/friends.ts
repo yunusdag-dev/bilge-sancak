@@ -96,8 +96,11 @@ export const useFriends = create<FriendStore>()((set, get) => {
       await run(async () => {
         const net = useNet.getState();
         if (!net.room) {
+          const from = useGame.getState().screen;
           const me = readMe();
           await net.create({ name: me?.name || get().view?.handle || 'Oyuncu', banner: me?.banner ?? BANNERS[0].id }, false);
+          // Beklerken başka ekrana geçtiyse onu zorla odaya sokma
+          if (useGame.getState().screen !== from) return useNet.getState().leave();
         }
         const { room, error } = useNet.getState();
         if (!room) throw new RoomError(error && error !== 'closed' && error !== 'idle' ? error : 'offline');

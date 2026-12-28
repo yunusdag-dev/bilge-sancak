@@ -92,5 +92,5 @@ it('süre sınavda uzar; genel arkadaş maçında sınav sorusu ve karne yoktur'
 it('sınav soruları değiştiyse PROTO artırılmalı: farklı listeli iki telefon aynı odaya giremez', () => {
   const print = hash32(JSON.stringify(EXAMS.map((e) => examQuestions(e, bankVersion()).map((q) => [q.id, q.subject, q.difficulty, q.question, q.options, q.correctIndex]))));
   // Bu satır kırılırsa: match.ts içindeki PROTO'yu bir artır, sonra buraya yeni [PROTO, özet] çiftini yaz.
-  expect([PROTO, print]).toEqual([8, 3578546890]);
+  expect([PROTO, print]).toEqual([9, 3578546890]);
 });

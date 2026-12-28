@@ -1,13 +1,14 @@
 {
   "name": "bilge-sancak",
   "private": true,
-  "version": "0.9.7",
+  "version": "0.9.10",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
     "test": "vitest run --passWithNoTests",
     "denge": "node scripts/denge.mjs",
     "android": "npm run build && cap run android",
@@ -49,6 +50,7 @@
     "@types/topojson-client": "^3.1.5",
     "@vitejs/plugin-react": "^6.4.0",
     "d3-geo": "^3.1.2",
+    "oxlint": "^1.100.0",
     "polylabel": "^2.1.0",
     "tailwindcss": "^4.3.5",
     "topojson-client": "^3.1.0",

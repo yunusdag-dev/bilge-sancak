@@ -5,12 +5,13 @@ Oyuncuya gösterilen metin: `src/legal/texts.ts`. İşleme değişirse önce bur
 | Veri | Nerede | Amaç | Hukuki sebep | Süre |
 |---|---|---|---|---|
 | Maç kaydı, ayarlar, yaş grubu, reklam tercihi | Yalnızca telefon | Oyunun çalışması | Dışarı aktarılmaz | Oyuncu silene kadar |
-| Takma ad, sancak, oyuncu numarası, galibiyet sayısı | Supabase, Frankfurt | Arkadaş maçı | m. 5/2-c | 30 gün çevrimiçi oynanmazsa silinir |
-| Toplam puan, madalya sayısı, ad görünürlüğü seçimi | Supabase, Frankfurt | Sıralama | m. 5/2-c | 30 gün çevrimiçi oynanmazsa silinir |
+| Google'dan gelen e-posta, ad, fotoğraf adresi, hesap numarası | Supabase, Frankfurt | Çevrimiçi bölüme giriş | m. 5/2-c, kötüye kullanım: 5/2-f | Hesap silinince; 1 yıl kullanılmazsa |
+| Takma ad, sancak, oyuncu numarası, galibiyet sayısı | Supabase, Frankfurt | Arkadaş maçı | m. 5/2-c | Hesap silinince; 1 yıl kullanılmazsa (eski misafir kaydı 30 gün) |
+| Toplam puan, madalya sayısı, ad görünürlüğü seçimi | Supabase, Frankfurt | Sıralama | m. 5/2-c | Hesap silinince; 1 yıl kullanılmazsa (eski misafir kaydı 30 gün) |
 | Haftalık puan ve galibiyet | Supabase, Frankfurt | Haftalık sıralama | m. 5/2-c | 8 hafta |
 | Haftalık ödül kaydı (ilk üç) | Supabase, Frankfurt | Ödülün teslimi | m. 5/2-c | 13 hafta |
 | Ad bildirimi (bildiren ve bildirilen) | Supabase, Frankfurt | Uygunsuz adları gizleme | m. 5/2-f | Ad değişince ya da hesap silinince |
-| Kullanıcı adı, arkadaş listesi, engellenenler | Supabase, Frankfurt | Arkadaş ekleme ve oyuna çağırma | m. 5/2-c, engel: 5/2-f | Hesap silinince; misafirde 30 gün açılmazsa |
+| Kullanıcı adı, arkadaş listesi, engellenenler | Supabase, Frankfurt | Arkadaş ekleme ve oyuna çağırma | m. 5/2-c, engel: 5/2-f | Hesap silinince; 1 yıl kullanılmazsa |
 | Son görülme anı, görünürlük seçimi | Supabase, Frankfurt | Arkadaşlara çevrimiçi bilgisi | m. 5/2-c | Kullanıcı adıyla birlikte |
 | Yanıtlanmamış arkadaşlık isteği | Supabase, Frankfurt | Arkadaş ekleme | m. 5/2-c | 90 gün |
 | Oda daveti | Supabase, Frankfurt | Oyuna çağırma | m. 5/2-c | Oda silinince |
@@ -24,6 +25,7 @@ Oyuncuya gösterilen metin: `src/legal/texts.ts`. İşleme değişirse önce bur
 
 ## Kurallar
 
+- Google'dan gelen ad, e-posta ve fotoğraf hiçbir oyuncuya gösterilmez ve takma ad olarak önerilmez.
 - Takma ad, oyuncu açıkça istemedikçe herkese açık sıralamada gösterilmez; hesap numarası hiçbir oyuncuya gönderilmez.
 
 - Aydınlatma okunmadan hiçbir dış bağlantı kurulmaz.

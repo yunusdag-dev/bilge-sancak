@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -28,8 +29,9 @@ export default defineConfig(({ mode }) => {
   // Mağaza sürümü, veri sorumlusu bilgisi ve gerçek reklam kimlikleri olmadan derlenmez
   if (mode === 'magaza') {
     const env = loadEnv(mode, process.cwd(), 'VITE_');
-    const missing = ['VITE_CONTROLLER_NAME', 'VITE_CONTROLLER_EMAIL', 'VITE_ADMOB_REWARDED', 'VITE_ADMOB_INTERSTITIAL'].filter((k) => !env[k]);
+    const missing = ['VITE_CONTROLLER_NAME', 'VITE_CONTROLLER_EMAIL', 'VITE_AUTH_PROVIDERS', 'VITE_ADMOB_REWARDED', 'VITE_ADMOB_INTERSTITIAL'].filter((k) => !env[k]);
     if (missing.length) throw new Error(`Mağaza sürümü için .env ya da .env.magaza içinde eksik: ${missing.join(', ')}`);
   }
-  return { plugins: [react(), tailwindcss(), securityHeaders()] };
+  const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
+  return { plugins: [react(), tailwindcss(), securityHeaders()], define: { __APP_VERSION__: JSON.stringify(version) } };
 });

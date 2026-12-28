@@ -69,6 +69,14 @@ export const BOT_CONTEST_SECONDS: ByLevel<[number, number]> = { easy: [6, 11], m
 export const ORDER_SECONDS = 60;
 /** Arkadaş maçında sonuç ekranı bu kadar saniye sonra kendiliğinden kapanır; herkes o savaşın bitmesini bekliyor. */
 export const RESULT_SECONDS = 30;
+/**
+ * Arkadaş maçında oyalayan ya da kopan oyuncu maçı kilitlemesin: süresi üstüne grace saniye geçince koltuğuna bot oturur.
+ * Oyuncu dönünce yerini geri alır; ama en çok max kez, sonra maçı bot tamamlar. Emir süresi iki kez üst üste dolan
+ * telefon (skips) koltuğunu kendisi bota bırakır ve dokununca geri alır.
+ */
+export const TAKEOVER = { grace: 60, max: 6, skips: 2 };
+/** Soruyu okumadan verilen cevap en az bu kadar sürmüş sayılır (ms): hız altını ve eşitlik, insanca olmayan bir süreyle kazanılmaz. */
+export const MIN_ANSWER_MS = 1000;
 /** Emirlerin açıldığı kartın ekranda kalması (ms): başlangıç + oyuncu başına, en çok max. */
 export const REVEAL = { baseMs: 1300, perPlayerMs: 350, maxMs: 3000 };
 
@@ -222,7 +230,7 @@ export const JOURNEY_SEEN_MAX = 150;
 // ---------- sıralama ve haftalık ödül ----------
 
 /**
- * Puan yalnızca gerçek kişilerle oynanan maçtan gelir ve sunucuda hesaplanır: docs/sunucu/0002-oda-ve-siralama.sql.
+ * Puan yalnızca gerçek kişilerle oynanan maçtan gelir ve sunucuda hesaplanır: docs/sunucu/0002-oda-ve-siralama.sql ve 0004-saglamlastirma.sql.
  * Buradaki sayılar ekrandaki açıklama içindir; schema.test.ts ikisinin aynı olduğunu denetler.
  * Kazanmak kaybetmenin en az 3 katı verir; maçı bitiren kaybeden de eli boş dönmez ki yarıda bırakmasın.
  */
@@ -233,6 +241,7 @@ export const RANKED = {
   length: { short: 1, normal: 1.5, long: 2 } satisfies Record<GameLength, number>,
   sameRivalPerDay: 3, // iki arkadaş birbirini yenerek tabloyu dolduramasın
   matchesPerDay: 20,
+  minMinutes: { short: 4, normal: 8, long: 12 } satisfies Record<GameLength, number>, // bundan kısa süren maç puan getirmez
 };
 export const rankedPoints = (length: GameLength, players: number, won: boolean) =>
   Math.round((won ? RANKED.win + RANKED.perRival * (players - 1) : RANKED.loss) * RANKED.length[length]);

@@ -13,7 +13,7 @@
 import type {
   AnswerResult, Battle, Contest, DuelJoker, DuelSide, DuelState, FxEvent, GameState, JokerKind, Lang, Order, Revealed, Scene, Tactic, Watch, WatchStep,
 } from '../types';
-import { CONTEST, JOKER_PRICES, TIME_JOKER_SECONDS } from '../config/gameBalance';
+import { CONTEST, JOKERS, JOKER_PRICES, MIN_ANSWER_MS, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { botReply, botShop, chooseBotAction } from './botAI';
 import {
   applyOutcome, applyResult, attackCost, build, canAttack, canBuild, computeResult, duelSeconds, endIfDecided, endRound, fireCatapult, frontRunner, joinVassal, mkFx,
@@ -59,7 +59,7 @@ export function giveOrder({ game: g }: Table, id: string, o: Order): boolean {
 /** Pazar yalnızca emrini henüz vermemiş oyuncuya açıktır. */
 export function buy({ game: g }: Table, id: string, kind: JokerKind): boolean {
   const p = find(g, id);
-  if (!canOrder(g, id) || !(kind in JOKER_PRICES) || p!.gold < JOKER_PRICES[kind]) return false;
+  if (!canOrder(g, id) || !JOKERS.includes(kind) || p!.gold < JOKER_PRICES[kind]) return false;
   p!.gold -= JOKER_PRICES[kind];
   p!.jokers[kind] += 1;
   return true;
@@ -313,7 +313,7 @@ const open = (tb: Table, id: string) => {
 export function giveAnswer(tb: Table, id: string, a: Pick<AnswerResult, 'correct' | 'timeMs' | 'choice'>, c: Ctx): boolean {
   const at = open(tb, id);
   if (!at) return false;
-  const timeMs = Math.max(0, Math.min(at.side.seconds * 1000, Number(a.timeMs) || 0));
+  const timeMs = Math.max(MIN_ANSWER_MS, Math.min(at.side.seconds * 1000, Number(a.timeMs) || 0));
   withRng(at.duel.battle!.rng, () => settle(tb, { ...at.duel, sides: { ...at.duel.sides, [id]: { ...at.side, answer: { correct: a.correct, choice: a.choice, timeMs } } } }, c));
   return true;
 }

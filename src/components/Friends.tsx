@@ -8,6 +8,8 @@ import type { Friend } from '../services/types';
 import { sfx } from '../utils/sound';
 import { haptic, useBack } from '../utils/native';
 import { t } from '../utils/i18n';
+import { signInRequired, useNeedsSignIn } from '../utils/auth';
+import { SignInScreen } from './Account';
 import { BannerFlag } from './Banner';
 
 const DOT: Record<Friend['status'], string> = { online: 'bg-emerald-600', game: 'bg-amber-600', off: 'bg-stone-500' };
@@ -46,6 +48,11 @@ function HandleForm({ first, onDone }: { first: boolean; onDone: () => void }) {
 
 /** Arkadaşlar: kullanıcı adım, istekler, liste ve oyuna davet. */
 export function FriendsScreen() {
+  const lang = useGame((s) => s.lang);
+  return useNeedsSignIn() ? <SignInScreen title={t(lang, 'friends')} /> : <FriendsPage />;
+}
+
+function FriendsPage() {
   const { lang, goMenu } = useGame();
   const { view, busy, error, note, refresh, add, remove, setVisible, call } = useFriends();
   const [who, setWho] = useState('');
@@ -79,7 +86,7 @@ export function FriendsScreen() {
           <>
             <p className="text-sm">{t(lang, 'frWhy')}</p>
             <HandleForm first onDone={() => {}} />
-            <p className="text-xs opacity-80">{t(lang, 'frGuest')}</p>
+            <p className="text-xs opacity-80">{t(lang, signInRequired ? 'frMember' : 'frGuest')}</p>
           </>
         ) : (
           <>

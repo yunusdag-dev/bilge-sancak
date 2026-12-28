@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { CircleUserRound, LogOut, X } from 'lucide-react';
+import { ArrowLeft, CircleUserRound, LogOut, X } from 'lucide-react';
 import { useGame } from '../store/useGame';
-import { authReady, PROVIDERS, signIn, signOut, useAuth, type Provider } from '../utils/auth';
+import { PROVIDERS, signIn, signInRequired, signOut, useAuth, type Provider } from '../utils/auth';
 import { useBack } from '../utils/native';
 import { sfx } from '../utils/sound';
 import { t } from '../utils/i18n';
@@ -29,14 +29,51 @@ const STYLE: Record<Provider, string> = {
   apple: 'border border-black bg-black text-white',
 };
 
+function SignInButtons() {
+  const { lang } = useGame();
+  const { status, error } = useAuth();
+  return (
+    <>
+      {PROVIDERS.map((p) => (
+        <button key={p} disabled={status === 'busy'} onClick={() => { sfx.click(); void signIn(p); }}
+          className={`flex w-full items-center justify-center gap-2.5 rounded-xl py-3 text-sm font-bold active:scale-95 disabled:opacity-50 ${STYLE[p]}`}>
+          {p === 'google' ? <GoogleMark /> : <AppleMark />} {t(lang, p === 'google' ? 'withGoogle' : 'withApple')}
+        </button>
+      ))}
+      {error && <p role="alert" className="text-sm font-bold text-red-800">{t(lang, error === 'cancelled' ? 'signInCancelled' : 'signInFailed')}</p>}
+      <p className="text-xs opacity-80">{t(lang, 'signInData')}</p>
+    </>
+  );
+}
+
+/** Çevrimiçi ekranların girişteki kapısı: arkadaş maçı, arkadaşlar ve sıralama üyelik ister. */
+export function SignInScreen({ title }: { title: string }) {
+  const { lang, goMenu } = useGame();
+  const back = () => { sfx.click(); goMenu(); };
+  useBack(true, back);
+  return (
+    <div className="sea flex h-full flex-col items-center justify-center-safe overflow-y-auto wide-safe px-5 py-10 wide:py-3">
+      <div className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
+        <div className="flex items-center gap-2">
+          <button onClick={back} aria-label={t(lang, 'back')} className="rounded-full bg-amber-900/15 p-2.5 active:scale-90"><ArrowLeft size={16} /></button>
+          <h2 className="font-display min-w-0 flex-1 text-xl font-extrabold">{title}</h2>
+        </div>
+        <p className="text-sm font-semibold">{t(lang, 'signInWhy')}</p>
+        <SignInButtons />
+        <p className="rounded-lg bg-black/8 px-3 py-2 text-xs font-semibold">{t(lang, 'signInNotNeeded')}</p>
+      </div>
+    </div>
+  );
+}
+
 /** Ana menüdeki hesap düğmesi ve giriş penceresi. */
 export function AccountButton() {
   const { lang } = useGame();
-  const { status, name, error } = useAuth();
+  const { status, name } = useAuth();
   const [open, setOpen] = useState(false);
   const close = () => { sfx.click(); setOpen(false); };
   useBack(open, close);
-  if (!authReady) return null;
+  if (!signInRequired) return null;
 
   return (
     <>
@@ -62,14 +99,8 @@ export function AccountButton() {
             ) : (
               <>
                 <p className="text-sm">{t(lang, 'signInWhy')}</p>
-                {PROVIDERS.map((p) => (
-                  <button key={p} disabled={status === 'busy'} onClick={() => { sfx.click(); void signIn(p); }}
-                    className={`flex w-full items-center justify-center gap-2.5 rounded-xl py-3 text-sm font-bold active:scale-95 disabled:opacity-50 ${STYLE[p]}`}>
-                    {p === 'google' ? <GoogleMark /> : <AppleMark />} {t(lang, p === 'google' ? 'withGoogle' : 'withApple')}
-                  </button>
-                ))}
-                {error && <p role="alert" className="text-sm font-bold text-red-800">{t(lang, error === 'cancelled' ? 'signInCancelled' : 'signInFailed')}</p>}
-                <button onClick={close} className="w-full rounded-xl bg-amber-900/15 py-3 text-sm font-bold active:scale-95">{t(lang, 'playGuest')}</button>
+                <SignInButtons />
+                <button onClick={close} className="w-full rounded-xl bg-amber-900/15 py-3 text-sm font-bold active:scale-95">{t(lang, 'signInLater')}</button>
               </>
             )}
           </div>

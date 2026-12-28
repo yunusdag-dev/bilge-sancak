@@ -6,13 +6,14 @@ import type { DuelJoker, Exam, GameLength, GameState, JokerKind, Lang, Scene, Ta
 import { chooseBotCapital } from '../utils/botAI';
 import { canSettle, markReport, mkFx, newMatchState, setCapital } from '../utils/engine';
 import { BANNERS } from '../data/banners';
+import { REGIONS } from '../data/regions';
 import { EXAMS } from '../data/questions/exam';
-import { JOKERS } from '../config/gameBalance';
+import { JOKERS, ORDER_SECONDS, RESULT_SECONDS, TAKEOVER } from '../config/gameBalance';
 import { hash32, withRng, type Rng } from '../utils/rng';
-import { botTakesOver, buy, decide, duelOf, giveAnswer, giveOrder, giveUp, run, useJoker, type Ctx, type Table } from '../utils/round';
+import { botTakesOver, buy, canOrder, decide, duelOf, giveAnswer, giveOrder, giveUp, run, useJoker, type Ctx, type Table } from '../utils/round';
 
 /** Kurallar değişince artırılır; farklı sürümler aynı odaya giremez. */
-export const PROTO = 8;
+export const PROTO = 9;
 
 export interface MatchConfig {
   seed: number;
@@ -37,6 +38,22 @@ export type Move =
   | ['t'] // koltuk bota geçti
   | ['u']; // oyuncu geri döndü
 export type Entry = [seat: number, ...move: Move];
+
+const oneOf = (xs: readonly unknown[]) => (x: unknown) => xs.includes(x);
+const region = oneOf(REGIONS.map((r) => r.id));
+const ARGS: Record<Move[0], ((x: unknown) => boolean)[]> = {
+  e: [oneOf(EXAMS)], c: [region], a: [region, oneOf([0, 1])], b: [region], p: [], s: [oneOf(JOKERS)],
+  x: [oneOf(['assault', 'elite', 'raid'])], j: [oneOf(['fifty', 'time', 'swap', 'double'])], q: [oneOf([0, 1]), Number.isFinite], r: [], t: [], u: [],
+};
+/** Ağdan gelen veri gerçekten bir hamle mi? Buradan geçmeyen hiçbir şey motora ulaşmaz. */
+export function isMove(mv: unknown): mv is Move {
+  if (!Array.isArray(mv) || !Object.keys(ARGS).includes(mv[0])) return false;
+  const args = ARGS[mv[0] as Move[0]];
+  return mv.length === args.length + 1 && args.every((ok, i) => ok(mv[i + 1]));
+}
+const MAX_LOG = 5000; // en uzun maç bunun çok altında kalır
+export const isLog = (log: unknown, seats: number): log is Entry[] =>
+  Array.isArray(log) && log.length <= MAX_LOG && log.every((e) => Array.isArray(e) && Number.isInteger(e[0]) && e[0] >= 0 && e[0] < seats && isMove(e.slice(1)));
 
 export interface Match extends Table {
   cfg: MatchConfig;
@@ -66,15 +83,20 @@ export function createMatch(cfg: MatchConfig): Match {
 function move(m: Match, seat: number, mv: Move, c: Ctx): boolean {
   const g = m.game;
   const p = g.players[seat];
-  if (!p || seat >= m.cfg.banners.length) return false; // botlar adına hamle gönderilemez
+  if (!p || seat >= m.cfg.banners.length || !isMove(mv)) return false; // botlar adına hamle gönderilemez
   const id = p.id;
 
   if (mv[0] === 't' || mv[0] === 'u') {
     if (p.isBot === (mv[0] === 't')) return false;
+    if (mv[0] === 'u' && takeovers(m, seat) >= TAKEOVER.max) return false;
     p.isBot = mv[0] === 't';
     p.botLevel = p.isBot ? 'medium' : undefined;
     if (!p.isBot) return true;
-    if (g.phase === 'pickCapital') { if (g.currentPlayer === seat) nextCapital(m, c.lang); } else botTakesOver(m, id, c);
+    if (g.phase !== 'pickCapital') botTakesOver(m, id, c);
+    else if (g.currentPlayer === seat) {
+      setCapital(g, id, chooseBotCapital(g, p), c.lang); // hemen seçilir: dönüp yeniden bekletemez
+      nextCapital(m, c.lang);
+    }
     return true;
   }
   if (p.isBot || g.phase === 'ended') return false;
@@ -109,6 +131,25 @@ function move(m: Match, seat: number, mv: Move, c: Ctx): boolean {
       return true;
     }
   }
+}
+
+/** Bu koltuğa kaç kez bot geçti? */
+export const takeovers = (m: Match, seat: number) => m.log.filter((e) => e[0] === seat && e[1] === 't').length;
+
+/** Maç şu an bu koltuğu mu bekliyor? key beklenen işi tanır (değişince süre baştan başlar), seconds o işin olağan süresidir. */
+export function waitingFor(m: Match, seat: number): { key: string; seconds: number } | null {
+  const g = m.game;
+  const p = g.players[seat];
+  if (!p || p.isBot || g.phase === 'ended') return null;
+  if (g.phase === 'pickCapital') return g.currentPlayer === seat ? { key: 'c', seconds: ORDER_SECONDS } : null;
+  const duel = duelOf(m, p.id);
+  if (duel?.result) return { key: `x${g.round}-${duel.regionId}-${duel.stage}`, seconds: RESULT_SECONDS };
+  if (duel) {
+    const side = duel.sides![p.id];
+    return side.answer ? null : { key: `q${g.round}-${duel.regionId}-${duel.stage}-${duel.question.id}`, seconds: side.seconds };
+  }
+  // Kimse emir vermediyse kimse beklemiyordur: süre ilk emirle başlar
+  return canOrder(g, p.id) && Object.keys(g.orders).length ? { key: `o${g.round}`, seconds: ORDER_SECONDS } : null;
 }
 
 /** Başkentler koltuk sırasıyla seçilir; son insandan sonra botlar da seçer ve oyun başlar. */
@@ -148,19 +189,53 @@ export function replay(cfg: MatchConfig, log: Entry[], lang: Lang): Match | null
   return m;
 }
 
+/** gone: bu koltuğun sustuğunu ya da oyaladığını kendim gördüm. told: her koltuğun kendi hattından bildirdiği kendi hamleleri. */
+export interface Trust { gone(seat: number): boolean; told: Record<number, Entry[]> }
+
+const of = (l: Entry[], s: number) => l.filter((e) => e[0] === s);
+const same = (a: Entry | undefined, b: Entry) => !!a && JSON.stringify(a) === JSON.stringify(b);
+
+/**
+ * Gelen listenin baştan kaç hamlesine güvenilir? Bir oyuncunun hamlesi yalnızca kendi hattından geçerlidir:
+ *   - Bendeki hamle değiştirilemez; benim adıma hamle eklenemez.
+ *   - Başkasının yeni hamlesi, ancak o da aynısını bildirdiyse ya da ben onun sustuğunu gördüysem kabul edilir.
+ *   - Koltuğun bota geçmesi, ancak oyuncunun sustuğunu ben de gördüysem kabul edilir (kendi koltuğum dahil).
+ */
+export function trusted(m: Match, seat: number, from: number, log: Entry[], { gone, told }: Trust): number {
+  const mine = m.cfg.banners.map((_, s) => of(m.log, s));
+  const at = mine.map(() => 0);
+  const split = mine.map(() => false); // bot geçişi ile hamle yolda kesişti: bu koltukta liste bendekinden ayrıldı
+  for (const [i, e] of log.entries()) {
+    const s = e[0];
+    const k = at[s]++;
+    if (!split[s] && same(mine[s][k], e)) continue;
+    const bot = e[1] === 't';
+    if (!split[s] && k < mine[s].length) {
+      const crossed = bot ? gone(s) : mine[s][k][1] === 't' && k === mine[s].length - 1;
+      if (!crossed) return i;
+      split[s] = true;
+    }
+    const vouched = s === from || gone(s) || same(told[s]?.[k], e);
+    if (!vouched || (s === seat && !bot)) return i;
+  }
+  return log.length;
+}
+
 /**
  * İki telefonun hamle listesini birleştirir. Herkes aynı anda hamle yaptığı için hamleler yolda kesişebilir:
  * uzun liste (eşitse küçük koltuğunki) esas alınır, ötekinde olup onda olmayan hamleler eklenir, hiçbiri kaybolmaz.
+ * Gelen listenin yalnızca güvenilir kısmı kullanılır.
  */
-export function mergeLogs(m: Match, seat: number, from: number, log: Entry[], lang: Lang): Match | null {
-  const theirs = replay(m.cfg, log, lang);
+export function mergeLogs(m: Match, seat: number, from: number, log: Entry[], lang: Lang, trust: Trust): Match | null {
+  const safe = trusted(m, seat, from, log, trust);
+  const theirs = replay(m.cfg, log.slice(0, safe), lang);
   if (!theirs) return null;
-  const useTheirs = log.length > m.log.length || (log.length === m.log.length && from < seat);
-  const [base, other]: [Match, Entry[]] = useTheirs ? [theirs, m.log] : [{ ...m }, log];
-  const of = (l: Entry[], s: number) => l.filter((e) => e[0] === s);
+  const useTheirs = safe > m.log.length || (safe === log.length && safe === m.log.length && from < seat);
+  const [base, other]: [Match, Entry[]] = useTheirs ? [theirs, m.log] : [{ ...m }, log.slice(0, safe)];
   const missing = m.cfg.banners.map((_, s) => {
-    const [a, b] = [of(base.log, s), of(other, s)];
-    return b.length > a.length && JSON.stringify(b.slice(0, a.length)) === JSON.stringify(a) ? b.slice(a.length) : [];
+    const a = of(base.log, s);
+    const tails = [of(other, s), s === seat ? [] : trust.told[s] ?? []].map((b) => (b.length > a.length && a.every((e, k) => same(b[k], e)) ? b.slice(a.length) : []));
+    return tails[1].length > tails[0].length ? tails[1] : tails[0];
   });
   // Biri ötekinin hamlesini bekliyor olabilir: hiçbiri uygulanamayana dek dolaş
   for (let moved = true; moved;) {

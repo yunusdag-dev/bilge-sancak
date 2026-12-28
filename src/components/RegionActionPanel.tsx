@@ -13,7 +13,7 @@ import { t } from '../utils/i18n';
 interface Props {
   selectedId: string | null;
   attackable: string[];
-  clock: number | null; // arkadaşım hazır: emrimi vermem için kalan saniye
+  clock: number | null; // arkadaşlarım bekliyor: emrim ya da başkentim için kalan saniye
   onDone: () => void;
 }
 
@@ -127,7 +127,7 @@ export function RegionActionPanel({ selectedId, attackable, clock, onDone }: Pro
         </div>
       )}
       {selectedId && !myTurn && !picking && !scene && game.phase === 'play' && <div role="status" className="text-center text-xs font-semibold text-amber-200 wide:mt-1.5 wide:text-left">{waiting}</div>}
-      {clock !== null && myTurn && <div role="status" className="mt-1.5 text-center text-xs font-extrabold text-red-300 wide:text-left">{t(lang, 'orderClock', { n: clock })}</div>}
+      {clock !== null && (myTurn || picking) && <div role="status" className="mt-1.5 text-center text-xs font-extrabold text-red-300 wide:text-left">{t(lang, picking ? 'capitalClock' : 'orderClock', { n: clock })}</div>}
       {!selectedId && myTurn && resting(game, me) && <div className="text-center text-xs text-amber-200 wide:mt-1.5 wide:text-left">{t(lang, 'armyRests')}</div>}
       {picking && st?.owner === null && !settles && <div className="mt-1.5 text-center text-xs text-amber-200 wide:text-left">{t(lang, 'capitalClose', { n: CAPITAL_GAP })}</div>}
       {canAttack && (

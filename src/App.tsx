@@ -7,20 +7,21 @@ import { JourneyScreen } from './components/JourneyScreen';
 import { Lobby } from './components/Lobby';
 import { RanksScreen } from './components/Ranks';
 import { FriendsScreen, InviteToast } from './components/Friends';
-import { initFriends } from './multiplayer/friends';
+import { initFriends, useFriends } from './multiplayer/friends';
 import { initInvites } from './multiplayer/invite';
 import { useNet } from './multiplayer/net';
 import { duelOf } from './utils/round';
 import { checkForPack, loadPack } from './questions/pack';
 import { initAds } from './ads';
-import { initAuth } from './utils/auth';
+import { initAuth, useAuth } from './utils/auth';
+import { useRanks } from './store/useRanks';
 import { informed, needsAdChoice, usePrivacy } from './legal/privacy';
 import { PrivacyGate } from './components/Privacy';
 import { getAudioContext, setAudioPaused, setMusicDucked, wakeAudio } from './utils/sound';
 import { music } from './utils/music';
 import { plantAt } from './map3d/timing';
 import type { FxEvent } from './types';
-import { ErrorBoundary } from './components/ErrorBoundary';
+import { ErrorBoundary, Quiet } from './components/ErrorBoundary';
 import { StudioIntro } from './studio/StudioIntro';
 import { leavesGame } from './studio/leaving';
 import { atRoot } from './utils/native';
@@ -55,6 +56,11 @@ export default function App() {
   const askAds = usePrivacy(needsAdChoice);
   useEffect(() => { void loadPack(); initInvites(); }, []);
   useEffect(() => { if (mayConnect) { void initAuth(); void checkForPack(); } }, [mayConnect]);
+  useEffect(() => useAuth.subscribe((now, old) => {
+    if ((now.status === 'member') === (old.status === 'member')) return;
+    useFriends.setState({ view: null, error: null, note: null, called: {} });
+    useRanks.getState().reset();
+  }), []);
   useEffect(() => initFriends(), []); // kullanıcı adı almamış oyuncuda istek atmaz
   useEffect(() => { if (mayConnect && !askAds) void initAds(); }, [mayConnect, askAds]);
 
@@ -116,8 +122,8 @@ export default function App() {
       <ErrorBoundary>
         {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'journey' ? <JourneyScreen /> : screen === 'ranks' ? <RanksScreen /> : screen === 'friends' ? <FriendsScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
       </ErrorBoundary>
-      <InviteToast quiet={intro || !mayConnect || askAds || inDuel || !!netPhase} />
-      {away ? <div className="studio studio-back" /> : <StudioIntro onDone={() => setIntro(false)} volume={introVolume} />}
+      <Quiet><InviteToast quiet={intro || !mayConnect || askAds || inDuel || !!netPhase} /></Quiet>
+      {away ? <div className="studio studio-back" /> : <Quiet onFail={() => setIntro(false)}><StudioIntro onDone={() => setIntro(false)} volume={introVolume} /></Quiet>}
     </div>
   );
 }

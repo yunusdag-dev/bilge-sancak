@@ -15,14 +15,18 @@ import '@fontsource/inter/latin-800.css';
 import '@fontsource/inter/latin-ext-800.css';
 import './index.css';
 import App from './App';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { initNative } from './utils/native';
 import { initDirection } from './utils/direction';
+import { watchErrors } from './utils/errors';
 
+watchErrors();
 initNative();
 initDirection();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {/* App'in kendisi bozulursa da boş ekran kalmasın; içerideki koruma yalnız oyun ekranlarını kapsar */}
+    <ErrorBoundary><App /></ErrorBoundary>
   </StrictMode>,
 );

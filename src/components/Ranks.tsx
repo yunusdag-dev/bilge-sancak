@@ -11,6 +11,8 @@ import { grandConfetti } from '../utils/effects';
 import { sfx } from '../utils/sound';
 import { haptic, useBack } from '../utils/native';
 import { t } from '../utils/i18n';
+import { useNeedsSignIn } from '../utils/auth';
+import { SignInScreen } from './Account';
 import { BannerBadge, BannerFlag } from './Banner';
 import { JOKER_ICONS } from './jokerIcons';
 
@@ -60,6 +62,11 @@ function Podium({ rows, lang }: { rows: Pick<BoardRow, 'rank' | 'name' | 'banner
 
 /** Haftalık ve genel puan tablosu. */
 export function RanksScreen() {
+  const lang = useGame((s) => s.lang);
+  return useNeedsSignIn() ? <SignInScreen title={t(lang, 'ranks')} /> : <RanksPage />;
+}
+
+function RanksPage() {
   const { lang, goMenu, openLobby } = useGame();
   const { boards, busy, error, load, setListed, report, checkRewards } = useRanks();
   const [scope, setScope] = useState<BoardScope>('week');
@@ -174,7 +181,7 @@ export function RanksScreen() {
               )}
               <section className="rounded-xl bg-black/8 p-3">
                 <h2 className="text-sm font-extrabold">{t(lang, 'ranksHow')}</h2>
-                <p className="mt-1 text-xs">{t(lang, 'ranksHowInfo', { a: rankedPoints('short', 2, true), b: rankedPoints('short', 2, false), c: RANKED.sameRivalPerDay })}</p>
+                <p className="mt-1 text-xs">{t(lang, 'ranksHowInfo', { a: rankedPoints('short', 2, true), b: rankedPoints('short', 2, false), c: RANKED.sameRivalPerDay, s: RANKED.minMinutes.short, n: RANKED.minMinutes.normal, l: RANKED.minMinutes.long })}</p>
               </section>
               {view.listed !== null && (
                 <button onClick={() => { sfx.click(); void setListed(!view.listed).then(() => load(scope, true)); }} aria-pressed={view.listed}

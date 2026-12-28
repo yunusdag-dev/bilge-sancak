@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Coins, Crown, Hourglass, List, Map as MapIcon, RotateCcw, Trophy, Skull } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
@@ -22,6 +22,7 @@ export function EndScreen() {
   const earned = useNet((s) => s.earned);
   const openRanks = useGame((s) => s.openRanks);
   const humanWon = !!game && game.winnerId === myId;
+  const leaving = useRef(false);
 
   useEffect(() => {
     if (!game) return;
@@ -38,7 +39,12 @@ export function EndScreen() {
   const chapter = CHAPTER_MAP[game.chapter ?? ''];
   const next = chapter && humanWon ? nextChapter(chapter.id) : undefined;
   // Reklam sıklığı kuralı hangi düğmeyle çıkılırsa çıkılsın aynıdır
-  const leave = (go: () => void) => { sfx.click(); void maybeInterstitial().finally(go); };
+  const leave = (go: () => void) => {
+    if (leaving.current) return; // reklam beklenirken ikinci dokunuş iki kez çıkmasın
+    leaving.current = true;
+    sfx.click();
+    void maybeInterstitial().catch(() => {}).then(go).finally(() => { leaving.current = false; });
+  };
   const sub = chapter ? t(lang, !humanWon ? 'chapterLost' : next ? 'chapterWon' : 'journeyDone', { c: chapter.name[lang], n: next?.name[lang] ?? '' }) : humanWon ? t(lang, 'victorySub') : !human.alive ? t(lang, 'defeatSub') : t(lang, 'timeEndSub');
   const ranked = [...game.players].sort((a, b) => scoreOf(game, b) - scoreOf(game, a));
 

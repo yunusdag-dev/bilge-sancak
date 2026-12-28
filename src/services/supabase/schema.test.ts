@@ -1,8 +1,8 @@
-/** Sunucu kurallarını gerçek PostgreSQL'de (PGlite) sınar: önce ilk şema, sonra 0002 ve 0003 yükseltmeleri. auth, realtime ve cron taklittir. */
+/** Sunucu kurallarını gerçek PostgreSQL'de (PGlite) sınar: önce ilk şema, sonra 0002–0006 yükseltmeleri. auth, realtime ve cron taklittir. */
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { beforeAll, beforeEach, expect, it } from 'vitest';
-import { rankedPoints } from '../../config/gameBalance';
+import { RANKED, rankedPoints } from '../../config/gameBalance';
 import type { GameLength } from '../../types';
 
 const sql = (f: string) => readFileSync(`docs/sunucu/${f}`, 'utf8');
@@ -11,14 +11,7 @@ let db: PGlite;
 
 beforeAll(async () => {
   db = new PGlite();
-  await db.exec(`create role anon; create role authenticated; create schema auth; create schema realtime; create schema cron;
-    create table auth.users(id uuid primary key, is_anonymous bool default false, created_at timestamptz default now(), last_sign_in_at timestamptz);
-    create table auth.audit_log_entries(created_at timestamptz);
-    create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('t.uid',true),'')::uuid$$;
-    grant usage on schema auth, realtime, public to authenticated, anon;
-    create table realtime.messages(topic text, extension text); alter table realtime.messages enable row level security;
-    create function realtime.topic() returns text language sql stable as $$select current_setting('t.topic',true)$$;
-    create table cron.job_run_details(end_time timestamptz); create function cron.schedule(text,text,text) returns int language sql as 'select 1';`);
+  await db.exec(readFileSync('scripts/sahte-supabase.sql', 'utf8'));
   await db.exec(sql('sema.sql').replace('create extension if not exists pg_cron;', ''));
   // Yükseltmeden önce açılmış oda ve profil bozulmamalı
   await db.query('insert into auth.users(id) values ($1)', [U[8]]);
@@ -26,6 +19,9 @@ beforeAll(async () => {
   await as(8, `select create_room('normal',4,3)`);
   await db.exec(sql('0002-oda-ve-siralama.sql'));
   await db.exec(sql('0003-arkadaslar.sql'));
+  await db.exec(sql('0004-saglamlastirma.sql'));
+  await db.exec(sql('0005-kilit-sirasi.sql'));
+  await db.exec(sql('0006-uyelik.sql'));
 }, 60_000);
 
 beforeEach(async () => {
@@ -50,7 +46,7 @@ async function play(players: number[], winner = 0, length: GameLength = 'short',
   const room = await as(players[0], `select create_room($1,4,3)`, [length]);
   for (const p of players.slice(1)) expect((await as(p, `select join_room($1,4,3)`, [room.code])).error).toBeUndefined();
   await as(players[0], `select start_room($1,$2,0)`, [room.id, length]);
-  await db.query(`update match_rooms set started_at = now() - interval '10 minutes' where id = $1`, [room.id]);
+  await db.query(`update match_rooms set started_at = now() - interval '15 minutes' where id = $1`, [room.id]);
   let done = false;
   for (const p of claims) done = await as(p, `select finish_room($1,$2)`, [room.id, winner]);
   return { id: room.id as string, done };
@@ -116,6 +112,7 @@ it('puan tablosu uygulamadaki formülle aynı', async () => {
   for (const len of ['short', 'normal', 'long'] as const) for (let n = 2; n <= 6; n++) for (const won of [true, false]) {
     expect(await one('select private.points($1,$2,$3)', [len, n, won]), `${len} ${n} ${won}`).toBe(rankedPoints(len, n, won));
   }
+  for (const len of ['short', 'normal', 'long'] as const) expect(await one('select private.min_minutes($1)', [len])).toBe(RANKED.minMinutes[len]);
 });
 
 it('herkes onaylayınca puan yazılır; tek kişinin sözü ya da çelişen söz yetmez', async () => {
@@ -171,6 +168,10 @@ it('takma ad yalnızca izin verince başkasına görünür; hesap numarası hiç
   expect((await seen()).name).toBe('Oyuncu 0');
   expect(JSON.stringify(await week(1))).not.toContain(U[0]);
   const { tag } = await seen();
+  for (const p of [4, 5, 6]) await as(p, 'select report_name($1)', [tag]); // puanlı maçı olmayanın bildirimi tek başına ad gizletmez
+  expect((await seen()).name).toBe('Oyuncu 0');
+  await reset();
+  await play([2, 3]);
   for (const p of [1, 2]) await as(p, 'select report_name($1)', [tag]);
   expect((await seen()).name).toBe('Oyuncu 0');
   await as(2, 'select report_name($1)', [tag]); // aynı kişi iki kez sayılmaz
@@ -337,4 +338,134 @@ it('uygulamayı açan kullanıcı adlı misafir silinmez, 30 gün açmayan silin
     update friendships set created_at = now() - interval '91 days' where from_id = '${U[0]}'; select private.cleanup_daily()`);
   expect((await db.query('select handle from profiles order by handle')).rows.map((r: any) => r.handle)).toEqual(['ali', 'can', 'ece']);
   expect((await view(1)).incoming.map((r: any) => r.handle)).toEqual(['ece']);
+});
+
+// ---------- 0004: sağlamlaştırma ----------
+const start = async (players: number[], length: GameLength = 'short') => {
+  const room = await as(players[0], 'select create_room($1,4,3)', [length]);
+  for (const p of players.slice(1)) await as(p, 'select join_room($1,4,3)', [room.code]);
+  await as(players[0], 'select start_room($1,$2,0)', [room.id, length]);
+  return room;
+};
+const count = (t: string) => one(`select count(*)::int from ${t}`);
+
+it('aynı iki oyuncu art arda maç açarak sunucudaki yeri dolduramaz', async () => {
+  const rooms: string[] = [];
+  for (let i = 0; i < 30; i++) {
+    rooms.push((await start([0, 1])).id);
+    await reset();
+    // Dört dakika geçer; iki oyuncu bütün eski odaları açık tutmayı dener
+    await db.exec("update match_rooms set last_active = last_active - interval '4 minutes'; update room_players set last_seen = greatest(last_seen - interval '4 minutes', 'epoch') where last_seen > 'epoch'");
+    for (const id of rooms) for (const p of [0, 1]) await as(p, 'select touch_room($1)', [id]);
+    await reset();
+    await db.exec('select private.cleanup()');
+  }
+  expect(await count('match_rooms')).toBeLessThanOrEqual(2);
+  expect((await as(5, 'select quick_match(4,3)')).error).toBeUndefined();
+});
+
+it('yer sayımı kişiye göredir: 190 farklı kişi bağlıyken yeni oyuncu alınmaz, sessiz kalan ve odadaki oyuncu sayılmaz', async () => {
+  const own = await as(0, "select create_room('normal',4,3)");
+  await db.exec(`insert into auth.users(id) select ('10000000-0000-0000-0000-' || lpad(g::text, 12, '0'))::uuid from generate_series(1, 190) g;
+    insert into profiles(id) select id from auth.users where id::text like '1%';
+    insert into match_rooms(code, host_id, status, proto, questions_v) select 'AAAAA' || chr(65 + g), ('10000000-0000-0000-0000-' || lpad((g * 6 + 1)::text, 12, '0'))::uuid, 'playing', 4, 3 from generate_series(0, 7) g;
+    insert into match_rooms(code, host_id, status, proto, questions_v) select 'BBB' || translate(lpad(g::text, 3, '0'), '01', 'YZ'), ('10000000-0000-0000-0000-' || lpad(g::text, 12, '0'))::uuid, 'playing', 4, 3 from generate_series(1, 24) g;
+    insert into room_players(room_id, seat, user_id) select r.id, (u.n - 1) % 6, u.id from (select id, row_number() over (order by code) n from match_rooms where status = 'playing') r
+      join (select id, row_number() over (order by id) n from auth.users where id::text like '1%') u on (u.n - 1) / 6 + 1 = r.n`);
+  expect(await one("select count(distinct user_id)::int from room_players where user_id::text like '1%'")).toBe(190);
+  expect(await as(5, "select create_room('normal',4,3)")).toEqual({ error: 'server_full' });
+  expect(await as(5, 'select quick_match(4,3)')).toEqual({ error: 'server_full' });
+  expect(await as(5, 'select join_room($1,4,3)', [own.code])).toEqual({ error: 'server_full' });
+  expect((await as(0, 'select join_room($1,4,3)', [own.code])).id).toBe(own.id); // odadaki oyuncu geri dönebilir
+  await db.exec("update room_players set last_seen = now() - interval '4 minutes' where user_id::text like '1%' and seat = 0");
+  expect((await as(5, "select create_room('normal',4,3)")).error).toBeUndefined();
+});
+
+it('bir oyuncu aynı anda tek maçtan sonuç alır: başka odaya geçtiği maça dönemez, sonucunu bildiremez', async () => {
+  const a = await start([0, 1]);
+  const b = await start([0, 1]);
+  await db.exec("update match_rooms set started_at = now() - interval '1 hour'");
+  expect(await as(0, 'select join_room($1,4,3)', [a.code])).toEqual({ error: 'not_found' });
+  for (const p of [0, 1]) expect(await as(p, 'select finish_room($1,0)', [a.id])).toBe(false);
+  expect(await count('match_results')).toBe(0);
+  await as(0, 'select finish_room($1,0)', [b.id]);
+  expect(await as(1, 'select finish_room($1,0)', [b.id])).toBe(true);
+  expect((await week(0)).me).toMatchObject({ points: 30, wins: 1 });
+  // Bağlantısı kopan (maçı bırakmayan) oyuncu koduyla döner
+  await reset();
+  const c = await start([2, 3]);
+  await db.exec("update room_players set last_seen = now() - interval '4 minutes' where seat = 1");
+  expect((await as(3, 'select join_room($1,4,3)', [c.code])).status).toBe('playing');
+});
+
+it('puan için en kısa süre maç uzunluğuna göredir', async () => {
+  for (const [i, len] of (['short', 'normal', 'long'] as const).entries()) for (const [k, extra] of ([-1, 1] as const).entries()) {
+    const pair = [[0, 1], [2, 3], [4, 5]][i];
+    const r = await start(pair, len);
+    await db.query('update match_rooms set started_at = now() - make_interval(mins => $2) where id = $1', [r.id, RANKED.minMinutes[len] + extra]);
+    for (const p of pair) await as(p, 'select finish_room($1,0)', [r.id]);
+    expect((await as(pair[0], 'select match_points($1)', [r.id])).points, `${len} ${extra}`).toBe(k ? rankedPoints(len, 2, true) : 0);
+  }
+});
+
+it('iki kişi farklı kazanan bildirirse maç bir dakika sonra kazanansız kapanır; yalan söyleyen kazanamaz', async () => {
+  const m = await play([0, 1], 0, 'short', [0]);
+  expect(await as(1, 'select finish_room($1,1)', [m.id])).toBe(false);
+  await db.exec('select private.cleanup()');
+  expect(await as(0, 'select match_points($1)', [m.id])).toBeNull();
+  await db.exec("update match_rooms set dispute_at = now() - interval '61 seconds'; select private.cleanup()");
+  for (const p of [0, 1]) expect(await as(p, 'select match_points($1)', [m.id])).toMatchObject({ points: 10 });
+  expect((await db.query('select wins, losses from profiles where id = any($1)', [[U[0], U[1]]])).rows).toEqual([{ wins: 0, losses: 0 }, { wins: 0, losses: 0 }]);
+});
+
+it('üç ve daha çok kişilik maçta çoğunluğun bildirdiği kazanır', async () => {
+  const m = await play([0, 1, 2], 0, 'short', [0, 1]);
+  expect(m.done).toBe(false); // üçüncü oyuncu beklenir
+  expect(await as(2, 'select finish_room($1,2)', [m.id])).toBe(true);
+  expect(await as(0, 'select match_points($1)', [m.id])).toMatchObject({ points: 40 });
+  expect(await as(2, 'select match_points($1)', [m.id])).toMatchObject({ points: 10 });
+  await reset();
+  const n = await play([3, 4, 5, 6], 0, 'short', [3, 4]); // ikiye iki: çoğunluk yok
+  await as(5, 'select finish_room($1,2)', [n.id]);
+  expect(await as(6, 'select finish_room($1,2)', [n.id])).toBe(false);
+});
+
+it('hiçbir işlev sınırsız çağrılamaz; hatalı girdi veritabanına ulaşmaz; hesap silme sınırlanmaz', async () => {
+  await named();
+  const room = await start([0, 1]);
+  await db.query("insert into rate_limits values ($1, 'call', date_bin('10 minutes', now(), 'epoch'), 900) on conflict (user_id, action, window_at) do update set hits = 900", [U[0]]);
+  for (const f of ["save_profile('Ad','ottoman')", 'friends_view()', 'my_rewards()', 'set_listed(true)', 'set_online_visible(true)', "friend_remove('can')", "drop_invite('ABC234')", "claim_reward('2026-12-28')",
+    ...['room_view', 'touch_room', 'leave_room', 'match_points', 'start_room'].map((x) => `${x}('${room.id}')`), `finish_room('${room.id}',0)`]) await expect(as(0, `select ${f}`), f).rejects.toThrow(/rate_limited/);
+  await expect(as(0, "select create_room('bozuk',4,3)")).rejects.toThrow(/bad_input/);
+  await expect(as(0, "select backup_save(repeat('x', 9000), 1)")).rejects.toThrow(/too_big/);
+  for (const f of ['tick()', "min_minutes('short')", `show_room('${room.id}')`]) await expect(as(0, `select private.${f}`), f).rejects.toThrow(/permission/);
+  await as(0, 'select delete_account()');
+  expect(await one('select count(*)::int from profiles where id = $1', [U[0]])).toBe(0);
+});
+
+it('yoğun ama olağan kullanım sınıra takılmaz', async () => {
+  // Lobide 5 saniyede bir oda yoklaması, menüde 10 saniyede bir arkadaş listesi: 10 dakikada 180 çağrı
+  const r = await as(0, "select create_room('normal',4,3)");
+  for (let i = 0; i < 120; i++) await as(0, 'select room_view($1)', [r.id]);
+  for (let i = 0; i < 60; i++) await as(0, 'select friends_view()');
+  expect(await one("select max(hits) from rate_limits where action = 'call'")).toBeLessThan(900 / 4);
+});
+
+it('misafir oturumu çevrimiçi hiçbir şey yapamaz, ama verisini silebilir', async () => {
+  const room = await as(1, "select create_room('normal',4,3)");
+  await db.exec("select set_config('t.guest','on',false)");
+  try {
+    for (const f of ["save_profile('Ad','ottoman')", "create_room('normal',4,3)", `join_room('${room.code}',4,3)`, 'quick_match(4,3)', "leaderboard('week')", 'my_rewards()', "set_handle('ali')", 'friends_view()', "friend_add('can')",
+      `report_name('${U[1]}')`, "backup_save('{}',1)"]) await expect(as(0, `select ${f}`), f).rejects.toThrow(/sign_in/);
+    await as(0, 'select delete_account()');
+  } finally { await db.exec("select set_config('t.guest','',false)"); }
+  expect(await one('select count(*)::int from auth.users where id = $1', [U[0]])).toBe(0);
+});
+
+it('bir yıl hiç kullanılmayan üyelik silinir; yakın zamanda oynayanınki kalır', async () => {
+  await db.query("update auth.users set created_at = now() - interval '400 days' where id = any($1)", [[U[0], U[1]]]);
+  await db.query("update profiles set seen_at = now() - interval '380 days' where id = $1", [U[0]]);
+  await db.query("update profiles set seen_at = now() - interval '200 days' where id = $1", [U[1]]);
+  await db.exec('select private.cleanup_daily()');
+  expect((await db.query('select id from auth.users where id = any($1)', [[U[0], U[1]]])).rows).toEqual([{ id: U[1] }]);
 });

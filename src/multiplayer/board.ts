@@ -5,7 +5,9 @@
 import type { DuelJoker, DuelState, FxEvent, GameState, JokerKind, Lang, Order, Scene, Tactic, Watch } from '../types';
 import { useGame } from '../store/useGame';
 import { canOrder, duelOf, liveWatch, viewDuel } from '../utils/round';
+import { takeovers } from './match';
 import { useNet } from './net';
+import { TAKEOVER } from '../config/gameBalance';
 
 export interface Board {
   lang: Lang;
@@ -17,7 +19,10 @@ export interface Board {
   watch: Watch | null; // rakibin sorusu; doğru şık ve seçimi içermez
   planning: boolean; // benden emir bekleniyor
   ready: Set<string>; // bu tur emrini veren insanlar
-  late: boolean; // arkadaşlarım hazır, bir tek ben kaldım
+  late: boolean; // arkadaş maçında beni bekliyorlar: süre işler
+  stand: 'back' | 'over' | null; // yerime bot oynuyor; back: dokununca dönerim, over: dönüş hakkım bitti
+  timeUp: () => void;
+  wake: () => void;
   fx: FxEvent | null;
   realmNotice: { playerId: string; realmId: string } | null;
   myId: string; // bu telefondaki oyuncu
@@ -47,7 +52,7 @@ function stage(live: GameState | null, duels: DuelState[], scene: Scene | null, 
     duel: scene ? (scene.kind === 'result' ? viewDuel(scene.duel!, me, myChoice) : null) : viewDuel(mine, me, myChoice),
     watch: scene ? (scene.kind === 'watch' ? { ...scene.watch!, id: scene.id } : null) : !mine && other ? liveWatch(other) : null,
     ready: live?.phase === 'play' && !scene ? new Set(Object.keys(live.orders)) : NONE,
-    late: planning && Object.keys(live!.orders).length > 0 && live!.players.filter((p) => canOrder(live!, p.id)).length === 1,
+    late: planning && Object.keys(live!.orders).length > 0,
   };
 }
 
@@ -55,11 +60,17 @@ export function useBoard(): Board {
   const local = useGame();
   const net = useNet();
   const { match, seat } = net;
-  if (!match) return { ...local, ...stage(local.game, local.duel ? [local.duel] : [], local.scenes[0] ?? null, 'p0', null), online: false, link: 'open', myId: 'p0' };
+  if (!match) return { ...local, ...stage(local.game, local.duel ? [local.duel] : [], local.scenes[0] ?? null, 'p0', null), online: false, link: 'open', myId: 'p0', stand: null, timeUp: () => {}, wake: () => {} };
   const myId = `p${seat}`;
   const live = match.game.exam && match.game.phase === 'ended' ? { ...match.game, report: match.reports[seat] } : match.game;
+  const now = stage(live, match.duels, net.scenes[0] ?? null, myId, net.myChoice);
+  const picking = !now.scene && live.phase === 'pickCapital' && live.currentPlayer === seat;
   return {
-    ...stage(live, match.duels, net.scenes[0] ?? null, myId, net.myChoice),
+    ...now,
+    late: now.late || picking,
+    stand: live.phase === 'ended' || !live.players[seat].isBot ? null : takeovers(match, seat) < TAKEOVER.max ? 'back' : 'over',
+    timeUp: net.timeUp,
+    wake: net.wake,
     lang: local.lang,
     online: true,
     link: net.link,

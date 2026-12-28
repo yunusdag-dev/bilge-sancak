@@ -48,7 +48,7 @@ fs.readFileSync(file, 'utf8').split(/\r?\n/).forEach((line, i) => {
   options.splice(correctIndex, 0, opts[0]);
   const prefix = `sinav-${head.subject}-`;
   const n = Math.max(0, ...store.filter((q) => q.id.startsWith(prefix)).map((q) => +q.id.slice(prefix.length))) + 1;
-  store.push({ id: prefix + String(n).padStart(3, '0'), category: CATEGORY[head.subject], subject: head.subject, exams: head.exams, difficulty: LEVEL[level], lang: 'tr', question, options, correctIndex, explanation, source: /^https:/.test(source) ? source : `Vikipedi: ${source}` });
+  store.push({ id: prefix + String(n).padStart(3, '0'), category: CATEGORY[head.subject], subject: head.subject, exams: head.exams, difficulty: LEVEL[level], lang: 'tr', question, options, correctIndex, explanation, source: source.startsWith('https:') ? source : `Vikipedi: ${source}` });
   added++;
 });
 
