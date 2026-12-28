@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGame } from './store/useGame';
 import { MainMenu } from './components/MainMenu';
 import { MapScreen } from './components/MapScreen';
@@ -22,6 +22,8 @@ import { plantAt } from './map3d/timing';
 import type { FxEvent } from './types';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { StudioIntro } from './studio/StudioIntro';
+import { leavesGame } from './studio/leaving';
+import { atRoot } from './utils/native';
 
 /** Son fethin sancağı dikiliyor; bitiş ekranı bunu bekler. Harita ekranı olayı kendisi temizler. */
 const planting = (fx: FxEvent | null) => !!fx && plantAt(fx) >= 0;
@@ -33,7 +35,10 @@ function introVolume() {
 }
 
 export default function App() {
-  const [intro, setIntro] = useState(true); // stüdyo açılışı bitince müzik başlar
+  const [intro, setIntro] = useState(true); // açılış filmleri bitince müzik başlar
+  const filming = useRef(intro);
+  filming.current = intro;
+  const [away, setAway] = useState(false); // ana menüden çıkıldı; dönünce açılış yeniden oynar
   const screen = useGame((s) => s.screen);
   const localEnded = useGame((s) => s.game?.phase === 'ended' && !s.scenes.length && !planting(s.fx)); // son savaş ekranda bitsin
   const netPhase = useNet((s) => s.match?.game.phase ?? null);
@@ -57,7 +62,8 @@ export default function App() {
   useEffect(() => {
     const unlock = () => {
       getAudioContext();
-      if (useGame.getState().musicOn && !music.isRunning()) {
+      // Film sürerken dokunulduysa müzik filmin sesine karışmaz; film bitince başlar
+      if (!filming.current && useGame.getState().musicOn && !music.isRunning()) {
         music.start();
       }
       window.removeEventListener('pointerdown', unlock);
@@ -73,7 +79,14 @@ export default function App() {
 
   // Telefonda başka uygulamaya geçilince müzik arkada çalmaya devam etmesin
   useEffect(() => {
-    const onVis = () => setAudioPaused(document.hidden);
+    const onVis = () => {
+      if (!document.hidden) setAway(false);
+      else if (leavesGame({ atRoot: atRoot(), screen: useGame.getState().screen, inMatch: !!useNet.getState().match, informed: informed(usePrivacy.getState()) })) {
+        setIntro(true); // müzik de susar
+        setAway(true);
+      }
+      setAudioPaused(document.hidden);
+    };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('focus', wakeAudio);
     window.addEventListener('pointerdown', wakeAudio, { passive: true }); // son çare: ilk dokunuş sesi geri getirir
@@ -86,8 +99,8 @@ export default function App() {
 
   // Müzik açma/kapama senkronizasyonu
   useEffect(() => {
-    if (musicOn) {
-      if (!intro && getAudioContext()?.state === 'running') music.start();
+    if (musicOn && !intro) {
+      if (getAudioContext()?.state === 'running') music.start();
     } else {
       music.stop();
     }
@@ -104,7 +117,7 @@ export default function App() {
         {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'journey' ? <JourneyScreen /> : screen === 'ranks' ? <RanksScreen /> : screen === 'friends' ? <FriendsScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
       </ErrorBoundary>
       <InviteToast quiet={intro || !mayConnect || askAds || inDuel || !!netPhase} />
-      <StudioIntro onDone={() => setIntro(false)} volume={introVolume} />
+      {away ? <div className="studio studio-back" /> : <StudioIntro onDone={() => setIntro(false)} volume={introVolume} />}
     </div>
   );
 }

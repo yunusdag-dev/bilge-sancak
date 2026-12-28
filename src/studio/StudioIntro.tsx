@@ -1,6 +1,6 @@
 /**
  * Açılış filmleri: hazır çizilmiştir, her telefonda aynı görünür, dokununca geçilir.
- * Önce Yolgezer Yazılım imzası, yalnız ilk açılışta ardından oyunun kendi jeneriği (Baykuşun Uçuşu).
+ * Önce Yolgezer Yazılım imzası, ardından oyunun kendi jeneriği (Baykuşun Uçuşu).
  * Film oynamazsa ya da sistemde "hareketi azalt" açıksa aynı sahnenin son karesi gösterilir.
  */
 import { useEffect, useRef, useState } from 'react';
@@ -8,7 +8,6 @@ import studioFilm from './yolgezer.mp4';
 import studioFrame from './yolgezer.webp';
 import owlFilm from './baykus.mp4';
 import owlFrame from './baykus.webp';
-import { markTrailerSeen, trailerSeen } from './firstRun';
 import './studio.css';
 
 const STILL_MS = 2400; // sade görünümün süresi
@@ -25,15 +24,14 @@ const OWL = { film: owlFilm, frame: owlFrame, end: 8.45, label: 'Bilge Sancak. B
 /** `volume`: 0-1 arası ses; verilmezse ya da 0 ise film sessiz oynar. */
 export function StudioIntro({ onDone, volume }: { onDone: () => void; volume?: () => number }) {
   const [step, setStep] = useState<'studio' | 'owl' | 'done'>('studio');
-  const [trailer] = useState(() => !trailerSeen());
   const finish = () => { setStep('done'); onDone(); };
   if (step === 'done') return null;
   return (
     <>
-      {trailer && <div className="studio studio-back" />}
+      <div className="studio studio-back" />
       {step === 'studio'
-        ? <Film key="studio" {...STUDIO} volume={volume} onDone={() => (trailer ? setStep('owl') : finish())} />
-        : <Film key="owl" {...OWL} volume={volume} onDone={() => { markTrailerSeen(); finish(); }} />}
+        ? <Film key="studio" {...STUDIO} volume={volume} onDone={() => setStep('owl')} />
+        : <Film key="owl" {...OWL} volume={volume} onDone={finish} />}
     </>
   );
 }

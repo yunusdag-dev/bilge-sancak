@@ -29,6 +29,9 @@ export function useBack(active: boolean, onBack: () => void) {
   }, [active]);
 }
 
+/** Açık pencere yok: buradan geri tuşu oyundan çıkarır. */
+export const atRoot = () => isNative && handlers.length === 0;
+
 export function initNative() {
   if (isNative) {
     // Ana menüde geri: uygulama kapanmaz, arka plana iner.
