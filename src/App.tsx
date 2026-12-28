@@ -26,11 +26,10 @@ import { StudioIntro } from './studio/StudioIntro';
 /** Son fethin sancağı dikiliyor; bitiş ekranı bunu bekler. Harita ekranı olayı kendisi temizler. */
 const planting = (fx: FxEvent | null) => !!fx && plantAt(fx) >= 0;
 
-/** Açılışın sesi oyunun ses ayarına uyar; tarayıcı dokunmadan ses açtırmıyorsa sahne sessiz oynar. */
-function introSound() {
+/** Açılış filminin sesi oyunun ses ayarına uyar; tarayıcı dokunmadan ses açtırmıyorsa film sessiz oynar. */
+function introVolume() {
   const { soundOn, sfxVolume } = useGame.getState();
-  const context = soundOn ? getAudioContext() : null;
-  return context && { context, volume: sfxVolume };
+  return soundOn ? sfxVolume : 0;
 }
 
 export default function App() {
@@ -105,7 +104,7 @@ export default function App() {
         {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'journey' ? <JourneyScreen /> : screen === 'ranks' ? <RanksScreen /> : screen === 'friends' ? <FriendsScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
       </ErrorBoundary>
       <InviteToast quiet={intro || !mayConnect || askAds || inDuel || !!netPhase} />
-      <StudioIntro onDone={() => setIntro(false)} sound={introSound} />
+      <StudioIntro onDone={() => setIntro(false)} volume={introVolume} />
     </div>
   );
 }

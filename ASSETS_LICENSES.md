@@ -42,6 +42,10 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 | Diğer `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) | Kaynak sayfasında | CC0 |
 | `music/*.mp3` | `scripts/music` (bu oyun için bestelendi; `folya` anonim La Folia teması) | Bu proje | Beste dış varlık değil |
 
+Yolgezer açılış filmi (`src/studio/yolgezer.mp4`, `yolgezer.webp`) kodla çizildi, melodisi bu projeye ait. Seste yukarıdaki CC0 efektlerden `sword-unsheathe`, `metal-ringing`, `wall-break`, `stones1`, `stones2` ve aşağıdaki GeneralUser GS çalgıları, yazıda Cinzel (OFL) kullanıldı.
+
+Oyunun ilk açılış jeneriği (`src/studio/baykus.mp4`, `baykus.webp`) da kodla çizildi, melodisi bu projeye ait. Görüntüde yukarıdaki asker, kale ve bayrak varlıkları ile oyunun logosu; seste yukarıdaki CC0 efektlerden `crowd`, `chainmail1`, `steel1`, `steel2`, `metal-ringing`, aşağıdaki GeneralUser GS çalgıları ve kodla üretilen baykuş, rüzgâr, ok ve nara sesleri; yazıda Cinzel (OFL) kullanıldı.
+
 ## İstisnalar
 
 | Varlık | Kaynak | Yazar | Lisans | Neden kabul edildi |

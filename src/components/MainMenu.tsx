@@ -64,7 +64,7 @@ export function MainMenu() {
   const flag = (b: (typeof BANNERS)[number], i: number) => (
     <motion.div key={b.id} initial={{ y: -120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', delay: i * 0.1, damping: 9 }}>
       <motion.div animate={{ rotate: [-2, 2, -2] }} transition={{ repeat: Infinity, duration: 3 + i * 0.4, ease: 'easeInOut' }} style={{ transformOrigin: 'top center' }}>
-        <BannerFlag bannerId={b.id} width={30} />
+        <BannerFlag bannerId={b.id} width={28} />
       </motion.div>
     </motion.div>
   );
@@ -89,7 +89,7 @@ export function MainMenu() {
         {/* arma ve sancaklar (hazırlık ekranında sancaklar zaten listelenir) */}
         {!setup && <div className="flex items-center justify-center gap-1.5">
           {BANNERS.slice(0, 3).map((b, i) => flag(b, i))}
-          <motion.img src="/logo.webp" alt="" width={300} height={440} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
+          <motion.img src="/logo.webp" alt="" width={330} height={450} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
             className="h-36 w-auto shrink-0 [@media(max-height:700px)]:h-28 drop-shadow-[0_6px_12px_rgba(0,0,0,.6)]" />
           {BANNERS.slice(3).map((b, i) => flag(b, i + 3))}
         </div>}
