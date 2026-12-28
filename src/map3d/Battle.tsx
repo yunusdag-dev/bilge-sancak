@@ -1,12 +1,13 @@
-/** Yürüyen asker ve gemi, mancınık gülleleri, yıkılan sur, toz, saplanan sancak ve kıvılcımlar. Yalnızca olay sürerken kare çizdirir. */
+/** Yürüyen asker ve gemi, mancınık gülleleri, patlayan sur, saplanan sancak ve kıvılcımlar. Yalnızca olay sürerken kare çizdirir. */
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
-  Color, DoubleSide, Object3D, QuadraticBezierCurve3, Vector3, type Group, type InstancedMesh, type Mesh, type MeshBasicMaterial, type MeshLambertMaterial,
+  Color, DoubleSide, Object3D, QuadraticBezierCurve3, Vector3, type Group, type InstancedMesh, type Mesh, type MeshBasicMaterial,
 } from 'three';
 import type { FxEvent } from '../types';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
+import { Blast } from './Blast';
 import { regionAt, toX, toZ } from './geometry';
 import { Safe } from './Models';
 import { modelMaterial } from './paint';
@@ -14,7 +15,7 @@ import { Squad, type Pose } from './Pawns';
 import { flagShape, shipShape, soldierShape, standardShape } from './shapes';
 import { DROP, FLIGHT, lifeOf, marches, MOTION, plantAt, TRAVEL, walks } from './timing';
 
-const SHARDS = 16;
+const SHARDS = 26;
 const SPARKS = 30;
 const temp = new Object3D();
 export const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -57,7 +58,6 @@ const ROWS = 3;
 const FILES = 4;
 const SOLDIERS = ROWS * FILES;
 const STONES = 3;
-const PUFFS = 9;
 const STEPS = 24;
 
 const tint = new Color();
@@ -72,7 +72,6 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
   const ring = useRef<Mesh>(null);
   const stones = useRef<InstancedMesh>(null);
   const shards = useRef<InstancedMesh>(null);
-  const dust = useRef<InstancedMesh>(null);
   const standard = useRef<InstancedMesh>(null);
   const sparks = useRef<InstancedMesh>(null);
   const winners = useRef<Group>(null);
@@ -94,9 +93,14 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
   const plants = !!banner && land >= 0;
   const parade = plants || (fx.kind === 'repel' && !!banner);
 
-  const { curve, wet, dirs, heading, length } = useMemo(() => {
+  const { curve, wet, dirs, heading, length, spot, clash } = useMemo(() => {
     const at = (k: number) => regionAt(from!.cx + (target.cx - from!.cx) * k, from!.cy + (target.cy - from!.cy) * k);
+    const spot = new Vector3(toX(target.cx), 0, toZ(target.cy) - 6);
+    // Kılıçların buluştuğu yer: birliğin durduğu nokta ile hedefin arası
+    const back = from ? Math.min(1, 11 / Math.max(1, Math.hypot(target.cx - from.cx, target.cy - from.cy))) : 0;
     return {
+      spot,
+      clash: from ? new Vector3(toX(target.cx + (from.cx - target.cx) * back), 0, toZ(target.cy + (from.cy - target.cy) * back)) : new Vector3(spot.x, 0, spot.z + 12),
       curve: from && siege ? arc(from.id, target.id) : null,
       wet: marching ? Array.from({ length: STEPS + 1 }, (_, i) => at(i / STEPS) === null) : [],
       heading: from ? Math.atan2(target.cx - from.cx, target.cy - from.cy) : 0,
@@ -123,6 +127,7 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
     invalidate();
   }, [banner, color, invalidate]);
 
+  const planted = useMemo(() => new Vector3(toX(target.cx), 0, toZ(target.cy) + 5), [target]);
   const boom = !calm && (siege || fx.kind === 'capital');
   useEffect(() => () => clearTimeout(later.current), []);
   const rings = camping || fx.kind === 'capture' || fx.kind === 'capital' || fx.kind === 'build' || fx.kind === 'repel';
@@ -176,24 +181,24 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
       ring.current.scale.setScalar((4 + k * size) * (camping ? big * 0.8 : 1));
       (ring.current.material as MeshBasicMaterial).opacity = 0.95 * (1 - k);
     }
-    if (shards.current && dust.current) {
+    if (shards.current) {
       const a = Math.max(0, after);
       for (let i = 0; i < SHARDS; i++) {
         const d = dirs[i];
-        temp.position.set(toX(target.cx) + d.x * d.v * a * 1.6 * big, Math.max(0, 8 + d.up * a - 45 * a * a) * big, toZ(target.cy) - 6 + d.z * d.v * a * 1.6 * big);
-        temp.rotation.set(a * 6 + i, a * 5, 0);
-        temp.scale.setScalar(after > 0 ? Math.max(0, 1 - a / 1.3) * big : 0);
+        // Taş yere çarpınca bir kez seker, sonra yuvarlanıp durur
+        const up = d.up * 1.35;
+        const land1 = up / 62;
+        const land2 = land1 * 1.7;
+        const h = a < land1 ? up * a - 62 * a * a : a < land2 ? up * 0.35 * (a - land1) - 62 * (a - land1) ** 2 : 0;
+        const roll = Math.min(a, land2 + 0.12);
+        const bit = 0.55 + ((i * 5) % 7) * 0.13;
+        temp.position.set(toX(target.cx) + d.x * d.v * roll * 1.9 * big, (1.6 + Math.max(0, h)) * big, toZ(target.cy) - 6 + d.z * d.v * roll * 1.9 * big);
+        temp.rotation.set(roll * 9 + i, roll * 7 + i * 2, 0);
+        temp.scale.set(bit * 1.25, bit * 0.8, bit).multiplyScalar(after > 0 ? Math.min(1, Math.max(0, (lifeOf(fx.kind) - t) * 3)) * big : 0);
         temp.updateMatrix();
         shards.current.setMatrixAt(i, temp.matrix);
-        if (i >= PUFFS) continue;
-        temp.position.set(toX(target.cx) + d.x * (8 + a * 22) * big, (4 + a * (7 + i)) * big, toZ(target.cy) - 6 + d.z * (8 + a * 22) * big);
-        temp.scale.setScalar(after > 0 ? (0.5 + a * 1.4) * big : 0);
-        temp.updateMatrix();
-        dust.current.setMatrixAt(i, temp.matrix);
       }
       shards.current.instanceMatrix.needsUpdate = true;
-      dust.current.instanceMatrix.needsUpdate = true;
-      (dust.current.material as MeshLambertMaterial).opacity = Math.max(0, 0.6 - a * 0.6);
     }
     if (standard.current && sparks.current) {
       const force = MOTION.conquerSlamForce;
@@ -224,6 +229,7 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
     if (!perf) later.current = window.setTimeout(invalidate, 30);
   });
 
+  const swords = !calm && (fx.kind === 'repel' || (marching && fx.kind !== 'capital' && !(camping && perf)));
   const crowd = <instancedMesh ref={men} args={[soldierShape(), modelMaterial, SOLDIERS]} frustumCulled={false} />;
   return (
     <>
@@ -238,11 +244,12 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
       )}
       {curve && (
         <instancedMesh ref={stones} args={[undefined, undefined, STONES]} frustumCulled={false}>
-          <icosahedronGeometry args={[4, 0]} /><meshLambertMaterial color="#8b8578" flatShading />
+          <icosahedronGeometry args={[4, 1]} /><meshLambertMaterial color="#2a2320" emissive="#ff4a08" emissiveIntensity={0.16} flatShading />
         </instancedMesh>
       )}
       {plants && (
         <>
+          {!calm && <Blast kind="plant" start={start} at={land} end={lifeOf(fx.kind)} position={planted} color={color} few={perf} />}
           <instancedMesh ref={standard} args={[standardShape(), modelMaterial, 1]} frustumCulled={false} visible={false} />
           <instancedMesh ref={sparks} args={[undefined, undefined, SPARKS]} frustumCulled={false}>
             <octahedronGeometry args={[1.35, 0]} /><meshBasicMaterial />
@@ -254,6 +261,7 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
           <Safe fallback={null}><Suspense fallback={null}><Squad bannerId={banner!.id} pose={cheer} ring few={perf} /></Suspense></Safe>
         </group>
       )}
+      {swords && <Blast kind="clash" start={start} at={hit} end={lifeOf(fx.kind)} position={clash} color={color} few={perf} loop={camping ? 2.4 : 0} />}
       {rings && (
         <mesh ref={ring} position={[toX(target.cx), 3.5, toZ(target.cy)]} rotation-x={-Math.PI / 2} visible={false}>
           <ringGeometry args={[0.86, 1, 40]} /><meshBasicMaterial color={fx.kind === 'repel' ? '#60a5fa' : color} transparent side={DoubleSide} depthWrite={false} />
@@ -262,11 +270,9 @@ export function Battle({ fx, perf }: { fx: FxEvent; perf: boolean }) {
       {boom && (
         <>
           <instancedMesh ref={shards} args={[undefined, undefined, SHARDS]} frustumCulled={false}>
-            <boxGeometry args={[3.2, 3.2, 3.2]} /><meshLambertMaterial color="#b8ab94" />
+            <dodecahedronGeometry args={[2.9, 0]} /><meshLambertMaterial color="#a89a83" flatShading />
           </instancedMesh>
-          <instancedMesh ref={dust} args={[undefined, undefined, PUFFS]} frustumCulled={false}>
-            <icosahedronGeometry args={[8, 1]} /><meshLambertMaterial color="#cbbd9f" transparent opacity={0} depthWrite={false} />
-          </instancedMesh>
+          <Blast kind={siege ? 'blast' : 'fall'} start={start} at={hit} end={lifeOf(fx.kind)} position={spot} color={color} few={perf} trail={curve} flight={FLIGHT} />
         </>
       )}
     </>

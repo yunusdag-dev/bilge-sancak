@@ -39,7 +39,8 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 | `sfx/crowd.wav` | [OpenGameArt, Crowd Shouting](https://opengameart.org/content/crowd-shoutingspeaking-ambience) (kesildi) | StarNinjas | CC0 |
 | `sfx/stones1`, `stones2`, `catapult`, `steel1`, `steel2`, `plant` (sancağın saplanması), `cloth` (bez), `step1`, `step2` (yürüyüş) | [OpenGameArt, 80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) (kesildi) | rubberduck | CC0 |
 | Borazan, savaş davulu, kale çanı, lavta, doğru/yanlış ezgileri | `src/utils/sound.ts` (kodla üretilir) | Bu proje | Dış varlık değil |
-| Diğer `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) | Kaynak sayfasında | CC0 |
+| `menu/*.webp` (giriş sahnesi, harita ve masa dokusu); patlama, taş çatlaması ve kılıç sesi (`src/utils/synth.ts`) | Bu proje için kodla üretildi | Proje | Projenin kendisi |
+| Diğer `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) (16 bit'e çevrildi) | Kaynak sayfasında | CC0 |
 | `music/*.mp3` | `scripts/music` (bu oyun için bestelendi; `folya` anonim La Folia teması) | Bu proje | Beste dış varlık değil |
 
 Yolgezer açılış filmi (`src/studio/yolgezer.mp4`, `yolgezer-yatay.mp4` ve aynı adlı `.webp` kareleri), sesiyle birlikte Yunus DAĞ tarafından sağlandı; dik ekran uyarlaması bu projede yapıldı.

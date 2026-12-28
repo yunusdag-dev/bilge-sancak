@@ -41,10 +41,15 @@ export function initNative() {
   }
 }
 
-type Haptic = 'correct' | 'wrong' | 'warn' | 'heavy';
+type Haptic = 'correct' | 'wrong' | 'warn' | 'heavy' | 'boom';
 
 export function haptic(kind: Haptic) {
   if (!isNative) return;
+  if (kind === 'boom') {
+    // Patlama: sert vuruş, sönen iki artçı
+    [ImpactStyle.Heavy, ImpactStyle.Medium, ImpactStyle.Light].forEach((style, i) => setTimeout(() => void Haptics.impact({ style }).catch(() => {}), i * 110));
+    return;
+  }
   const run =
     kind === 'heavy' ? Haptics.impact({ style: ImpactStyle.Heavy })
     : Haptics.notification({ type: kind === 'correct' ? NotificationType.Success : kind === 'wrong' ? NotificationType.Error : NotificationType.Warning });

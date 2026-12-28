@@ -7,7 +7,7 @@ import { getBanner } from '../data/banners';
 import { thinkDelay } from '../utils/botAI';
 import { conquestConfetti, grandConfetti } from '../utils/effects';
 import type { FxEvent } from '../types';
-import { FLIGHT, INTRO, lifeOf, plantAt, TRAVEL } from '../map3d/timing';
+import { FLIGHT, INTRO, lifeOf, plantAt, TRAVEL, walks } from '../map3d/timing';
 import { sfx } from '../utils/sound';
 import { haptic, useBack } from '../utils/native';
 import { GameMap } from './GameMap';
@@ -91,8 +91,12 @@ export function MapScreen() {
   }, [marchKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!march) return;
-    if (!march.fx.arrived) sfx.march();
-    return () => { camped.current = marchKey; };
+    let id = 0;
+    if (!march.fx.arrived) {
+      sfx.march();
+      id = window.setTimeout(() => sfx.skirmish(0.6), TRAVEL * 1000);
+    }
+    return () => { clearTimeout(id); camped.current = marchKey; };
   }, [march]); // eslint-disable-line react-hooks/exhaustive-deps
   const shownFx = march && (!fx || fx.kind === 'attack') ? march.fx : fx;
 
@@ -124,21 +128,25 @@ export function MapScreen() {
   // Orta Çağ ses efektleri ve konfeti (Saldırı vs Savunma ayrı sesler)
   useEffect(() => {
     if (!fx || !game) return;
+    let clash = 0; // birlik hedefe varınca kılıçlar çarpışır
+    const meet = () => { clash = window.setTimeout(() => sfx.skirmish(), (walks(fx) ? TRAVEL : 0) * 1000); };
     const mine = fx.bannerId === me?.bannerId;
     const colors = fx.bannerId ? [getBanner(fx.bannerId).color, getBanner(fx.bannerId).accent, '#ffd24a'] : ['#ffd24a'];
     switch (fx.kind) {
       case 'attack':
         if (mine) sfx.march(); // Oyuncu saldırırken buton zaten attackCharge çalar
         else sfx.attackCharge(); // rakibin adım sesi, birliği yürürken çalınır
+        meet();
         break;
       case 'defend':
         haptic('warn');
         sfx.defendBrace(); // Rakip sana saldırınca kale uyarı çanı + kalkan kilitleme!
+        meet();
         break;
       case 'breach':
         // Ses ve titreşim, haritada güllenin çarptığı anda
         sfx.catapult();
-        setTimeout(() => { haptic('heavy'); sfx.wallBreak(); }, FLIGHT * 1000);
+        setTimeout(() => { haptic('boom'); sfx.wallBreak(); }, FLIGHT * 1000);
         break;
       case 'capture':
         // Sancak yere saplandığı anda
@@ -151,7 +159,7 @@ export function MapScreen() {
         break;
       case 'capital':
         sfx.march();
-        setTimeout(() => { haptic('heavy'); sfx.wallBreak(); if (mine) sfx.cheer(); }, TRAVEL * 1000);
+        setTimeout(() => { haptic('boom'); sfx.downfall(); if (mine) sfx.cheer(); }, TRAVEL * 1000);
         setTimeout(() => { sfx.plant(); haptic('heavy'); if (mine) grandConfetti(colors); }, plantAt(fx) * 1000);
         setTimeout(sfx.fanfare, plantAt(fx) * 1000 + 250);
         break;
@@ -161,11 +169,11 @@ export function MapScreen() {
       case 'repel':
         // Zafer sesi yalnızca kendi savunmanda; başarısız saldırıda kılıç kalkana çarpar
         if (mine && game.regions[fx.regionId].owner === myId) sfx.defendSuccess();
-        else sfx.sword();
+        else sfx.skirmish();
         break;
     }
     const id = setTimeout(clearFx, lifeOf(fx.kind) * 1000);
-    return () => clearTimeout(id);
+    return () => { clearTimeout(id); clearTimeout(clash); };
   }, [fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Başkent seçilince ve düello başlayınca harita oraya gider; düello bitince yerinde kalır

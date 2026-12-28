@@ -120,7 +120,7 @@ export default function App() {
   return (
     <div className="mx-auto h-[100dvh] w-full overflow-hidden bg-[#1b1410]">
       <ErrorBoundary>
-        {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu /> : screen === 'journey' ? <JourneyScreen /> : screen === 'ranks' ? <RanksScreen /> : screen === 'friends' ? <FriendsScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
+        {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu hold={intro} /> : screen === 'journey' ? <JourneyScreen /> : screen === 'ranks' ? <RanksScreen /> : screen === 'friends' ? <FriendsScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
       </ErrorBoundary>
       <Quiet><InviteToast quiet={intro || !mayConnect || askAds || inDuel || !!netPhase} /></Quiet>
       {away ? <div className="studio studio-back" /> : <Quiet onFail={() => setIntro(false)}><StudioIntro onDone={() => setIntro(false)} volume={introVolume} /></Quiet>}

@@ -6,6 +6,7 @@
  */
 import { MOTION, TRAVEL } from '../map3d/timing';
 import { loadSamples, playSample, type SoundName } from './samples';
+import { playSynth, warmSynth, type SynthName } from './synth';
 
 let ctx: AudioContext | null = null;
 let sfxBus: GainNode | null = null;
@@ -56,6 +57,7 @@ export function getAudioContext(): AudioContext | null {
 
       registerContext(ctx);
       loadSamples(ctx);
+      warmSynth(ctx);
     }
     if (ctx.state === 'suspended' && !document.hidden) void ctx.resume();
     return ctx;
@@ -142,6 +144,12 @@ function ready(): { c: AudioContext; out: GainNode } | null {
 function sample(name: SoundName, delay = 0, vol = 0.6): boolean {
   const r = ready();
   return r ? playSample(r.c, r.out, name, delay, vol) : false;
+}
+
+/** Kodla üretilen patlama, çatlama ve kılıç sesini çalar. */
+function synth(name: SynthName, delay = 0, vol = 0.6) {
+  const r = ready();
+  if (r) playSynth(r.c, r.out, name, delay, vol);
 }
 
 /** Zengin detuned pirinç savaş borazanı (War Horn). */
@@ -311,6 +319,7 @@ export const sfx = {
   /** DOĞRU CEVAP: Net, görkemli zafer akoru (lavta + parlak pirinç boru + hafif kılıç parlaklığı) */
   correct: () => {
     warDrum(140, 0, 0.22);
+    sample('unsheathe', 0, 0.3);
     lute(392.0, 0, 0.2);       // G4
     lute(493.88, 0.06, 0.2);   // B4
     lute(587.33, 0.12, 0.22);  // D5
@@ -322,7 +331,7 @@ export const sfx = {
   /** YANLIŞ CEVAP: Net yenilgi hissi (kalkan çatlağı + ağır davul + karanlık minör borazan düşüşü) */
   wrong: () => {
     warDrum(85, 0, 0.4);
-    noiseBurst(0.24, 0.02, 0.26, 1300, 260, 'lowpass');
+    synth('stoneCrack', 0, 0.6);
     warHorn(196.0, 0.25, 0.02, 0.18);          // G3
     warHorn(155.56, 0.55, 0.22, 0.2, 130.81);  // Eb3 -> C3 karanlık düşüş
   },
@@ -363,14 +372,27 @@ export const sfx = {
 
   /** Kılıç çarpışması */
   sword: () => {
-    steelClash(2300, 0, 0.24);
-    steelClash(1900, 0.14, 0.18);
+    synth('bladeClash', 0, 0.5);
+    steelClash(2300, 0, 0.2);
+    synth('bladeClash', 0.19, 0.38);
+  },
+
+  /** İki birlik birbirine girer: haritadaki üç kıvılcımla aynı anda üç vuruş */
+  skirmish: (vol = 1) => {
+    for (const [at, v] of [[0.1, 0.5], [0.27, 0.42], [0.46, 0.55]]) {
+      sample('swing', Math.max(0, at - 0.09), 0.35 * vol);
+      synth('bladeClash', at, v * vol);
+      sample('clash', at, 0.4 * vol);
+    }
+    sample('armor', 0.3, 0.35 * vol);
   },
 
   /** SAVUNMA BAŞARILI / PÜSKÜRTME: Ağır kalkan bloğu + çelik sektirme + zafer çanı */
   defendSuccess: () => {
     warDrum(100, 0, 0.42);
-    steelClash(1650, 0.04, 0.24);
+    synth('bladeClash', 0.1, 0.45);
+    synth('bladeClash', 0.27, 0.35);
+    steelClash(1650, 0.04, 0.2);
     bell(587.33, 0.85, 0.14, 0.16);
     bell(880, 0.75, 0.26, 0.12);
     warHorn(293.66, 0.45, 0.22, 0.16);
@@ -379,7 +401,8 @@ export const sfx = {
   /** Kalkan kırılması */
   shieldBreak: () => {
     warDrum(90, 0, 0.44);
-    noiseBurst(0.42, 0.03, 0.36, 1200, 220, 'lowpass');
+    synth('stoneCrack', 0, 0.6);
+    noiseBurst(0.42, 0.03, 0.3, 1200, 220, 'lowpass');
     steelClash(1300, 0.05, 0.2);
   },
 
@@ -403,6 +426,7 @@ export const sfx = {
   /** Sancak yere saplanır: gümleme, dökülen taş ve dalgalanan bez */
   plant: () => {
     warDrum(70, 0, 0.6);
+    synth('stoneCrack', 0.02, 0.4);
     if (!sample('plant', 0, 0.9)) noiseBurst(0.12, 0, 0.3, 500, 120, 'lowpass');
     sample('rubble', 0.05, 0.4);
     sample('cloth', 0.16, 0.55);
@@ -417,10 +441,29 @@ export const sfx = {
 
   /** Gülle sura çarpar, taşlar dökülür */
   wallBreak: () => {
-    if (!sample('wall', 0, 0.85)) return sfx.crumble();
-    warDrum(62, 0, 0.45);
+    synth('explosion', 0, 0.95);
+    synth('explosion', 0.13, 0.4); // haritadaki ikinci, küçük patlama
+    synth('stoneCrack', 0.05, 0.55);
+    if (!sample('wall', 0.02, 0.75)) return sfx.crumble();
     sample('rubble', 0.28, 0.55);
     sample('rubble', 0.62, 0.35);
+  },
+
+  /** Başkentin surları: ard arda üç patlama ve uzun yıkım */
+  downfall: () => {
+    synth('explosion', 0, 1);
+    synth('explosion', 0.2, 0.6);
+    synth('explosion', 0.36, 0.7);
+    synth('stoneCrack', 0.08, 0.6);
+    sample('wall', 0.05, 0.8);
+    sample('rubble', 0.45, 0.5);
+    sample('rubble', 0.85, 0.35);
+  },
+
+  /** Giriş ekranında komutana dokununca: kından çekilen kılıç ve zırh */
+  salute: () => {
+    sample('unsheathe', 0, 0.6);
+    sample('armor', 0.12, 0.4);
   },
 
   /** Askerlerin zafer bağırışı */

@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Play, Swords, Languages, Map as MapIcon, Trophy, UserRound, Users } from 'lucide-react';
 import { keptGame, useGame } from '../store/useGame';
 import { BANNERS, getBanner } from '../data/banners';
 import { REGION_MAP } from '../data/regions';
 import { statePerks } from './Council';
 import { BannerFlag } from './Banner';
+import { MenuScene } from './MenuScene';
+import type { WarTable } from '../map3d/warTable';
 import { AudioSettingsButton } from './AudioSettings';
 import { AccountButton } from './Account';
 import { PrivacyButton } from './Privacy';
@@ -24,7 +26,8 @@ import { useBack } from '../utils/native';
 
 const spring = { type: 'spring', stiffness: 400, damping: 15 } as const;
 
-export function MainMenu() {
+/** `hold`: açılış filmi üstte oynarken arkadaki canlı sahne beklesin. */
+export function MainMenu({ hold = false }: { hold?: boolean }) {
   const s = useGame();
   const { lang, setLang, resumeGame, startGame, openLobby, openJourney, openRanks, openFriends } = s;
   const requests = useFriends((f) => f.view?.incoming.length ?? 0);
@@ -46,33 +49,20 @@ export function MainMenu() {
   const canContinue = !!last;
   const lastName = last && (last.chapter ? CHAPTER_MAP[last.chapter]!.name[lang] : t(lang, 'duelMode'));
 
-  // fare/dokunma ile hafif paralaks derinlik
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 60, damping: 20 });
-  const sy = useSpring(my, { stiffness: 60, damping: 20 });
-  const farX = useTransform(sx, (v) => v * -14);
-  const farY = useTransform(sy, (v) => v * -14);
-  const nearX = useTransform(sx, (v) => v * 26);
-  const nearY = useTransform(sy, (v) => v * 26);
-
-  const onMove = (e: React.PointerEvent) => {
-    mx.set(e.clientX / window.innerWidth - 0.5);
-    my.set(e.clientY / window.innerHeight - 0.5);
+  // Komutana dokununca sevinir; o devlet hazırlık ekranında seçili gelir
+  const table = useRef<WarTable | null>(null);
+  const onTouch = (e: React.PointerEvent) => {
+    if (setup || (e.target as HTMLElement).closest('button,[role=dialog],a,input')) return;
+    const id = table.current?.pick(e.clientX, e.clientY);
+    if (!id) return;
+    table.current!.cheer(id);
+    sfx.salute();
+    setBannerId(id);
   };
 
-  const flag = (b: (typeof BANNERS)[number], i: number) => (
-    <motion.div key={b.id} initial={{ y: -120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', delay: i * 0.1, damping: 9 }}>
-      <motion.div animate={{ rotate: [-2, 2, -2] }} transition={{ repeat: Infinity, duration: 3 + i * 0.4, ease: 'easeInOut' }} style={{ transformOrigin: 'top center' }}>
-        <BannerFlag bannerId={b.id} width={28} />
-      </motion.div>
-    </motion.div>
-  );
-
   return (
-    <div className="sea relative h-full overflow-hidden" onPointerMove={onMove}>
-      <motion.div className="pointer-events-none absolute -inset-10 opacity-40" style={{ x: farX, y: farY, backgroundImage: 'radial-gradient(circle, #8fd0e0 1.4px, transparent 1.8px)', backgroundSize: '50px 50px' }} />
-      <motion.div className="pointer-events-none absolute -inset-10 opacity-30" style={{ x: nearX, y: nearY, backgroundImage: 'radial-gradient(circle, #fff 2px, transparent 2.4px)', backgroundSize: '140px 140px' }} />
+    <div className="relative h-full overflow-hidden bg-[#0b0706]" onPointerUp={onTouch}>
+      <MenuScene hold={hold} paused={setup} api={table} />
 
       <div className={`absolute left-3 top-[max(env(safe-area-inset-top),0.75rem)] z-10 flex gap-2 wide:has-[.fixed]:z-40 wide:left-[max(env(safe-area-inset-left),0.75rem)] ${setup ? 'wide:hidden' : ''}`}>
         <PrivacyButton />
@@ -86,54 +76,45 @@ export function MainMenu() {
       </div>
 
       <div className={`relative z-[1] flex h-full flex-col items-center justify-center-safe gap-5 overflow-y-auto wide-safe px-5 pb-10 ${setup ? 'pt-[calc(max(env(safe-area-inset-top),0.75rem)+3.5rem)] wide:pb-3 wide:pt-3' : 'pt-10 wide:flex-row wide:items-center wide:justify-center wide:gap-[clamp(1.25rem,4vw,2.5rem)] wide:pb-4 wide:pt-12'}`}>
-        {/* arma ve sancaklar (hazırlık ekranında sancaklar zaten listelenir) */}
-        {!setup && <div className="flex flex-col items-center gap-5 wide:shrink-0 wide:gap-2.5 wide:max-[720px]:[zoom:0.8]">
-        <div className="flex items-center justify-center gap-1.5">
-          {BANNERS.slice(0, 3).map((b, i) => flag(b, i))}
-          <motion.img src="/logo.webp" alt="" width={330} height={450} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
-            className="h-36 w-auto shrink-0 [@media(max-height:700px)]:h-28 drop-shadow-[0_6px_12px_rgba(0,0,0,.6)]" />
-          {BANNERS.slice(3).map((b, i) => flag(b, i + 3))}
-        </div>
-
-        <div className="text-center">
-          <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
-            className="font-display bg-gradient-to-b from-yellow-200 to-amber-500 bg-clip-text text-5xl font-extrabold tracking-wider text-transparent [@media(max-height:700px)]:text-4xl drop-shadow-[0_3px_0_rgba(0,0,0,.6)]">
-            {t(lang, 'title')}
-          </motion.h1>
-          <p className="mt-1 text-sm text-amber-100/80">{t(lang, 'tagline')}</p>
-        </div>
-        </div>}
+        {/* arma ve ad (hazırlık ekranında yer karta kalsın) */}
+        {!setup && (
+          <div className="pointer-events-none flex flex-col items-center text-center wide:min-w-0 wide:flex-1 wide:self-start">
+            <motion.img src="/logo.webp" alt="" width={330} height={450} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
+              className="h-32 w-auto shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,.7)] wide:h-16 [@media(max-height:700px)]:h-24 wide:[@media(max-height:700px)]:h-16" />
+            <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
+              className="gilt-title font-display mt-1 text-[2.6rem] font-extrabold leading-tight tracking-wide wide:mt-0 wide:text-[1.7rem]">
+              {t(lang, 'title')}
+            </motion.h1>
+            <p className="text-[13px] font-semibold text-amber-50 [text-shadow:0_1px_5px_#000,0_0_12px_#000]">{t(lang, 'tagline')}</p>
+          </div>
+        )}
 
         {!setup ? (
-          <div className="flex w-full max-w-xs flex-col gap-3 wide:grid wide:min-w-0 wide:max-w-sm wide:grid-cols-2 wide:gap-x-2.5">
-            <motion.button whileTap={{ scale: 0.94 }} whileHover={{ scale: 1.03 }} disabled={!canContinue}
-              onClick={() => { sfx.conquer(); resumeGame(); }}
-              className="flex items-center justify-center gap-2 rounded-2xl border-2 border-yellow-300 bg-gradient-to-b from-amber-400 to-amber-600 py-4 wide:col-span-2 wide:py-2 text-lg font-extrabold text-black shadow-[0_6px_0_#7a4a05] disabled:border-stone-600 disabled:from-stone-600 disabled:to-stone-700 disabled:text-stone-400 disabled:shadow-[0_6px_0_#2b2b2b]">
-              <Play size={20} fill="currentColor" /> {t(lang, 'continue')}
-            </motion.button>
-            <div className="-mt-1 text-center text-[11px] wide:col-span-2 wide:-my-0.5 text-amber-100/60">{last ? t(lang, 'continueSub', { a: lastName!, n: last.round, m: last.maxRounds }) : t(lang, 'noSave')}</div>
-            <motion.button whileTap={{ scale: 0.94 }} whileHover={{ scale: 1.03 }} onClick={() => { sfx.click(); setSetup(true); }}
-              className="flex items-center justify-center gap-2 rounded-2xl border-2 border-red-300/60 bg-gradient-to-b from-red-700 to-red-900 py-4 wide:py-3 text-lg font-extrabold shadow-[0_6px_0_#4d0d19]">
-              <Swords size={20} /> {t(lang, 'duelMode')}
-            </motion.button>
-            <motion.button whileTap={{ scale: 0.94 }} whileHover={{ scale: 1.03 }} onClick={() => { sfx.click(); openJourney(); }}
-              className="flex items-center justify-center gap-2 rounded-2xl border-2 border-emerald-300/60 bg-gradient-to-b from-emerald-700 to-emerald-900 py-4 text-lg wide:py-3 wide:text-base font-extrabold shadow-[0_6px_0_#06342a]">
-              <MapIcon size={20} /> {t(lang, 'journey')}
-            </motion.button>
-            <motion.button whileTap={{ scale: 0.94 }} whileHover={{ scale: 1.03 }} onClick={() => { sfx.click(); openLobby(); }}
-              className="flex flex-col items-center justify-center rounded-2xl border-2 border-sky-300/60 bg-gradient-to-b from-sky-800 to-sky-950 py-2.5 wide:col-span-2 wide:py-1.5 font-extrabold shadow-[0_6px_0_#082032]">
-              <span className="flex items-center gap-2 text-lg"><Users size={20} /> {t(lang, 'multiplayer')}</span>
-              <span className="text-[11px] font-semibold text-sky-100/80">{t(lang, 'mpSub')}</span>
-            </motion.button>
-            <div className="mt-1 grid grid-cols-2 gap-2 wide:col-span-2">
-              <button onClick={() => { sfx.click(); openFriends(); }}
-                className="relative flex items-center justify-center gap-2 rounded-2xl border-2 border-amber-200/40 bg-black/40 py-3 font-bold text-amber-100 active:scale-95">
+          <div className="mt-auto flex w-full max-w-[21rem] flex-col gap-3 wide:mt-0 wide:grid wide:w-[43vw] wide:max-w-sm wide:shrink-0 wide:grid-cols-2 wide:gap-x-2.5">
+            <button disabled={!canContinue} onClick={() => { sfx.conquer(); resumeGame(); }}
+              className="gilt gilt-gold gilt-rivets flex min-h-14 items-center justify-center gap-2.5 text-lg font-extrabold wide:col-span-2 wide:min-h-12">
+              <Play size={20} fill="currentColor" className="shrink-0" />
+              <span className="flex flex-col leading-tight">{t(lang, 'continue')}<small className="text-[11px] font-semibold opacity-85">{last ? t(lang, 'continueSub', { a: lastName!, n: last.round, m: last.maxRounds }) : t(lang, 'noSave')}</small></span>
+            </button>
+            <div className="grid grid-cols-2 gap-3 wide:col-span-2 wide:gap-2.5">
+              <button onClick={() => { sfx.click(); setSetup(true); }} className="gilt gilt-red flex min-h-14 items-center justify-center gap-2 text-base font-extrabold wide:min-h-12">
+                <Swords size={20} className="shrink-0" /> {t(lang, 'duelMode')}
+              </button>
+              <button onClick={() => { sfx.click(); openJourney(); }} className="gilt gilt-green flex min-h-14 items-center justify-center gap-1.5 px-1.5 text-[15px] font-extrabold leading-tight wide:min-h-12">
+                <MapIcon size={19} className="shrink-0" /> {t(lang, 'journey')}
+              </button>
+            </div>
+            <button onClick={() => { sfx.click(); openLobby(); }} className="gilt gilt-blue gilt-rivets flex min-h-14 items-center justify-center gap-2.5 text-lg font-extrabold wide:col-span-2 wide:min-h-12">
+              <Users size={21} className="shrink-0" />
+              <span className="flex flex-col leading-tight">{t(lang, 'multiplayer')}<small className="text-[11px] font-semibold text-sky-100/90">{t(lang, 'mpSub')}</small></span>
+            </button>
+            <div className="grid grid-cols-2 gap-3 wide:col-span-2 wide:gap-2.5">
+              <button onClick={() => { sfx.click(); openFriends(); }} className="gilt flex min-h-12 items-center justify-center gap-2 text-sm font-bold wide:min-h-11">
                 <UserRound size={18} className="text-emerald-300" /> {t(lang, 'friends')}
                 {online > 0 && <span className="flex items-center gap-1 text-xs"><span className="size-2 rounded-full bg-emerald-400" aria-hidden />{online}</span>}
                 {requests > 0 && <span aria-label={t(lang, 'frIncoming')} className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-extrabold text-white">{requests}</span>}
               </button>
-              <button onClick={() => { sfx.click(); openRanks(); }}
-                className="flex items-center justify-center gap-2 rounded-2xl border-2 border-amber-200/40 bg-black/40 py-3 font-bold text-amber-100 active:scale-95">
+              <button onClick={() => { sfx.click(); openRanks(); }} className="gilt flex min-h-12 items-center justify-center gap-2 text-sm font-bold wide:min-h-11">
                 <Trophy size={18} className="text-yellow-300" /> {t(lang, 'ranks')}
               </button>
             </div>
@@ -173,14 +154,13 @@ export function MainMenu() {
               </div>
             </div>
             <div className="flex gap-2 pt-1 wide-foot wide:col-span-2">
-              <button onClick={() => { sfx.click(); setSetup(false); }} className="flex-1 rounded-xl bg-stone-600 py-3 font-bold text-white active:scale-95">{t(lang, 'back')}</button>
-              <button onClick={() => { sfx.conquer(); startGame({ mode, bannerId, botLevel: level, length, exam }); }} className="flex-[2] rounded-xl bg-red-800 py-3 font-extrabold text-white shadow active:scale-95">
+              <button onClick={() => { sfx.click(); setSetup(false); }} className="gilt flex-1 py-3 font-bold">{t(lang, 'back')}</button>
+              <button onClick={() => { sfx.conquer(); startGame({ mode, bannerId, botLevel: level, length, exam }); }} className="gilt gilt-red flex-[2] py-3 font-extrabold">
                 {t(lang, 'start')}
               </button>
             </div>
           </motion.div>
         )}
-        <div className="text-[11px] text-amber-100/50 wide:hidden">{t(lang, 'rules')}</div>
       </div>
       <ChestDialog />
     </div>

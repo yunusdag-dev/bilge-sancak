@@ -12,6 +12,7 @@ import type { DuelJoker, Lang, SiegePhase, Tactic } from '../types';
 import { JOKER_ICONS } from './jokerIcons';
 import { sfx } from '../utils/sound';
 import { haptic } from '../utils/native';
+import { goldenHit, shatter } from '../utils/effects';
 import { canSwap } from '../utils/round';
 import { BannerBadge } from './Banner';
 import { RaceRows, wonOnTime } from './RaceRows';
@@ -115,6 +116,7 @@ export function DuelModal() {
   const startRef = useRef(performance.now());
   const answered = !!duel?.result || !!duel?.waiting;
   const myMs = useRef(0);
+  const card = useRef<HTMLDivElement>(null);
   const qid = duel && `${duel.question.id}-${duel.stage}-${duel.used.includes('swap')}`;
 
   useEffect(() => {
@@ -161,6 +163,9 @@ export function DuelModal() {
     if (!res || !duel || iRetreated) return;
     const correct = choice === duel.question.correctIndex;
     haptic(correct ? 'correct' : 'wrong');
+    // Sonuç yerleşince (öteki şıklar kalkınca) vurulan şıkkın yerinde
+    const chosen = () => card.current?.querySelector('[data-mine]') ?? null;
+    const frame = requestAnimationFrame(() => (correct ? goldenHit(chosen()) : shatter(chosen() ?? card.current, card.current)));
     if (correct) {
       if (!youAttack && myWins) sfx.defendSuccess();
       else sfx.correct();
@@ -171,6 +176,7 @@ export function DuelModal() {
     } else {
       sfx.wrong();
     }
+    return () => cancelAnimationFrame(frame);
   }, [!!res]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const attackerBanner = useMemo(() => duel && game ? getBanner(game.players.find((p) => p.id === duel.attackerId)!.bannerId) : null, [duel, game]);
@@ -198,6 +204,7 @@ export function DuelModal() {
     <AnimatePresence>
       <motion.div className="fixed inset-0 z-50 flex wide-safe items-end justify-center bg-black/80 sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
         <motion.div
+          ref={card}
           initial={{ y: 80, scale: 0.9, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}
           className={`parchment max-h-[calc(100dvh_-_max(env(safe-area-inset-top),0.5rem))] w-full max-w-lg overflow-y-auto rounded-t-3xl border-4 p-3.5 pb-[max(env(safe-area-inset-bottom),0.9rem)] shadow-2xl sm:rounded-3xl wide:flex wide:max-h-[calc(100dvh_-_0.75rem)] wide:max-w-4xl wide:gap-3.5 wide:overflow-hidden wide:rounded-2xl wide:p-3 ${youAttack ? 'border-red-900' : 'border-sky-900'}`}
@@ -250,6 +257,7 @@ export function DuelModal() {
               return (
                 <motion.button
                   key={`${q.id}-${i}`}
+                  data-mine={choice === i || undefined}
                   whileTap={{ scale: 0.96 }}
                   animate={isWrong ? { x: [0, -8, 8, -6, 6, 0] } : isCorrect ? { scale: [1, 1.04, 1] } : {}}
                   disabled={answered || gone}

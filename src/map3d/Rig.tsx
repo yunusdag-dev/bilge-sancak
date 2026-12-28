@@ -23,7 +23,7 @@ export interface MapApi {
   pick: (clientX: number, clientY: number, box: DOMRect) => { x: number; y: number } | null;
 }
 /** Olay sırasında kameranın yolu: çıkış yerinden hedefe. */
-interface Shot { at: number; x0: number; z0: number; x1: number; z1: number; walk: boolean; slam: number; calm: boolean }
+interface Shot { at: number; x0: number; z0: number; x1: number; z1: number; walk: boolean; jolts: number[]; calm: boolean }
 
 const ray = new Raycaster();
 const ndc = new Vector2();
@@ -102,7 +102,8 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: 
     const [x, z] = [toX(to.cx), toZ(to.cy) + low];
     shot.current = {
       at: performance.now(), calm, walk: walk && !calm, x1: x, z1: z, x0: walk ? toX(from!.cx) : x, z0: walk ? toZ(from!.cy) + low : z,
-      slam: fx.kind === 'breach' ? FLIGHT : plantAt(fx),
+      // Başkentte önce sur patlar, ardından sancak saplanır
+      jolts: fx.kind === 'breach' ? [FLIGHT] : fx.kind === 'capital' ? [walk ? TRAVEL : 0, plantAt(fx)] : plantAt(fx) >= 0 ? [plantAt(fx)] : [],
     };
     if (!rival && !back.current) back.current = now;
     go(shot.current.x0, shot.current.z0, d);
@@ -170,6 +171,7 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: 
     const g = goal.current;
     const film = shot.current;
     let [bobX, bobY] = [0, 0];
+    let punch = 0; // çarpma anında görüntü bir an öne atılır
     if (film) {
       const at = (now - film.at) / 1000;
       const k = Math.min(1, at / TRAVEL);
@@ -182,9 +184,11 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: 
         bobY = Math.abs(Math.sin(step)) * MOTION.stepBobAmplitude * ease;
         bobX = Math.sin(step) * MOTION.stepBobAmplitude * 0.45 * ease;
       }
-      const hit = at - film.slam;
-      if (film.slam >= 0 && hit > 0 && hit < 0.6 && !film.calm) {
+      for (const jolt of film.calm ? [] : film.jolts) {
+        const hit = at - jolt;
+        if (hit <= 0 || hit > 0.6) continue;
         const power = Math.exp(-hit * 8) * 13 * MOTION.conquerSlamForce;
+        punch = Math.max(punch, Math.exp(-hit * 9) * 0.035 * MOTION.conquerSlamForce);
         bobY += Math.sin(hit * 62) * power;
         bobX += Math.sin(hit * 47 + 1) * power * 0.6;
       }
@@ -192,7 +196,7 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: 
       else invalidate();
     }
     // Adım ve sarsıntı görüntüyü kaydırır, kameranın yerini değiştirmez: birikip haritayı kaydıramaz
-    if (bobX || bobY) camera.setViewOffset(size.width, size.height, bobX, bobY, size.width, size.height);
+    if (bobX || bobY || punch) camera.setViewOffset(size.width, size.height, bobX + (size.width * punch) / 2, bobY + (size.height * punch) / 2, size.width * (1 - punch), size.height * (1 - punch));
     else if (camera.view?.enabled) camera.clearViewOffset();
     if (g.on) {
       const k = 1 - Math.exp(-Math.min(delta * 1000, 50) / 110);

@@ -47,3 +47,32 @@ html, body, #root {
 @keyframes march { from { stroke-dashoffset: 70; } to { stroke-dashoffset: 0; } }
 .march { animation: march 2.5s steps(20) infinite; }
 @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
+
+/* Giriş ekranı: altta hazır resim, üstünde (açılabilirse) canlı sahne. Tuval bilerek ekranın tamamını kaplamaz */
+.table-bg { position: absolute; inset: 0; background: #0b0706 url('/menu/sahne-dik.webp') center / cover no-repeat; }
+.table-bg canvas { position: absolute; left: 0; top: 0; width: 100%; height: 92%; opacity: 0; transition: opacity 0.6s; }
+.table-bg canvas.on { opacity: 1; }
+.table-bg::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#0000 66%, #0d0806e6 90%, #0d0806); }
+@media (orientation: landscape) { .table-bg { background-image: url('/menu/sahne-yan.webp'); } .table-bg::after { background: linear-gradient(90deg, #0000 45%, #0d080680 75%), linear-gradient(#0000 72%, #0d0806 92%); } }
+
+/* Altın çerçeveli mine düğme */
+.gilt {
+  --a: #4a3524; --b: #1b110a;
+  position: relative; border: 2px solid transparent; border-radius: 0.95rem; color: #fff4da; text-shadow: 0 1px 2px #000a;
+  background: linear-gradient(var(--a), var(--b)) padding-box, linear-gradient(#fff0b5, #d29a35 35%, #7a4c10 70%, #e9bd5d) border-box;
+  box-shadow: inset 0 2px 1px #ffffff55, inset 0 -9px 14px #0006, inset 0 0 0 1.5px #0007, 0 5px 0 #2c1705, 0 12px 18px #000a;
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.08s;
+}
+.gilt:active:not(:disabled) { transform: translateY(4px); filter: brightness(1.12); box-shadow: inset 0 2px 1px #ffffff55, inset 0 -5px 10px #0006, inset 0 0 0 1.5px #0007, 0 1px 0 #2c1705, 0 4px 8px #000a; }
+.gilt:disabled { --a: #5a534b; --b: #2b2723; color: #c9c0b3; text-shadow: 0 1px 2px #000a; filter: saturate(0.5); }
+.gilt-gold { --a: #ffc63a; --b: #c96f06; color: #2c1500; text-shadow: 0 1px 0 #ffe9a8; }
+.gilt-red { --a: #c22a36; --b: #5c0b16; }
+.gilt-green { --a: #1f8a55; --b: #073a24; }
+.gilt-blue { --a: #2b66a8; --b: #0b2346; }
+.gilt-rivets::before, .gilt-rivets::after {
+  content: ''; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-radius: 99px;
+  background: radial-gradient(circle at 35% 30%, #fff6cc, #d9a23c 45%, #5d380a); box-shadow: 0 1px 2px #000b;
+}
+.gilt-rivets::before { left: 9px; }
+.gilt-rivets::after { right: 9px; }
+.gilt-title { background: linear-gradient(#fff6cf 8%, #ffd873 38%, #c98a22 62%, #ffe08a 80%, #a86a12); background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #3a1f05) drop-shadow(0 5px 10px #000b); }
