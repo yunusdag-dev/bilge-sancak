@@ -16,6 +16,7 @@ import { useGame } from '../store/useGame';
 import { Battle, Route } from '../map3d/Battle';
 import { regionAt } from '../map3d/geometry';
 import { FOV, Rig, type MapApi } from '../map3d/Rig';
+import { releaseWith } from '../map3d/release';
 import { Scene } from '../map3d/Scene';
 import { Tide, Veil } from '../map3d/Water';
 import { lowerMap, mapStep, SHARPNESS } from '../map3d/quality';
@@ -139,7 +140,7 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed,
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: theme.sea }}>
       <div ref={box} className="absolute inset-0 touch-none" onPointerDown={down} onPointerMove={movePointer} onPointerUp={up} onPointerCancel={() => { press.current.fingers = 0; }}>
-        {!rescue.down && <Canvas resize={{ debounce: 0 }} key={`${perf ? 'p' : 'k'}${rescue.round}`} flat frameloop="demand" dpr={dpr} shadows={perf ? false : 'percentage'} gl={gl}
+        {!rescue.down && <Canvas resize={{ debounce: 0 }} key={`${perf ? 'p' : 'k'}${rescue.round}`} flat frameloop="demand" dpr={dpr} onCreated={(s) => releaseWith(s.gl)} shadows={perf ? false : 'percentage'} gl={gl}
           camera={{ fov: FOV, near: 20, far: 9000, position: [0, 900, 600] }}>
           <Scene game={game} selectedId={selectedId} highlight={highlight} dimmed={dimmed} shadows={!perf} theme={theme} />
           {routes.map((r) => <Route key={`${r.fromId}>${r.toId}`} {...r} />)}

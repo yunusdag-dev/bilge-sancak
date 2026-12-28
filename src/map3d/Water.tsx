@@ -223,6 +223,8 @@ void main() {
   #include <colorspace_fragment>
 }`;
 const OPEN_S = 1.9;
+/** Perdenin bir karede ne kadar ilerleyeceği (sn). İlk ağır karelerde atlamaz; yavaş telefonda ise harita bulutun altında kalmaz. */
+export const veilStep = (delta: number, sinceMs: number) => Math.min(delta, sinceMs > 2500 ? 0.5 : 0.05) / OPEN_S;
 
 /** Harita açılırken ekranı kaplayan bulutlar iki yana çekilir; `onOpen` yarısında haber verir (yazılar o zaman belirsin). */
 export function Veil({ theme, onOpen }: { theme: MapTheme; onOpen: () => void }) {
@@ -230,6 +232,7 @@ export function Veil({ theme, onOpen }: { theme: MapTheme; onOpen: () => void })
   const invalidate = useThree((s) => s.invalidate);
   const { width, height } = useThree((s) => s.size);
   const told = useRef(false);
+  const born = useRef(0);
   const mesh = useMemo(() => {
     const puffs = [0, 0, 1, -1];
     for (let i = 0; i < 26; i++) {
@@ -256,7 +259,8 @@ export function Veil({ theme, onOpen }: { theme: MapTheme; onOpen: () => void })
     if (gone) return;
     const u = mesh.m.uniforms;
     u.uAspect.value = width / Math.max(1, height);
-    u.uOpen.value = Math.min(1, u.uOpen.value + Math.min(delta, 0.05) / OPEN_S); // ilk kareler ağırdır, atlamasın
+    born.current ||= performance.now();
+    u.uOpen.value = Math.min(1, u.uOpen.value + veilStep(delta, performance.now() - born.current));
     if (u.uOpen.value > 0.4 && !told.current) { told.current = true; onOpen(); }
     if (u.uOpen.value >= 1) setGone(true);
     invalidate();

@@ -8,6 +8,15 @@ export const REWARDED_PER_MATCH = 3;
 export const FIRST_FREE_MATCHES = 1; // yeni oyuncunun ilk maçı reklamsız
 export const MIN_GAP_MS = 6 * 60_000;
 
+/**
+ * 18 yaşından küçüğe yalnızca genel izleyiciye uygun reklam istenir ve istek çocuk olarak işaretlenir:
+ * Google bu işaretle reklam kimliğini almaz, kişiselleştirme yapmaz (Google Play Aile politikası).
+ * İki yaş etiketi birlikte gönderilmez.
+ */
+export const audience = (adult: boolean) => (adult
+  ? { maxAdContentRating: 'ParentalGuidance', tagForUnderAgeOfConsent: false } as const
+  : { maxAdContentRating: 'General', tagForChildDirectedTreatment: true } as const);
+
 export interface AdMemory {
   matches: number; // biten maç sayısı
   lastAdAt: number;

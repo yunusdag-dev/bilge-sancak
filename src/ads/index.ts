@@ -4,10 +4,10 @@
  */
 import { create } from 'zustand';
 import { Capacitor } from '@capacitor/core';
-import { AdMob, InterstitialAdPluginEvents, MaxAdContentRating, RewardAdPluginEvents } from '@capacitor-community/admob';
+import { AdMob, InterstitialAdPluginEvents, RewardAdPluginEvents, type AdMobInitializationOptions } from '@capacitor-community/admob';
 import { setAudioPaused } from '../utils/sound';
 import { informed, needsAdChoice, personalisedAds, usePrivacy } from '../legal/privacy';
-import { mayShowInterstitial, type AdMemory } from './policy';
+import { audience, mayShowInterstitial, type AdMemory } from './policy';
 
 const env = import.meta.env;
 const REWARDED = (env.VITE_ADMOB_REWARDED as string | undefined) || 'ca-app-pub-3940256099942544/5224354917';
@@ -32,7 +32,7 @@ export function initAds(): Promise<boolean> {
       let consent = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: !p.adult });
       if (consent.isConsentFormAvailable && consent.status === 'REQUIRED') consent = await AdMob.showConsentForm();
       if (!consent.canRequestAds) { started = null; return false; }
-      await AdMob.initialize({ maxAdContentRating: MaxAdContentRating.ParentalGuidance, tagForUnderAgeOfConsent: !p.adult });
+      await AdMob.initialize(audience(p.adult) as AdMobInitializationOptions);
       useAds.setState({ ready: true, privacy: consent.privacyOptionsRequirementStatus === 'REQUIRED' });
       return true;
     } catch {

@@ -30,6 +30,6 @@ Oyuncuya gösterilen metin: `src/legal/texts.ts`. İşleme değişirse önce bur
 
 - Aydınlatma okunmadan hiçbir dış bağlantı kurulmaz.
 - Aydınlatma ile açık rıza ayrı ekranda, ayrı beyanla alınır. Rızanın varsayılanı kapalıdır ve geri alınabilir.
-- 18 yaşından küçüğe rıza sorulmaz; reklam isteği "rıza yaşının altında" olarak işaretlenir.
+- 18 yaşından küçüğe rıza sorulmaz; reklam isteği çocuk olarak işaretlenir (reklam kimliği alınmaz) ve yalnızca genel izleyiciye uygun reklam istenir.
 - Başvurular en geç 30 gün içinde yanıtlanır.
 - Veri ihlali öğrenilince en geç 72 saat içinde Kurul'a, etkilenen kişilere de en kısa sürede bildirilir.

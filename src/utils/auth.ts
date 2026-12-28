@@ -50,6 +50,9 @@ async function settle(error: AuthError) {
   else useAuth.setState({ status: 'guest', name: null, error });
 }
 
+/** Google her girişte hesabı sorsun: yoksa çıkış yapan oyuncuyu sormadan eski hesabına geri sokar. */
+export const chooser = (provider: Provider, first: boolean) => (provider === 'google' && first ? { queryParams: { prompt: 'select_account' } } : {});
+
 let asked: Provider = PROVIDERS[0];
 async function finish(url: string) {
   const r = parseCallback(url);
@@ -97,7 +100,7 @@ export async function signIn(provider: Provider, keep = true) {
   try {
     const native = Capacitor.isNativePlatform();
     const { auth } = await supabase();
-    const ask = { provider, options: { redirectTo: native ? APP_CALLBACK : location.origin + location.pathname, skipBrowserRedirect: true } };
+    const ask = { provider, options: { redirectTo: native ? APP_CALLBACK : location.origin + location.pathname, skipBrowserRedirect: true, ...chooser(provider, keep) } };
     const guest = keep && (await auth.getSession()).data.session?.user.is_anonymous;
     let { data, error } = guest ? await auth.linkIdentity(ask) : await auth.signInWithOAuth(ask);
     if (guest && error) ({ data, error } = await auth.signInWithOAuth(ask));

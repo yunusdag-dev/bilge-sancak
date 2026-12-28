@@ -49,7 +49,7 @@ export function notice(lang: LegalLang, c: Controller): Section[] {
     { h: 'Ne kadar saklanır?', p: [
       'Odalar: maç bitince ya da son hareketten en geç 15 dakika sonra silinir. Maç sonuçları: 90 gün. Haftalık puanlar: 8 hafta. Haftalık ödül kayıtları: 13 hafta. Kötüye kullanım sayaçları: yaklaşık 2 saat.',
       'Hesabın (Google\'dan gelen bilgiler, oyuncu numaran, takma adın, kullanıcı adın, arkadaş listen, toplam puanın, madalyaların ve galibiyet sayın): sen silene dek. Çevrimiçi bölümü bir yıl hiç kullanmazsan kendiliğinden silinir. Eski sürümlerden kalan misafir kayıtları 30 günde silinir.',
-      'Yanıtlanmayan arkadaşlık istekler: 90 gün. Oda davetleri: oda silinince.',
+      'Yanıtlanmayan arkadaşlık istekleri: 90 gün. Oda davetleri: oda silinince.',
       'IP adresini içeren bağlantı ve güvenlik günlükleri: en çok 30 gün. Verilerini kendin silsen de bu günlükler süre sonunda silinir.',
       'Google, reklam verilerini kendi politikasındaki sürelerle saklar.',
     ] },
