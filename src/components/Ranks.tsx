@@ -96,20 +96,22 @@ export function RanksScreen() {
   );
 
   return (
-    <div className="sea flex h-full flex-col items-center px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-[max(env(safe-area-inset-top),0.75rem)]">
-      <div className="parchment flex min-h-0 w-full max-w-md flex-1 flex-col rounded-2xl border-4 border-amber-900 shadow-2xl">
-        <div className="flex items-center gap-2 p-3 pb-2">
+    <div className="sea flex h-full flex-col items-center wide-safe px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-[max(env(safe-area-inset-top),0.75rem)]">
+      <div className="parchment flex min-h-0 w-full max-w-md wide:max-w-3xl flex-1 flex-col rounded-2xl border-4 border-amber-900 shadow-2xl">
+        <div className="wide:flex wide:items-center wide:pr-3">
+        <div className="flex items-center gap-2 p-3 pb-2 wide:flex-1">
           <button onClick={back} aria-label={t(lang, 'back')} className="rounded-full bg-amber-900/15 p-2.5 active:scale-90"><ArrowLeft size={16} /></button>
           <h1 className="font-display min-w-0 flex-1 text-xl font-extrabold">{t(lang, 'ranks')}</h1>
           <button onClick={() => { sfx.click(); void load(scope, true); }} disabled={busy} aria-label={t(lang, 'ranksRetry')} className="rounded-full bg-amber-900/15 p-2.5 active:scale-90 disabled:opacity-50">
             <RefreshCw size={16} className={busy ? 'animate-spin' : ''} />
           </button>
         </div>
-        <div role="tablist" className="mx-3 flex gap-1.5 rounded-xl bg-black/15 p-1">
+        <div role="tablist" className="mx-3 wide:mx-0 wide:w-80 flex gap-1.5 rounded-xl bg-black/15 p-1">
           {(['week', 'all'] as const).map((k) => (
             <button key={k} role="tab" aria-selected={scope === k} onClick={() => { sfx.click(); setScope(k); setPicked(null); }}
               className={`flex-1 rounded-lg py-2 text-sm font-bold active:scale-95 ${scope === k ? 'bg-amber-900 text-amber-50 shadow' : ''}`}>{t(lang, k === 'week' ? 'ranksWeek' : 'ranksAll')}</button>
           ))}
+        </div>
         </div>
 
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
@@ -226,13 +228,13 @@ export function ChestDialog() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4">
       <motion.div role="dialog" aria-label={t(lang, 'chestTitle', { r: rank })} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-5 text-center shadow-2xl">
+        className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-5 text-center shadow-2xl wide:space-y-1.5 wide:p-3">
         <div className="flex items-center justify-center gap-2">
           <Medal size={26} fill={metal} color="#3a2414" strokeWidth={1.5} />
           <h2 className="font-display text-xl font-extrabold">{rankTitle(lang, rank)}</h2>
         </div>
         <p className="text-base font-bold">{t(lang, 'chestTitle', { r: rank })}</p>
-        <svg viewBox="0 0 120 92" className="mx-auto mt-7 w-44 overflow-visible" aria-hidden="true">
+        <svg viewBox="0 0 120 92" className="mx-auto mt-7 w-44 overflow-visible wide:mt-4 wide:w-24" aria-hidden="true">
           <AnimatePresence>{got && <motion.ellipse cx="60" cy="44" rx="46" ry="26" fill={metal} initial={{ opacity: 0 }} animate={{ opacity: 0.55 }} />}</AnimatePresence>
           <motion.g animate={got ? { rotate: -26, y: -3, x: -5 } : { rotate: [0, -2.5, 2, 0] }} transition={got ? { type: 'spring', damping: 9 } : { repeat: Infinity, duration: 1.6, repeatDelay: 0.8 }} style={{ transformOrigin: '20px 44px' }}>
             <path d="M18 44 V34 Q18 16 38 16 H82 Q102 16 102 34 V44 Z" fill="#7a4a21" stroke="#2e1a0b" strokeWidth="3" />

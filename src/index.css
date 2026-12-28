@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Yan tutulan telefon: geniş ama alçak ekran. Dik telefon, klavye açıkken bile bu kurala girmez; tablet de girmez. */
+@custom-variant wide (@media (orientation: landscape) and (max-height: 560px) and (min-width: 560px));
+
 @theme {
   --font-display: "Cinzel", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
@@ -17,6 +20,14 @@ html, body, #root {
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
+}
+
+/* Yan modda: haritanın yanındaki sütunun genişliği ve kamera çentiği payı */
+:root { --side: clamp(16.5rem, 36vw, 20rem); }
+@media (orientation: landscape) and (max-height: 560px) and (min-width: 560px) {
+  .wide-safe { padding-left: max(env(safe-area-inset-left), 1rem); padding-right: max(env(safe-area-inset-right), 1rem); }
+  /* Uzun kartta asıl düğme ekranın altına yapışır; aşağı kaydırmadan basılır */
+  .wide-foot { position: sticky; bottom: -0.75rem; z-index: 1; margin: 0 -0.75rem -0.75rem; padding: 0.5rem 0.75rem 0.75rem; border-radius: 0 0 0.75rem 0.75rem; background: #e6d5a8; box-shadow: 0 -8px 10px -8px rgb(69 26 3 / 0.45); }
 }
 
 .font-display { font-family: var(--font-display); }

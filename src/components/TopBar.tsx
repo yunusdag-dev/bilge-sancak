@@ -19,13 +19,13 @@ export function TopBar() {
   const me = game.players.find((p) => p.id === myId)!;
 
   return (
-    <header className="relative z-20 border-b border-amber-900/60 bg-gradient-to-b from-[#2a1d14] to-[#1b1410] px-2 pb-2 pt-[max(env(safe-area-inset-top),0.5rem)]">
+    <header className="relative z-20 border-b border-amber-900/60 bg-gradient-to-b from-[#2a1d14] to-[#1b1410] px-2 pb-2 pt-[max(env(safe-area-inset-top),0.5rem)] wide:col-start-2 wide:row-start-1 wide:border-l wide:pr-[max(env(safe-area-inset-right),0.5rem)] wide:has-[.fixed]:z-40">
       <div className="mb-1.5 flex items-center justify-between text-xs">
         <button onClick={() => { sfx.click(); goMenu(); }} aria-label={t(lang, 'quit')} className="rounded-full bg-black/40 p-2 text-amber-100 active:scale-90">
           <Home size={16} />
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 wide:flex-wrap wide:justify-center wide:gap-x-1.5 wide:gap-y-0.5">
           <span className="font-display text-sm tracking-wider text-amber-200">
             {t(lang, 'round')} {Math.min(game.round, game.maxRounds)}/{game.maxRounds}
           </span>
@@ -48,7 +48,7 @@ export function TopBar() {
       </div>
 
       {/* Oyuncu kartları */}
-      <div className={game.players.length > 4 ? 'grid grid-cols-3 gap-1' : 'flex gap-1.5'}>
+      <div className={game.players.length > 4 ? 'grid grid-cols-3 gap-1 wide:grid-cols-2' : game.players.length > 2 ? 'flex gap-1.5 wide:grid wide:grid-cols-2 wide:gap-1' : 'flex gap-1.5'}>
         {game.players.map((p) => {
           const b = getBanner(p.bannerId);
           const active = planning && p.id === myId;
@@ -56,7 +56,7 @@ export function TopBar() {
           return (
             <div
               key={p.id}
-              className={`flex min-w-0 flex-1 items-center gap-1.5 rounded-lg border px-1.5 py-1 transition ${active ? 'scale-[1.03] shadow-[0_0_12px_rgba(255,210,74,.5)]' : 'opacity-80'} ${p.alive ? '' : 'grayscale line-through opacity-40'}`}
+              className={`flex min-w-0 flex-1 items-center gap-1.5 rounded-lg border px-1.5 py-1 wide:py-0.5 transition ${active ? 'scale-[1.03] shadow-[0_0_12px_rgba(255,210,74,.5)]' : 'opacity-80'} ${p.alive ? '' : 'grayscale line-through opacity-40'}`}
               style={{ borderColor: active ? '#ffd24a' : b.dark, background: `linear-gradient(135deg, ${b.dark}, ${b.color}66)` }}
             >
               <BannerBadge bannerId={p.bannerId} size={22} />

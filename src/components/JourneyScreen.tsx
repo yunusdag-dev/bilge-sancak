@@ -35,14 +35,15 @@ export function JourneyScreen() {
 
   return (
     <div className="sea flex h-full flex-col">
-      <header className="flex items-center gap-3 px-4 pb-3 pt-[max(env(safe-area-inset-top),0.75rem)]">
+      <header className="flex items-center gap-3 wide-safe px-4 pb-3 pt-[max(env(safe-area-inset-top),0.75rem)]">
         <button onClick={() => { sfx.click(); goMenu(); }} aria-label={t(lang, 'back')} className="rounded-full bg-black/50 p-2.5 text-amber-100 active:scale-90"><ArrowLeft size={18} /></button>
         <h1 className="font-display min-w-0 flex-1 text-xl font-extrabold text-amber-200">{t(lang, 'journey')}</h1>
         <span className="flex items-center gap-1 text-sm font-bold text-amber-200"><Star size={15} fill="currentColor" /> {total}/{CHAPTERS.length * 3}</span>
       </header>
 
+      <div className="flex min-h-0 flex-1 flex-col wide-safe wide:flex-row wide:gap-4">
       {/* Listeyle kaymaz: hangi soruların geleceği bölüme girmeden hep görünür */}
-      <div className="px-4 pb-3">
+      <div className="px-4 pb-3 wide:w-72 wide:shrink-0 wide:px-0">
         <div className="parchment mx-auto max-w-md rounded-xl border-2 border-amber-900 px-3 pb-2.5 pt-2">
           <Seg label={t(lang, 'questionKind')} value={journey.exam ?? 'general'} onChange={(v) => setJourneyExam(v === 'general' ? null : v as Exam)}
             items={[['general', t(lang, 'kindGeneral')], ...EXAMS.map((e) => [e, EXAM_NAMES[e]])]} />
@@ -50,8 +51,8 @@ export function JourneyScreen() {
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-[max(env(safe-area-inset-bottom),1.25rem)]">
-        <div className="mx-auto max-w-md">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-[max(env(safe-area-inset-bottom),1.25rem)] wide:px-0">
+        <div className="mx-auto max-w-md wide:max-w-none">
           <div className="mb-1 text-xs font-bold text-amber-100/80">{t(lang, 'banner')}</div>
           <div className="mb-4 grid grid-cols-6 gap-1">
             {BANNERS.map((b) => (
@@ -109,6 +110,7 @@ export function JourneyScreen() {
           </ol>
           <p className="mt-4 text-center text-xs text-amber-100/70">{t(lang, 'starInfo')}</p>
         </div>
+      </div>
       </div>
     </div>
   );

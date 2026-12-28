@@ -9,13 +9,13 @@ import { useBack } from '../utils/native';
 import { sfx } from '../utils/sound';
 import { t } from '../utils/i18n';
 
-const card = 'parchment flex max-h-full w-full max-w-sm flex-col gap-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl';
+const card = 'parchment flex max-h-full w-full max-w-sm flex-col gap-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl wide:max-w-2xl wide:gap-2 wide:overflow-y-auto wide:p-3';
 const plain = 'w-full rounded-xl border-2 border-amber-900 bg-amber-50/70 py-3 text-sm font-bold active:scale-95';
 
 function NoticeText() {
   const lang = useGame((s) => s.lang);
   return (
-    <div tabIndex={0} className="min-h-0 flex-1 select-text space-y-3 overflow-y-auto rounded-lg bg-amber-50/60 p-3 text-[13px] leading-snug">
+    <div tabIndex={0} className="min-h-0 flex-1 wide:min-h-28 select-text space-y-3 overflow-y-auto rounded-lg bg-amber-50/60 p-3 text-[13px] leading-snug">
       {notice(lang, CONTROLLER).map((s) => (
         <section key={s.h}>
           <h3 className="font-extrabold">{s.h}</h3>
@@ -35,7 +35,7 @@ export function PrivacyGate() {
   const [adult, setAdult] = useState<boolean | null>(null);
 
   return (
-    <div className="sea flex h-full items-center justify-center px-4 py-[max(env(safe-area-inset-top),1.5rem)]">
+    <div className="sea flex h-full items-center justify-center wide-safe px-4 py-[max(env(safe-area-inset-top),1.5rem)] wide:py-2">
       {!informed(p) ? (
         <div className={card}>
           <div className="flex items-center justify-between gap-2">
@@ -92,7 +92,7 @@ export function PrivacyButton() {
         <ShieldCheck size={16} /> {t(lang, 'pvMenu')}
       </button>
       {view && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 py-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center wide-safe bg-black/70 px-4 py-6 wide:py-2">
           <div role="dialog" aria-label={t(lang, 'pvMenu')} className={card}>
             <div className="flex items-center justify-between border-b border-amber-900/25 pb-2">
               <h2 className="font-display text-lg font-extrabold">{t(lang, view === 'text' ? 'pvTitle' : view === 'erase' ? 'pvErase' : 'pvMenu')}</h2>

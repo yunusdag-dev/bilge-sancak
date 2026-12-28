@@ -83,8 +83,8 @@ export function Lobby() {
   const bots = Math.min(setup.bots, maxBots);
 
   return (
-    <div className="sea flex h-full flex-col items-center justify-center-safe overflow-y-auto px-5 py-10">
-      <div className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
+    <div className="sea flex h-full flex-col items-center justify-center-safe overflow-y-auto wide-safe px-5 py-10 wide:py-3">
+      <div className="parchment w-full max-w-sm wide:max-w-3xl space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
         <div className="flex items-center gap-2">
           <button onClick={back} aria-label={t(lang, room ? 'mpLeave' : 'back')} className="rounded-full bg-amber-900/15 p-2.5 active:scale-90">
             <ArrowLeft size={16} />
@@ -117,6 +117,7 @@ export function Lobby() {
               </>
             ) : (
               <>
+                <div className="space-y-3 wide:grid wide:grid-cols-2 wide:gap-3 wide:space-y-0">
                 {([['mpRandom', Shuffle, 'bg-red-800 text-white', () => { sfx.conquer(); void quick(profile()); }],
                   ['mpCreate', Plus, 'bg-emerald-800 text-white', () => { sfx.click(); setMaking(true); }]] as const).map(([key, Icon, style, go]) => (
                   <button key={key} onClick={go} disabled={busy} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left shadow active:scale-95 disabled:opacity-50 ${style}`}>
@@ -128,6 +129,7 @@ export function Lobby() {
                     <ChevronRight size={18} className="shrink-0 opacity-70" />
                   </button>
                 ))}
+                </div>
                 <form onSubmit={(e) => { e.preventDefault(); if (code.length === 6 && !busy) { sfx.click(); void join(profile(), code); } }}>
                   <div className="mb-1 text-xs font-bold">{t(lang, 'mpHaveCode')}</div>
                   <div className="flex gap-2">
@@ -144,7 +146,8 @@ export function Lobby() {
             {backend().online && <p className="text-xs opacity-80">{t(lang, 'pvLobby')}</p>}
           </>
         ) : (
-          <>
+          <div className="space-y-3 wide:grid wide:grid-cols-2 wide:gap-4 wide:space-y-0">
+            <div className="space-y-3 wide:min-w-0">
             <div className="flex gap-2">
               <button onClick={() => navigator.clipboard?.writeText(room.code).then(() => flash('copied'), () => {})}
                 className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-dashed border-amber-900/50 bg-amber-50/60 py-2 active:scale-95">
@@ -177,7 +180,9 @@ export function Lobby() {
               )}
             </ul>
             {room.open && crowd < 2 && <p className="text-xs">{t(lang, 'mpSearchingInfo')}</p>}
+            </div>
 
+            <div className="space-y-3 wide:min-w-0">
             <div className="grid grid-cols-6 gap-1">
               {BANNERS.map((b) => {
                 const taken = room.players.some((p) => p.banner === b.id && !p.me);
@@ -202,8 +207,10 @@ export function Lobby() {
                   items={(['short', 'normal', 'long'] as const).map((k) => [k, t(lang, 'lenRounds', { n: ROUNDS[k] })])} />
                 <Seg label={t(lang, 'mpBots')} value={String(bots)} onChange={(v) => useNet.setState({ setup: { ...setup, bots: Number(v) } })}
                   items={Array.from({ length: maxBots + 1 }, (_, i) => [String(i), String(i)] as [string, string])} />
-                <button disabled={busy || crowd < 2} onClick={() => { sfx.conquer(); void start(); }}
-                  className="w-full rounded-xl bg-red-800 py-3 font-extrabold text-white active:scale-95 disabled:opacity-40">{t(lang, left !== null ? 'mpStartNow' : 'start')}</button>
+                <div className="wide-foot">
+                  <button disabled={busy || crowd < 2} onClick={() => { sfx.conquer(); void start(); }}
+                    className="w-full rounded-xl bg-red-800 py-3 font-extrabold text-white active:scale-95 disabled:opacity-40">{t(lang, left !== null ? 'mpStartNow' : 'start')}</button>
+                </div>
                 {crowd < 2 && !room.open && <p className="text-center text-xs font-semibold opacity-75">{t(lang, 'mpNeedTwo')}</p>}
               </>
             ) : (
@@ -219,7 +226,8 @@ export function Lobby() {
                 <Bot size={16} /> {t(lang, 'mpPlayBots')}
               </button>
             )}
-          </>
+            </div>
+          </div>
         )}
 
         {error && <p role="alert" className="text-center text-sm font-bold text-red-800">{t(lang, `mpErr_${error}`)}</p>}

@@ -196,12 +196,14 @@ export function DuelModal() {
 
   return (
     <AnimatePresence>
-      <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <motion.div className="fixed inset-0 z-50 flex wide-safe items-end justify-center bg-black/80 sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
         <motion.div
           initial={{ y: 80, scale: 0.9, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-          className={`parchment max-h-[calc(100dvh_-_max(env(safe-area-inset-top),0.5rem))] w-full max-w-lg overflow-y-auto rounded-t-3xl border-4 p-3.5 pb-[max(env(safe-area-inset-bottom),0.9rem)] shadow-2xl sm:rounded-3xl ${youAttack ? 'border-red-900' : 'border-sky-900'}`}
+          className={`parchment max-h-[calc(100dvh_-_max(env(safe-area-inset-top),0.5rem))] w-full max-w-lg overflow-y-auto rounded-t-3xl border-4 p-3.5 pb-[max(env(safe-area-inset-bottom),0.9rem)] shadow-2xl sm:rounded-3xl wide:flex wide:max-h-[calc(100dvh_-_0.75rem)] wide:max-w-4xl wide:gap-3.5 wide:overflow-hidden wide:rounded-2xl wide:p-3 ${youAttack ? 'border-red-900' : 'border-sky-900'}`}
         >
+          {/* Yan modda solda soru, sağda şıklar; dik modda alt alta */}
+          <div className="wide:min-w-0 wide:flex-1 wide:overflow-y-auto">
           {/* başlık */}
           <div className="mb-2 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
@@ -234,8 +236,10 @@ export function DuelModal() {
           <Countdown key={qid} start={startRef} seconds={seconds} stopped={answered} onTimeUp={() => { myMs.current = seconds * 1000; answerDuel(null, myMs.current); }} />
 
           <p className={`mb-3 text-[17px] ${res ? '' : 'min-h-[3.5rem]'} font-bold leading-snug`}>{q.question}</p>
+          </div>
 
-          <div className="grid gap-2">
+          <div className="wide:-m-1.5 wide:min-w-0 wide:flex-[1.15] wide:overflow-y-auto wide:p-1.5">
+          <div className="grid gap-2 wide:gap-1.5">
             {q.options.map((o, i) => {
               // Rakip cevaplamadan doğru şık gösterilmez; rakibin sırasında (savunurken) bilemediysem hiç gösterilmez
               const isCorrect = !!res && i === q.correctIndex && (youAttack || choice === i);
@@ -250,7 +254,7 @@ export function DuelModal() {
                   animate={isWrong ? { x: [0, -8, 8, -6, 6, 0] } : isCorrect ? { scale: [1, 1.04, 1] } : {}}
                   disabled={answered || gone}
                   onClick={() => pick(i)}
-                  className={`flex min-h-[3rem] items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-left text-[15px] font-semibold transition-colors
+                  className={`flex min-h-[3rem] wide:min-h-[2.5rem] wide:py-1 wide:leading-tight items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-left text-[15px] font-semibold transition-colors
                     ${gone ? 'invisible' : ''}
                     ${mineWaiting ? 'border-amber-900 bg-amber-300' : isCorrect ? 'border-emerald-700 bg-emerald-400 text-emerald-950' : isWrong ? 'border-red-800 bg-red-400 text-red-950' : 'border-amber-900/50 bg-amber-50/70 active:bg-amber-200'}`}
                 >
@@ -262,14 +266,14 @@ export function DuelModal() {
           </div>
 
           {!answered && (
-            <div className="mt-3 grid grid-cols-4 gap-1.5">
+            <div className="mt-3 grid grid-cols-4 gap-1.5 wide:mt-2">
               {(['fifty', 'time', 'swap', 'double'] as const).map((k) => {
                 const Icon = JOKER_ICONS[k];
                 const used = duel.used.includes(k);
                 const locked = k === 'swap' && !canSwap(duel);
                 return (
                   <button key={k} onClick={() => joker(k)} disabled={used || locked || me.jokers[k] <= 0} title={t(lang, `jokerInfo_${k}`, { n: TIME_JOKER_SECONDS })}
-                    className={`relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[11px] font-bold leading-tight text-white shadow active:scale-95 ${used ? 'bg-emerald-800' : 'bg-indigo-800 disabled:opacity-40'}`}>
+                    className={`relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 wide:gap-0.5 wide:py-1.5 text-[11px] font-bold leading-tight text-white shadow active:scale-95 ${used ? 'bg-emerald-800' : 'bg-indigo-800 disabled:opacity-40'}`}>
                     <Icon size={18} /> {t(lang, `joker_${k}`)}
                     <span className="absolute -right-1 -top-1.5 rounded-full bg-amber-400 px-1.5 text-[11px] font-extrabold text-black">{me.jokers[k]}</span>
                   </button>
@@ -280,7 +284,7 @@ export function DuelModal() {
 
           {!answered && youAttack && !contest && (
             <button onClick={() => { if (retreat()) sfx.click(); }} disabled={me.retreats <= 0}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-amber-900/50 px-3 py-2 text-left active:scale-95 disabled:opacity-50">
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-amber-900/50 px-3 py-2 text-left wide:mt-1.5 wide:py-1 wide:leading-tight active:scale-95 disabled:opacity-50">
               <Undo2 size={18} className="shrink-0" />
               <span className="shrink-0 text-sm font-extrabold">{t(lang, 'retreat')}</span>
               <span className="text-xs font-semibold">{me.retreats > 0 ? t(lang, 'retreatInfo', { n: me.retreats }) : t(lang, 'retreatNone')}</span>
@@ -295,7 +299,7 @@ export function DuelModal() {
 
           {/* sonuç */}
           {res && (
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-3 rounded-2xl border-2 border-amber-900/60 bg-amber-100/80 p-3 text-center">
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-3 rounded-2xl border-2 border-amber-900/60 bg-amber-100/80 p-3 text-center wide:mt-1.5 wide:p-2 wide:leading-tight">
               <div className={`font-display text-xl font-extrabold ${iRetreated ? 'text-stone-800' : (contest ? choice === q.correctIndex : myWins) ? 'text-emerald-800' : 'text-red-800'}`}>
                 {iRetreated ? t(lang, 'retreatTitle') : choice === null ? t(lang, 'timeUp') : choice === q.correctIndex ? t(lang, 'correct') : t(lang, 'wrong')}
               </div>
@@ -330,10 +334,10 @@ export function DuelModal() {
               )}
               {q.explanation && (youAttack || choice === q.correctIndex) && <div className={game.exam ? 'mt-1.5 rounded-lg bg-amber-900/10 px-2 py-1.5 text-sm font-semibold' : 'mt-1 text-xs italic opacity-80'}>{q.explanation}</div>}
               {youAttack && res.outcome === 'breached' ? (
-                <div className="mt-2.5 grid gap-1.5">
+                <div className="mt-2.5 grid gap-1.5 wide:mt-1.5 wide:gap-1">
                   {TACTICS.map(({ id, icon: Icon, style }) => (
                     <button key={id} onClick={() => close(id)}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-2 text-left shadow active:scale-95 ${style}`}>
+                      className={`flex items-center gap-3 rounded-xl px-3 py-2 wide:py-1 text-left shadow active:scale-95 ${style}`}>
                       <Icon size={20} className="shrink-0" />
                       <span>
                         <span className="block text-sm font-extrabold">{t(lang, `tac_${id}` as 'tac_raid')}</span>
@@ -349,6 +353,7 @@ export function DuelModal() {
               )}
             </motion.div>
           )}
+          </div>
         </motion.div>
       </motion.div>
     </AnimatePresence>

@@ -47,7 +47,7 @@ export function AccountButton() {
       {open && (
         <div onClick={close} className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
           <div role="dialog" aria-label={t(lang, 'account')} onClick={(e) => e.stopPropagation()}
-            className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
+            className="parchment max-h-[96dvh] w-full max-w-sm space-y-3 overflow-y-auto rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-amber-900/25 pb-2">
               <h2 className="font-display text-lg font-extrabold">{t(lang, 'account')}</h2>
               <button onClick={close} aria-label={t(lang, 'close')} className="rounded-full bg-amber-900/15 p-2 active:scale-90"><X size={16} /></button>

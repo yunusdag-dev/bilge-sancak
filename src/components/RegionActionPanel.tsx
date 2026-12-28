@@ -17,7 +17,7 @@ interface Props {
   onDone: () => void;
 }
 
-const btn = 'flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold shadow-lg transition active:scale-95 disabled:opacity-40 disabled:active:scale-100';
+const btn = 'flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold shadow-lg transition active:scale-95 wide:basis-auto wide:whitespace-nowrap wide:py-2.5 disabled:opacity-40 disabled:active:scale-100';
 
 /** Alt panel: seçili bölgeye göre Başkent Yap ya da bu turun emri (saldırı, kale, pas). Emir verilince değişmez. */
 export function RegionActionPanel({ selectedId, attackable, clock, onDone }: Props) {
@@ -47,10 +47,10 @@ export function RegionActionPanel({ selectedId, attackable, clock, onDone }: Pro
   const waiting = !me.alive ? t(lang, 'spectate') : scene || duel ? t(lang, 'playing') : t(lang, game.battles ? 'waitOthers' : 'orderWait');
 
   return (
-    <div className="z-10 border-t-2 border-amber-700/70 bg-gradient-to-t from-[#1b1410] to-[#2a1d14] px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2.5">
-      <div className="mx-auto max-w-2xl">
+    <div className="z-10 border-t-2 border-amber-700/70 bg-gradient-to-t from-[#1b1410] to-[#2a1d14] px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2.5 wide:col-start-2 wide:row-start-2 wide:min-h-0 wide:overflow-y-auto wide:border-l wide:border-t-0 wide:pb-0 wide:pr-[max(env(safe-area-inset-right),0.75rem)]">
+      <div className="mx-auto max-w-2xl wide:flex wide:min-h-full wide:flex-col">
       {region && st ? (
-        <motion.div key={selectedId} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-2.5 flex items-center justify-between gap-2">
+        <motion.div key={selectedId} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-2.5 flex items-center justify-between gap-2 wide:mb-0 wide:items-start">
           <div className="min-w-0">
             <div className="font-display truncate text-lg font-extrabold leading-tight text-amber-100">{region.name[lang]}</div>
             <div className="text-xs font-semibold text-amber-200">
@@ -79,7 +79,8 @@ export function RegionActionPanel({ selectedId, attackable, clock, onDone }: Pro
         </div>
       )}
 
-      <div className="flex gap-2">
+      {/* Yan modda düğmeler sütunun dibinde, başparmağın altında durur; açıklamalar üstte kalır */}
+      <div className="flex gap-2 wide:sticky wide:bottom-0 wide:order-2 wide:mt-auto wide:flex-wrap wide:gap-1.5 wide:bg-[#1b1410] wide:pb-[max(env(safe-area-inset-bottom),0.75rem)] wide:pt-2">
         {picking && (
           <button className={`${btn} bg-amber-500 text-black`} disabled={!settles}
             onClick={() => { sfx.conquer(); pickCapital(selectedId!); onDone(); }}>
@@ -105,32 +106,32 @@ export function RegionActionPanel({ selectedId, attackable, clock, onDone }: Pro
           </button>
         )}
         {!picking && myTurn && (
-          <button className={`${btn} max-w-[7rem] bg-stone-700 text-amber-100`} onClick={() => { sfx.click(); if (order({ type: 'pass' })) onDone(); }}>
+          <button className={`${btn} max-w-[7rem] bg-stone-700 text-amber-100 wide:max-w-none`} onClick={() => { sfx.click(); if (order({ type: 'pass' })) onDone(); }}>
             <SkipForward size={16} /> {t(lang, 'pass')}
           </button>
         )}
       </div>
       {isMine && myTurn && !st!.hasFortress && fortFull && (
-        <div className="mt-1.5 text-center text-xs text-amber-200">{t(lang, 'fortFull', { ...forts, k: FORT_QUOTA.perRegions, x: FORT_QUOTA.max })}</div>
+        <div className="mt-1.5 text-center text-xs text-amber-200 wide:text-left">{t(lang, 'fortFull', { ...forts, k: FORT_QUOTA.perRegions, x: FORT_QUOTA.max })}</div>
       )}
       {canBuild && isStrategic(game, me.id, selectedId!) && (
-        <div className="mt-1.5 text-center text-xs text-amber-200">{t(lang, 'fortStrategic')}</div>
+        <div className="mt-1.5 text-center text-xs text-amber-200 wide:text-left">{t(lang, 'fortStrategic')}</div>
       )}
       {isMine && myTurn && !st!.hasFortress && !fortFull && me.gold < cost && (
-        <div className="mt-1.5 text-center text-[11px] text-red-300">{t(lang, 'notEnoughGold')} ({me.gold}/{cost})</div>
+        <div className="mt-1.5 text-center text-[11px] text-red-300 wide:text-left">{t(lang, 'notEnoughGold')} ({me.gold}/{cost})</div>
       )}
       {block && (
-        <div className="mt-1.5 text-center text-xs text-amber-200">
+        <div className="mt-1.5 text-center text-xs text-amber-200 wide:text-left">
           {!inPlay(game, selectedId!) ? t(lang, 'outOfChapter') : block === 'ring' ? t(lang, 'siegeRing', siegeRing(game, me.id, selectedId!))
             : block === 'gold' ? t(lang, 'siegeGold', { n: CAPITAL_SIEGE.cost, m: me.gold }) : t(lang, block === 'rest' ? 'armyRests' : 'cantReach')}
         </div>
       )}
-      {selectedId && !myTurn && !picking && !scene && game.phase === 'play' && <div role="status" className="text-center text-xs font-semibold text-amber-200">{waiting}</div>}
-      {clock !== null && myTurn && <div role="status" className="mt-1.5 text-center text-xs font-extrabold text-red-300">{t(lang, 'orderClock', { n: clock })}</div>}
-      {!selectedId && myTurn && resting(game, me) && <div className="text-center text-xs text-amber-200">{t(lang, 'armyRests')}</div>}
-      {picking && st?.owner === null && !settles && <div className="mt-1.5 text-center text-xs text-amber-200">{t(lang, 'capitalClose', { n: CAPITAL_GAP })}</div>}
+      {selectedId && !myTurn && !picking && !scene && game.phase === 'play' && <div role="status" className="text-center text-xs font-semibold text-amber-200 wide:mt-1.5 wide:text-left">{waiting}</div>}
+      {clock !== null && myTurn && <div role="status" className="mt-1.5 text-center text-xs font-extrabold text-red-300 wide:text-left">{t(lang, 'orderClock', { n: clock })}</div>}
+      {!selectedId && myTurn && resting(game, me) && <div className="text-center text-xs text-amber-200 wide:mt-1.5 wide:text-left">{t(lang, 'armyRests')}</div>}
+      {picking && st?.owner === null && !settles && <div className="mt-1.5 text-center text-xs text-amber-200 wide:text-left">{t(lang, 'capitalClose', { n: CAPITAL_GAP })}</div>}
       {canAttack && (
-        <div className="mt-1.5 text-center text-xs text-amber-200">
+        <div className="mt-1.5 text-center text-xs text-amber-200 wide:text-left">
           {t(lang, st!.shields > 1 ? (st!.isCapital ? 'capitalInfo' : 'shieldInfo') : st!.breach === me.id ? 'breachOpen' : 'needAnswers', { n: answersNeeded(game, me.id, selectedId!) })}
         </div>
       )}

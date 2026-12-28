@@ -61,9 +61,9 @@ export function Council({ onClose }: { onClose: () => void }) {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose}
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-3 py-6">
+      className="fixed inset-0 z-40 flex items-center justify-center wide-safe bg-black/70 px-3 py-6 wide:py-2">
       <div role="dialog" aria-label={t(lang, 'council')} onClick={(e) => e.stopPropagation()}
-        className="parchment flex max-h-full w-full max-w-md flex-col rounded-2xl border-4 border-amber-900 shadow-2xl">
+        className="parchment flex max-h-full w-full max-w-md wide:max-w-3xl flex-col rounded-2xl border-4 border-amber-900 shadow-2xl">
         <div className="flex items-center gap-1.5 p-3 pb-2">
           {(['realms', 'market'] as const).map((k) => (
             <button key={k} onClick={() => { sfx.click(); setTab(k); }} aria-pressed={tab === k}
@@ -84,7 +84,7 @@ export function Council({ onClose }: { onClose: () => void }) {
 
         <div className="min-h-0 flex-1 overflow-y-auto border-t border-amber-900/25 p-3">
           {tab === 'realms' ? (
-            <ul className="space-y-2">
+            <ul className="space-y-2 wide:grid wide:grid-cols-2 wide:gap-2 wide:space-y-0">
               {rows.map(({ r, owned, total }) => (
                 <li key={r.id} className={`rounded-xl p-2.5 ${owned === total ? 'bg-emerald-800 text-emerald-50' : 'bg-black/8'}`}>
                   <div className="flex justify-between text-sm font-extrabold"><span>{r.name[lang]}</span><span className="tabular-nums">{owned}/{total}</span></div>
@@ -99,7 +99,7 @@ export function Council({ onClose }: { onClose: () => void }) {
               ))}
             </ul>
           ) : (
-            <ul className="space-y-2">
+            <ul className="space-y-2 wide:grid wide:grid-cols-2 wide:gap-2 wide:space-y-0">
               {JOKERS.map((k) => {
                 const Icon = JOKER_ICONS[k];
                 return (

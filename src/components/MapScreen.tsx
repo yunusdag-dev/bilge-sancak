@@ -192,10 +192,10 @@ export function MapScreen() {
   const noticeRealm = realmNotice && REALM_MAP[realmNotice.realmId];
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col wide:grid wide:grid-cols-[minmax(0,1fr)_calc(var(--side)_+_env(safe-area-inset-right))] wide:grid-rows-[auto_minmax(0,1fr)]">
       <TopBar />
-      {online && link !== 'open' && <div role="status" className="bg-red-800 py-1 text-center text-xs font-bold text-white">{t(lang, 'mpReconnecting')}</div>}
-      <div className="relative min-h-0 flex-1">
+      {online && link !== 'open' && <div role="status" className="bg-red-800 py-1 text-center text-xs font-bold text-white wide:z-20 wide:col-start-1 wide:row-start-1 wide:self-start">{t(lang, 'mpReconnecting')}</div>}
+      <div className="relative min-h-0 flex-1 wide:col-start-1 wide:row-span-2 wide:row-start-1">
         <GameMap
           game={game}
           lang={lang}

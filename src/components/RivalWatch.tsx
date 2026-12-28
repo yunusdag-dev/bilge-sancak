@@ -63,7 +63,7 @@ export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrives
   return (
     <motion.section aria-label={title}
       initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
-      className="parchment absolute inset-x-2 bottom-2 z-10 mx-auto max-w-lg rounded-2xl border-2 border-amber-900 p-3 shadow-2xl">
+      className="parchment absolute inset-x-2 bottom-2 z-10 mx-auto max-w-lg rounded-2xl border-2 border-amber-900 p-3 shadow-2xl wide:fixed wide:inset-x-auto wide:bottom-[max(env(safe-area-inset-bottom),0.5rem)] wide:right-[max(env(safe-area-inset-right),0.5rem)] wide:z-30 wide:max-h-[calc(100dvh_-_3.5rem)] wide:w-[calc(var(--side)_-_1rem)] wide:overflow-y-auto">
       <div className={`flex items-center gap-2 ${walking ? '' : 'mb-1.5'}`}>
         {contest ? <span className="flex -space-x-2">{contest.ids.map((id) => <BannerBadge key={id} bannerId={game.players.find((p) => p.id === id)!.bannerId} size={26} />)}</span> : <BannerBadge bannerId={rival.bannerId} size={26} />}
         <span className="min-w-0 flex-1 text-sm font-extrabold leading-tight">

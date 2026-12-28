@@ -43,12 +43,13 @@ export function EndScreen() {
   const ranked = [...game.players].sort((a, b) => scoreOf(game, b) - scoreOf(game, a));
 
   return (
-    <div className="sea flex h-full flex-col items-center justify-center-safe gap-4 overflow-y-auto px-5 py-8 text-center">
+    <div className="sea flex h-full flex-col items-center justify-center-safe gap-4 overflow-y-auto wide-safe px-5 py-8 text-center wide:flex-row wide:items-center wide:justify-center wide:gap-8 wide:overflow-hidden wide:py-3">
+      <div className="flex flex-col items-center gap-4 wide:min-w-0 wide:flex-1 wide:gap-2">
       <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 12 }}>
         {humanWon ? <Trophy size={64} className="text-yellow-300 drop-shadow-[0_0_20px_rgba(255,210,74,.8)]" /> : <Skull size={64} className="text-stone-300" />}
       </motion.div>
       <motion.h1 initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}
-        className={`font-display text-5xl font-extrabold tracking-widest ${humanWon ? 'text-yellow-300' : 'text-stone-300'}`}>
+        className={`font-display text-5xl font-extrabold tracking-widest wide:text-4xl ${humanWon ? 'text-yellow-300' : 'text-stone-300'}`}>
         {humanWon ? t(lang, 'victory') : t(lang, 'defeat')}
       </motion.h1>
       {winner && (
@@ -59,7 +60,9 @@ export function EndScreen() {
       )}
       {chapter && humanWon && <Stars n={starsOf(game)} size={34} label={t(lang, 'starsOf', { n: starsOf(game) })} />}
       <p className="max-w-xs text-sm text-amber-100/80">{sub}</p>
+      </div>
 
+      <div className="flex w-full flex-col items-center gap-4 wide:max-h-full wide:flex-1 wide:gap-2.5 wide:overflow-y-auto">
       {game.exam && <ExamReport exam={game.exam} report={game.report ?? {}} />}
 
       {earned && (
@@ -113,6 +116,7 @@ export function EndScreen() {
           </button>
           </>
         )}
+      </div>
       </div>
     </div>
   );

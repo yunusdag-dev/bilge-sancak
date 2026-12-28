@@ -9,6 +9,8 @@ import { sfx } from '../utils/sound';
 import { setMapSettings, useMapSettings } from '../map3d/settings';
 import { MAP_THEMES, mapTheme, THEME_IDS } from '../themes/mapThemes';
 import { useBack } from '../utils/native';
+import { canTurn, setDirection, useDirection, type Direction } from '../utils/direction';
+import { Seg } from './Seg';
 import { t } from '../utils/i18n';
 
 /** Üst çubuk ve ana menüde kullanılan Ayarlar (harita teması, performans, müzik, ses) butonu + açılır modalı. */
@@ -32,6 +34,7 @@ export function AudioSettingsButton() {
   } = useGame();
 
   const view = useMapSettings();
+  const { direction } = useDirection();
   const activeTheme = mapTheme(savedTheme).id;
   const anyOn = soundOn || musicOn;
 
@@ -55,16 +58,16 @@ export function AudioSettingsButton() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center wide-safe bg-black/70 px-4 backdrop-blur-sm"
           >
             <motion.div
               initial={{ scale: 0.9, y: 20, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.9, y: 20, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="parchment max-h-[92dvh] w-full max-w-sm space-y-3 overflow-y-auto rounded-2xl border-4 border-amber-900 p-4 shadow-2xl"
+              className="parchment max-h-[92dvh] w-full max-w-sm space-y-3 overflow-y-auto rounded-2xl border-4 border-amber-900 p-4 shadow-2xl wide:grid wide:max-w-3xl wide:grid-cols-2 wide:items-start wide:gap-3 wide:space-y-0 wide:p-3"
             >
-              <div className="flex items-center justify-between border-b border-amber-900/25 pb-2">
+              <div className="flex items-center justify-between border-b border-amber-900/25 pb-2 wide:col-span-2">
                 <h3 className="font-display text-lg font-extrabold">{t(lang, 'audioSettings')}</h3>
                 <button
                   onClick={() => { sfx.click(); setOpen(false); }}
@@ -76,7 +79,14 @@ export function AudioSettingsButton() {
               </div>
 
               {/* Harita görünümü */}
-              <div className="space-y-2 rounded-xl border border-amber-900/25 bg-amber-50/50 p-3">
+              <div className="space-y-2 rounded-xl border border-amber-900/25 bg-amber-50/50 p-3 wide:row-span-2">
+                {canTurn && (
+                  <div className="border-b border-amber-900/25 pb-2.5">
+                    <Seg label={t(lang, 'direction')} value={direction} onChange={(v) => setDirection(v as Direction)}
+                      items={(['portrait', 'landscape', 'auto'] as const).map((d) => [d, t(lang, `dir_${d}`)])} />
+                    <p className="mt-1 text-[11px] opacity-80">{t(lang, `dirInfo_${direction}`)}</p>
+                  </div>
+                )}
                 {([['mapView', view.mode !== 'off', () => setMapSettings({ mode: view.mode === 'off' ? 'new' : 'off' })],
                   ['perfMode', view.perf, () => setMapSettings({ perf: !view.perf })]] as const).map(([key, on, flip]) => (
                   <div key={key} className="flex items-center justify-between">

@@ -39,9 +39,9 @@ export function RevealCard({ game, orders, lang, myId, thinkMs, onOpen, onDone }
   }
   return (
     <motion.button type="button" onClick={onDone} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
-      className="parchment absolute inset-x-2 bottom-2 z-10 mx-auto block max-w-md rounded-2xl border-2 border-amber-900 p-3 text-left shadow-2xl">
+      className="parchment absolute inset-x-2 bottom-2 z-10 mx-auto block max-w-md rounded-2xl border-2 border-amber-900 p-3 text-left shadow-2xl wide:fixed wide:inset-x-auto wide:bottom-[max(env(safe-area-inset-bottom),0.5rem)] wide:right-[max(env(safe-area-inset-right),0.5rem)] wide:z-30 wide:max-h-[calc(100dvh_-_3.5rem)] wide:w-[calc(var(--side)_-_1rem)] wide:overflow-y-auto">
       <span className="font-display mb-1.5 block text-center text-base font-extrabold">{t(lang, 'revealTitle')}</span>
-      <span className="grid gap-1">
+      <span className="grid gap-1 wide:grid-cols-1">
         {list.map(({ id, order }, i) => {
           const Icon = ICON[order.type];
           const clash = order.type === 'attack' && shared.has(order.regionId);
@@ -49,9 +49,9 @@ export function RevealCard({ game, orders, lang, myId, thinkMs, onOpen, onDone }
           const bannerId = game.players.find((p) => p.id === id)!.bannerId;
           return (
             <motion.span key={id} initial={{ x: -16, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.08 * i }}
-              className={`flex items-center gap-2 rounded-lg px-2 py-1 text-xs font-bold ${clash ? 'bg-red-800 text-white' : 'bg-black/8'}`}>
+              className={`flex items-center gap-2 rounded-lg px-2 py-1 text-xs font-bold wide:gap-1.5 wide:px-1.5 wide:text-[11px] ${clash ? 'bg-red-800 text-white' : 'bg-black/8'}`}>
               <BannerBadge bannerId={bannerId} size={20} />
-              <span className="w-[5.5rem] shrink-0 truncate">{id === myId ? t(lang, 'you') : getBanner(bannerId).short[lang]}</span>
+              <span className="w-[5.5rem] shrink-0 truncate wide:w-14">{id === myId ? t(lang, 'you') : getBanner(bannerId).short[lang]}</span>
               <Icon size={13} className="shrink-0" />
               <span className="min-w-0 flex-1 truncate">{clash ? name : t(lang, `order_${order.type}`, { r: name })}</span>
               {clash && <span className="shrink-0">{t(lang, 'raceTitle')}</span>}

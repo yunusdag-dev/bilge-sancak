@@ -65,8 +65,8 @@ export function FriendsScreen() {
   const send = (h: string) => { sfx.click(); void add(h).then((ok) => { if (ok) { setWho(''); haptic('correct'); } }); };
 
   return (
-    <div className="sea flex h-full flex-col items-center justify-center-safe overflow-y-auto px-5 py-10">
-      <div className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
+    <div className="sea flex h-full flex-col items-center justify-center-safe overflow-y-auto wide-safe px-5 py-10 wide:py-3">
+      <div className="parchment w-full max-w-sm wide:max-w-xl space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
         <div className="flex items-center gap-2">
           <button onClick={back} aria-label={t(lang, 'back')} className="rounded-full bg-amber-900/15 p-2.5 active:scale-90"><ArrowLeft size={16} /></button>
           <h2 className="font-display min-w-0 flex-1 text-xl font-extrabold">{t(lang, 'friends')}</h2>
