@@ -14,23 +14,27 @@ const START_MS = 1800; // bu sürede ilk görüntü gelmezse film bir kez yenide
 // Android, oynamayan videonun üstüne gri bir oynat simgesi koyar; boş kapak bunu önler
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const SPARE_MS = 4800; // film takılırsa bitişinden en çok bu kadar sonra yine de geçilir
-const FADE_MS = 500;
+const FADE_MS = 700;
 
-const END_S = 9.8; // film burada kararmaya başlar; siyah ekranda bekletmeden geçilir
+const END_S = 13.6; // görüntü ve ses 10,8'den beri yavaşça sönüyor; burada ikisi de bitmiş olur
 const LABEL = 'Bilge Sancak. Bilgiyle fethet, sancağını dikili tut. Developed by Yunus DAĞ';
 
-/** `volume`: 0-1 arası ses; verilmezse ya da 0 ise film sessiz oynar. */
-export function StudioIntro({ onDone, volume }: { onDone: () => void; volume?: () => number }) {
+/**
+ * `volume`: 0-1 arası ses; verilmezse ya da 0 ise film sessiz oynar.
+ * `cover`: filmin arkasına menüyü örten karanlık konur ve filmle birlikte açılır. Altında yükleniyor ekranı varsa gerekmez.
+ */
+export function StudioIntro({ onDone, volume, cover = true }: { onDone: () => void; volume?: () => number; cover?: boolean }) {
   const [over, setOver] = useState(false);
+  const [out, setOut] = useState(false);
   return over ? null : (
     <>
-      <div className="studio studio-back" />
-      <Film volume={volume} onDone={() => { setOver(true); onDone(); }} />
+      {cover && <div className="studio studio-back" data-studio={out ? 'out' : undefined} />}
+      <Film volume={volume} onOut={() => setOut(true)} onDone={() => { setOver(true); onDone(); }} />
     </>
   );
 }
 
-function Film({ onDone, volume }: { onDone: () => void; volume?: () => number }) {
+function Film({ onDone, onOut, volume }: { onDone: () => void; onOut: () => void; volume?: () => number }) {
   const video = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<'film' | 'still' | 'out'>(() => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'film'));
   const done = useRef(onDone);
@@ -89,13 +93,13 @@ function Film({ onDone, volume }: { onDone: () => void; volume?: () => number })
 
   useEffect(() => {
     if (phase === 'film') return;
-    if (phase === 'out') video.current?.pause();
+    if (phase === 'out') { video.current?.pause(); onOut(); }
     const id = setTimeout(() => {
       if (phase === 'still') return setPhase('out');
       done.current();
     }, phase === 'out' ? FADE_MS : STILL_MS);
     return () => clearTimeout(id);
-  }, [phase]);
+  }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="studio" data-studio={phase} role="img" aria-label={LABEL} onPointerDown={() => setPhase('out')}>

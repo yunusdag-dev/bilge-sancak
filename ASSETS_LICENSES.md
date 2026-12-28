@@ -39,11 +39,11 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 | `sfx/crowd`, `crowd2`, `crowd3` | [OpenGameArt, Crowd Shouting](https://opengameart.org/content/crowd-shoutingspeaking-ambience) (kesildi) | StarNinjas | CC0 |
 | `sfx/stones1`–`3`, `catapult`, `steel1`–`3`, `plant` (sancağın saplanması), `cloth` (bez), `step1`, `step2` (yürüyüş) | [OpenGameArt, 80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) (kesildi) | rubberduck | CC0 |
 | `sfx/cagri-*.wav` (borazan, savaş davulu, çan, lavta, arp, doğru/yanlış, fetih ve zafer ezgileri) | `scripts/music/cagrilar.mjs` (bu oyun için yazıldı) | Bu proje | Beste dış varlık değil; çalgı sesleri aşağıdaki istisnada |
-| `menu/*.webp` (giriş sahnesi, harita ve masa dokusu); patlama, taş çatlaması ve kılıç sesi (`src/utils/synth.ts`) | Bu proje için kodla üretildi | Proje | Projenin kendisi |
+| `menu/*.webp` (giriş sahnesi, yükleniyor ekranının savaş resmi, harita ve masa dokusu); patlama, taş çatlaması ve kılıç sesi (`src/utils/synth.ts`) | Bu proje için kodla üretildi | Proje | Projenin kendisi |
 | Diğer `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) (16 bit 48 kHz'e çevrildi) | Kaynak sayfasında | CC0 |
 | `music/*.mp3` | `scripts/music` (bu oyun için bestelendi; `folya` anonim La Folia teması) | Bu proje | Beste dış varlık değil |
 
-Oyunun açılış jeneriği (`src/studio/baykus.mp4`, `baykus.webp`), sesiyle birlikte Yunus DAĞ tarafından sağlandı; sondaki logo ve yazılar (Cinzel, OFL) bu projede eklendi.
+Oyunun açılış jeneriği (`src/studio/baykus.mp4`, `baykus.webp`), sesiyle birlikte Yunus DAĞ tarafından sağlandı; sondaki logo ve yazılar (Cinzel, OFL) ile yavaş kapanan son dört saniye bu projede eklendi.
 
 Logo (baykuş; `public/logo.webp`, uygulama simgeleri ve `magaza/logo/`) bu projede kodla çizildi: `magaza/logo/logo.html`.
 

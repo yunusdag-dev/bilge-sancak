@@ -1,8 +1,26 @@
 /* Açılış filmi. Dik telefonda film ekranı doldurur; daha geniş ekranda ortada durur, kenarları karanlığa karışır. */
-.studio { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #03060c; transition: opacity 0.5s ease; touch-action: none; }
+.studio { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #03060c; transition: opacity 0.7s ease; touch-action: none; }
 .studio[data-studio='out'] { opacity: 0; }
 .studio video, .studio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 @media (min-aspect-ratio: 3/5) {
   .studio video, .studio img { inset: 0 auto 0 50%; width: auto; aspect-ratio: 9 / 16; transform: translateX(-50%); mask-image: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000); }
 }
 .studio-back { z-index: 99; } /* film açılana kadar menü görünmesin */
+/* Yükleniyor ekranı: filmin altında bekler, film sönünce resim karanlıktan açılır */
+.loading { z-index: 99; }
+.studio.loading img { left: 0; width: 100%; aspect-ratio: auto; transform: none; mask-image: none; object-position: 50% 62%; opacity: 0; transition: opacity 0.9s ease; }
+.studio.loading img.on { opacity: 1; animation: loading-push 9s ease-out both; }
+@media (min-aspect-ratio: 3/5) { .studio.loading img { object-position: 50% 96%; } }
+@keyframes loading-push { from { transform: scale(1); } to { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .studio.loading img.on { animation: none; } }
+.loading-foot { position: absolute; inset: auto 0 0; padding: 5rem max(1.5rem, env(safe-area-inset-right)) calc(1.6rem + env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left)); background: linear-gradient(#0000, #0c0604d9 45%, #0a0503f2); color: #ffedc2; font-weight: 700; }
+.loading-foot > * { max-width: 34rem; margin-inline: auto; }
+.loading-foot p { margin-bottom: 0.8rem; text-align: center; font-size: 0.85rem; font-weight: 600; text-shadow: 0 1px 3px #000; }
+.loading-bar { height: 14px; padding: 2px; overflow: hidden; border: 1.5px solid #d9a441; border-radius: 99px; background: #1a0d08; box-shadow: 0 0 0 2px #0008, 0 2px 10px #000a; }
+.loading-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(#ffe9a3, #f0b63c 45%, #b8691a); transform-origin: 0 50%; transition: transform 0.18s linear; }
+.loading-row { display: flex; justify-content: space-between; margin-top: 0.45rem; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .loading-foot { padding-top: 2.6rem; padding-bottom: calc(0.7rem + env(safe-area-inset-bottom)); }
+  .loading-foot p { margin-bottom: 0.4rem; }
+  .loading-row { margin-top: 0.25rem; }
+}

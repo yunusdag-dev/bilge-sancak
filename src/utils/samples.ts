@@ -38,6 +38,9 @@ export const SOUNDS = {
 export type SoundName = keyof typeof SOUNDS;
 
 const buffers = new Map<string, AudioBuffer>();
+let loading: Promise<unknown> = Promise.resolve();
+/** Başlatılmış ses indirmesinin bitişi */
+export const samplesReady = () => loading;
 
 /** Dosyalar sırayla, dörderli iner: açılışta oyunun kendisi beklemez. Çalmaya hazır olanlar hemen kullanılır. */
 export function loadSamples(ctx: AudioContext): Promise<unknown> {
@@ -55,7 +58,7 @@ export function loadSamples(ctx: AudioContext): Promise<unknown> {
       .catch((e) => console.warn('Ses yüklenemedi', e));
     return next();
   };
-  return Promise.all([next(), next(), next(), next()]);
+  return (loading = Promise.all([next(), next(), next(), next()]));
 }
 
 /** Hep aynı tınıda çalınması gerekenler: ezgiler ve arayüz tıklaması. */

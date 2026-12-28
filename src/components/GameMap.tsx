@@ -7,12 +7,6 @@ import { MapCanvas, type MapProps } from './MapCanvas';
 
 const Map3DCanvas = lazy(() => import('./Map3DCanvas'));
 
-/** Haritayı üç boyutlu kullanan oyuncuda ağır hesaplar açılış filmi sırasında yapılır. */
-export function warmMap() {
-  const { mode, perf } = useMapSettings.getState();
-  if (mode === 'on' && !perf && webglWorks()) void import('../map3d/warm').then((m) => m.warm()).catch((e) => console.warn('Harita önceden hazırlanamadı', e));
-}
-
 class Guard extends Component<{ onFail: () => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }

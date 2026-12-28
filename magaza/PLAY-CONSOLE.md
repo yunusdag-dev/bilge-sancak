@@ -46,7 +46,7 @@ Bilge Sancak bağımsız bir oyundur. ÖSYM ya da başka bir resmî kurumla bağ
 |---|---|
 | Simge 512x512 | `play-store-simge-512.png` |
 | Öne çıkan görsel 1024x500 | `one-cikan-gorsel.png` |
-| Telefon ekranları 1080x1920 | `ekran-1` ... `ekran-7` |
+| Telefon ekranları 1080x1920 | `ekran-1` ... `ekran-8` (Play'de en çok 8) |
 
 ## Uygulama içeriği
 
@@ -83,11 +83,11 @@ Aktarımda şifreleniyor: **Evet**. Kullanıcı silme isteyebilir: **Evet**. Sil
 
 1. Uygulama oluştur: ad, paket adı `com.bilgesancak.app`, Türkçe, Oyun, Ücretsiz.
 2. Yukarıdaki formları doldur.
-3. Test > Kapalı test: `C:\Projeler\bilge-sancak-0.9.19.aab` dosyasını yükle, Play App Signing'i kabul et.
+3. Test > Kapalı test: `C:\Projeler\bilge-sancak-0.9.20.aab` dosyasını yükle, Play App Signing'i kabul et.
 4. En az 12 test oyuncusunun e-postasını ekle, katılım bağlantısını gönder. 14 gün kesintisiz testte kalmalılar.
 5. 14 gün sonunda "Üretime erişim" için başvur.
 6. Yayınlanınca AdMob'da uygulamayı mağaza kaydına bağla.
 
-## Sürüm notu (0.9.19)
+## Sürüm notu (0.9.20)
 
 İlk sürüm: üç boyutlu harita, altı devlet, başkentini ve rakiplerin yerini seçme, aynı anda açılan hamleler, gidişata göre değişen hava, yarışta ve kale savunmasında soru alanını seçme, bota karşı ve arkadaşla oyun, Fetih Yolculuğu, KPSS/TYT/AYT sınav modu, dik ya da yan oynama, 1550 soru.

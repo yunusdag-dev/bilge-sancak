@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useGame } from './store/useGame';
 import { MainMenu } from './components/MainMenu';
 import { MapScreen } from './components/MapScreen';
-import { warmMap } from './components/GameMap';
 import { EndScreen } from './components/EndScreen';
 import { JourneyScreen } from './components/JourneyScreen';
 import { Lobby } from './components/Lobby';
@@ -12,7 +11,7 @@ import { initFriends, useFriends } from './multiplayer/friends';
 import { initInvites } from './multiplayer/invite';
 import { useNet } from './multiplayer/net';
 import { duelOf } from './utils/round';
-import { checkForPack, loadPack } from './questions/pack';
+import { checkForPack } from './questions/pack';
 import { initAds } from './ads';
 import { initAuth, useAuth } from './utils/auth';
 import { useRanks } from './store/useRanks';
@@ -24,6 +23,7 @@ import { plantAt } from './map3d/timing';
 import type { FxEvent } from './types';
 import { ErrorBoundary, Quiet } from './components/ErrorBoundary';
 import { StudioIntro } from './studio/StudioIntro';
+import { LoadingScreen } from './studio/LoadingScreen';
 import { leavesGame } from './studio/leaving';
 import { atRoot } from './utils/native';
 
@@ -37,7 +37,10 @@ function introVolume() {
 }
 
 export default function App() {
-  const [intro, setIntro] = useState(true); // açılış filmleri bitince müzik başlar
+  const [film, setFilm] = useState(true);
+  const [filmed, setFilmed] = useState(false); // ilk film bitti, yükleme başlasın
+  const [loading, setLoading] = useState(true); // bir kez yapılır: oyuna geri dönüşte yalnız film oynar
+  const intro = film || loading; // ikisi de bitince müzik başlar
   const filming = useRef(intro);
   filming.current = intro;
   const [away, setAway] = useState(false); // ana menüden çıkıldı; dönünce açılış yeniden oynar
@@ -47,6 +50,7 @@ export default function App() {
   const netWatch = useNet((s) => s.scenes.length > 0 || planting(s.fx));
   const ended = netPhase ? netPhase === 'ended' && !netWatch : localEnded;
   const musicOn = useGame((s) => s.musicOn);
+  const lang = useGame((s) => s.lang);
   const localDuel = useGame((s) => !!s.duel || s.scenes[0]?.kind === 'result');
   const netDuel = useNet((s) => !!s.match && (!!duelOf(s.match, `p${s.seat}`) || s.scenes[0]?.kind === 'result'));
   const inDuel = netPhase ? netDuel : localDuel;
@@ -55,8 +59,7 @@ export default function App() {
   // Aydınlatma okunmadan dışarıya hiçbir bağlantı kurulmaz; reklam SDK'sı reklam tercihini de bekler
   const mayConnect = usePrivacy(informed);
   const askAds = usePrivacy(needsAdChoice);
-  useEffect(() => { void loadPack(); initInvites(); }, []);
-  useEffect(() => { const id = setTimeout(warmMap, 1500); return () => clearTimeout(id); }, []);
+  useEffect(() => initInvites(), []);
   useEffect(() => { if (mayConnect) { void initAuth(); void checkForPack(); } }, [mayConnect]);
   useEffect(() => useAuth.subscribe((now, old) => {
     if ((now.status === 'member') === (old.status === 'member')) return;
@@ -90,7 +93,7 @@ export default function App() {
     const onVis = () => {
       if (!document.hidden) setAway(false);
       else if (leavesGame({ atRoot: atRoot(), screen: useGame.getState().screen, inMatch: !!useNet.getState().match, informed: informed(usePrivacy.getState()) })) {
-        setIntro(true); // müzik de susar
+        setFilm(true); // müzik de susar
         setAway(true);
       }
       setAudioPaused(document.hidden);
@@ -119,13 +122,16 @@ export default function App() {
     setMusicDucked(inDuel);
   }, [inDuel]);
 
+  const filmOver = () => { setFilmed(true); setFilm(false); };
+
   return (
     <div className="mx-auto h-[100dvh] w-full overflow-hidden bg-[#1b1410]">
       <ErrorBoundary>
         {!mayConnect || askAds ? <PrivacyGate /> : screen === 'menu' ? <MainMenu hold={intro} /> : screen === 'journey' ? <JourneyScreen /> : screen === 'ranks' ? <RanksScreen /> : screen === 'friends' ? <FriendsScreen /> : screen === 'lobby' && !netPhase ? <Lobby /> : ended ? <EndScreen /> : <MapScreen />}
       </ErrorBoundary>
       <Quiet><InviteToast quiet={intro || !mayConnect || askAds || inDuel || !!netPhase} /></Quiet>
-      {away ? <div className="studio studio-back" /> : <Quiet onFail={() => setIntro(false)}><StudioIntro onDone={() => setIntro(false)} volume={introVolume} /></Quiet>}
+      <Quiet onFail={() => setLoading(false)}><LoadingScreen go={filmed} lang={lang} onDone={() => setLoading(false)} /></Quiet>
+      {away ? <div className="studio studio-back" /> : <Quiet onFail={filmOver}><StudioIntro onDone={filmOver} volume={introVolume} cover={!loading} /></Quiet>}
     </div>
   );
 }
