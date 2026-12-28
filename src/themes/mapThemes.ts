@@ -21,6 +21,8 @@ export interface MapTheme {
   border: { idle: string; target: string; selected: string };
   sky: [top: string, ground: string, power: number];
   sun: { color: string; power: number; from: [number, number, number] };
+  /** Doğal toprağın renkleri (tam görünüm). `wash`: sahipli bölgenin içinde devlet renginin payı, `relief`: tepelerin ışığı kırışı. */
+  ground: { grass: string; moss: string; steppe: string; desert: string; rock: string; snow: string; snowy: number; wash: number; relief: number };
   /** Yakın bakışta uzağın karıştığı renk. */
   haze: string;
   bloom: { power: number; threshold: number };
@@ -49,6 +51,7 @@ export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
     outside: '#8a7650', closed: '#7a6a49', wash: ['#d8bd86', 0.35],
     border: { idle: '#5a3f22', target: '#ffcf4a', selected: '#fffaf0' },
     sky: ['#ffe3b8', '#6e4a2c', 1.75], sun: { color: '#ffd9a0', power: 2.2, from: [-800, 900, -350] },
+    ground: { grass: '#b39a5e', moss: '#96854c', steppe: '#c9a86a', desert: '#dcc08a', rock: '#8d7450', snow: '#efe3c6', snowy: 0.7, wash: 0.6, relief: 0.8 },
     haze: '#5a4a35', bloom: { power: 0.45, threshold: 0.86 }, vignette: { offset: 0.22, darkness: 0.72 },
     tile: 1.2, table: true, lively: false, torches: 0,
     waves: 0.4, clouds: null,
@@ -62,8 +65,9 @@ export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
     outside: '#74844f', closed: '#6f7358', wash: ['#86bd55', 0.55],
     border: { idle: '#4f5a33', target: '#ffd24a', selected: '#ffffff' },
     sky: ['#f3f9ff', '#8c9070', 2.1], sun: { color: '#fff1d2', power: 2.5, from: [-700, 1100, -500] },
+    ground: { grass: '#7ea24a', moss: '#4d7a37', steppe: '#b3a659', desert: '#dfbd7c', rock: '#8d8272', snow: '#f3f7fb', snowy: 1, wash: 0.6, relief: 1 },
     haze: '#a9cfd0', bloom: { power: 0.35, threshold: 0.88 }, vignette: { offset: 0.28, darkness: 0.5 },
-    tile: 0.8, table: false, lively: true, torches: 0,
+    tile: 0.55, table: false, lively: true, torches: 0,
     waves: 1, clouds: { lit: '#ffffff', shade: '#a9bccb', power: 0.86 },
   },
   night_siege: {
@@ -75,8 +79,9 @@ export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
     outside: '#232a3b', closed: '#1f2432', wash: ['#5a6684', 0.45],
     border: { idle: '#20283c', target: '#ffb93d', selected: '#ffffff' },
     sky: ['#a9bdf0', '#3b3a55', 1.75], sun: { color: '#bccfff', power: 1.7, from: [650, 1000, -650] },
+    ground: { grass: '#44567a', moss: '#33456a', steppe: '#5d6789', desert: '#7a7c98', rock: '#566082', snow: '#b9c9ee', snowy: 1, wash: 0.62, relief: 1 },
     haze: '#0e1a2e', bloom: { power: 0.7, threshold: 0.76 }, vignette: { offset: 0.18, darkness: 0.8 },
-    tile: 0.8, table: false, lively: false, torches: 1,
+    tile: 0.55, table: false, lively: false, torches: 1,
     waves: 0.8, clouds: { lit: '#7f93bd', shade: '#1b2540', power: 0.6 },
   },
 };

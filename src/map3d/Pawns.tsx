@@ -8,6 +8,7 @@ import type { GameState } from '../types';
 import { BANNERS, getBanner } from '../data/banners';
 import { REGION_MAP } from '../data/regions';
 import { toX, toZ } from './geometry';
+import { RIM } from './paint';
 import { MOTION } from './timing';
 
 const FILE = `${import.meta.env.BASE_URL}models/piyonlar.glb`;
@@ -28,6 +29,20 @@ function teamMaterial(bannerId: string) {
     m.onBeforeCompile = (s) => {
       s.uniforms.team = team;
       s.vertexShader = `uniform vec3 team;\n${s.vertexShader.replace('#include <color_vertex>', 'vColor = vec4(color.rgb * mix(vec3(1.), team, color.a), 1.);')}`;
+    };
+    // Ayaklar gölgede, omuzlar ışıkta; miğfer ve kılıç gibi gri parçalar güneşi yansıtır
+    const paint = m.onBeforeCompile;
+    m.onBeforeCompile = (s, gl) => {
+      paint(s, gl);
+      s.vertexShader = `varying float vTall;\n${s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTall = position.y;')}`;
+      s.fragmentShader = `varying float vTall;\n${s.fragmentShader
+        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix(.66, 1.06, smoothstep(0., 1.1, vTall));')
+        .replace('#include <opaque_fragment>', `
+          float hi = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)), lo = min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b));
+          float metal = (1. - smoothstep(.1, .28, (hi - lo) / max(hi, .001))) * smoothstep(.08, .3, hi);
+          vec3 half2 = normalize(normalize((viewMatrix * vec4(-.52, .8, -.36, 0.)).xyz) + normalize(vViewPosition));
+          outgoingLight += vec3(1., .95, .85) * pow(max(0., dot(normalize(normal), half2)), 26.) * metal * .55;
+          ${RIM}`)}`;
     };
     m.customProgramCacheKey = () => 'piyon';
     materials.set(bannerId, m);

@@ -1,8 +1,8 @@
 /** 3D haritanın durağan parçaları: deniz, topraklar, ağaçlar ve kaleler. Yalnızca veri ya da tema değişince yeniden çizilir. */
-import { memo, useEffect, useLayoutEffect, useMemo } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
-  BufferGeometry, Color, DataTexture, DoubleSide,
-  LinearFilter, LinearMipmapLinearFilter, MeshBasicMaterial, MeshLambertMaterial, RepeatWrapping, RGBAFormat, ShaderMaterial, SRGBColorSpace, UniformsLib, UniformsUtils,
+  BufferGeometry, Color, DataTexture, DoubleSide, Float32BufferAttribute,
+  LinearFilter, LinearMipmapLinearFilter, MeshBasicMaterial, MeshLambertMaterial, RepeatWrapping, RGBAFormat, ShaderMaterial, SRGBColorSpace, UniformsLib, UniformsUtils, type DirectionalLight, type HemisphereLight,
 } from 'three';
 import { useThree } from '@react-three/fiber';
 import type { GameState } from '../types';
@@ -13,8 +13,10 @@ import { MAP_BACKDROP, MAP_HEIGHT, MAP_LAKES, MAP_RIVERS, MAP_WIDTH, REGION_MAP,
 import { getBanner } from '../data/banners';
 import { REALM_MAP } from '../data/realms';
 import { LANDS, dashes, parsePath, ribbon, solid, type Land } from './geometry';
+import { Daylight } from './Weather';
 import { Clouds, seaMaterial } from './Water';
 import { Guards, Models, SELECT_LIFT } from './Models';
+import { GroundMaterial, groundTexture } from './ground';
 import { fbm } from './noise';
 import { shadowSize } from './quality';
 
@@ -65,6 +67,16 @@ const fading = (t: MapTheme) => new ShaderMaterial({
     }`,
 });
 
+/** Şeridin bütün üçgenleri yukarı baksın: canlı su tek yüzlü çizilir ve ışığı yönünden alır. */
+const upward = (g: BufferGeometry) => {
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i += 3) {
+    const [ax, az, bx, bz, cx, cz] = [p.getX(i), p.getZ(i), p.getX(i + 1), p.getZ(i + 1), p.getX(i + 2), p.getZ(i + 2)];
+    if ((bz - az) * (cx - ax) - (bx - ax) * (cz - az) < 0) { p.setXYZ(i + 1, cx, p.getY(i + 1), cz); p.setXYZ(i + 2, bx, p.getY(i + 2), bz); }
+  }
+  return g.setAttribute('normal', new Float32BufferAttribute(Array.from({ length: g.attributes.position.count }, () => [0, 1, 0]).flat(), 3));
+};
+
 interface Assets {
   land: Map<string, BufferGeometry>; thin: Map<string, BufferGeometry>;
   backdrop: BufferGeometry; lakes: BufferGeometry; rivers: BufferGeometry; shoreWide: BufferGeometry; shoreNear: BufferGeometry;
@@ -80,7 +92,7 @@ function assets(): Assets {
     thin: new Map(LANDS.map((l) => [l.id, ribbon(l.rings, 1.5)])),
     backdrop: solid(parsePath(MAP_BACKDROP), 0),
     lakes: solid(parsePath(MAP_LAKES), 0),
-    rivers: ribbon(parsePath(MAP_RIVERS), 0.8, 0.8, { closed: false }),
+    rivers: upward(ribbon(parsePath(MAP_RIVERS), 0.8, 0.8, { closed: false })),
     shoreWide: ribbon(coast, 0, 15, { smooth: 5 }),
     shoreNear: ribbon(coast, 0, 6, { smooth: 3 }),
     map: grain(),
@@ -88,7 +100,7 @@ function assets(): Assets {
   return cached;
 }
 
-export const prepareScene = () => void assets();
+export const prepareScene = () => void [assets(), groundTexture()];
 
 const thick = new Map<string, BufferGeometry>();
 function thickBorder(l: Land) {
@@ -104,11 +116,21 @@ const washed = (tint: string, t: MapTheme) => `#${mixed.set(tint).lerp(tone.set(
 /** Şu an saldırılamayan bölge: rengi seçilir ama geri planda kalır. */
 const faded = (color: string) => `#${mixed.set(color).multiplyScalar(0.45).getHexString()}`;
 
-const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selected, closed, dim, theme }: { land: Land; bannerId: string | null; highlighted: boolean; selected: boolean; closed: boolean; dim: boolean; theme: MapTheme }) {
+const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selected, closed, dim, theme, rich }: { rich: boolean; land: Land; bannerId: string | null; highlighted: boolean; selected: boolean; closed: boolean; dim: boolean; theme: MapTheme }) {
   const a = assets();
   const b = bannerId ? getBanner(bannerId) : null;
   const strong = highlighted || selected;
   const color = closed ? theme.closed : b ? b.color : washed(REALM_MAP[REGION_MAP[land.id].realm].tint, theme);
+  const soil = useMemo(() => (rich ? new GroundMaterial(theme) : null), [rich, theme]);
+  useEffect(() => () => soil?.dispose(), [soil]);
+  if (soil) {
+    soil.dress({
+      color: closed || b ? color : REALM_MAP[REGION_MAP[land.id].realm].tint, wash: closed ? 0.75 : b ? theme.ground.wash : 0.12, band: b && !closed ? 1 : 0, dim: dim ? 0.5 : 1,
+      edge: selected ? theme.border.selected : highlighted ? theme.border.target : !closed && b ? b.accent : theme.border.idle,
+      line: selected ? [2.2, 1, 0.3] : highlighted ? [1.5, 1, 0.16] : b && !closed ? [0.9, 0.9, 0] : [0.7, 0.6, 0],
+    });
+    return <mesh geometry={a.land.get(land.id)} material={soil} position-y={selected ? SELECT_LIFT : 0} scale-y={theme.tile} castShadow receiveShadow />;
+  }
   return (
     <group position-y={selected ? SELECT_LIFT : 0}>
       <mesh geometry={a.land.get(land.id)} scale-y={theme.tile} castShadow receiveShadow>
@@ -137,13 +159,15 @@ function skin(t: MapTheme) {
 
 const SHADOW = shadowSize();
 
-export const Scene = memo(function Scene({ game, selectedId, highlight, dimmed, shadows, theme }: { game: GameState; selectedId: string | null; highlight: string[]; dimmed?: Set<string> | null; shadows: boolean; theme: MapTheme }) {
+export const Scene = memo(function Scene({ game, selectedId, highlight, dimmed, shadows, thin, theme }: { thin: boolean;  game: GameState; selectedId: string | null; highlight: string[]; dimmed?: Set<string> | null; shadows: boolean; theme: MapTheme }) {
   const a = assets();
   const hl = new Set(highlight);
   const mats = useMemo(() => skin(theme), [theme]);
   const live = shadows ? living(theme) : null; // performans modunda deniz durağandır
   const ferries = useMemo(() => dashes(SEA_ROUTES.filter((s) => inPlay({ chapter: game.chapter }, s.a) && inPlay({ chapter: game.chapter }, s.b)).map((s) => [s.from, s.to])), [game.chapter]);
   useEffect(() => () => ferries.dispose(), [ferries]);
+  const sun = useRef<DirectionalLight>(null);
+  const sky = useRef<HemisphereLight>(null);
   const floor = -DEPTH * theme.tile; // levhaların alt yüzü: deniz seviyesi
   // Güneş ve arazi sabit: gölge haritası kaydırırken değil, yalnızca kale ya da seçim değişince yenilenir
   const gl = useThree((s) => s.gl);
@@ -157,10 +181,11 @@ export const Scene = memo(function Scene({ game, selectedId, highlight, dimmed, 
     <>
       <color attach="background" args={[theme.table ? '#2a1a10' : theme.sea]} />
       <fog attach="fog" args={[theme.haze, 5000, 9000]} />
-      <hemisphereLight args={theme.sky} />
-      <directionalLight color={theme.sun.color} position={theme.sun.from} intensity={theme.sun.power} castShadow={shadows}
+      <hemisphereLight ref={sky} args={theme.sky} />
+      <directionalLight ref={sun} color={theme.sun.color} position={theme.sun.from} intensity={theme.sun.power} castShadow={shadows}
         shadow-mapSize={[SHADOW, SHADOW]} shadow-bias={-0.0004} shadow-normalBias={SHADOW > 2048 ? 0.7 : 1}
         shadow-camera-left={-1150} shadow-camera-right={1150} shadow-camera-top={1150} shadow-camera-bottom={-1150} shadow-camera-near={100} shadow-camera-far={3200} />
+      {shadows && <Daylight theme={theme} sun={sun} sky={sky} />}
       <mesh rotation-x={-Math.PI / 2} position-y={floor - 1.5} material={live?.sea ?? mats.sea} receiveShadow><planeGeometry args={theme.table ? [BOARD[0] * 2, BOARD[1] * 2] : [12000, 12000]} /></mesh>
       {!live && <mesh geometry={a.shoreWide} material={mats.wide} position-y={floor - 1} />}
       {!live && <mesh geometry={a.shoreNear} material={mats.near} position-y={floor - 0.5} />}
@@ -168,12 +193,12 @@ export const Scene = memo(function Scene({ game, selectedId, highlight, dimmed, 
       <mesh geometry={a.backdrop} material={mats.backdrop} position-y={floor * 0.45} />
       {LANDS.map((l) => (
         <RegionMesh key={l.id} land={l} bannerId={game.players.find((p) => p.id === game.regions[l.id].owner)?.bannerId ?? null}
-          highlighted={hl.has(l.id)} selected={selectedId === l.id} closed={!inPlay(game, l.id)} dim={!!dimmed?.has(l.id)} theme={theme} />
+          highlighted={hl.has(l.id)} selected={selectedId === l.id} closed={!inPlay(game, l.id)} dim={!!dimmed?.has(l.id)} theme={theme} rich={shadows} />
       ))}
-      <mesh geometry={a.rivers} material={mats.river} position-y={0.8} />
+      <mesh geometry={a.rivers} material={live?.lake ?? mats.river} position-y={0.8} />
       <mesh geometry={a.lakes} material={live?.lake ?? mats.lake} position-y={0.9} />
       <Decor theme={theme} game={game} level={floor} shadows={shadows} />
-      <Models game={game} selectedId={selectedId} detail={shadows} />
+      <Models game={game} selectedId={selectedId} detail={shadows} thin={thin} />
       {shadows && <Guards game={game} />}
       {live && theme.clouds && <Clouds theme={theme} />}
     </>

@@ -11,6 +11,7 @@ import {
 import { MAP_BACKDROP, MAP_HEIGHT, MAP_WIDTH, REGIONS } from '../data/regions';
 import type { MapTheme } from '../themes/mapThemes';
 import { noiseTexture } from './Blast';
+import { wind } from './paint';
 import { Pace } from './quality';
 import { distances } from './shore';
 
@@ -45,7 +46,7 @@ export function shoreTexture(): DataTexture {
 }
 
 /** Suyun ve bulutların ortak saati (sn). Çizim durunca o da durur; yeniden başlayınca su sıçramaz. */
-export const tide = { value: 0 };
+export const tide = wind;
 
 const SHORE_GLSL = /* glsl */ `
 uniform sampler2D uShore; uniform sampler2D uNoise; uniform float uTide;

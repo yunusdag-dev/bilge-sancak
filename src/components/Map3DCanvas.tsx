@@ -19,6 +19,8 @@ import { FOV, Rig, type MapApi } from '../map3d/Rig';
 import { releaseWith } from '../map3d/release';
 import { Scene } from '../map3d/Scene';
 import { Tide, Veil } from '../map3d/Water';
+import { standing } from '../map3d/mood';
+import { Weather } from '../map3d/Weather';
 import { lowerMap, mapStep, SHARPNESS } from '../map3d/quality';
 
 const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels, shown }: {
@@ -71,6 +73,8 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed,
   const box = useRef<HTMLDivElement>(null);
   const api = useRef<MapApi | null>(null);
   const labels = useRef<(HTMLDivElement | null)[]>([]);
+
+  const mood = useMemo(() => standing(game, myBannerId), [game, myBannerId]);
 
   const target = fx?.kind === 'march' ? fx.regionId : null; // rakibin hedefinin adı her zaman okunsun
   const priority = useCallback((id: string) => {
@@ -143,7 +147,7 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed,
       <div ref={box} className="absolute inset-0 touch-none" onPointerDown={down} onPointerMove={movePointer} onPointerUp={up} onPointerCancel={() => { press.current.fingers = 0; }}>
         {!rescue.down && <Canvas resize={{ debounce: 0 }} key={`${perf ? 'p' : 'k'}${rescue.round}`} flat frameloop="demand" dpr={dpr} onCreated={(s) => releaseWith(s.gl)} shadows={perf ? false : 'percentage'} gl={gl}
           camera={{ fov: FOV, near: 20, far: 9000, position: [0, 900, 600] }}>
-          <Scene game={game} selectedId={selectedId} highlight={highlight} dimmed={dimmed} shadows={!perf} theme={theme} />
+          <Scene game={game} selectedId={selectedId} highlight={highlight} dimmed={dimmed} shadows={!perf} thin={step >= 2} theme={theme} />
           {routes.map((r) => <Route key={`${r.fromId}>${r.toId}`} {...r} />)}
           {fx && <Battle key={fx.id} fx={fx} perf={perf} paused={!!paused} />}
           <Rig focusId={focusId} fx={followed} rival={rival} rest={!!myTurn} theme={theme} api={api} labels={labels} priority={priority} />
@@ -152,6 +156,7 @@ export default function Map3DCanvas({ game, lang, selectedId, highlight, dimmed,
           {!perf && (
             <EffectComposer key={dpr} multisampling={0}>
               <Bloom mipmapBlur intensity={theme.bloom.power} luminanceThreshold={theme.bloom.threshold} />
+              <Weather mood={mood} theme={theme} />
               <Vignette offset={theme.vignette.offset} darkness={theme.vignette.darkness} />
               <SMAA />
             </EffectComposer>

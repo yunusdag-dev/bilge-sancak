@@ -5,8 +5,9 @@ import { useGLTF } from '@react-three/drei';
 import { BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Object3D, SphereGeometry, type Group, type InstancedMesh, type Mesh } from 'three';
 import type { GameState } from '../types';
 import { toX, toZ } from './geometry';
-import { buildings, heights, place, SELECT_LIFT, UNIT, woods, type Built, type Piece } from './layout';
-import { join, modelMaterial, paint } from './paint';
+import { buildings, arid, groves, heights, place, SELECT_LIFT, UNIT, woods, type Built, type Piece, type Spot, type Tree } from './layout';
+import { cypress, mountain, oak, palm, pine } from './flora';
+import { join, leafMaterial, modelMaterial, natureMaterial, paint, stoneMaterial } from './paint';
 import { Garrison } from './Pawns';
 import { SimpleBuildings, SimpleNature } from './Simple';
 
@@ -72,7 +73,7 @@ function Batch({ shape, list, selectedId }: { shape: BufferGeometry; list: Built
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
     m.computeBoundingSphere();
   }, [list, selectedId, room]);
-  return <instancedMesh key={room} ref={ref} args={[shape, modelMaterial, room]} castShadow receiveShadow />;
+  return <instancedMesh key={room} ref={ref} args={[shape, stoneMaterial, room]} castShadow receiveShadow />;
 }
 
 const Buildings = memo(function Buildings({ game, selectedId, detail }: { game: GameState; selectedId: string | null; detail: boolean }) {
@@ -109,6 +110,70 @@ function Scatter({ shape, list, scale }: { shape: BufferGeometry; list: ReturnTy
   return <instancedMesh ref={ref} args={[shape, modelMaterial, list.length]} castShadow />;
 }
 
+const WILD: Record<Tree, number> = { pine: 7.4, oak: 7.2, cypress: 6.6, palm: 7.6 };
+const KINDS = Object.keys(WILD) as Tree[];
+let grown: { near: Record<Tree, BufferGeometry>; far: Record<Tree, BufferGeometry>; peaks: BufferGeometry[]; farPeaks: BufferGeometry[] } | null = null;
+/** Ağaç ve dağ biçimleri; `far` olanlar uzaktan bakışın az üçgenli hâlleridir. */
+export function growWild() {
+  if (grown) return grown;
+  const near = { pine: pine(), oak: oak(), cypress: cypress(), palm: palm() };
+  const range = (n: number) => [mountain(3, 0.24, false, n), mountain(8, 0.27, false, n), mountain(21, 0.3, false, n), mountain(34, 0.22, false, n), mountain(5, 9, true, n), mountain(13, 9, true, n)];
+  return (grown = { near, far: { ...near, oak: oak(0) }, peaks: range(18), farPeaks: range(11) });
+}
+
+function Grove({ shape, list, scale, kind }: { shape: BufferGeometry; list: Spot[]; scale: number; kind?: Tree }) {
+  const ref = useRef<InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const m = ref.current!;
+    place(m, list, scale * UNIT);
+    if (!kind) return;
+    // Kimi ağaç açık, kimi koyu, birkaçı sararmış: orman tek parça görünmez
+    list.forEach((t, i) => { const k = t.tone ?? 0.5; m.setColorAt(i, k > 0.93 ? tint.setRGB(1.5, 1.02, 0.5) : tint.setRGB(0.74 + k * 0.52, 0.8 + k * 0.32, 0.72 + ((k * 7) % 1) * 0.35)); });
+    m.instanceColor!.needsUpdate = true;
+  }, [list, scale, kind]);
+  return <instancedMesh ref={ref} args={[shape, kind === 'palm' ? leafMaterial : natureMaterial, list.length]} castShadow receiveShadow />;
+}
+/** Haritayı karelere böler: yakın bakışta ekranın dışındaki kareler hiç çizilmez. */
+const CELL = 330;
+function cells(list: Spot[]): Spot[][] {
+  const by = new Map<string, Spot[]>();
+  for (const t of list) { const k = `${Math.floor(t.x / CELL)},${Math.floor(t.y / CELL)}`; by.set(k, [...(by.get(k) ?? []), t]); }
+  return [...by.values()];
+}
+const Wild = memo(function Wild({ thin }: { thin: boolean }) {
+  const near = useRef<Group>(null);
+  const far = useRef<Group>(null);
+  const gl = useThree((s) => s.gl);
+  const [trees, peaks, patches] = useMemo(() => {
+    const t = groves().filter((_, i) => !thin || i % 2 === 0); // yavaş telefonda orman seyrelir
+    const m = heights();
+    const kinds = KINDS.map((k) => [k, t.filter((x) => x.kind === k)] as const).filter(([, l]) => l.length);
+    return [kinds, [...[0, 1, 2, 3].map((k) => m.filter((x) => !arid(x)).filter((_, i) => i % 4 === k)), ...[0, 1].map((k) => m.filter(arid).filter((_, i) => i % 2 === k))], kinds.flatMap(([k, l]) => cells(l).map((c) => [k, c] as const))] as const;
+  }, [thin]);
+  useLayoutEffect(() => { gl.shadowMap.needsUpdate = true; }, [gl, trees]);
+  useFrame(({ camera }) => {
+    if (!near.current || !far.current) return;
+    const close = camera.position.y < FAR;
+    if (near.current.visible === close) return;
+    near.current.visible = close;
+    far.current.visible = !close;
+    gl.shadowMap.needsUpdate = true;
+  }, -1);
+  const shape = growWild();
+  return (
+    <>
+      <group ref={near} visible={false}>
+        {patches.map(([k, l], i) => <Grove key={`${k}${i}${l.length}`} kind={k} shape={shape.near[k]} list={l} scale={WILD[k]} />)}
+        {peaks.map((l, i) => l.length > 0 && <Grove key={i} shape={shape.peaks[i]} list={l} scale={13} />)}
+      </group>
+      <group ref={far}>
+        {trees.map(([k, l]) => <Grove key={`${k}${l.length}`} kind={k} shape={shape.far[k]} list={l} scale={WILD[k]} />)}
+        {peaks.map((l, i) => l.length > 0 && <Grove key={i} shape={shape.farPeaks[i]} list={l} scale={13} />)}
+      </group>
+    </>
+  );
+});
+
 const Nature = memo(function Nature({ detail }: { detail: boolean }) {
   const shape = useShapes();
   const [pines, oaks, a, b, c, rocks] = useMemo(() => {
@@ -135,11 +200,11 @@ export class Safe extends Component<{ fallback: ReactNode; children: ReactNode }
 }
 
 /** Dosya okunamazsa harita boş kalmaz: basit çizimlere düşer. */
-export function Models({ game, selectedId, detail }: { game: GameState; selectedId: string | null; detail: boolean }) {
+export function Models({ game, selectedId, detail, thin }: { thin: boolean;  game: GameState; selectedId: string | null; detail: boolean }) {
   return (
     <Safe fallback={<><SimpleNature /><SimpleBuildings game={game} selectedId={selectedId} /></>}>
       <Suspense fallback={null}>
-        <Nature detail={detail} />
+        {detail ? <Wild thin={thin} /> : <Nature detail={false} />}
         <Buildings game={game} selectedId={selectedId} detail={detail} />
       </Suspense>
     </Safe>
