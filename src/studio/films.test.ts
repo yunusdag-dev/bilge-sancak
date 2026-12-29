@@ -1,9 +1,9 @@
-/** Açılış filmi her telefonda açılmalı: H.264 seviye 4.0'ı aşan film bazı telefonlarda hiç oynamaz. */
+/** Açılış filmi ve yükleniyor döngüsü her telefonda açılmalı: H.264 seviye 4.0'ı aşan film bazı telefonlarda hiç oynamaz. */
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 
-it('seviye 4.0 ya da altında ve hızlı açılır', () => {
-  const film = readFileSync('src/studio/baykus.mp4');
+it.each(['baykus', 'yukleniyor'])('%s: seviye 4.0 ya da altında ve hızlı açılır', (name) => {
+  const film = readFileSync(`src/studio/${name}.mp4`);
   const avcC = film.indexOf('avcC');
   expect(avcC).toBeGreaterThan(0);
   expect(film[avcC + 7]).toBeLessThanOrEqual(40); // avcC: sürüm, profil, uyum, seviye

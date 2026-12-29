@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Castle, Check, Coins, Crown, DoorOpen, Flag, Flame, Hammer, Swords, Shield, Undo2 } from 'lucide-react';
+import { Castle, Check, Coins, Crown, DoorOpen, Flag, Flame, Hammer, Swords, Shield, Undo2, X } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { DIFFICULTY_NAMES, EXAM_NAMES, outcomeKey, t, topicName } from '../utils/i18n';
-import { PHASE_PAY, RAID_GOLD, RESULT_SECONDS, REWARDS, TIME_JOKER_SECONDS } from '../config/gameBalance';
+import { ANSWER_SHOW, PHASE_PAY, RAID_GOLD, RESULT_SECONDS, REWARDS, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { duelWait } from '../utils/botAI';
 import { expertCategory, frontRunner } from '../utils/engine';
 import type { DuelJoker, Lang, SiegePhase, Tactic } from '../types';
 import { JOKER_ICONS } from './jokerIcons';
 import { sfx } from '../utils/sound';
 import { haptic } from '../utils/native';
-import { goldenHit, shatter } from '../utils/effects';
+import { coinFlight, goldenHit, shatter } from '../utils/effects';
 import { canSwap } from '../utils/round';
 import { BannerBadge } from './Banner';
 import { Countdown } from './Countdown';
@@ -67,6 +67,26 @@ function RaceSteps({ now, total, lang }: { now: number; total: number; lang: Lan
   );
 }
 
+/** Şıkların altında "Doğru!" kutusunun kapladığı yer (px, kartın alt boşluğuyla). */
+const VERDICT_ROOM = 122;
+
+/** Kazanılan altın sıfırdan sayarak yükselir; yazıyı React değil doğrudan kendisi değiştirir. */
+function CountUp({ to, wait }: { to: number; wait: number }) {
+  const el = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const from = performance.now() + wait;
+    const loop = () => {
+      const k = Math.min(1, Math.max(0, (performance.now() - from) / 600));
+      if (el.current) el.current.textContent = `+${Math.round(to * k)}`;
+      if (k < 1) raf = requestAnimationFrame(loop);
+    };
+    loop();
+    return () => cancelAnimationFrame(raf);
+  }, [to, wait]);
+  return <span ref={el} className="tabular-nums" />;
+}
+
 export function DuelModal() {
   const { duel, game, lang, answerDuel, closeDuel, playJoker, retreat, myId, online } = useBoard();
   const seconds = duel?.seconds ?? 0;
@@ -74,6 +94,7 @@ export function DuelModal() {
   const startRef = useRef(performance.now());
   const answered = !!duel?.result || !!duel?.waiting;
   const myMs = useRef(0);
+  const answeredAt = useRef(0);
   const card = useRef<HTMLDivElement>(null);
   const qid = duel && `${duel.question.id}-${duel.stage}-${duel.used.includes('swap')}`;
 
@@ -88,13 +109,41 @@ export function DuelModal() {
   const rivalMs = contest ? Math.max(0, ...Object.values(contest.bots).map((a) => a.timeMs)) : rivalBot?.timeMs ?? 0;
   useEffect(() => {
     if (!duel?.result || told === qid) return;
-    const id = setTimeout(() => setTold(qid), rivalMs && duel.result.outcome !== 'retreated' ? duelWait(myMs.current, rivalMs) : 0);
+    // Rakip yoksa da renk dokunur dokunmaz yanmaz: önce kısa bir merak anı. Süre dolduysa ya da çekilindiyse beklenmez
+    const wait = duel.result.outcome === 'retreated' ? 0 : rivalMs ? duelWait(myMs.current, rivalMs) : choice === null ? 0 : Math.max(0, ANSWER_SHOW.suspenseMs - (performance.now() - answeredAt.current));
+    const id = setTimeout(() => setTold(qid), wait);
     return () => clearTimeout(id);
   }, [qid, !!duel?.result]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const res = told === qid ? duel?.result : null;
+  // Açıklanış üç adımdır: 0 seçtiğim şık renklenir, 1 doğru şık yanar, 2 sonuç kartı ve düğmeler gelir
+  const [show, setShow] = useState<{ qid: string | null; step: number }>({ qid: duel?.result ? qid : null, step: 2 });
+  const step = show.qid === qid ? show.step : 0;
+  const settled = !!res && step === 2;
   const shownAt = useRef(0);
-  useEffect(() => { if (res) shownAt.current = performance.now(); }, [!!res]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!res || !duel || step === 2) return;
+    shownAt.current = performance.now();
+    if (res.outcome === 'retreated' && choice === null) return setShow({ qid, step: 2 });
+    const right = choice === duel.question.correctIndex;
+    const a = setTimeout(() => setShow({ qid, step: 1 }), right ? 0 : ANSWER_SHOW.truthMs);
+    const b = setTimeout(() => setShow({ qid, step: 2 }), right ? ANSWER_SHOW.rightMs : ANSWER_SHOW.wrongMs);
+    return () => { clearTimeout(a); clearTimeout(b); };
+  }, [!!res, qid]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (settled) shownAt.current = performance.now(); }, [settled]);
+  /** Beklemek istemeyen ekrana dokunur. */
+  const hurry = () => { if (res && step < 2 && performance.now() - shownAt.current > 450) setShow({ qid, step: 2 }); };
+  // Cevap verilince kartın boyu sabitlenir: jokerler ve öteki şıklar kalkarken pencere yukarıdan daralmasın
+  const [held, setHeld] = useState<{ qid: string | null; h: number }>({ qid: null, h: 0 });
+  const options = useRef<HTMLDivElement>(null);
+  const hold = () => {
+    const h = card.current?.offsetHeight;
+    if (!h) return;
+    // "Doğru!" kutusu jokerlerden yüksekse yeri şimdiden, yavaşça açılır: sonuç anında şıklar kaymaz
+    const below = card.current!.getBoundingClientRect().bottom - options.current!.getBoundingClientRect().bottom;
+    setHeld({ qid: qid ?? null, h });
+    requestAnimationFrame(() => requestAnimationFrame(() => setHeld({ qid: qid ?? null, h: h + Math.max(0, Math.ceil(VERDICT_ROOM - below)) })));
+  };
   useEffect(() => {
     if (!res || !online) return;
     const id = setTimeout(() => closeDuel(), RESULT_SECONDS * 1000);
@@ -113,34 +162,38 @@ export function DuelModal() {
   const myWins = res ? (youAttack ? res.attackerWins : !res.attackerWins) : false;
   const myGold = res && me ? res.gold[me.id] ?? 0 : 0;
   const myBonus = res && me ? res.bonus?.[me.id] ?? 0 : 0;
+  const streakBefore = useRef(0);
+  if (me && duel && !duel.result) streakBefore.current = me.streak;
 
   const iRetreated = !!youAttack && res?.outcome === 'retreated';
 
   // Sonuç sesleri: Saldırı zaferi vs Savunma zaferi vs Seri bonusu ayrı sesler!
   useEffect(() => {
+    let coins = 0;
     if (!res || !duel || iRetreated) return;
     const correct = choice === duel.question.correctIndex;
     haptic(correct ? 'correct' : 'wrong');
-    // Sonuç yerleşince (öteki şıklar kalkınca) vurulan şıkkın yerinde
     const chosen = () => card.current?.querySelector('[data-mine]') ?? null;
     const frame = requestAnimationFrame(() => (correct ? goldenHit(chosen()) : shatter(chosen() ?? card.current, card.current)));
     if (correct) {
       if (!youAttack && myWins) sfx.defendSuccess();
       else sfx.correct();
-      setTimeout(() => {
+      coins = window.setTimeout(() => {
         if (myBonus > 0) sfx.streak();
         else sfx.gold();
+        coinFlight(chosen(), card.current?.querySelector('[data-gold]') ?? null);
       }, 320);
     } else {
       sfx.wrong();
     }
-    return () => cancelAnimationFrame(frame);
+    return () => { cancelAnimationFrame(frame); window.clearTimeout(coins); };
   }, [!!res]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const attackerBanner = useMemo(() => duel && game ? getBanner(game.players.find((p) => p.id === duel.attackerId)!.bannerId) : null, [duel, game]);
   if (!duel || !game || !me || !attackerBanner) return null;
 
   const q = duel.question;
+  const right = choice === q.correctIndex;
   const removed = duel.removed;
   const defender = game.players.find((p) => p.id === duel.defenderId);
   const bot = game.players.find((p) => p.id === duel.botId);
@@ -152,6 +205,8 @@ export function DuelModal() {
   const pick = (i: number) => {
     if (answered || removed.includes(i) || performance.now() - startRef.current < TAP_GUARD_MS) return;
     myMs.current = Math.min(seconds * 1000, performance.now() - startRef.current);
+    answeredAt.current = performance.now();
+    hold();
     sfx.click();
     haptic('pick');
     answerDuel(i, myMs.current);
@@ -189,6 +244,8 @@ export function DuelModal() {
           ref={card}
           initial={{ y: 80, scale: 0.9, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+          onClick={hurry}
+          style={held.qid === qid && held.h ? { minHeight: `min(${held.h}px, calc(100dvh - 3rem))`, transition: 'min-height 0.35s ease-out' } : undefined}
           className={`parchment max-h-[calc(100dvh_-_max(env(safe-area-inset-top),0.5rem))] w-full max-w-lg overflow-y-auto rounded-t-3xl border-4 p-3.5 pb-[max(env(safe-area-inset-bottom),0.9rem)] shadow-2xl sm:rounded-3xl wide:flex wide:max-h-[calc(100dvh_-_0.75rem)] wide:max-w-4xl wide:gap-3.5 wide:overflow-hidden wide:rounded-2xl wide:p-3 ${youAttack ? 'border-red-900' : 'border-sky-900'}`}
         >
           {duel.pick ? <FieldPick key={qid} duel={duel} game={game} myId={me.id} lang={lang} head={head} /> : <>
@@ -207,41 +264,53 @@ export function DuelModal() {
             {defPerk?.perk.defenceSeconds && <span className="rounded-full bg-sky-900 px-2.5 py-1 text-white">{t(lang, 'perkRivalDefence', { a: defPerk.name[lang], n: defPerk.perk.defenceSeconds.toLocaleString(lang) })}</span>}
           </div>
 
-          <Countdown key={qid} start={startRef} seconds={seconds} stopped={answered} onTimeUp={() => { myMs.current = seconds * 1000; answerDuel(null, myMs.current); }} />
+          {/* Kısa ekranda biten sayacın yeri karar düğmelerine kalır */}
+          <div className={settled ? '[@media(max-height:680px)_and_(orientation:portrait)]:hidden' : ''}>
+          <Countdown key={qid} start={startRef} seconds={seconds} stopped={answered} onTimeUp={() => { hold(); myMs.current = seconds * 1000; answerDuel(null, myMs.current); }} />
+          </div>
 
-          <p className={`mb-3 text-[17px] ${res ? '' : 'min-h-[3.5rem]'} font-bold leading-snug`}>{q.question}</p>
+          <p className={`mb-3 text-[17px] ${settled ? '' : 'min-h-[3.5rem]'} font-bold leading-snug`}>{q.question}</p>
           </div>
 
           <div className="wide:-m-1.5 wide:min-w-0 wide:flex-[1.15] wide:overflow-y-auto wide:p-1.5">
-          <div className="grid gap-2 wide:gap-1.5">
+          <div key={qid} ref={options}>
+            <AnimatePresence initial={false}>
             {q.options.map((o, i) => {
-              // Rakip cevaplamadan doğru şık gösterilmez; rakibin sırasında (savunurken) bilemediysem hiç gösterilmez
-              const isCorrect = !!res && i === q.correctIndex && (youAttack || choice === i);
+              // Rakip cevaplamadan doğru şık gösterilmez; ben de cevapladıysam, savunurken bile, sonunda görürüm
+              const isCorrect = !!res && i === q.correctIndex && (step > 0 || choice === i);
               const isWrong = !!res && choice === i && i !== q.correctIndex;
               const mineWaiting = !res && answered && choice === i;
               const gone = removed.includes(i);
-              if (res && !isCorrect && !isWrong) return null; // sonuçta yer karar düğmelerine kalsın
+              const other = !!res && !isCorrect && !isWrong;
+              if (settled && other) return null; // yer sonuca kalsın: öteki şıklar yavaşça kapanır
               return (
+                <motion.div key={i} exit={{ height: 0, opacity: 0, paddingBottom: 0 }} transition={{ duration: 0.3 }} className={`pb-2 wide:pb-1.5 ${other ? 'overflow-hidden' : ''}`}>
                 <motion.button
-                  key={`${q.id}-${i}`}
                   data-mine={choice === i || undefined}
-                  whileTap={{ scale: 0.96 }}
-                  animate={isWrong ? { x: [0, -8, 8, -6, 6, 0] } : isCorrect ? { scale: [1, 1.04, 1] } : {}}
-                  disabled={answered || gone}
+                  whileTap={answered ? undefined : { scale: 0.96 }}
+                  animate={isWrong ? { x: [0, -8, 8, -6, 6, 0] } : isCorrect ? { scale: choice === i ? [1, 1.06, 1] : [1, 1.04, 1, 1.04, 1] } : mineWaiting ? { scale: [1, 1.02, 1] } : { scale: 1 }}
+                  transition={mineWaiting ? { duration: 0.7, repeat: Infinity } : { duration: isCorrect && choice !== i ? 0.9 : 0.45 }}
+                  disabled={gone}
+                  aria-disabled={answered || undefined}
                   onClick={() => pick(i)}
-                  className={`flex min-h-[3rem] wide:min-h-[2.5rem] wide:py-1 wide:leading-tight items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-left text-[15px] font-semibold transition-colors
+                  className={`flex w-full min-h-[3rem] wide:min-h-[2.5rem] wide:py-1 wide:leading-tight items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-left text-[15px] font-semibold transition duration-200
                     ${gone ? 'invisible' : ''}
-                    ${mineWaiting ? 'border-amber-900 bg-amber-300' : isCorrect ? 'border-emerald-700 bg-emerald-400 text-emerald-950' : isWrong ? 'border-red-800 bg-red-400 text-red-950' : 'border-amber-900/50 bg-amber-50/70 active:bg-amber-200'}`}
+                    ${mineWaiting ? 'border-amber-900 bg-amber-300 shadow-[0_0_16px_#f59e0b]' : isCorrect ? (choice === i ? 'border-amber-500 bg-emerald-400 text-emerald-950 shadow-[0_0_0_2px_#fde68a,0_0_18px_#f59e0b]' : 'border-emerald-800 bg-emerald-400 text-emerald-950') : isWrong ? 'border-red-800 bg-red-400 text-red-950' : answered ? 'border-amber-900/50 bg-amber-50/70 opacity-45' : 'border-amber-900/50 bg-amber-50/70 active:bg-amber-200'}`}
                 >
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-900 text-xs font-extrabold text-amber-100">{'ABCD'[i]}</span>
-                  {o}
+                  <span className="min-w-0 flex-1">{o}</span>
+                  {isCorrect && choice !== i && <span className="shrink-0 rounded-full bg-emerald-800 px-2 py-0.5 text-[11px] font-extrabold text-white">{t(lang, 'rightAnswer')}</span>}
+                  {isCorrect && <Check size={22} strokeWidth={3} className="shrink-0" />}
+                  {isWrong && <X size={22} strokeWidth={3} className="shrink-0" />}
                 </motion.button>
+                </motion.div>
               );
             })}
+            </AnimatePresence>
           </div>
 
           {!answered && (
-            <div className="mt-3 grid grid-cols-4 gap-1.5 wide:mt-2">
+            <div className="mt-1 grid grid-cols-4 gap-1.5 wide:mt-0.5">
               {(['fifty', 'time', 'swap', 'double'] as const).map((k) => {
                 const Icon = JOKER_ICONS[k];
                 const used = duel.used.includes(k);
@@ -268,16 +337,28 @@ export function DuelModal() {
 
           {(duel.waiting || (duel.result && !res)) && (
             <div role="status" className="mt-3 animate-pulse text-center text-sm font-bold">
-              {bot?.isBot && !contest ? t(lang, 'rivalThinking', { name: getBanner(bot.bannerId).name[lang] }) : t(lang, 'mpWaitRival')}
+              {bot?.isBot && !contest ? t(lang, 'rivalThinking', { name: getBanner(bot.bannerId).name[lang] }) : bot || contest ? t(lang, 'mpWaitRival') : t(lang, 'answerOpening')}
             </div>
           )}
 
           {/* sonuç */}
           {res && (
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-3 rounded-2xl border-2 border-amber-900/60 bg-amber-100/80 p-3 text-center wide:mt-1.5 wide:p-2 wide:leading-tight">
-              <div className={`font-display text-xl font-extrabold ${iRetreated ? 'text-stone-800' : (contest ? choice === q.correctIndex : myWins) ? 'text-emerald-800' : 'text-red-800'}`}>
-                {iRetreated ? t(lang, 'retreatTitle') : choice === null ? t(lang, 'timeUp') : choice === q.correctIndex ? t(lang, 'correct') : t(lang, 'wrong')}
-              </div>
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={`mt-1 rounded-2xl border-2 p-3 text-center wide:mt-0 wide:p-2 wide:leading-tight ${right && !iRetreated ? 'border-emerald-700 bg-emerald-100/80' : 'border-amber-900/60 bg-amber-100/80'}`}>
+              <motion.div initial={{ scale: iRetreated ? 1 : 2.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 20 }}
+                className={`font-display text-3xl font-extrabold leading-tight wide:text-2xl ${iRetreated ? 'text-stone-800' : right ? 'text-emerald-800' : 'text-red-800'}`}>
+                {iRetreated ? t(lang, 'retreatTitle') : choice === null ? t(lang, 'timeUp') : right ? t(lang, 'correct') : t(lang, 'wrong')}
+              </motion.div>
+              {right && myGold > 0 && (
+                <div className="mt-1 flex flex-wrap items-center justify-center gap-2 text-lg font-extrabold text-yellow-800 wide:text-base">
+                  <span data-gold className="flex items-center gap-1"><Coins size={18} /> <CountUp to={myGold} wait={700} /> {t(lang, 'gold')}</span>
+                  {streakBefore.current > 0 && (
+                    <motion.span initial={{ scale: 0 }} animate={{ scale: [0, 1.3, 1] }} transition={{ delay: 0.5, duration: 0.4 }} className="flex items-center gap-1 rounded-full bg-orange-700 px-2.5 py-0.5 text-xs text-white">
+                      <Flame size={13} /> {t(lang, 'streakNow', { n: streakBefore.current + 1 })}{myBonus > 0 && ` +${myBonus}`}
+                    </motion.span>
+                  )}
+                </div>
+              )}
+              {settled && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} transition={{ duration: 0.3 }} className="overflow-hidden">
               {contest && (
                 <div className="mt-2 grid gap-1.5">
                   <RaceRows game={game} contest={contest} myId={me.id} lang={lang} />
@@ -291,23 +372,13 @@ export function DuelModal() {
                 </div>
               )}
               {!contest && <div className="text-sm font-semibold">{!youAttack && res.outcome === 'retreated' ? t(lang, 'out_repelled') : t(lang, (duel.phase === 'storm' || duel.phase === 'keep') && !res.attackerWins && res.outcome !== 'retreated' ? (duel.stage > 1 ? 'breachKept' : 'breachLost') : res.outcome === 'shieldDown' && capital ? 'out_keepDown' : outcomeKey(res.outcome))}</div>}
-              {!contest && !myWins && !iRetreated && choice === q.correctIndex && <div className="mt-1 text-sm font-bold text-red-900">{t(lang, 'out_outpaced')}</div>}
+              {!contest && !myWins && !iRetreated && right && <div className="mt-1 text-sm font-bold text-red-900">{t(lang, 'out_outpaced')}</div>}
               {bot && duel.botResult && (
                 <div className="mt-1 text-xs opacity-75">
                   {duel.botResult.passed ? t(lang, 'oppRetreated', { name: getBanner(bot.bannerId).name[lang] }) : duel.botResult.correct ? t(lang, 'oppCorrect', { name: getBanner(bot.bannerId).name[lang] }) : t(lang, 'oppWrong', { name: getBanner(bot.bannerId).name[lang] })}
                 </div>
               )}
-              {myGold > 0 && (
-                <motion.div initial={{ scale: 0 }} animate={{ scale: [0, 1.3, 1] }} className="mt-1 flex items-center justify-center gap-2 font-extrabold text-yellow-700">
-                  <span className="flex items-center gap-1"><Coins size={16} /> +{myGold} {t(lang, 'gold')}</span>
-                  {myBonus > 0 && (
-                    <span className="flex items-center gap-0.5 rounded-full bg-orange-600 px-2 py-0.5 text-[11px] text-white">
-                      <Flame size={12} /> +{myBonus}
-                    </span>
-                  )}
-                </motion.div>
-              )}
-              {q.explanation && (youAttack || choice === q.correctIndex) && <div className={game.exam ? 'mt-1.5 rounded-lg bg-amber-900/10 px-2 py-1.5 text-sm font-semibold' : 'mt-1 text-xs italic opacity-80'}>{q.explanation}</div>}
+              {q.explanation && <div className={game.exam ? 'mt-1.5 rounded-lg bg-amber-900/10 px-2 py-1.5 text-sm font-semibold' : 'mt-1 text-xs italic opacity-80'}>{q.explanation}</div>}
               {youAttack && res.outcome === 'breached' ? (
                 <div className="mt-2.5 grid gap-1.5 wide:mt-1.5 wide:gap-1">
                   {TACTICS.map(({ id, icon: Icon, style }) => (
@@ -326,6 +397,7 @@ export function DuelModal() {
                   {t(lang, contest ? (contest.winnerId === undefined ? 'raceNext' : 'proceed') : youAttack && (res.outcome === 'fortressBroken' || (res.outcome === 'shieldDown' && capital)) ? 'nextStage' : 'proceed')}
                 </button>
               )}
+              </motion.div>}
             </motion.div>
           )}
           </div>

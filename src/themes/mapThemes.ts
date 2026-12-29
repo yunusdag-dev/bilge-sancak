@@ -4,7 +4,7 @@
  */
 import type { Lang } from '../types';
 
-export type MapThemeId = 'war_room' | 'imperial_campaign' | 'night_siege';
+export type MapThemeId = 'parchment' | 'war_room' | 'imperial_campaign' | 'night_siege';
 
 export interface MapTheme {
   id: MapThemeId;
@@ -29,8 +29,10 @@ export interface MapTheme {
   vignette: { offset: number; darkness: number };
   /** Bölge levhalarının kalınlığı (1 = 9 birim). */
   tile: number;
-  /** Savaş odası: harita tahta çerçeveli bir masanın üstünde durur. */
+  /** Harita bir masanın üstünde durur; yağmur ve şimşek olmaz. */
   table: boolean;
+  /** Masadaki harita kâğıttır: mürekkep, sulu boya, yırtık kenar; kale ve ağaçlar oyma minyatür tonundadır. */
+  paper: boolean;
   /** Yelkenliler. */
   lively: boolean;
   /** Denizin canlılığı: dalga, köpük ve ışıltı (masadaki boyalı haritada hafif). */
@@ -42,6 +44,20 @@ export interface MapTheme {
 }
 
 export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
+  parchment: {
+    id: 'parchment',
+    name: { tr: 'Parşömen', en: 'Parchment' },
+    info: { tr: 'Mum ışığında masaya serili eski harita', en: 'An old map spread on a candlelit table' },
+    swatch: ['#8f978c', '#cfb17a', '#ffce7a'],
+    sea: '#9aa097', shore: ['#83918e', '#55696f'], water: ['#7f8f8e', '#5f767c'],
+    outside: '#a89878', closed: '#8d7750', wash: ['#d8bd86', 0.35],
+    border: { idle: '#4a3018', target: '#ffd65c', selected: '#fffbee' },
+    sky: ['#ffe0b4', '#6a4628', 1.5], sun: { color: '#ffd29a', power: 2.3, from: [-800, 900, -350] },
+    ground: { grass: '#c9b48d', moss: '#b09b75', steppe: '#d0bd97', desert: '#dbcaa8', rock: '#6f5030', snow: '#e6d7b4', snowy: 0.5, wash: 0.74, relief: 0.35 },
+    haze: '#5a4a35', bloom: { power: 0.45, threshold: 0.86 }, vignette: { offset: 0.22, darkness: 0.74 },
+    tile: 0.16, table: true, paper: true, lively: false, torches: 0,
+    waves: 0.12, clouds: null,
+  },
   war_room: {
     id: 'war_room',
     name: { tr: 'Savaş Odası', en: 'War Room' },
@@ -53,7 +69,7 @@ export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
     sky: ['#ffe3b8', '#6e4a2c', 1.75], sun: { color: '#ffd9a0', power: 2.2, from: [-800, 900, -350] },
     ground: { grass: '#b39a5e', moss: '#96854c', steppe: '#c9a86a', desert: '#dcc08a', rock: '#8d7450', snow: '#efe3c6', snowy: 0.7, wash: 0.6, relief: 0.8 },
     haze: '#5a4a35', bloom: { power: 0.45, threshold: 0.86 }, vignette: { offset: 0.22, darkness: 0.72 },
-    tile: 1.2, table: true, lively: false, torches: 0,
+    tile: 1.2, table: true, paper: false, lively: false, torches: 0,
     waves: 0.4, clouds: null,
   },
   imperial_campaign: {
@@ -67,7 +83,7 @@ export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
     sky: ['#f3f9ff', '#8c9070', 2.1], sun: { color: '#fff1d2', power: 2.5, from: [-700, 1100, -500] },
     ground: { grass: '#7ea24a', moss: '#4d7a37', steppe: '#b3a659', desert: '#dfbd7c', rock: '#8d8272', snow: '#f3f7fb', snowy: 1, wash: 0.6, relief: 1 },
     haze: '#a9cfd0', bloom: { power: 0.35, threshold: 0.88 }, vignette: { offset: 0.28, darkness: 0.5 },
-    tile: 0.55, table: false, lively: true, torches: 0,
+    tile: 0.55, table: false, paper: false, lively: true, torches: 0,
     waves: 1, clouds: { lit: '#ffffff', shade: '#a9bccb', power: 0.86 },
   },
   night_siege: {
@@ -81,11 +97,11 @@ export const MAP_THEMES: Record<MapThemeId, MapTheme> = {
     sky: ['#a9bdf0', '#3b3a55', 1.75], sun: { color: '#bccfff', power: 1.7, from: [650, 1000, -650] },
     ground: { grass: '#44567a', moss: '#33456a', steppe: '#5d6789', desert: '#7a7c98', rock: '#566082', snow: '#b9c9ee', snowy: 1, wash: 0.62, relief: 1 },
     haze: '#0e1a2e', bloom: { power: 0.7, threshold: 0.76 }, vignette: { offset: 0.18, darkness: 0.8 },
-    tile: 0.55, table: false, lively: false, torches: 1,
+    tile: 0.55, table: false, paper: false, lively: false, torches: 1,
     waves: 0.8, clouds: { lit: '#7f93bd', shade: '#1b2540', power: 0.6 },
   },
 };
 export const THEME_IDS = Object.keys(MAP_THEMES) as MapThemeId[];
-export const DEFAULT_THEME: MapThemeId = 'imperial_campaign';
+export const DEFAULT_THEME: MapThemeId = 'parchment';
 /** Kayıttan bozuk ya da eski bir ad gelirse varsayılana döner. */
 export const mapTheme = (id: unknown): MapTheme => MAP_THEMES[id as MapThemeId] ?? MAP_THEMES[DEFAULT_THEME];

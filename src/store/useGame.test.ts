@@ -11,6 +11,7 @@ vi.stubGlobal('document', { documentElement: {}, title: '', hidden: false });
 const { useGame, keptGame } = await import('./useGame');
 const { CHAPTERS } = await import('../data/journey');
 const { newJourney } = await import('../utils/journey');
+const { recall } = await import('../utils/seen');
 const { BANNERS } = await import('../data/banners');
 const { REALMS } = await import('../data/realms');
 const { REALM_REGIONS } = await import('../data/regions');
@@ -21,10 +22,12 @@ const S = () => useGame.getState();
 /** Ekrandaki sahneleri oyuncu gibi bitirir; her sahnede `see` çalışır. */
 const watchAll = (see = () => {}) => { for (let i = 0; S().scenes.length; i++) { if (i > 200) throw new Error('sahneler bitmiyor'); see(); S().nextScene(); } };
 const attack = (regionId: string, catapult = false) => S().order({ type: 'attack', regionId, catapult });
+/** Maç ve sorusu; sorulmuşlar listesi dışında (o, arada başka maçta sorulanlarla yenilenir). */
+const besides = ({ game, duel }: { game: unknown; duel: unknown }) => JSON.parse(JSON.stringify({ game, duel }, (k, v) => (k === 'usedQuestionIds' || k === 'used' ? undefined : v)));
 const pass = () => S().order({ type: 'pass' });
 const any = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 
-beforeEach(() => useGame.setState({ game: null, duel: null, screen: 'menu', fx: null, realmNotice: null, scenes: [], parked: null, journey: newJourney() }));
+beforeEach(() => useGame.setState({ game: null, duel: null, screen: 'menu', fx: null, realmNotice: null, scenes: [], parked: null, journey: newJourney(), seenQuestions: [] }));
 
 /** Rastgele ama kurallı bir oyuncu; her adımda `check` çalışır. */
 function playOut(skill = 0.7, check = () => {}) {
@@ -85,17 +88,17 @@ describe('Fetih Yolculuğu', () => {
     const g = S().game!;
     expect(g).toMatchObject({ chapter: 'ortadogu', exam: 'kpss', phase: 'ended' });
     expect(Object.keys(g.report ?? {}).length).toBeGreaterThan(0);
-    expect(S().journey.seen).toEqual([]);
-    expect(S().seenExam).toEqual(g.usedQuestionIds);
+    expect(g.usedQuestionIds.every((id) => S().seenQuestions.includes(id))).toBe(true);
     S().startChapter('horasan'); // sonraki bölüm aynı sınavla sürer, sorulanlar baştan gelmez
-    expect(S().game).toMatchObject({ chapter: 'horasan', exam: 'kpss', usedQuestionIds: g.usedQuestionIds });
+    expect(S().game).toMatchObject({ chapter: 'horasan', exam: 'kpss' });
+    expect(S().game!.usedQuestionIds).toEqual(recall(S().seenQuestions, 'kpss'));
     S().setJourneyExam(null);
     await reload();
     expect(S().game!.exam).toBe('kpss');
     expect(S().journey.exam).toBeNull();
     S().startChapter('horasan');
     expect(S().game!.exam).toBeUndefined();
-    expect(S().game!.usedQuestionIds).toEqual([]);
+    expect(S().game!.usedQuestionIds).toEqual(recall(S().seenQuestions));
   });
 
   it('düello ve yolculuk birbirinin yarım kalan maçını silmez; yarım kalan soru da korunur', async () => {
@@ -114,15 +117,16 @@ describe('Fetih Yolculuğu', () => {
     await reload(); // uygulama kapanıp açıldı
     expect(S()).toMatchObject(chapter);
     S().resumeGame('duel');
-    expect(S()).toMatchObject({ ...duel, screen: 'game' });
+    expect(besides(S())).toEqual(besides(duel));
+    expect(S().screen).toBe('game');
     await reload();
     S().resumeGame('journey');
-    expect(S()).toMatchObject({ ...chapter, screen: 'game' });
+    expect(besides(S())).toEqual(besides(chapter));
     S().goMenu();
     S().resumeGame(); // mod verilmeyince son oynanan
     expect(S().game!.chapter).toBe('ortadogu');
     S().startGame({ mode: '1v1', bannerId: 'russia', botLevel: 'easy', length: 'short' });
-    expect(keptGame(S(), 'journey')).toEqual(chapter.game);
+    expect(besides({ game: keptGame(S(), 'journey'), duel: null })).toEqual(besides({ game: chapter.game, duel: null }));
     expect(keptGame(S(), 'duel')!.players[0].bannerId).toBe('russia');
   });
 
@@ -135,7 +139,7 @@ describe('Fetih Yolculuğu', () => {
     playOut(0); // hiç bilemeyen oyuncu
     expect(S().game!.phase).toBe('ended');
     S().resumeGame();
-    expect(S().game).toBe(duel);
+    expect(S().game).toEqual({ ...duel, usedQuestionIds: recall(S().seenQuestions) }); // yalnız arada sorulanları öğrenir
     expect(S().parked).toBeNull();
   });
 

@@ -48,12 +48,28 @@ html, body, #root {
 .march { animation: march 2.5s steps(20) infinite; }
 @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
 
-/* Giriş ekranı: altta hazır resim, üstünde (açılabilirse) canlı sahne. Tuval bilerek ekranın tamamını kaplamaz */
-.table-bg { position: absolute; inset: 0; background: #0b0706 url('/menu/sahne-dik.webp') center / cover no-repeat; }
-.table-bg canvas { position: absolute; left: 0; top: 0; width: 100%; height: 92%; opacity: 0; transition: opacity 0.6s; }
-.table-bg canvas.on { opacity: 1; }
-.table-bg::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#0000 66%, #0d0806e6 90%, #0d0806); }
-@media (orientation: landscape) { .table-bg { background-image: url('/menu/sahne-yan.webp'); } .table-bg::after { background: linear-gradient(90deg, #0000 45%, #0d080680 75%), linear-gradient(#0000 72%, #0d0806 92%); } }
+/* Giriş ekranı: komutanların masası (756 × 1344). --w resmin eni, --y tepesi: sancaklar adın altında, kaideler düğmelerin üstünde kalır.
+   Ekran resimden genişse iki yanı salon-yan.webp doldurur. Tuval bilerek ekranın tamamını kaplamaz */
+.table-bg { position: absolute; inset: 0; overflow: hidden; background: #0b0706; --x: 50%; --w: 100vw; --y: clamp(165px - var(--w) * 0.5813, 100dvh - 292px - env(safe-area-inset-bottom) - var(--w) * 1.289, 0px); }
+.hall { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 756 / 1344; transform: translateX(-50%); background: url('/menu/salon.webp') center / 100% 100%; }
+.hall canvas { position: absolute; left: 0; top: 0; width: 100%; height: 92%; opacity: 0; transition: opacity 0.6s; }
+.hall canvas.on { opacity: 1; }
+/* Canlı resim açılmayan telefonda da alevler titrer: yalnız saydamlık oynar */
+.hall.still::before, .hall.still::after { content: ''; position: absolute; inset: 0; mix-blend-mode: screen; animation: flicker 2.3s ease-in-out infinite alternate;
+  background: radial-gradient(circle at 7.5% 27%, #ff9a3a4d, #0000 13%), radial-gradient(circle at 92.5% 27%, #ff9a3a4d, #0000 13%), radial-gradient(circle at 8% 70.5%, #ff9a3a40, #0000 11%); }
+.hall.still::after { animation-duration: 1.7s; animation-delay: -0.8s; background: radial-gradient(circle at 50% 27%, #ff9a3a4d, #0000 13%), radial-gradient(circle at 12.5% 38.5%, #ff9a3a40, #0000 10%), radial-gradient(circle at 90% 39.6%, #ff9a3a40, #0000 10%), radial-gradient(circle at 91.5% 71%, #ff9a3a40, #0000 11%); }
+@keyframes flicker { 0% { opacity: 0.25; } 35% { opacity: 0.8; } 55% { opacity: 0.45; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hall::before, .hall::after { animation: none !important; } }
+.table-bg::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#0b0706c7, #0b07068c 20%, #0b070600 31%), linear-gradient(#0000 calc(100% - 340px), #0b0706b3 calc(100% - 230px), #0b0706e6); }
+@media (min-width: 520px) {
+  .table-bg { --w: clamp(420px, (100dvh - 514px) / 0.708, 100vw); }
+  .table-bg::before { content: ''; position: absolute; left: var(--x); top: var(--y); width: calc(var(--w) * 3); aspect-ratio: 2268 / 1344; transform: translateX(-50%); background: url('/menu/salon-yan.webp') center / 100% 100%; }
+  .hall { mask-image: linear-gradient(90deg, #0000, #000 3%, #000 97%, #0000); }
+}
+@media (orientation: landscape) and (max-height: 560px) and (min-width: 560px) {
+  .table-bg { --x: calc((100vw - min(43vw, 24rem)) / 2); --w: calc((100dvh - 122px) / 0.708); --y: calc(108px - var(--w) * 0.5813); }
+  .table-bg::after { background: linear-gradient(#0b0706c7, #0b070680 24%, #0b070600 38%), linear-gradient(90deg, #0b070600 calc(100% - min(43vw, 24rem) - 90px), #0b0706a6 calc(100% - min(43vw, 24rem) + 20px)); }
+}
 
 /* Altın çerçeveli mine düğme */
 .gilt {
@@ -61,7 +77,7 @@ html, body, #root {
   position: relative; border: 2px solid transparent; border-radius: 0.95rem; color: #fff4da; text-shadow: 0 1px 2px #000a;
   background: linear-gradient(var(--a), var(--b)) padding-box, linear-gradient(#fff0b5, #d29a35 35%, #7a4c10 70%, #e9bd5d) border-box;
   box-shadow: inset 0 2px 1px #ffffff55, inset 0 -9px 14px #0006, inset 0 0 0 1.5px #0007, 0 5px 0 #2c1705, 0 12px 18px #000a;
-  transition: transform 0.08s, box-shadow 0.08s, filter 0.08s;
+  transition: transform 0.08s; /* gölge ve parlaklık geçişsizdir: her karede yeniden boyanmasın */
 }
 .gilt:active:not(:disabled) { transform: translateY(4px); filter: brightness(1.12); box-shadow: inset 0 2px 1px #ffffff55, inset 0 -5px 10px #0006, inset 0 0 0 1.5px #0007, 0 1px 0 #2c1705, 0 4px 8px #000a; }
 .gilt:disabled { --a: #5a534b; --b: #2b2723; color: #c9c0b3; text-shadow: 0 1px 2px #000a; filter: saturate(0.5); }

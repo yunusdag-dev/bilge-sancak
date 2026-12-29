@@ -203,7 +203,12 @@ export const WATCH = {
   verdictMs: 1100, // "Doğru / Yanlış" yazısının ekranda kalması
 };
 /** Kendi düellomda cevabımdan sonra rakibin cevabını bekleme (ms): sonuç hiç bir zaman anında gelmez, ama uzamaz da. */
-export const DUEL_WAIT = { minMs: 800, maxMs: 2800 };
+export const DUEL_WAIT = { minMs: 900, maxMs: 2800 };
+/**
+ * Cevabın açıklanışı (ms). suspense: dokunuştan renge kadar en az bekleme. truth: yanlışta doğru şıkkın yanması.
+ * right / wrong: sonuç kartı ve "Devam" gelmeden önce şıkların ekranda kaldığı süre. Ekrana dokunan beklemez.
+ */
+export const ANSWER_SHOW = { suspenseMs: 900, truthMs: 700, rightMs: 1900, wrongMs: 2700 };
 
 /**
  * Bu sayıya kadar oyuncusu olan maç "az oyunculu" sayılır (devletlerin `vassals` üstünlüğü için).
@@ -244,8 +249,6 @@ export const JOURNEY_LEVELS: Record<string, JourneyLevel> = {
 };
 /** Yıldızlar: kazanmak 1; en yakın rakibin puanının bu katına ulaşmak 2 ve 3. Bölümü tekrar oynamanın nedeni. */
 export const STAR_LEAD: [two: number, three: number] = [1.5, 2.2];
-/** Son sorulan bu kadar yolculuk sorusu hatırlanır; bölümü tekrar oynayan önce görmediklerini görür. */
-export const JOURNEY_SEEN_MAX = 150;
 
 // ---------- sıralama ve haftalık ödül ----------
 

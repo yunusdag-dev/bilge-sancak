@@ -1,10 +1,10 @@
 /**
- * Giriş ekranının arkası: her telefonda hazır resim, üstünde canlı üç boyutlu sefer masası.
+ * Giriş ekranının arkası: komutanların masası. Her telefonda resmin kendisi, üstünde kıpırdayan hâli (map3d/hall.ts).
  * Canlı sahne yalnızca haritada üç boyutu onaylamış telefonda açılır; açılırken uygulama kapanırsa bir daha denenmez.
  */
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useMapSettings, webglWorks } from '../map3d/settings';
-import type { WarTable } from '../map3d/warTable';
+import type { Hall } from '../map3d/hall';
 
 const KEY = `bilge-sancak-menu-${__APP_VERSION__}`;
 const flag = {
@@ -17,7 +17,7 @@ const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').match
 let tooSlow = false;
 
 /** `hold`: açılış filmi ya da tam ekran kart varken sahne çizilmez. */
-export function MenuScene({ hold, paused, api }: { hold: boolean; paused: boolean; api: RefObject<WarTable | null> }) {
+export function MenuScene({ hold, paused, api }: { hold: boolean; paused: boolean; api: RefObject<Hall | null> }) {
   const { mode, perf } = useMapSettings();
   const canvas = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(() => flag.get() === 'trying');
@@ -45,7 +45,7 @@ export function MenuScene({ hold, paused, api }: { hold: boolean; paused: boolea
       level += (e.beta - level) * 0.01;
       api.current?.look(Math.max(-1, Math.min(1, e.gamma / 28)), Math.max(-1, Math.min(1, (e.beta - level) / 24)));
     };
-    void import('../map3d/warTable').then((m) => m.openWarTable(el, gone.signal, () => { tooSlow = true; setSlow(true); })).then((table) => {
+    void import('../map3d/hall').then((m) => m.openHall(el, gone.signal, () => { tooSlow = true; setSlow(true); })).then((table) => {
       if (!table) return;
       if (gone.signal.aborted) return table.dispose();
       api.current = table;
@@ -74,7 +74,7 @@ export function MenuScene({ hold, paused, api }: { hold: boolean; paused: boolea
 
   return (
     <div className="table-bg" aria-hidden>
-      {live && <canvas ref={canvas} className={shown ? 'on' : ''} />}
+      <div className={`hall ${live ? '' : 'still'}`}>{live && <canvas ref={canvas} className={shown ? 'on' : ''} />}</div>
     </div>
   );
 }

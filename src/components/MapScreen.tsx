@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBoard } from '../multiplayer/board';
 import { attackableRegions, inPlay, nearestOwnedNeighbor, pName, settleBlocks } from '../utils/engine';
@@ -38,6 +38,15 @@ export function MapScreen() {
     if (selected) setSelected(null);
     else goMenu();
   });
+
+  const select = useCallback((id: string | null) => { if (id) sfx.click(); setSelected(id); }, []);
+  // Savaşın gecikmeli sesleri: ekran kapanırsa menüde çalmasınlar
+  const timers = useRef(new Set<number>());
+  useEffect(() => { const all = timers.current; return () => { all.forEach(clearTimeout); all.clear(); }; }, []);
+  const later = (fn: () => void, ms: number) => {
+    const id = window.setTimeout(() => { timers.current.delete(id); fn(); }, ms);
+    timers.current.add(id);
+  };
 
   const me = game?.players.find((p) => p.id === myId);
   const myTurn = planning;
@@ -151,11 +160,11 @@ export function MapScreen() {
       case 'breach':
         // Ses ve titreşim, haritada güllenin çarptığı anda
         sfx.catapult();
-        setTimeout(() => { haptic('boom'); sfx.wallBreak(); }, FLIGHT * 1000);
+        later(() => { haptic('boom'); sfx.wallBreak(); }, FLIGHT * 1000);
         break;
       case 'capture':
         // Sancak yere saplandığı anda
-        setTimeout(() => {
+        later(() => {
           sfx.plant();
           sfx.conquer();
           haptic('heavy');
@@ -164,9 +173,9 @@ export function MapScreen() {
         break;
       case 'capital':
         sfx.march();
-        setTimeout(() => { haptic('boom'); sfx.downfall(); if (mine) sfx.cheer(); }, TRAVEL * 1000);
-        setTimeout(() => { sfx.plant(); haptic('heavy'); if (mine) grandConfetti(colors); }, plantAt(fx) * 1000);
-        setTimeout(sfx.fanfare, plantAt(fx) * 1000 + 250);
+        later(() => { haptic('boom'); sfx.downfall(); if (mine) sfx.cheer(); }, TRAVEL * 1000);
+        later(() => { sfx.plant(); haptic('heavy'); if (mine) grandConfetti(colors); }, plantAt(fx) * 1000);
+        later(sfx.fanfare, plantAt(fx) * 1000 + 250);
         break;
       case 'build':
         if (mine) haptic('build');
@@ -229,7 +238,7 @@ export function MapScreen() {
           paused={!!duel && !intro}
           focusId={focus}
           myBannerId={me?.bannerId}
-          onSelect={(id) => { if (id) sfx.click(); setSelected(id); }}
+          onSelect={select}
         />
         <AnimatePresence mode="wait">
           {game.log[0] && !realmNotice && (

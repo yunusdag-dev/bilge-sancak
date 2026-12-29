@@ -12,6 +12,7 @@ import { BANNERS } from '../data/banners';
 import { EXAMS } from '../data/questions/exam';
 import { chooseBotCapital } from '../utils/botAI';
 import { useGame } from '../store/useGame';
+import { askedNow } from '../utils/seen';
 import { duelOf, forViewer, nextScene } from '../utils/round';
 import { applyMove, createMatch, digest, isLog, isMove, mergeLogs, PROTO, replay, waitingFor, type Entry, type Match, type MatchConfig, type Move } from './match';
 
@@ -172,6 +173,8 @@ export const useNet = create<NetStore>()((set, get) => {
       }
     }
     set({ match: { ...match }, scenes: queue, aside });
+    const mine = duelOf(match, `p${get().seat}`);
+    if (mine) askedNow(mine).forEach(useGame.getState().noteSeen); // sonra tek başına oynarken baştan gelmesin
     clocks(match);
     persist();
     if (match.game.phase === 'ended') {

@@ -7,7 +7,7 @@ import type { GameState } from '../types';
 import { toX, toZ } from './geometry';
 import { buildings, arid, groves, heights, place, SELECT_LIFT, UNIT, woods, type Built, type Piece, type Spot, type Tree } from './layout';
 import { cypress, mountain, oak, palm, pine } from './flora';
-import { join, leafMaterial, modelMaterial, natureMaterial, paint, stoneMaterial } from './paint';
+import { join, leafMaterial, modelMaterial, natureMaterial, paint, rockMaterial, stoneMaterial } from './paint';
 import { Garrison } from './Pawns';
 import { SimpleBuildings, SimpleNature } from './Simple';
 
@@ -131,7 +131,7 @@ function Grove({ shape, list, scale, kind }: { shape: BufferGeometry; list: Spot
     list.forEach((t, i) => { const k = t.tone ?? 0.5; m.setColorAt(i, k > 0.93 ? tint.setRGB(1.5, 1.02, 0.5) : tint.setRGB(0.74 + k * 0.52, 0.8 + k * 0.32, 0.72 + ((k * 7) % 1) * 0.35)); });
     m.instanceColor!.needsUpdate = true;
   }, [list, scale, kind]);
-  return <instancedMesh ref={ref} args={[shape, kind === 'palm' ? leafMaterial : natureMaterial, list.length]} castShadow receiveShadow />;
+  return <instancedMesh ref={ref} args={[shape, kind === 'palm' ? leafMaterial : kind ? natureMaterial : rockMaterial, list.length]} castShadow receiveShadow />;
 }
 /** Haritayı karelere böler: yakın bakışta ekranın dışındaki kareler hiç çizilmez. */
 const CELL = 330;

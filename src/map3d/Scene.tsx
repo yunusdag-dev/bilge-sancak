@@ -18,7 +18,9 @@ import { Clouds, seaMaterial } from './Water';
 import { Guards, Models, SELECT_LIFT } from './Models';
 import { GroundMaterial, groundTexture } from './ground';
 import { fbm } from './noise';
-import { shadowSize } from './quality';
+import { SHADOW } from './quality';
+import { mini } from './paint';
+import { PaperTable, sheetLand } from './Parchment';
 
 const DEPTH = 9;
 
@@ -131,10 +133,12 @@ const RegionMesh = memo(function RegionMesh({ land, bannerId, highlighted, selec
     });
     return <mesh geometry={a.land.get(land.id)} material={soil} position-y={selected ? SELECT_LIFT : 0} scale-y={theme.tile} castShadow receiveShadow />;
   }
+  // Kâğıtta boya saydamdır: devlet rengi kâğıdın rengine karışır
+  const dye = theme.paper && b && !closed ? `#${mixed.set(b.color).lerp(tone.set(theme.ground.desert), 0.24).multiplyScalar(0.86).getHexString()}` : color;
   return (
     <group position-y={selected ? SELECT_LIFT : 0}>
       <mesh geometry={a.land.get(land.id)} scale-y={theme.tile} castShadow receiveShadow>
-        <meshLambertMaterial color={dim ? faded(color) : color} map={a.map} />
+        <meshLambertMaterial color={dim ? faded(dye) : dye} map={a.map} />
       </mesh>
       <mesh geometry={strong ? thickBorder(land) : a.thin.get(land.id)} position-y={0.5}>
         <meshBasicMaterial color={selected ? theme.border.selected : highlighted ? theme.border.target : !closed && b ? b.accent : theme.border.idle} side={DoubleSide} />
@@ -150,19 +154,18 @@ function living(t: MapTheme) {
   if (!waters.has(t.id)) waters.set(t.id, { sea: seaMaterial(t), lake: seaMaterial(t, true) });
   return waters.get(t.id)!;
 }
-const makeSkin = (t: MapTheme) => ({ sea: new MeshLambertMaterial({ color: t.sea, map: assets().map }), backdrop: fading(t), lake: flat(t.water[0]), river: flat(t.water[1]), wide: flat(t.shore[0]), near: flat(t.shore[1]), ferry: flat('#ffe6a8') });
+const makeSkin = (t: MapTheme) => ({ sea: new MeshLambertMaterial({ color: t.sea, map: assets().map }), backdrop: t.paper ? sheetLand(t, assets().map) : fading(t), lake: flat(t.water[0]), river: flat(t.water[1]), wide: flat(t.paper ? '#90988d' : t.shore[0]), near: flat(t.paper ? '#7e8b88' : t.shore[1]), ferry: flat(t.paper ? '#4a2a16' : '#ffe6a8') });
 /** Temanın malzemeleri bir kez üretilir; tema değişip geri gelince beklemez. */
 function skin(t: MapTheme) {
   if (!skins.has(t.id)) skins.set(t.id, makeSkin(t));
   return skins.get(t.id)!;
 }
 
-const SHADOW = shadowSize();
-
 export const Scene = memo(function Scene({ game, selectedId, highlight, dimmed, shadows, thin, theme }: { thin: boolean;  game: GameState; selectedId: string | null; highlight: string[]; dimmed?: Set<string> | null; shadows: boolean; theme: MapTheme }) {
   const a = assets();
   const hl = new Set(highlight);
   const mats = useMemo(() => skin(theme), [theme]);
+  mini.value = theme.paper ? 1 : 0;
   const live = shadows ? living(theme) : null; // performans modunda deniz durağandır
   const ferries = useMemo(() => dashes(SEA_ROUTES.filter((s) => inPlay({ chapter: game.chapter }, s.a) && inPlay({ chapter: game.chapter }, s.b)).map((s) => [s.from, s.to])), [game.chapter]);
   useEffect(() => () => ferries.dispose(), [ferries]);
@@ -179,11 +182,11 @@ export const Scene = memo(function Scene({ game, selectedId, highlight, dimmed, 
   }, [gl, invalidate, shadows, game.regions, selectedId, theme]);
   return (
     <>
-      <color attach="background" args={[theme.table ? '#2a1a10' : theme.sea]} />
+      <color attach="background" args={[theme.paper ? '#120b07' : theme.table ? '#2a1a10' : theme.sea]} />
       <fog attach="fog" args={[theme.haze, 5000, 9000]} />
       <hemisphereLight ref={sky} args={theme.sky} />
       <directionalLight ref={sun} color={theme.sun.color} position={theme.sun.from} intensity={theme.sun.power} castShadow={shadows}
-        shadow-mapSize={[SHADOW, SHADOW]} shadow-bias={-0.0004} shadow-normalBias={SHADOW > 2048 ? 0.7 : 1}
+        shadow-mapSize={[SHADOW, SHADOW]} shadow-bias={-0.0004} shadow-normalBias={1}
         shadow-camera-left={-1150} shadow-camera-right={1150} shadow-camera-top={1150} shadow-camera-bottom={-1150} shadow-camera-near={100} shadow-camera-far={3200} />
       {shadows && <Daylight theme={theme} sun={sun} sky={sky} />}
       <mesh rotation-x={-Math.PI / 2} position-y={floor - 1.5} material={live?.sea ?? mats.sea} receiveShadow><planeGeometry args={theme.table ? [BOARD[0] * 2, BOARD[1] * 2] : [12000, 12000]} /></mesh>
@@ -197,6 +200,7 @@ export const Scene = memo(function Scene({ game, selectedId, highlight, dimmed, 
       ))}
       <mesh geometry={a.rivers} material={live?.lake ?? mats.river} position-y={0.8} />
       <mesh geometry={a.lakes} material={live?.lake ?? mats.lake} position-y={0.9} />
+      {theme.paper && <PaperTable rich={shadows} />}
       <Decor theme={theme} game={game} level={floor} shadows={shadows} />
       <Models game={game} selectedId={selectedId} detail={shadows} thin={thin} />
       {shadows && <Guards game={game} />}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, CircleUserRound, LogOut, X } from 'lucide-react';
-import { useGame } from '../store/useGame';
+import { useGame, useGamePick } from '../store/useGame';
 import { PROVIDERS, signIn, signInRequired, signOut, useAuth, type Provider } from '../utils/auth';
 import { useBack } from '../utils/native';
 import { sfx } from '../utils/sound';
@@ -30,7 +30,7 @@ const STYLE: Record<Provider, string> = {
 };
 
 function SignInButtons() {
-  const { lang } = useGame();
+  const lang = useGame((s) => s.lang);
   const { status, error } = useAuth();
   return (
     <>
@@ -48,7 +48,7 @@ function SignInButtons() {
 
 /** Çevrimiçi ekranların girişteki kapısı: arkadaş maçı, arkadaşlar ve sıralama üyelik ister. */
 export function SignInScreen({ title }: { title: string }) {
-  const { lang, goMenu } = useGame();
+  const { lang, goMenu } = useGamePick('lang', 'goMenu');
   const back = () => { sfx.click(); goMenu(); };
   useBack(true, back);
   return (
@@ -68,7 +68,7 @@ export function SignInScreen({ title }: { title: string }) {
 
 /** Ana menüdeki hesap düğmesi ve giriş penceresi. */
 export function AccountButton() {
-  const { lang } = useGame();
+  const lang = useGame((s) => s.lang);
   const { status, name } = useAuth();
   const [open, setOpen] = useState(false);
   const close = () => { sfx.click(); setOpen(false); };

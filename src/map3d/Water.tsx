@@ -53,18 +53,48 @@ uniform sampler2D uShore; uniform sampler2D uNoise; uniform float uTide;
 float shoreAt(vec2 p) { return texture2D(uShore, (p + vec2(${(FULL[0] / 2).toFixed(1)}, ${(FULL[1] / 2).toFixed(1)})) / vec2(${FULL[0].toFixed(1)}, ${FULL[1].toFixed(1)})).r * ${REACH.toFixed(1)}; }
 `;
 
+/** Parşömendeki deniz: soluk mürekkep, kıyıya koşut çizgiler, enlem boylam ağı, iki çizgili bordür ve yırtık kenar. */
+const SHEET = /* glsl */ `  {
+    float mark = texture2D(uNoise, sp * .0021).r, fib = texture2D(uNoise, vec2(sp.x * .021, sp.y * .19)).r;
+    float rd = d + (n1 - .5) * 3.;
+    water = mix(uDeep, uMid, smoothstep(.35, .8, mark) * .5);
+    water = mix(water, uNear, exp(-max(0., rd) * .13) * .85);
+    water *= .88 + fib * .16 + (n2 - .5) * .1;
+    // Kıyıya koşut gravür çizgileri
+    float rings = abs(fract(d / 5.2) - .5) * 2.;
+    water = mix(water, uNear * .72, smoothstep(.72, .95, rings) * smoothstep(17., 4., d) * (.5 + .5 * fine) * .45);
+    vec2 cellLine = abs(fract(sp / 148. + .5) - .5) * 148.;
+    float grat = 1. - smoothstep(.35, .35 + length(fwidth(sp)) * .9, min(cellLine.x, cellLine.y));
+    water = mix(water, vec3(.16, .09, .04), grat * .34);
+    float coast = 1. - smoothstep(.9, 2.2, d);
+    water = mix(water, vec3(.13, .10, .07), coast * .7);
+    // Kâğıdın yıpranmış, yanık kenarı ve iki çizgili bordürü
+    vec2 rest = uSheet - abs(sp);
+    float torn = min(rest.x, rest.y) - texture2D(uNoise, sp * .0031).r * 26. - texture2D(uNoise, sp * .017).r * 9.;
+    if (torn < 0.) discard;
+    float rim = min(rest.x, rest.y) - 62.;
+    float lw = .7 + length(fwidth(sp)) * .5;
+    float along = rest.x < rest.y ? sp.y : sp.x;
+    float frame = max(1. - smoothstep(lw, lw * 2., abs(rim)), 1. - smoothstep(lw, lw * 2., abs(rim - 11.)));
+    float bars = step(0., rim) * step(rim, 11.) * step(.5, fract(along / 118.));
+    water = mix(water, mix(uDeep, vec3(.72, .56, .33), .5), smoothstep(10., -4., rim));
+    water = mix(water, vec3(.10, .055, .028), max(frame * .85, bars * .72));
+    water *= mix(.34, 1., smoothstep(0., 26., torn));
+    diffuseColor.rgb = water; foam = 1.;
+  }`;
+
 /** Denizin malzemesi: ışığı, gölgeyi ve sisi öteki yüzeylerle aynı alır, yalnız rengi ve parıltısı kendinindir. */
 export function seaMaterial(t: MapTheme, lake = false): MeshLambertMaterial {
   const m = new MeshLambertMaterial({ color: '#ffffff' });
   const uniforms = {
     uShore: { value: shoreTexture() }, uNoise: { value: noiseTexture() }, uTide: tide,
     uDeep: { value: new Color(lake ? t.water[0] : t.sea) }, uMid: { value: new Color(lake ? t.water[0] : t.shore[0]) }, uNear: { value: new Color(lake ? t.water[1] : t.shore[1]) },
-    uSun: { value: new Vector3(...t.sun.from).normalize() }, uGlint: { value: new Color(t.sun.color).multiplyScalar(t.waves) }, uWaves: { value: t.waves },
+    uSun: { value: new Vector3(...t.sun.from).normalize() }, uGlint: { value: new Color(t.sun.color).multiplyScalar(t.waves) }, uWaves: { value: t.waves }, uSheet: { value: [MAP_WIDTH * 0.6, MAP_HEIGHT * 0.58] },
   };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniforms);
     s.vertexShader = `varying vec3 vSea;\n${s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvSea = (modelMatrix * vec4(transformed, 1.)).xyz;')}`;
-    s.fragmentShader = `varying vec3 vSea; uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uNear; uniform vec3 uSun; uniform vec3 uGlint; uniform float uWaves;\n${SHORE_GLSL}\n${s.fragmentShader
+    s.fragmentShader = `varying vec3 vSea; uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uNear; uniform vec3 uSun; uniform vec3 uGlint; uniform float uWaves; uniform vec2 uSheet;\n${SHORE_GLSL}\n${s.fragmentShader
       .replace('#include <map_fragment>', /* glsl */ `
         vec2 sp = vSea.xz;
         vec2 swell = vec2(uTide * .0042, uTide * .0031);
@@ -96,12 +126,13 @@ export function seaMaterial(t: MapTheme, lake = false): MeshLambertMaterial {
         float shine = max(0., dot(seaN, normalize(uSun + seaV)));
         // Güneş, küçük dalgaların sırtında kıvılcım gibi kırılır
         float spark = smoothstep(.56, .8, texture2D(uNoise, sp * .061 + swell * 5.).r * .55 + texture2D(uNoise, sp * .037 - swell.yx * 6.).r * .55);
+        ${t.paper ? SHEET : ''}
         vec3 glint = uGlint * (pow(shine, 60.) * spark * .9 * fine + pow(shine, 10.) * .05) * (1. - foam) * open;`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += glint;')
       // Haritanın kenarında deniz, silinen kara ve arka planla tam aynı renkte biter
-      .replace('#include <opaque_fragment>', 'outgoingLight = mix(uDeep, outgoingLight, open);\n#include <opaque_fragment>')}`;
+      .replace('#include <opaque_fragment>', `${t.paper ? '' : 'outgoingLight = mix(uDeep, outgoingLight, open);\n'}#include <opaque_fragment>`)}`;
   };
-  m.customProgramCacheKey = () => `deniz${lake ? '-gol' : ''}`;
+  m.customProgramCacheKey = () => `deniz${lake ? '-gol' : ''}${t.paper ? '-kagit' : ''}`;
   return m;
 }
 

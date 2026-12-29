@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Swords, Languages, Map as MapIcon, Trophy, UserRound, Users } from 'lucide-react';
-import { keptGame, useGame } from '../store/useGame';
+import { keptGame, useGame, useGamePick } from '../store/useGame';
 import { BANNERS, getBanner } from '../data/banners';
 import { REGION_MAP } from '../data/regions';
 import { statePerks } from './Council';
 import { BannerFlag } from './Banner';
 import { MenuScene } from './MenuScene';
-import type { WarTable } from '../map3d/warTable';
+import type { Hall } from '../map3d/hall';
 import { AudioSettingsButton } from './AudioSettings';
 import { AccountButton } from './Account';
 import { PrivacyButton } from './Privacy';
@@ -28,7 +28,7 @@ const spring = { type: 'spring', stiffness: 400, damping: 15 } as const;
 
 /** `hold`: açılış filmi üstte oynarken arkadaki canlı sahne beklesin. */
 export function MainMenu({ hold = false }: { hold?: boolean }) {
-  const s = useGame();
+  const s = useGamePick('lang', 'setLang', 'resumeGame', 'startGame', 'openLobby', 'openJourney', 'openRanks', 'openFriends', 'game', 'duel', 'parked');
   const { lang, setLang, resumeGame, startGame, openLobby, openJourney, openRanks, openFriends } = s;
   const requests = useFriends((f) => f.view?.incoming.length ?? 0);
   const online = useFriends((f) => f.view?.friends.filter((x) => x.status !== 'off').length ?? 0);
@@ -49,8 +49,8 @@ export function MainMenu({ hold = false }: { hold?: boolean }) {
   const canContinue = !!last;
   const lastName = last && (last.chapter ? CHAPTER_MAP[last.chapter]!.name[lang] : t(lang, 'duelMode'));
 
-  // Komutana dokununca sevinir; o devlet hazırlık ekranında seçili gelir
-  const table = useRef<WarTable | null>(null);
+  // Dokunulan komutan aydınlanır; o devlet hazırlık ekranında seçili gelir
+  const table = useRef<Hall | null>(null);
   const onTouch = (e: React.PointerEvent) => {
     if (setup || (e.target as HTMLElement).closest('button,[role=dialog],a,input')) return;
     const id = table.current?.pick(e.clientX, e.clientY);
@@ -79,14 +79,16 @@ export function MainMenu({ hold = false }: { hold?: boolean }) {
       <div className={`relative z-[1] flex h-full flex-col items-center justify-center-safe gap-5 overflow-y-auto wide-safe px-5 pb-10 ${setup ? 'pt-[calc(max(env(safe-area-inset-top),0.75rem)+3.5rem)] wide:pb-3 wide:pt-3' : 'pt-10 wide:flex-row wide:items-center wide:justify-center wide:gap-[clamp(1.25rem,4vw,2.5rem)] wide:pb-4 wide:pt-12'}`}>
         {/* arma ve ad (hazırlık ekranında yer karta kalsın) */}
         {!setup && (
-          <div className="pointer-events-none flex flex-col items-center text-center wide:min-w-0 wide:flex-1 wide:self-start">
+          <div className="pointer-events-none flex flex-col items-center text-center wide:min-w-0 wide:flex-1 wide:flex-row wide:justify-center wide:gap-3 wide:self-start wide:text-left">
             <motion.img src="/logo.webp" alt="" width={464} height={560} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
-              className="h-36 w-auto shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,.7)] wide:h-16 [@media(max-height:700px)]:h-24 wide:[@media(max-height:700px)]:h-16" />
+              className="h-28 w-auto shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,.7)] wide:h-14 [@media(max-height:700px)]:h-20 wide:[@media(max-height:700px)]:h-14" />
+            <div>
             <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
               className="gilt-title font-display mt-1 text-[2.6rem] font-extrabold leading-tight tracking-wide wide:mt-0 wide:text-[1.7rem]">
               {t(lang, 'title')}
             </motion.h1>
             <p className="text-[13px] font-semibold text-amber-50 [text-shadow:0_1px_5px_#000,0_0_12px_#000]">{t(lang, 'tagline')}</p>
+            </div>
           </div>
         )}
 

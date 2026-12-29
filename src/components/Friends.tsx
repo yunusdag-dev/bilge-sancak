@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Check, Copy, Eye, EyeOff, Hourglass, MoreVertical, Pencil, Swords, UserPlus, Users, X } from 'lucide-react';
-import { useGame } from '../store/useGame';
+import { useGame, useGamePick } from '../store/useGame';
 import { byStatus, toHandle, useFriends, validHandle } from '../multiplayer/friends';
 import { useNet } from '../multiplayer/net';
 import type { Friend } from '../services/types';
@@ -53,7 +53,7 @@ export function FriendsScreen() {
 }
 
 function FriendsPage() {
-  const { lang, goMenu } = useGame();
+  const { lang, goMenu } = useGamePick('lang', 'goMenu');
   const { view, busy, error, note, refresh, add, remove, setVisible, call } = useFriends();
   const [who, setWho] = useState('');
   const [editing, setEditing] = useState(false);

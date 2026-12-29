@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { useShallow } from 'zustand/react/shallow';
 import { DEFAULT_THEME, type MapThemeId } from '../themes/mapThemes';
 import type { Difficulty, DuelJoker, DuelState, Exam, Field, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Order, Scene, Tactic } from '../types';
 import { canSettle, markReport, mkFx, newGameState, setCapital } from '../utils/engine';
@@ -12,13 +13,12 @@ import { applyAudioSettings } from '../utils/sound';
 import { music } from '../utils/music';
 import { backToOrders, isPlayableDuel, isPlayableGame } from '../utils/save';
 import { isUnlocked, newChapterGame, newJourney, readJourney, recordChapter, type Journey } from '../utils/journey';
+import { askedNow, joinSeen, recall, refresh, remember } from '../utils/seen';
 import { REWARDED_PER_MATCH } from '../ads/policy';
 
 const ME = 'p0';
 type Screen = 'menu' | 'game' | 'lobby' | 'journey' | 'ranks' | 'friends';
 type Chest = Record<DuelJoker, number>;
-/** Yolculuğun sorulanları kendi kaydında tutulur (utils/journey.ts); sınav soruları her modda ortak listededir. */
-const remember = (g: GameState) => (g.exam ? { seenExam: g.usedQuestionIds } : g.chapter ? {} : { seenQuestions: g.usedQuestionIds });
 const EMPTY_CHEST: Chest = { fifty: 0, time: 0, swap: 0, double: 0 };
 /** Yarım kalan maç: düello ve yolculuk birbirinin kaydını silmez. */
 type Kept = Pick<Store, 'game' | 'duel'>;
@@ -53,9 +53,9 @@ interface Store {
   chest: Chest; // haftalık ödül jokerleri; yalnızca bota karşı maçta kullanılır
   openedChests: string[]; // açılmış ödüllerin haftaları
   lastExam: Exam | null; // son kurulan maçın sınavı; genel moddaysa null
-  seenExam: string[]; // aynısı sınav modu için
-  seenQuestions: string[]; // düellolarda sorulanlar, eskiden yeniye; yeni maç aynı soruları baştan sormaz
+  seenQuestions: string[]; // her modda sorulanlar, eskiden yeniye; yeni maç aynı soruları baştan sormaz (utils/seen.ts)
 
+  noteSeen: (questionId: string) => void; // çevrimiçi maçta önüme gelen soru
   setLang: (l: Lang) => void;
   toggleSound: () => void;
   setSfxVolume: (v: number) => void;
@@ -111,13 +111,13 @@ export const useGame = create<Store>()(
 
       /** Tur motorunun (utils/round.ts) bir hamlesi. false: hamle geçersiz, hiçbir şey değişmedi. */
       const play = (fn: (tb: Table, c: Ctx) => boolean): boolean => {
-        const { game, duel, lang, scenes } = get();
+        const { game, duel, lang, scenes, seenQuestions } = get();
         if (!game) return false;
         const tb: Table = structuredClone({ game, duels: duel ? [duel] : [] });
         const c: Ctx = { lang, scenes: [] };
         if (!fn(tb, c)) return false;
         run(tb, c);
-        set({ game: tb.game, duel: tb.duels[0] ?? null, scenes: [...scenes, ...forViewer(c.scenes, ME, tb.game)], ...remember(tb.game) });
+        set({ game: tb.game, duel: tb.duels[0] ?? null, scenes: [...scenes, ...forViewer(c.scenes, ME, tb.game)], seenQuestions: remember(seenQuestions, game.usedQuestionIds, tb.game.usedQuestionIds, askedNow(tb.duels[0])) });
         return true;
       };
 
@@ -140,9 +140,12 @@ export const useGame = create<Store>()(
         chest: EMPTY_CHEST,
         openedChests: [],
         seenQuestions: [],
-        seenExam: [],
         lastExam: null,
 
+        noteSeen: (id) => {
+          const seen = get().seenQuestions;
+          if (seen[seen.length - 1] !== id) set({ seenQuestions: joinSeen(seen, [id]) });
+        },
         setLang: (lang) => {
           set({ lang });
           document.documentElement.lang = lang;
@@ -200,24 +203,25 @@ export const useGame = create<Store>()(
         },
         startGame: ({ mode, bannerId, botLevel, length, exam }) => {
           get().setMusicTrack(getBanner(bannerId).track); // sefer, seçilen devletin ezgisiyle başlar
-          set({ parked: parkFor(get(), 'duel'), game: { ...newGameState(mode, bannerId, botLevel, length, exam), usedQuestionIds: exam ? get().seenExam : get().seenQuestions }, lastExam: exam ?? null, screen: 'game', duel: null, fx: null, realmNotice: null, scenes: [] });
+          set({ parked: parkFor(get(), 'duel'), game: { ...newGameState(mode, bannerId, botLevel, length, exam), usedQuestionIds: recall(get().seenQuestions, exam) }, lastExam: exam ?? null, screen: 'game', duel: null, fx: null, realmNotice: null, scenes: [] });
         },
         resumeGame: (mode) => {
           const s = get();
           const target = mode ?? (unfinished(s.game) ? modeOf(s.game) : s.parked?.game ? modeOf(s.parked.game) : null);
           if (!target || !keptGame(s, target)) return;
           const swap = !(unfinished(s.game) && modeOf(s.game) === target);
-          set({ ...(swap ? { ...s.parked!, parked: parkFor(s, target), realmNotice: null } : {}), screen: 'game', fx: null, scenes: [] });
+          const back = swap ? s.parked! : s;
+          set({ ...refresh(back.game!, back.duel, s.seenQuestions), ...(swap ? { parked: parkFor(s, target), realmNotice: null } : {}), screen: 'game', fx: null, scenes: [] });
         },
         openJourney: () => set({ screen: 'journey', fx: null, scenes: [] }),
         setJourneyBanner: (bannerId) => set({ journey: { ...get().journey, bannerId } }),
         setJourneyExam: (exam) => set({ journey: { ...get().journey, exam } }),
         startChapter: (id) => {
-          const { journey, seenExam } = get();
+          const { journey, seenQuestions } = get();
           if (!isUnlocked(journey, id)) return false;
           get().setMusicTrack(getBanner(journey.bannerId).track);
           set({
-            parked: parkFor(get(), 'journey'), game: newChapterGame(id, journey.bannerId, journey.exam ? seenExam : journey.seen, journey.exam),
+            parked: parkFor(get(), 'journey'), game: newChapterGame(id, journey.bannerId, seenQuestions, journey.exam),
             screen: 'game', duel: null, fx: null, realmNotice: null, scenes: [],
           });
           return true;
@@ -276,14 +280,16 @@ export const useGame = create<Store>()(
     {
       name: 'bilge-sancak-save',
       storage: disk,
-      version: 8,
+      version: 9,
       // Devletler ve müzik listesi değişti: eski maç açılamaz, dil ve ses ayarları korunur.
       // 5: fetih iki aşamalı oldu; maç sürer, yarım kalan soru yeni kurallarla baştan sorulur.
       // 6: geri çekilme hakkı geldi; süren maçta herkes maçın uzunluğuna göre hakkını tam alır.
       // 7: Fetih Yolculuğu; süren düello olduğu gibi kalır, yolculuk baştan başlar.
       // 8: hamleler eş zamanlı oldu; süren maç kaldığı turun emir aşamasından sürer, yarım kalan soru düşer (merge).
+      // 9: parşömen harita geldi ve varsayılan oldu; hiç seçim yapmamış (eski varsayılandaki) oyuncu onunla açar, sonra seçtiği kalır.
       migrate: (old, v) => {
-        const s = old as Partial<Store>;
+        const s = { ...(old as Partial<Store>) };
+        if (v < 9 && s.activeTheme === 'imperial_campaign') s.activeTheme = DEFAULT_THEME;
         if (v < 4) return { ...s, game: null, duel: null, musicTrack: 0 } as Store;
         if (v >= 6) return s as Store;
         const len = (['short', 'normal', 'long'] as const).find((l) => ROUNDS[l] === s.game?.maxRounds) ?? 'normal';
@@ -299,11 +305,14 @@ export const useGame = create<Store>()(
           const duel = isPlayableDuel(k!.duel, raw) ? k!.duel : null;
           return { game: !duel && raw.battles ? backToOrders(raw) : raw, duel };
         };
+        // Eski kayıtta yolculuk ve sınav listeleri ayrıydı
+        const { seenExam, ...rest } = s as typeof s & { seenExam?: unknown };
+        const seenQuestions = joinSeen((s.journey as { seen?: unknown } | undefined)?.seen, seenExam, s.seenQuestions);
         const main = keep(s);
         const side = keep(s.parked);
         // Kenarda yalnızca süren ve masadakinden başka moddan bir maç durabilir
         const parked = unfinished(side.game) && !(main.game && modeOf(main.game) === modeOf(side.game)) ? side : null;
-        return { ...s, ...main, parked, journey: readJourney(s.journey), seenQuestions: Array.isArray(s.seenQuestions) ? s.seenQuestions : [], seenExam: Array.isArray(s.seenExam) ? s.seenExam : [] };
+        return { ...rest, ...main, parked, journey: readJourney(s.journey), seenQuestions };
       },
       partialize: (s) => ({
         lang: s.lang,
@@ -320,7 +329,6 @@ export const useGame = create<Store>()(
         chest: s.chest,
         openedChests: s.openedChests,
         seenQuestions: s.seenQuestions,
-        seenExam: s.seenExam,
         lastExam: s.lastExam,
       }),
       onRehydrateStorage: () => (state) => {
@@ -339,6 +347,10 @@ export const useGame = create<Store>()(
     },
   ),
 );
+
+/** Mağazadan yalnız adı verilenler: ekran, kullanmadığı bir şey değişince yeniden çizilmez. */
+export const useGamePick = <K extends keyof Store>(...keys: K[]): Pick<Store, K> =>
+  useGame(useShallow((s) => Object.fromEntries(keys.map((k) => [k, s[k]])) as Pick<Store, K>));
 
 // Bölüm hangi hamleyle biterse bitsin sonucu burada bir kez işlenir; bitiş ekranına kalsa uygulama kapanınca kaybolurdu
 useGame.subscribe((s, prev) => {

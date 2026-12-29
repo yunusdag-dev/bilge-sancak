@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Bot, Check, ChevronRight, Copy, Crown, DoorOpen, Globe, GraduationCap, Hourglass, Lock, Plus, Send, Shuffle, Swords, Wrench } from 'lucide-react';
-import { useGame } from '../store/useGame';
+import { useGame, useGamePick } from '../store/useGame';
 import { savedMatch, useNet } from '../multiplayer/net';
 import { readMe, saveMe, sendInvite, useInvite } from '../multiplayer/invite';
 import { backend } from '../services';
@@ -40,7 +40,7 @@ export function Lobby() {
 }
 
 function Rooms() {
-  const { lang, goMenu } = useGame();
+  const { lang, goMenu } = useGamePick('lang', 'goMenu');
   const { room, busy, error, setup, hostExam, startsAt, create, quick, join, setBanner, setExam, start, resume, leave, suspend } = useNet();
   const invited = useInvite((s) => s.code);
   const [name, setName] = useState(() => readMe()?.name ?? '');

@@ -22,7 +22,7 @@ const random = (seed: number) => { let s = seed; return () => ((s = (Math.imul(s
 
 let shoreRings: ReturnType<typeof parsePath> | null = null;
 /** Karadan en az `gap` uzakta açık deniz noktaları; her açılışta aynı. */
-function seaSpots(count: number, gap: number, seed: number, apart = 0): Pt[] {
+export function seaSpots(count: number, gap: number, seed: number, apart = 0): Pt[] {
   shoreRings ??= parsePath(MAP_BACKDROP);
   const land = (x: number, y: number) => regionAt(x, y) !== null || shoreRings!.filter((r) => insideRing(r, x, y)).length % 2 === 1;
   const rnd = random(seed);
@@ -53,7 +53,7 @@ function put(m: InstancedMesh | null, list: Pt[], y: number, size: (i: number) =
 // ---------- Savaş odası ----------
 
 /** Tahta dokusu: damarlar ve ek yerleri. */
-function wood(): DataTexture {
+export function wood(tint = [122, 74, 40]): DataTexture {
   const [w, h] = [1024, 1024];
   const data = new Uint8Array(w * h * 4);
   const rnd = random(5);
@@ -64,7 +64,7 @@ function wood(): DataTexture {
     const p = Math.floor(y / 64);
     const vein = Math.sin((y % 64) * 0.55 + Math.sin((x / w) * Math.PI * 2 + p * 2) * 3.2 + Math.sin((x / w) * Math.PI * 6 + p) * 0.8);
     const l = plank[p] * (y % 64 < 2 ? 0.45 : 1) * (0.9 + vein * 0.1) * (0.95 + rnd() * 0.1);
-    data.set([122 * l, 74 * l, 40 * l, 255].map((v) => Math.min(255, v)), i * 4);
+    data.set([tint[0] * l, tint[1] * l, tint[2] * l, 255].map((v) => Math.min(255, v)), i * 4);
   }
   const t = new DataTexture(data, w, h, RGBAFormat);
   t.wrapS = t.wrapT = RepeatWrapping;
@@ -78,7 +78,7 @@ function wood(): DataTexture {
 }
 
 /** Eski deniz haritalarındaki rüzgâr çizgileri ve pusula gülü. */
-function compass(cx: number, cy: number): { rays: BufferGeometry; rose: BufferGeometry } {
+export function compass(cx: number, cy: number): { rays: BufferGeometry; rose: BufferGeometry } {
   const [bx, by] = BOARD;
   const rays: Pt[][] = [];
   for (let i = 0; i < 32; i++) {
@@ -114,6 +114,16 @@ function tableware(): BufferGeometry {
     parts.push(paint(new BoxGeometry(bx * 2, 4, 5).translate(0, 14, s * (by + 3)), '#c79a45'), paint(new BoxGeometry(5, 4, by * 2).translate(s * (bx + 3), 14, 0), '#c79a45'));
     for (const q of [-1, 1]) parts.push(paint(new CylinderGeometry(26, 28, 34, 8).translate(s * (bx + rail / 2), 1, q * (by + rail / 2)), '#c79a45'));
   }
+  for (const [x, z] of CANDLES) {
+    parts.push(paint(new CylinderGeometry(46, 52, 10, 40).translate(x, -10, z), '#b98a3a'), paint(new CylinderGeometry(17, 19, 80, 28).translate(x, 32, z), '#f1e6c8'),
+      paint(new SphereGeometry(8, 16, 12).translate(x + 15, 58, z + 8), '#f1e6c8'));
+  }
+  return join([...parts, ...tableTrinkets()]);
+}
+/** Haritanın çevresine bırakılmış eşya: rulolar, altın yığınları, hançer. */
+export function tableTrinkets(): BufferGeometry[] {
+  const by = BOARD[1];
+  const parts: BufferGeometry[] = [];
   const scroll = (x: number, z: number, turn: number, len: number) => parts.push(
     paint(new CylinderGeometry(13, 13, len, 28).rotateZ(Math.PI / 2).rotateY(turn).translate(x, 0, z), '#e4d2a4'),
     paint(new CylinderGeometry(14, 14, 10, 28).rotateZ(Math.PI / 2).rotateY(turn).translate(x, 0, z), '#9d2433'));
@@ -127,18 +137,14 @@ function tableware(): BufferGeometry {
     parts.push(paint(new ConeGeometry(9, 130, 4).scale(1, 1, 0.3).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).rotateY(0.7).translate(s * 420, -10, z - s * 30), '#d5dbe0'),
       paint(new CylinderGeometry(7, 9, 56, 8).rotateZ(Math.PI / 2).rotateY(0.7 + Math.PI / 2).translate(s * 420 - Math.sin(0.7) * 88, -9, z - s * 30 - Math.cos(0.7) * 88), '#5d2a1a'));
   }
-  for (const [x, z] of CANDLES) {
-    parts.push(paint(new CylinderGeometry(46, 52, 10, 40).translate(x, -10, z), '#b98a3a'), paint(new CylinderGeometry(17, 19, 80, 28).translate(x, 32, z), '#f1e6c8'),
-      paint(new SphereGeometry(8, 16, 12).translate(x + 15, 58, z + 8), '#f1e6c8'));
-  }
-  return join(parts);
+  return parts;
 }
-const CANDLES: [number, number][] = [[-BOARD[0] * 0.05, -BOARD[1] - 150], [BOARD[0] * 0.62, -BOARD[1] - 190], [-BOARD[0] * 0.12, BOARD[1] + 150], [-BOARD[0] - 130, -BOARD[1] * 0.35], [BOARD[0] + 130, BOARD[1] * 0.3]];
+export const CANDLES: [number, number][] = [[-BOARD[0] * 0.05, -BOARD[1] - 150], [BOARD[0] * 0.62, -BOARD[1] - 190], [-BOARD[0] * 0.12, BOARD[1] + 150], [-BOARD[0] - 130, -BOARD[1] * 0.35], [BOARD[0] + 130, BOARD[1] * 0.3]];
 
 // ---------- ışıklar ----------
 
 /** Yere düşen yumuşak ışık halkası; üst üste gelince parlar. */
-const glow = (color: string, power: number) => new ShaderMaterial({
+export const glow = (color: string, power: number) => new ShaderMaterial({
   transparent: true, depthWrite: false, blending: AdditiveBlending,
   uniforms: { tone: { value: new Color(color) }, power: { value: power }, uTide: tide },
   vertexShader: 'varying vec2 v; varying float beat; uniform float uTide; void main(){ v=uv; float own=instanceMatrix[3][0]*.37; beat=1.+sin(uTide*9.+own)*.07+sin(uTide*21.+own*2.)*.045; gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.); }',
@@ -147,9 +153,9 @@ const glow = (color: string, power: number) => new ShaderMaterial({
     #include <colorspace_fragment>
     }`,
 });
-const disc = new PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+export const disc = new PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
 const flameShape = new ConeGeometry(1, 3.4, 12, 5).translate(0, 1.4, 0);
-const flame = new MeshBasicMaterial({ color: new Color('#ffb648').multiplyScalar(2.2) }); // 1'den parlak: ışıma etkisi yakalar
+export const flame = new MeshBasicMaterial({ color: new Color('#ffb648').multiplyScalar(2.2) }); // 1'den parlak: ışıma etkisi yakalar
 // Alev, canlı denizle aynı saatte dalgalanır; her ateş kendi temposunda
 flame.onBeforeCompile = (s) => {
   s.uniforms.uTide = tide;
@@ -269,7 +275,7 @@ const Torches = memo(function Torches({ game, power }: { game: GameState; power:
 export function Decor({ theme, game, level, shadows }: { theme: MapTheme; game: GameState; level: number; shadows: boolean }) {
   return (
     <>
-      {theme.table && <Table />}
+      {theme.table && !theme.paper && <Table />}
       {theme.lively && <Lively level={level} shadows={shadows} />}
       {theme.torches > 0 && <Torches game={game} power={theme.torches} />}
     </>

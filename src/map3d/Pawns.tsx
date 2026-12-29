@@ -1,8 +1,9 @@
 /** Devletlerin askerleri: public/models/piyonlar.glb (scripts/piyonlar.mjs üretir). Aynı iskelet ve hareketleri paylaşırlar. */
+import { mini } from './paint';
 import { memo, useEffect, useMemo, useRef, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
-import { AnimationMixer, Color, MeshBasicMaterial, MeshLambertMaterial, type AnimationAction, type Group, type Object3D, type SkinnedMesh } from 'three';
+import { AnimationMixer, CircleGeometry, Color, MeshBasicMaterial, MeshLambertMaterial, Sphere, Vector3, type AnimationAction, type Group, type Object3D, type SkinnedMesh } from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { GameState } from '../types';
 import { BANNERS, getBanner } from '../data/banners';
@@ -34,14 +35,16 @@ function teamMaterial(bannerId: string) {
     const paint = m.onBeforeCompile;
     m.onBeforeCompile = (s, gl) => {
       paint(s, gl);
+      s.uniforms.uMini = mini;
       s.vertexShader = `varying float vTall;\n${s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTall = position.y;')}`;
-      s.fragmentShader = `varying float vTall;\n${s.fragmentShader
+      s.fragmentShader = `varying float vTall; uniform float uMini;\n${s.fragmentShader
         .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix(.66, 1.06, smoothstep(0., 1.1, vTall));')
         .replace('#include <opaque_fragment>', `
           float hi = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)), lo = min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b));
           float metal = (1. - smoothstep(.1, .28, (hi - lo) / max(hi, .001))) * smoothstep(.08, .3, hi);
           vec3 half2 = normalize(normalize((viewMatrix * vec4(-.52, .8, -.36, 0.)).xyz) + normalize(vViewPosition));
           outgoingLight += vec3(1., .95, .85) * pow(max(0., dot(normalize(normal), half2)), 26.) * metal * .55;
+          outgoingLight *= mix(vec3(1.), vec3(.95, .82, .66), uMini);
           ${RIM}`)}`;
     };
     m.customProgramCacheKey = () => 'piyon';
@@ -63,6 +66,8 @@ function single(scene: Object3D, bannerId: string) {
   return kept.get(bannerId)!;
 }
 
+/** Bir askeri kabaca saran küre (modelin kendi ölçüsünde). */
+const AROUND = new Sphere(new Vector3(0, 0.6, 0), 1);
 interface Unit { root: Object3D; mesh: SkinnedMesh; mixer: AnimationMixer; acts: Record<Pose, AnimationAction>; now: Pose }
 
 function useUnits(bannerId: string, count: number, first: Pose): Unit[] {
@@ -73,6 +78,7 @@ function useUnits(bannerId: string, count: number, first: Pose): Unit[] {
     if (!mesh?.isSkinnedMesh) throw new Error(`asker modeli eksik: ${bannerId}`);
     mesh.material = teamMaterial(bannerId);
     mesh.frustumCulled = false; // iskelet hareket edince ölçülen kutu geçersizleşir
+    mesh.boundingSphere = AROUND; // verilmezse three, çizim sırası için her askerin bütün köşelerini tek tek dolaşır: birlik belirince takılma
     const mixer = new AnimationMixer(root);
     const acts = Object.fromEntries(POSES.map((p) => {
       const clip = animations.find((a) => a.name === p);
@@ -87,10 +93,11 @@ function useUnits(bannerId: string, count: number, first: Pose): Unit[] {
   return units;
 }
 
+const disc = new CircleGeometry(1, 28);
 const shade = new MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.3, depthWrite: false });
 /** Ayak dibindeki temas gölgesi. Performans modunda çizilmez. */
 const Contact = ({ size }: { size: number }) => (
-  <mesh rotation-x={-Math.PI / 2} position-y={0.12} material={shade}><circleGeometry args={[size, 28]} /></mesh>
+  <mesh rotation-x={-Math.PI / 2} position-y={0.12} scale={size} geometry={disc} material={shade} />
 );
 
 /** [sağ, ileri, ölçek]: önde komutan, arkada askerleri. */
@@ -123,9 +130,9 @@ export function Squad({ bannerId, pose, ring = false, few }: { bannerId: string;
   );
 }
 
-const GuardUnit = memo(function GuardUnit({ bannerId, regionId }: { bannerId: string; regionId: string }) {
+const GuardUnit = memo(function GuardUnit({ bannerId, regionId, far }: { bannerId: string; regionId: string; far: number }) {
   const [u] = useUnits(bannerId, 1, 'dur');
-  useFrame((_, dt) => { u.mixer.update(Math.min(dt, 0.05)); });
+  useFrame(({ camera }, dt) => { if (camera.position.y < far) u.mixer.update(Math.min(dt, 0.05)); }); // uzaktan görünmez: iskeleti de oynatılmaz
   const r = REGION_MAP[regionId];
   return (
     <group position={[toX(r.cx) + 19, 0, toZ(r.cy) + 9]} rotation-y={0.25} scale={6.6}>
@@ -141,7 +148,13 @@ export const Garrison = memo(function Garrison({ players, far }: { players: Game
   useFrame(({ camera }) => { if (ref.current) ref.current.visible = camera.position.y < far; }, -1);
   return (
     <group ref={ref}>
-      {players.filter((p) => p.alive && p.capitalId).map((p) => <GuardUnit key={`${p.id}${p.bannerId}`} bannerId={p.bannerId} regionId={p.capitalId!} />)}
+      {players.filter((p) => p.alive && p.capitalId).map((p) => <GuardUnit key={`${p.id}${p.bannerId}`} bannerId={p.bannerId} regionId={p.capitalId!} far={far} />)}
     </group>
   );
 });
+
+/** Prova için tek asker: iskeletli malzemenin programını hazırlar (Battle.tsx, Rehearsal). */
+export function Recruit() {
+  const [u] = useUnits(BANNERS[0].id, 1, 'dur');
+  return <><primitive object={u.root} /><Contact size={1} /></>;
+}

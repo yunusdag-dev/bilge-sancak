@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { EXAMS } from '../data/questions/exam';
-import { useGame } from '../store/useGame';
+import { useGamePick } from '../store/useGame';
 import type { Exam } from '../types';
 import { EXAM_NAMES, t } from '../utils/i18n';
 import { Seg } from './Seg';
 
 /** Soru türü: genel (null) ya da sınav. Bot maçının ve arkadaş odasının kurulumunda ortaktır. */
 export function KindPicker({ value, onChange }: { value: Exam | null; onChange: (exam: Exam | null) => void }) {
-  const { lang, lastExam } = useGame();
+  const { lang, lastExam } = useGamePick('lang', 'lastExam');
   const [pick, setPick] = useState<Exam>(value ?? lastExam ?? 'kpss'); // Genel'e geçip dönünce sınav hatırlanır
   return (
     <>

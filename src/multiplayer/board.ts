@@ -3,7 +3,8 @@
  * ağ mağazasını aynı biçimde sunar. Ekranlar hangisinde olduklarını bilmek zorunda değildir.
  */
 import type { DuelJoker, DuelState, Field, FxEvent, GameState, JokerKind, Lang, Order, Scene, Tactic, Watch } from '../types';
-import { useGame } from '../store/useGame';
+import { useShallow } from 'zustand/react/shallow';
+import { useGamePick } from '../store/useGame';
 import { canOrder, duelOf, liveWatch, viewDuel } from '../utils/round';
 import { takeovers } from './match';
 import { useNet } from './net';
@@ -60,8 +61,14 @@ function stage(live: GameState | null, duels: DuelState[], scene: Scene | null, 
 }
 
 export function useBoard(): Board {
-  const local = useGame();
-  const net = useNet();
+  const local = useGamePick(
+    'lang', 'game', 'duel', 'scenes', 'fx', 'realmNotice', 'goMenu', 'clearFx', 'clearRealmNotice', 'pickCapital', 'settleOthers', 'order',
+    'pickField', 'playJoker', 'buyJoker', 'answerDuel', 'retreat', 'nextScene', 'closeDuel',
+  );
+  const net = useNet(useShallow((s) => ({
+    match: s.match, seat: s.seat, scenes: s.scenes, myChoice: s.myChoice, link: s.link, fx: s.fx, realmNotice: s.realmNotice, timeUp: s.timeUp, wake: s.wake, leave: s.leave,
+    suspend: s.suspend, nextScene: s.nextScene, clearFx: s.clearFx, clearRealmNotice: s.clearRealmNotice, act: s.act, answer: s.answer, closeDuel: s.closeDuel,
+  })));
   const { match, seat } = net;
   if (!match) return { ...local, ...stage(local.game, local.duel ? [local.duel] : [], local.scenes[0] ?? null, 'p0', null), online: false, link: 'open', myId: 'p0', stand: null, timeUp: () => {}, wake: () => {} };
   const myId = `p${seat}`;

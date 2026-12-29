@@ -2,7 +2,9 @@
  * Çizim kalitesi: en keskin hâlden başlanır. Telefon saniyede ~48 kareyi tutturamazsa görüntü bir basamak sadeleşir;
  * böylece güçlü telefon kaliteyi, zayıf telefon akıcılığı alır. Efektler hiçbir basamakta kapanmaz, yalnız keskinlik değişir.
  */
-export const SHARPNESS = [2.25, 1.75, 1.4, 1.1];
+export const SHARPNESS = [1.5, 1.25, 1];
+/** Menüdeki masada görüntü katmanı ve arazi yoktur; daha keskin çizilebilir. */
+export const MENU_SHARPNESS = [1.75, 1.4, 1.1];
 const SLOW_MS = 21; // bundan uzun süren kare akıcı sayılmaz
 const STUCK_MS = 72; // en sade basamakta bile böyleyse sahne durdurulur
 const WINDOW_MS = 1500;
@@ -49,5 +51,5 @@ let step = 0;
 export const mapStep = () => step;
 export const lowerMap = (by: number) => (step = Math.min(SHARPNESS.length - 1, step + by));
 
-/** Gölge haritasının eni: belleği bol telefonda daha keskin. */
-export const shadowSize = () => ((navigator as { deviceMemory?: number }).deviceMemory ?? 4) >= 6 ? 4096 : 2048;
+/** Gölge haritasının eni. Her fetihte ve kalede yeniden çizilir; büyüğü telefonda takılma yapar. */
+export const SHADOW = 1024;

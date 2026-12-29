@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Footprints, Map as MapIcon, Music, Settings, Volume2, VolumeX, X, Swords, Shield, CheckCircle2, XCircle, Vibrate } from 'lucide-react';
-import { useGame } from '../store/useGame';
+import { useGamePick } from '../store/useGame';
 import { TRACKS } from '../utils/music';
 import { BANNERS } from '../data/banners';
 import { BannerBadge } from './Banner';
@@ -31,7 +31,7 @@ export function AudioSettingsButton() {
     setMusicTrack,
     activeTheme: savedTheme,
     setActiveTheme,
-  } = useGame();
+  } = useGamePick('lang', 'soundOn', 'sfxVolume', 'musicOn', 'musicVolume', 'musicTrack', 'toggleSound', 'setSfxVolume', 'toggleMusic', 'setMusicVolume', 'setMusicTrack', 'activeTheme', 'setActiveTheme');
 
   const view = useMapSettings();
   const buzz = useHaptics((h) => h.on);
@@ -59,7 +59,7 @@ export function AudioSettingsButton() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center wide-safe bg-black/70 px-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center wide-safe bg-black/75 px-4"
           >
             <motion.div
               initial={{ scale: 0.9, y: 20, opacity: 0 }}
@@ -109,20 +109,33 @@ export function AudioSettingsButton() {
                 {view.mode !== 'off' && (
                   <div className="pt-1" role="radiogroup" aria-label={t(lang, 'mapTheme')}>
                     <div className="mb-1 text-[11px] font-bold uppercase opacity-70">{t(lang, 'mapTheme')}</div>
-                    <div className="grid grid-cols-3 gap-1.5">
+                    <div className="grid grid-cols-2 gap-1.5">
                       {THEME_IDS.map((id) => {
-                        const { name, info, swatch } = MAP_THEMES[id];
+                        const { name, info, swatch, paper } = MAP_THEMES[id];
                         const on = activeTheme === id;
                         return (
                           <button key={id} role="radio" aria-checked={on} aria-label={`${name[lang]}: ${info[lang]}`}
                             onClick={() => { sfx.click(); setActiveTheme(id); }}
                             className={`overflow-hidden rounded-lg border-2 text-center transition active:scale-95 ${on ? 'border-amber-900 bg-amber-900 text-amber-50 shadow' : 'border-amber-900/25 bg-amber-900/10'}`}>
                             <svg viewBox="0 0 60 34" className="block w-full" aria-hidden="true">
-                              <rect width="60" height="34" fill={swatch[0]} />
-                              <path d="M-2 25 L12 15 L23 19 L34 10 L47 14 L62 6 L62 36 L-2 36 Z" fill="#0005" transform="translate(0 2.5)" />
-                              <path d="M-2 25 L12 15 L23 19 L34 10 L47 14 L62 6 L62 36 L-2 36 Z" fill={swatch[1]} />
-                              <circle cx="13" cy="8" r="3.6" fill={swatch[2]} />
-                              <path d="M35 24 v-13 h8 l-2 2.5 2 2.5 h-7" fill="#a81c2b" stroke="#3a2414" strokeWidth="1" />
+                              {paper ? (
+                                <>
+                                  <rect width="60" height="34" fill="#2c1a10" />
+                                  <path d="M4 5 L15 3.5 L27 5 L41 3.6 L56 5 L55 13 L56.5 21 L55 30 L42 31 L29 29.8 L17 31 L4.5 30 L5.4 20 L4 12 Z" fill={swatch[1]} />
+                                  <path d="M8 9 Q17 7 23 11 T35 10 Q39 15 33 18 T19 21 Q9 19 8 9 Z M40 20 Q47 17 52 22 T44 28 Q38 26 40 20 Z" fill={swatch[0]} stroke="#3a2212" strokeWidth="0.9" />
+                                  <path d="M24 24 v-9 h7 l-1.8 2 1.8 2 h-6" fill="#a81c2b" stroke="#3a2414" strokeWidth="0.9" />
+                                  <circle cx="48" cy="9.5" r="6.5" fill={swatch[2]} opacity="0.4" />
+                                  <path d="M46.6 11 h2.8 v5 h-2.8 Z" fill="#f3e4bd" /><path d="M48 6 q2 3 0 4.6 q-2 -1.6 0 -4.6" fill="#ff9d2e" />
+                                </>
+                              ) : (
+                                <>
+                                  <rect width="60" height="34" fill={swatch[0]} />
+                                  <path d="M-2 25 L12 15 L23 19 L34 10 L47 14 L62 6 L62 36 L-2 36 Z" fill="#0005" transform="translate(0 2.5)" />
+                                  <path d="M-2 25 L12 15 L23 19 L34 10 L47 14 L62 6 L62 36 L-2 36 Z" fill={swatch[1]} />
+                                  <circle cx="13" cy="8" r="3.6" fill={swatch[2]} />
+                                  <path d="M35 24 v-13 h8 l-2 2.5 2 2.5 h-7" fill="#a81c2b" stroke="#3a2414" strokeWidth="1" />
+                                </>
+                              )}
                             </svg>
                             <span className="block px-0.5 py-1 text-[11px] font-bold leading-tight">{name[lang]}</span>
                           </button>

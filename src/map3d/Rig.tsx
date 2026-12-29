@@ -32,6 +32,10 @@ const shift = new Vector3();
 
 /** Oyuncu haritayı elledikten sonra bu süre rakip seferleri kamerayı çekmez. */
 const HANDS_OFF_MS = 6000;
+/** Adların haritadaki yeri. */
+const SPOTS = REGIONS.map((r) => ({ x: toX(r.cx), z: toZ(r.cy) }));
+const [MX, MZ] = [MAP_WIDTH / 2, MAP_HEIGHT / 2];
+const NO_JOLT: number[] = [];
 
 export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: {
   focusId: string | null;
@@ -50,6 +54,9 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: 
   const goal = useRef({ on: false, x: 0, z: 0, d: 0 });
   const placed = useRef(REGIONS.map(() => ({ x: 0, y: 0, w: 0, h: 0 })));
   const order = useRef<number[]>([]);
+  /** Adların son yerleştirildiği bakış; kamera kıpırdamadıysa yeniden yerleştirilmezler. */
+  const looked = useRef({ stale: true, x: 0, y: 0, z: 0, tilt: 0, sx: 0, sy: 0, zoom: 0, w: 0, h: 0 });
+  const boxes = useRef(REGIONS.map(() => ({ w: 0, h: 0 })));
 
   const aspect = size.width / Math.max(1, size.height);
   /** Tüm haritayı gösteren uzaklık ve oyunun açıldığı uzaklık (ekranda 1 birim ≈ 0,9 piksel). */
@@ -162,7 +169,13 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: 
     order.current = REGIONS.map((_, i) => i).filter((i) => priority(REGIONS[i].id) < Infinity).sort((a, b) => priority(REGIONS[a].id) - priority(REGIONS[b].id));
     // Harita kapanmadan yeni bölüme geçilince bölüm dışında kalan adlar eski yerinde asılı kalmasın
     const live = new Set(order.current);
-    labels.current.forEach((el, i) => { if (el && !live.has(i)) el.style.visibility = 'hidden'; });
+    labels.current.forEach((el, i) => {
+      if (!el) return;
+      if (!live.has(i)) el.style.visibility = 'hidden';
+      boxes.current[i].w = Number(el.dataset.w);
+      boxes.current[i].h = Number(el.dataset.h);
+    });
+    looked.current.stale = true;
     invalidate();
   }, [priority, invalidate, labels]);
 
@@ -173,7 +186,8 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: 
 
     const g = goal.current;
     const film = shot.current;
-    let [bobX, bobY] = [0, 0];
+    let bobX = 0;
+    let bobY = 0;
     let punch = 0; // çarpma anında görüntü bir an öne atılır
     if (film) {
       const at = (now - film.at) / 1000;
@@ -187,7 +201,7 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: 
         bobY = Math.abs(Math.sin(step)) * MOTION.stepBobAmplitude * ease;
         bobX = Math.sin(step) * MOTION.stepBobAmplitude * 0.45 * ease;
       }
-      for (const jolt of film.calm ? [] : film.jolts) {
+      for (const jolt of film.calm ? NO_JOLT : film.jolts) {
         const hit = at - jolt;
         if (hit <= 0 || hit > 0.6) continue;
         const power = Math.exp(-hit * 8) * 13 * MOTION.conquerSlamForce;
@@ -212,8 +226,7 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: 
       invalidate();
     }
     // Harita ekranın dışına kaçmasın
-    const [mx, mz] = [MAP_WIDTH / 2, MAP_HEIGHT / 2];
-    shift.set(Math.min(mx, Math.max(-mx, c.target.x)) - c.target.x, -c.target.y, Math.min(mz, Math.max(-mz, c.target.z)) - c.target.z);
+    shift.set(Math.min(MX, Math.max(-MX, c.target.x)) - c.target.x, -c.target.y, Math.min(MZ, Math.max(-MZ, c.target.z)) - c.target.z);
     if (shift.lengthSq() > 0) { c.target.add(shift); camera.position.add(shift); }
     // Yakında eğik, uzakta kuşbakışı
     const tilt = tiltAt(c.getDistance());
@@ -224,19 +237,25 @@ export function Rig({ focusId, fx, rival, rest, theme, api, labels, priority }: 
     if (scene.fog) { const f = scene.fog as Fog; const d = c.getDistance(); f.near = d * 1.18; f.far = d * (theme.table ? 4.2 : 3.1); }
 
     // Yazılar: önemliden önemsize yerleştirilir, üst üste binen gizlenir
+    const seen = looked.current;
+    const p0 = camera.position;
+    const q0 = camera.quaternion.x;
+    const view = camera.projectionMatrix.elements;
+    if (!seen.stale && p0.x === seen.x && p0.y === seen.y && p0.z === seen.z && q0 === seen.tilt && view[8] === seen.sx && view[9] === seen.sy && view[5] === seen.zoom && size.width === seen.w && size.height === seen.h) return;
+    seen.stale = false;
+    seen.x = p0.x; seen.y = p0.y; seen.z = p0.z; seen.tilt = q0; seen.sx = view[8]; seen.sy = view[9]; seen.zoom = view[5]; seen.w = size.width; seen.h = size.height;
     const els = labels.current;
     let n = 0;
     for (const i of order.current) {
       const el = els[i];
       if (!el) continue;
-      const r = REGIONS[i];
-      v.set(toX(r.cx), 0, toZ(r.cy)).project(camera);
+      v.set(SPOTS[i].x, 0, SPOTS[i].z).project(camera);
       const x = ((v.x + 1) / 2) * size.width;
       const y = ((1 - v.y) / 2) * size.height;
       let show = v.z < 1 && x > -40 && y > -30 && x < size.width + 40 && y < size.height + 30;
       const p = placed.current[n];
-      p.w = Number(el.dataset.w);
-      p.h = Number(el.dataset.h);
+      p.w = boxes.current[i].w;
+      p.h = boxes.current[i].h;
       for (let j = 0; show && j < n; j++) {
         const o = placed.current[j];
         if (Math.abs(o.x - x) < (o.w + p.w) / 2 && Math.abs(o.y + o.h / 2 - y - p.h / 2) < (o.h + p.h) / 2) show = false;

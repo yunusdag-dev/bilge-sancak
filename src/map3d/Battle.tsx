@@ -1,8 +1,8 @@
 /** Yürüyen asker ve gemi, mancınık gülleleri, patlayan sur, saplanan sancak ve kıvılcımlar. Yalnızca olay sürerken kare çizdirir. */
-import { Suspense, useEffect, useMemo, useRef } from 'react';
+import { memo, Suspense, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
-  Color, DoubleSide, Object3D, QuadraticBezierCurve3, Vector3, type Group, type InstancedMesh, type Mesh, type MeshBasicMaterial,
+  Color, DodecahedronGeometry, DoubleSide, IcosahedronGeometry, MeshBasicMaterial, MeshLambertMaterial, Object3D, OctahedronGeometry, RingGeometry, SphereGeometry, QuadraticBezierCurve3, Vector3, type Group, type InstancedMesh, type Mesh,
 } from 'three';
 import type { FxEvent } from '../types';
 import { REGION_MAP } from '../data/regions';
@@ -11,13 +11,27 @@ import { Blast } from './Blast';
 import { regionAt, toX, toZ } from './geometry';
 import { Safe } from './Models';
 import { modelMaterial } from './paint';
-import { Squad, type Pose } from './Pawns';
+import { Recruit, Squad, type Pose } from './Pawns';
 import { flagShape, shipShape, soldierShape, standardShape } from './shapes';
 import { DROP, FLIGHT, lifeOf, marches, MOTION, plantAt, TRAVEL, walks } from './timing';
 
 const SHARDS = 44;
 const SPARKS = 52;
 const temp = new Object3D();
+
+// Bütün savaşların ortak parçaları. Her savaşta yeniden üretilip silinselerdi ekran kartı programları da her seferinde baştan derlenirdi (takılma).
+const dotShape = new SphereGeometry(2.2, 18, 14);
+const dotPaint = new Map<string, MeshBasicMaterial>();
+const dotOf = (color: string) => { if (!dotPaint.has(color)) dotPaint.set(color, new MeshBasicMaterial({ color })); return dotPaint.get(color)!; };
+const stoneShape = new IcosahedronGeometry(4, 1);
+const stonePaint = new MeshLambertMaterial({ color: '#2a2320', emissive: '#ff4a08', emissiveIntensity: 0.16, flatShading: true });
+const sparkShape = new OctahedronGeometry(1.35, 0);
+const sparkPaint = new MeshBasicMaterial();
+const shardShape = new DodecahedronGeometry(2.9, 0);
+const shardPaint = new MeshLambertMaterial({ color: '#a89a83', flatShading: true });
+const ringShape = new RingGeometry(0.86, 1, 96);
+const ringPaint = new MeshBasicMaterial({ transparent: true, side: DoubleSide, depthWrite: false });
+
 export const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 function arc(fromId: string, toId: string) {
@@ -47,10 +61,7 @@ export function Route({ fromId, toId, color }: { fromId: string; toId: string; c
     m.computeBoundingSphere();
   }, [fromId, toId]);
   return (
-    <instancedMesh ref={ref} args={[undefined, undefined, dots]}>
-      <sphereGeometry args={[2.2, 18, 14]} />
-      <meshBasicMaterial color={color} />
-    </instancedMesh>
+    <instancedMesh ref={ref} args={[dotShape, dotOf(color), dots]} />
   );
 }
 
@@ -109,8 +120,10 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
     };
   }, [from, target, siege, marching]);
 
-  useEffect(() => {
+  // Renkler ilk kareden önce yazılır: renksiz çizilen ilk kare ayrı bir program derletiyordu
+  useLayoutEffect(() => {
     start.current = performance.now();
+    ringPaint.color.set(fx.kind === 'repel' ? '#60a5fa' : color);
     for (const m of [men.current, flagRef.current, boat.current, standard.current]) {
       if (!m) continue;
       // Dik duran bez güneşi yandan alır; rengi seçilsin diye biraz aydınlatılır
@@ -125,7 +138,7 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
       s.instanceColor!.needsUpdate = true;
     }
     invalidate();
-  }, [banner, color, invalidate]);
+  }, [banner, color, invalidate, fx.kind]);
 
   const planted = useMemo(() => new Vector3(toX(target.cx), 0, toZ(target.cy) + 5), [target]);
   const boom = !calm && (siege || fx.kind === 'capital');
@@ -179,7 +192,7 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
       const k = camping ? (perf ? 0.5 : (t % 1.4) / 1.4) : Math.min(1, Math.max(0, (after - (plants ? DROP : 0)) / 0.8));
       ring.current.visible = camping || (after > 0 && k < 1);
       ring.current.scale.setScalar((4 + k * size) * (camping ? big * 0.8 : 1));
-      (ring.current.material as MeshBasicMaterial).opacity = 0.95 * (1 - k);
+      ringPaint.opacity = 0.95 * (1 - k);
     }
     if (shards.current) {
       const a = Math.max(0, after);
@@ -243,17 +256,13 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
         </group>
       )}
       {curve && (
-        <instancedMesh ref={stones} args={[undefined, undefined, STONES]} frustumCulled={false}>
-          <icosahedronGeometry args={[4, 1]} /><meshLambertMaterial color="#2a2320" emissive="#ff4a08" emissiveIntensity={0.16} flatShading />
-        </instancedMesh>
+        <instancedMesh ref={stones} args={[stoneShape, stonePaint, STONES]} frustumCulled={false} />
       )}
       {plants && (
         <>
           {!calm && <Blast kind="plant" start={start} at={land} end={lifeOf(fx.kind)} position={planted} color={color} few={perf} />}
           <instancedMesh ref={standard} args={[standardShape(), modelMaterial, 1]} frustumCulled={false} visible={false} />
-          <instancedMesh ref={sparks} args={[undefined, undefined, SPARKS]} frustumCulled={false}>
-            <octahedronGeometry args={[1.35, 0]} /><meshBasicMaterial />
-          </instancedMesh>
+          <instancedMesh ref={sparks} args={[sparkShape, sparkPaint, SPARKS]} frustumCulled={false} />
         </>
       )}
       {parade && (
@@ -263,18 +272,50 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
       )}
       {swords && <Blast kind="clash" start={start} at={hit} end={lifeOf(fx.kind)} position={clash} color={color} few={perf} loop={camping ? 2.4 : 0} />}
       {rings && (
-        <mesh ref={ring} position={[toX(target.cx), 3.5, toZ(target.cy)]} rotation-x={-Math.PI / 2} visible={false}>
-          <ringGeometry args={[0.86, 1, 96]} /><meshBasicMaterial color={fx.kind === 'repel' ? '#60a5fa' : color} transparent side={DoubleSide} depthWrite={false} />
-        </mesh>
+        <mesh ref={ring} geometry={ringShape} material={ringPaint} position={[toX(target.cx), 3.5, toZ(target.cy)]} rotation-x={-Math.PI / 2} visible={false} />
       )}
       {boom && (
         <>
-          <instancedMesh ref={shards} args={[undefined, undefined, SHARDS]} frustumCulled={false}>
-            <dodecahedronGeometry args={[2.9, 0]} /><meshLambertMaterial color="#a89a83" flatShading />
-          </instancedMesh>
+          <instancedMesh ref={shards} args={[shardShape, shardPaint, SHARDS]} frustumCulled={false} />
           <Blast kind={siege ? 'blast' : 'fall'} start={start} at={hit} end={lifeOf(fx.kind)} position={spot} color={color} few={perf} trail={curve} flight={FLIGHT} />
         </>
       )}
     </>
   );
 }
+
+/** İçindekiler birkaç kare, noktadan küçük ve denizin altında çizilir; sonra gizlenir ama silinmez. */
+function Behind({ children }: { children: ReactNode }) {
+  const ref = useRef<Group>(null);
+  const drawn = useRef(0);
+  useFrame(({ gl }) => {
+    if (drawn.current > 3 || ++drawn.current < 4) return;
+    ref.current!.visible = false;
+    gl.shadowMap.needsUpdate = true; // gölgenin yenilenmesi de prova edilir
+  }, -1);
+  return <group ref={ref} position={[0, -60, 0]} scale={0.0001}>{children}</group>;
+}
+const plain = (m: InstancedMesh | null) => { m?.setColorAt(0, tint.set('#fff')); };
+const HERE = new Vector3();
+
+/**
+ * Savaş görüntülerinin provası: harita açılırken bulutların ardında her malzeme bir kez çizilir. Ekran kartı programları
+ * o an derlenir ve harita kapanana dek durur; ilk saldırıda ve her yeni savaşta oyun takılmaz.
+ */
+export const Rehearsal = memo(function Rehearsal() {
+  const start = useRef(0);
+  return (
+    <>
+      <Behind>
+        <instancedMesh ref={plain} args={[flagShape(), modelMaterial, 1]} frustumCulled={false} />
+        <instancedMesh ref={plain} args={[sparkShape, sparkPaint, 1]} frustumCulled={false} />
+        <instancedMesh args={[dotShape, dotOf('#ffd24a'), 1]} frustumCulled={false} />
+        <instancedMesh args={[stoneShape, stonePaint, 1]} frustumCulled={false} />
+        <instancedMesh args={[shardShape, shardPaint, 1]} frustumCulled={false} />
+        <mesh geometry={ringShape} material={ringPaint} frustumCulled={false} />
+        <Blast kind="plant" start={start} at={0} end={1} position={HERE} color="#ffd24a" few />
+      </Behind>
+      <Safe fallback={null}><Suspense fallback={null}><Behind><Recruit /></Behind></Suspense></Safe>
+    </>
+  );
+});

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowLeft, Lock, Play, RotateCcw, Star, Swords } from 'lucide-react';
-import { keptGame, useGame } from '../store/useGame';
+import { keptGame, useGamePick } from '../store/useGame';
 import { BANNERS, getBanner } from '../data/banners';
 import { CHAPTERS } from '../data/journey';
 import { EXAMS } from '../data/questions/exam';
@@ -23,7 +23,7 @@ export function Stars({ n, size = 16, label }: { n: number; size?: number; label
 
 /** Fetih Yolculuğu: sırayla açılan bölümler. */
 export function JourneyScreen() {
-  const s = useGame();
+  const s = useGamePick('lang', 'journey', 'goMenu', 'setJourneyBanner', 'setJourneyExam', 'startChapter', 'resumeGame', 'game', 'duel', 'parked');
   const { lang, journey, goMenu, setJourneyBanner, setJourneyExam, startChapter, resumeGame } = s;
   useBack(true, goMenu);
   const kept = keptGame(s, 'journey');

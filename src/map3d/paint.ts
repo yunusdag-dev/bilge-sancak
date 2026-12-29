@@ -2,13 +2,35 @@
 import { BufferGeometry, Color, DoubleSide, Float32BufferAttribute, MeshLambertMaterial } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
+/** Masada 1: taş ve ahşap eskitilmiş pirince, ağaç ve dağ gravür sepyasına döner; sancak rengi boyalı kalır. */
+export const mini = { value: 0 };
+const MINI_HEAD = 'uniform float uMini;\n';
+const brass = /* glsl */ `
+  if (uMini > .5) {
+    vec3 mc = diffuseColor.rgb; float ml = dot(mc, vec3(.3, .59, .11));
+    vec3 aged = mix(vec3(.10, .062, .032), vec3(.80, .60, .33), smoothstep(.02, .72, ml));
+    diffuseColor.rgb = mix(aged, mc * vec3(.86, .74, .62), MINI_KEEP);
+  }`;
+const sheen = /* glsl */ `
+  if (uMini > .5) {
+    vec3 mn = normalize(normal), mv = normalize(vViewPosition);
+    vec3 mh = normalize(normalize((viewMatrix * vec4(-.55, .75, -.25, 0.)).xyz) + mv);
+    outgoingLight += vec3(1., .74, .40) * (pow(max(0., dot(mn, mh)), 26.) * .34 + pow(1. - max(0., dot(mn, mv)), 3.) * .10) * (1. - MINI_KEEP * .6);
+  }
+  #include <opaque_fragment>`;
+const minted = (frag: string, keep: string) => MINI_HEAD + frag.replace('#include <color_fragment>', `#include <color_fragment>\n${brass.split('MINI_KEEP').join(keep)}`).replace('#include <opaque_fragment>', sheen.split('MINI_KEEP').join(keep));
+
 export const modelMaterial = new MeshLambertMaterial({ vertexColors: true });
 modelMaterial.onBeforeCompile = (s) => {
+  s.uniforms.uMini = mini;
+  s.fragmentShader = `varying float vPaint;\n${minted(s.fragmentShader, 'max(.35, vPaint)')}`;
   s.vertexShader = s.vertexShader.replace('#include <color_vertex>', `
     vColor = vec4(color.rgb, 1.);
+    vPaint = color.a;
     #ifdef USE_INSTANCING_COLOR
       vColor.rgb *= mix(vec3(1.), instanceColor.rgb, color.a);
     #endif`);
+  s.vertexShader = `varying float vPaint;\n${s.vertexShader}`;
 };
 modelMaterial.customProgramCacheKey = () => 'sancak';
 
@@ -20,6 +42,7 @@ export const RIM = /* glsl */ `
 /** Şehir ve kaleler: gri yüzeylere taş sırası, çatılara kiremit, dibe temas karanlığı işlenir. Doku dosyası yoktur. */
 export const stoneMaterial = new MeshLambertMaterial({ vertexColors: true });
 stoneMaterial.onBeforeCompile = (s) => {
+  s.uniforms.uMini = mini;
   s.vertexShader = `varying vec3 vSelf; varying vec3 vFace; varying float vTeam;\n${s.vertexShader.replace('#include <color_vertex>', `
     vColor = vec4(color.rgb, 1.);
     #ifdef USE_INSTANCING_COLOR
@@ -44,8 +67,9 @@ stoneMaterial.onBeforeCompile = (s) => {
       tile.x += mod(floor(tile.y), 2.) * .5;
       float fineTile = (1. - smoothstep(.3, .9, length(fwidth(tile)))) * vTeam * step(.25, vFace.y) ;
       diffuseColor.rgb *= 1. + ((speck(floor(tile)) - .5) * .22 - smoothstep(.62, 1., fract(tile.y)) * .22) * fineTile;
-      diffuseColor.rgb *= mix(.58, 1., smoothstep(-.005, .075, vSelf.y));`)
-    .replace('#include <opaque_fragment>', RIM)}`;
+      diffuseColor.rgb *= mix(.58, 1., smoothstep(-.005, .075, vSelf.y));\n${brass.split('MINI_KEEP').join('vTeam')}`)
+    .replace('#include <opaque_fragment>', `${RIM.replace('#include <opaque_fragment>', '')}${sheen.split('MINI_KEEP').join('vTeam')}`)}`;
+  s.fragmentShader = MINI_HEAD + s.fragmentShader;
 };
 stoneMaterial.customProgramCacheKey = () => 'tas';
 
@@ -53,10 +77,22 @@ stoneMaterial.customProgramCacheKey = () => 'tas';
 export const wind = { value: 0 };
 /** Ağaç ve dağ: örnek rengi bütün gövdeyi boyar, tepeler rüzgârda salınır. */
 export const natureMaterial = new MeshLambertMaterial({ vertexColors: true });
+/** Dağlar: örnek rengi yoktur. Aynı malzemeyi ağaçlarla paylaşsalardı program her karede iki hâl arasında değiştirilirdi. */
+export const rockMaterial = new MeshLambertMaterial({ vertexColors: true });
 /** Hurma yaprağı tek kattır, iki yüzü de görünür. */
 export const leafMaterial = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide });
-natureMaterial.onBeforeCompile = leafMaterial.onBeforeCompile = (s) => {
+natureMaterial.onBeforeCompile = rockMaterial.onBeforeCompile = leafMaterial.onBeforeCompile = (s) => {
   s.uniforms.uWind = wind;
+  s.uniforms.uMini = mini;
+  // Ağaç ve dağ: haritaya konmuş küçük ahşap oyma; yeşil ton belli belirsiz kalır
+  s.fragmentShader = MINI_HEAD + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    if (uMini > .5) {
+      vec3 nc = diffuseColor.rgb; float nl = dot(nc, vec3(.3, .59, .11));
+      float leafy = clamp((nc.g - max(nc.r, nc.b)) * 6., 0., 1.);
+      vec3 oak = mix(vec3(.055, .035, .018), vec3(.78, .56, .31), smoothstep(0., .7, nl));
+      vec3 olive = mix(vec3(.035, .035, .014), vec3(.50, .43, .19), smoothstep(0., .42, nl));
+      diffuseColor.rgb = mix(oak, olive, leafy);
+    }`);
   s.vertexShader = `uniform float uWind;\n${s.vertexShader
     .replace('#include <color_vertex>', 'vColor = vec4(color.rgb, 1.);\n#ifdef USE_INSTANCING_COLOR\nvColor.rgb *= instanceColor.rgb;\n#endif')
     .replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -66,7 +102,7 @@ natureMaterial.onBeforeCompile = leafMaterial.onBeforeCompile = (s) => {
         transformed.x += sway * (sin(uWind * 1.5 + own) + sin(uWind * 3.7 + own * 3.) * .35) * .22;
       #endif`)}`;
 };
-natureMaterial.customProgramCacheKey = leafMaterial.customProgramCacheKey = () => 'doga';
+natureMaterial.customProgramCacheKey = rockMaterial.customProgramCacheKey = leafMaterial.customProgramCacheKey = () => 'doga';
 
 const c = new Color();
 /** Kodla üretilen parçayı boyar; 'team' sancak rengidir. */

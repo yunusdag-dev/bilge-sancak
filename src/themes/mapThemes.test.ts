@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_THEME, MAP_THEMES, mapTheme, THEME_IDS } from './mapThemes';
 import { BANNERS } from '../data/banners';
+import { regionAt } from '../map3d/geometry';
+import { PAPER_CANDLES } from '../map3d/Parchment';
 import { INTRO, lifeOf, marches, plantAt } from '../map3d/timing';
 import { SOUNDS } from '../utils/samples';
 import type { FxEvent, FxKind } from '../types';
@@ -12,8 +14,8 @@ vi.stubGlobal('document', { documentElement: {}, title: '', hidden: false });
 const { useGame } = await import('../store/useGame');
 
 describe('harita temaları', () => {
-  it('üç tema eksiksizdir ve bozuk ad varsayılana döner', () => {
-    expect(THEME_IDS).toEqual(['war_room', 'imperial_campaign', 'night_siege']);
+  it('dört tema eksiksizdir ve bozuk ad varsayılana döner', () => {
+    expect(THEME_IDS).toEqual(['parchment', 'war_room', 'imperial_campaign', 'night_siege']);
     for (const id of THEME_IDS) {
       expect(MAP_THEMES[id].id).toBe(id);
       expect(MAP_THEMES[id].name.tr && MAP_THEMES[id].name.en && MAP_THEMES[id].info.tr && MAP_THEMES[id].info.en).toBeTruthy();
@@ -26,6 +28,22 @@ describe('harita temaları', () => {
     const kept = useGame.persist.getOptions().partialize!(useGame.getState()) as { activeTheme: string };
     expect(kept.activeTheme).toBe('night_siege');
     useGame.getState().setActiveTheme(DEFAULT_THEME);
+  });
+});
+
+describe('parşömen harita', () => {
+  it('mumlar hiçbir bölgeye değmez ve kâğıdın içinde durur', () => {
+    expect(PAPER_CANDLES.length).toBeGreaterThan(3);
+    for (const [x, y] of PAPER_CANDLES) for (let i = 0; i < 24; i++) for (const r of [0, 12, 26]) {
+      expect(regionAt(x + Math.cos((i * Math.PI) / 12) * r, y + Math.sin((i * Math.PI) / 12) * r), `${x},${y}`).toBeNull();
+    }
+  });
+  it('eski varsayılanla gelen oyuncu parşömenle açar, seçim yapmış olanınki korunur', () => {
+    const { migrate } = useGame.persist.getOptions();
+    const after = (activeTheme: string, v: number) => (migrate!({ activeTheme }, v) as { activeTheme: string }).activeTheme;
+    expect(after('imperial_campaign', 8)).toBe('parchment');
+    expect(after('night_siege', 8)).toBe('night_siege');
+    expect(after('imperial_campaign', 9)).toBe('imperial_campaign');
   });
 });
 

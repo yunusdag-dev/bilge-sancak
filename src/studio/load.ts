@@ -22,7 +22,7 @@ const in3d = () => { const { mode, perf } = useMapSettings.getState(); return mo
 const JOBS: Job[] = [
   { weight: 1, run: () => document.fonts?.ready },
   { weight: 1, run: loadPack },
-  { weight: 2, run: () => { if (in3d()) return Promise.all(['models/harita.glb', 'models/piyonlar.glb', 'menu/harita.webp', 'menu/masa.webp'].map(fetched)); } },
+  { weight: 2, run: () => { if (in3d()) return Promise.all(['models/harita.glb', 'models/piyonlar.glb', 'menu/salon.webp', 'menu/salon-harita.webp'].map(fetched)); } },
   { weight: 5, run: (tick) => { if (in3d()) return import('../map3d/warm').then((m) => m.warm(tick)); } },
   { weight: 2, run: () => { const s = useGame.getState(); if ((s.soundOn || s.musicOn) && getAudioContext()) return samplesReady(); } },
 ];

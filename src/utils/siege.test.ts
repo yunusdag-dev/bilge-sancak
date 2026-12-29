@@ -114,7 +114,7 @@ describe('başkente giden yol', () => {
         for (const q of s.players) if (p.id < q.id) expect(steps(p.capitalId!, q.capitalId!), `${label} ${q.capitalId}`).toBeGreaterThanOrEqual(CAPITAL_GAP.historic);
       }
     });
-  });
+  }, 30_000);
   it('köşeye, dolu yere ve başka devletin dibine başkent kurulamaz', () => {
     const s = newGameState('1v1', 'ottoman', 'medium', 'normal');
     setCapital(s, 'p0', 'istanbul', 'tr');

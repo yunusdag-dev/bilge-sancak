@@ -2,19 +2,18 @@
 import type { Exam, GameState } from '../types';
 import { BANNERS } from '../data/banners';
 import { CHAPTERS, CHAPTER_MAP, type Chapter } from '../data/journey';
-import { JOURNEY_LEVELS, JOURNEY_SEEN_MAX, STAR_LEAD } from '../config/gameBalance';
+import { JOURNEY_LEVELS, STAR_LEAD } from '../config/gameBalance';
 import { newMatchState, scoreOf } from './engine';
-import { levelOf } from '../data/questions/journey';
+import { recall } from './seen';
 import { EXAMS } from '../data/questions/exam';
 
 export interface Journey {
   bannerId: string;
   stars: Record<string, number>; // bölüm id -> en iyi yıldız; kaydı olan bölüm geçilmiştir
-  seen: string[]; // son sorulan genel sorular; sınavınkiler mağazadaki seenExam listesindedir
   exam: Exam | null; // yeni bölümlerin soru türü; null: genel. Yıldızlar iki türde ortaktır
 }
 
-export const newJourney = (): Journey => ({ bannerId: BANNERS[0].id, stars: {}, seen: [], exam: null });
+export const newJourney = (): Journey => ({ bannerId: BANNERS[0].id, stars: {}, exam: null });
 
 /** İlk bölüm açıktır; sonrakiler bir öncekini kazanınca açılır. */
 export const isUnlocked = (j: Journey, id: string) => {
@@ -35,16 +34,15 @@ export function readJourney(raw: unknown): Journey {
     if (!isUnlocked(j, c.id) || typeof n !== 'number' || !(n >= 1)) break; // arada boşluk olamaz
     j.stars[c.id] = Math.min(3, Math.floor(n));
   }
-  if (Array.isArray(r.seen)) j.seen = r.seen.filter((x): x is string => typeof x === 'string').slice(-JOURNEY_SEEN_MAX);
   return j;
 }
 
-/** Bölümün maçı. Başkentlerin yeri önerilir; oyuncu olduğu gibi başlar ya da değiştirir. seen: seçilen soru türünde sorulmuş olanlar. */
+/** Bölümün maçı. Başkentlerin yeri önerilir; oyuncu olduğu gibi başlar ya da değiştirir. seen: her modda sorulmuş olanlar (utils/seen.ts). */
 export function newChapterGame(id: string, bannerId: string, seen: string[], exam: Exam | null = null): GameState {
   const chapter = CHAPTER_MAP[id]!;
   const level = JOURNEY_LEVELS[id];
   const g = newMatchState([bannerId], level.bots, level.botLevel, 'normal', chapter.rivals?.filter((b) => b !== bannerId));
-  Object.assign(g, { chapter: id, maxRounds: level.rounds, usedQuestionIds: exam ? seen : seen.filter((q) => levelOf(q)), ...(exam ? { exam } : {}) });
+  Object.assign(g, { chapter: id, maxRounds: level.rounds, usedQuestionIds: recall(seen, exam), ...(exam ? { exam } : {}) });
   for (const p of g.players) p.retreats = level.retreats;
   return g;
 }
@@ -61,10 +59,5 @@ export function starsOf(g: GameState): number {
 export function recordChapter(j: Journey, g: GameState): Journey {
   if (!g.chapter || g.phase !== 'ended') return j;
   const n = starsOf(g);
-  const fresh = new Set(g.usedQuestionIds);
-  return {
-    ...j, // sınavın soruları bölüm sorularının listesine karışmaz
-    stars: n && isUnlocked(j, g.chapter) ? { ...j.stars, [g.chapter]: Math.max(n, j.stars[g.chapter] ?? 0) } : j.stars,
-    seen: g.exam ? j.seen : [...j.seen.filter((q) => !fresh.has(q)), ...g.usedQuestionIds].slice(-JOURNEY_SEEN_MAX),
-  };
+  return n && isUnlocked(j, g.chapter) ? { ...j, stars: { ...j.stars, [g.chapter]: Math.max(n, j.stars[g.chapter] ?? 0) } } : j;
 }

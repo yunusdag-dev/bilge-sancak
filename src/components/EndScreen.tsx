@@ -8,7 +8,7 @@ import { regionCount, scoreOf } from '../utils/engine';
 import { getBanner } from '../data/banners';
 import { BannerFlag } from './Banner';
 import { Stars } from './JourneyScreen';
-import { useGame } from '../store/useGame';
+import { useGame, useGamePick } from '../store/useGame';
 import { CHAPTER_MAP } from '../data/journey';
 import { nextChapter, starsOf } from '../utils/journey';
 import { grandConfetti } from '../utils/effects';
@@ -18,7 +18,7 @@ import { t } from '../utils/i18n';
 
 export function EndScreen() {
   const { game, lang, goMenu, myId } = useBoard();
-  const { startChapter, openJourney } = useGame();
+  const { startChapter, openJourney } = useGamePick('startChapter', 'openJourney');
   const earned = useNet((s) => s.earned);
   const openRanks = useGame((s) => s.openRanks);
   const humanWon = !!game && game.winnerId === myId;

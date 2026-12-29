@@ -110,7 +110,37 @@ function reliefTexture(): DataTexture {
   return relief;
 }
 
-const GROUND = /* glsl */ `
+/** Masadaki harita: eskimiş kâğıt, taranmış tepeler, sınır boyunca sulu boya. */
+const PAPER = /* glsl */ `
+  {
+    float age = n0 * .55 + n1 * .3 + n2 * .15;
+    float fibre = mix(.5, texture2D(uNoise, vec2(gp.x * .021, gp.y * .19)).r, .35 + .65 * near);
+    vec3 sheet = mix(uDesert, uGrass, smoothstep(.3, .72, age + (.5 - dry) * .3));
+    sheet = mix(sheet, uMoss, smoothstep(.56, .82, n1 * .6 + n0 * .5) * .45);
+    sheet *= .86 + fibre * .2 + n3 * .1;
+    sheet = mix(sheet, uSnow, smoothstep(.6, .9, cold * .8 + n1 * .4) * uSnowy);
+    // Yamaçlar mürekkeple taranır: eğimin gölge yanında ince çizgiler
+    float slopeInk = smoothstep(.10, .55, dot(tilt, normalize(vec2(.8, .6))) * (.45 + rough));
+    float hatchAt = abs(fract((gp.x * .55 + gp.y * .83 + n2 * 9.) * .34) - .5) * 2.;
+    float hatch = smoothstep(.42, .85, hatchAt) * near;
+    sheet = mix(sheet, uRock, slopeInk * (.16 + hatch * .42));
+    // Devletin rengi kâğıda sürülmüş boya: kenarda koyulaşır, içeride kâğıt görünür
+    float pl = dot(sheet, vec3(.3, .59, .11));
+    vec3 pig = diffuse * vec3(.86, .92, 1.12) * (.34 + pl * 1.05); // sıcak ışık kızılı turuncuya çevirmesin
+    pig = max(vec3(0.), mix(vec3(dot(pig, vec3(.3, .59, .11))), pig, 1.28)); // sarı boya kâğıdın sarısından ayrılsın
+    float pool = exp(-max(0., edge - 1.2) * .17) * .42 + smoothstep(.35, .75, n1 + (n2 - .5) * .5) * .16;
+    sheet = mix(sheet, pig, clamp((uWash * .82 + pool) * uBand + uWash * (1. - uBand) * .7, 0., .94));
+    // Kıyı ve sınır: titrek mürekkep çizgisi
+    float ink = 1. - smoothstep(.55 + n2 * .7, 1.3 + n2 * .8 + length(fwidth(gp)) * .6, edge);
+    sheet = mix(sheet, uEdge, max(ink * .82, (1. - smoothstep(uLine.x, uLine.x + max(.35, length(fwidth(gp)) * .75), edge)) * uLine.y * step(.001, uLine.z)));
+    // Saldırılabilen yer: kâğıt mumla aydınlanmış gibi açılır, kenarında altın yaldız durur; boyalı topraklarla karışmaz
+    float lit = step(.1, uLine.z) * (1. - step(.25, uLine.z));
+    sheet = mix(sheet, sheet * vec3(1.16, 1.14, 1.02) + vec3(.07, .06, .03), lit);
+    sheet = mix(sheet, uEdge, min(.5, uLine.z * 1.7) * exp(-edge * .34));
+    land = sheet;
+  }`;
+
+const ground = (paper: boolean) => /* glsl */ `
   vec2 gp = vLand.xz;
   float top = step(.5, vUp);
   vec4 lay = texture2D(uLay, (gp + vec2(${(MAP_WIDTH / 2).toFixed(1)}, ${(MAP_HEIGHT / 2).toFixed(1)})) / vec2(${MAP_WIDTH.toFixed(1)}, ${MAP_HEIGHT.toFixed(1)}));
@@ -145,6 +175,7 @@ const GROUND = /* glsl */ `
   float rim = 1. - smoothstep(uLine.x, uLine.x + px, edge);
   land = mix(land, uEdge, rim * uLine.y);
   land = mix(land, uEdge, min(.6, uLine.z * 1.5) * exp(-edge * .2)); // eklemek yerine karıştırılır: çayırda sarı, fosforlu yeşile kaçmaz
+  ${paper ? PAPER : ''}
   // Uçurum: kat kat kaya, dibi ıslak ve koyu
   float bed = smoothstep(.3, .7, fract(vLand.y * .31 + n1 * 2.6 + n2 * .9));
   vec3 cliff = mix(uRock * .82, uDesert * .72, bed * .34 + n2 * .34) * (.62 + .5 * smoothstep(-9., 0., vLand.y));
@@ -167,7 +198,7 @@ export class GroundMaterial extends MeshLambertMaterial {
       s.vertexShader = `varying vec3 vLand; varying float vUp;\n${s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvLand = vec3((modelMatrix * vec4(transformed, 1.)).x, position.y, (modelMatrix * vec4(transformed, 1.)).z); vUp = normal.y;')}`;
       s.fragmentShader = `varying vec3 vLand; varying float vUp; uniform sampler2D uLay; uniform sampler2D uNoise; uniform vec3 uGrass; uniform vec3 uMoss; uniform vec3 uSteppe; uniform vec3 uDesert; uniform vec3 uRock; uniform vec3 uSnow;
         uniform vec3 uEdge; uniform vec3 uLine; uniform float uSnowy; uniform float uWash; uniform float uBand; uniform float uDim; uniform float uRelief;\n${s.fragmentShader
-        .replace('#include <map_fragment>', GROUND)
+        .replace('#include <map_fragment>', ground(t.paper))
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(mix(normal, (viewMatrix * vec4(normalize(vec3(-tilt.x * uRelief, 1., -tilt.y * uRelief)), 0.)).xyz, top));')}`;
     };
     this.customProgramCacheKey = () => 'toprak';

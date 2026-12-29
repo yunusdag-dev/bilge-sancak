@@ -4,7 +4,7 @@ import { BANNERS } from '../data/banners';
 import { REGIONS, REGION_MAP } from '../data/regions';
 import { questionsAt } from '../data/questions';
 import { TAGS, levelOf, localQuestions, pickChapterQuestion } from '../data/questions/journey';
-import { JOURNEY_LEVELS, JOURNEY_SEEN_MAX } from '../config/gameBalance';
+import { JOURNEY_LEVELS } from '../config/gameBalance';
 import { attackableRegions, canAttack, inPlay, regionCount } from './engine';
 import { openStage, startAttack } from './turn';
 import { examQuestions } from '../data/questions/exam';
@@ -119,14 +119,12 @@ describe('ilerleme', () => {
     expect(recordChapter(once, best)).toEqual(once);
     expect(recordChapter(once, done('ortadogu', 0)).stars.ortadogu).toBe(3);
   });
-  it('görülen sorular hatırlanır, sonraki seferde yeniden sorulmaz, liste büyüyüp gitmez', () => {
-    const g = done('ortadogu', 3);
-    g.usedQuestionIds = ['history-e-007'];
-    const j = recordChapter({ ...newJourney(), seen: Array.from({ length: JOURNEY_SEEN_MAX }, (_, i) => `eski-${i}`) }, g);
-    expect(j.seen).toHaveLength(JOURNEY_SEEN_MAX);
-    expect(newChapterGame('ortadogu', 'france', j.seen).usedQuestionIds).toEqual(['history-e-007']);
+  it('başka modda sorulan soru bölümde sorulmuş sayılır; sınav ve genel havuz karışmaz', () => {
+    const kpss = examQuestions('kpss').find((q) => !levelOf(q.id))!.id;
+    expect(newChapterGame('ortadogu', 'france', ['yok', 'history-e-007', kpss]).usedQuestionIds).toEqual(['history-e-007']);
+    expect(newChapterGame('ortadogu', 'france', ['yok', kpss], 'kpss').usedQuestionIds).toEqual([kpss]);
   });
-  it('sınavlı bölüm: sorular sınavdan, zorluk bölümden gelir; yıldız sayılır, genel soru listesi bozulmaz', () => {
+  it('sınavlı bölüm: sorular sınavdan, zorluk bölümden gelir; yıldız sayılır', () => {
     for (const c of CHAPTERS) for (const exam of ['kpss', 'tyt', 'ayt'] as const) {
       const g = newChapterGame(c.id, 'ottoman', [], exam);
       settleRest(g, 'tr');
@@ -136,12 +134,12 @@ describe('ilerleme', () => {
       expect(new Set(g.usedQuestionIds).size).toBe(15);
     }
     const g = Object.assign(done('ortadogu', 6), { exam: 'kpss', usedQuestionIds: ['x'] });
-    expect(recordChapter({ ...newJourney(), seen: ['history-e-007'] }, g)).toMatchObject({ stars: { ortadogu: 3 }, seen: ['history-e-007'] });
+    expect(recordChapter(newJourney(), g).stars).toEqual({ ortadogu: 3 });
   });
   it('bozuk kayıttan yalnızca geçerli olan alınır; bölüm atlanamaz', () => {
     expect(readJourney(null)).toEqual(newJourney());
     expect(readJourney({ bannerId: 'yok', stars: 'x', seen: 5 })).toEqual(newJourney());
-    expect(readJourney({ bannerId: 'russia', stars: { ortadogu: 9, avrupa: 3 }, seen: ['a', 1], exam: 'lgs' })).toEqual({ bannerId: 'russia', stars: { ortadogu: 3 }, seen: ['a'], exam: null });
+    expect(readJourney({ bannerId: 'russia', stars: { ortadogu: 9, avrupa: 3 }, seen: ['a', 1], exam: 'lgs' })).toEqual({ bannerId: 'russia', stars: { ortadogu: 3 }, exam: null });
     expect(readJourney({ exam: 'tyt' }).exam).toBe('tyt');
   });
 });

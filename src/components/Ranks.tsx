@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Clock, Eye, EyeOff, Flag, Gift, Hourglass, Medal, RefreshCw, Swords, Trophy } from 'lucide-react';
-import { useGame } from '../store/useGame';
+import { useGame, useGamePick } from '../store/useGame';
 import { useRanks } from '../store/useRanks';
 import type { BoardRow, BoardScope, Medals } from '../services/types';
 import type { Lang } from '../types';
@@ -67,7 +67,7 @@ export function RanksScreen() {
 }
 
 function RanksPage() {
-  const { lang, goMenu, openLobby } = useGame();
+  const { lang, goMenu, openLobby } = useGamePick('lang', 'goMenu', 'openLobby');
   const { boards, busy, error, load, setListed, report, checkRewards } = useRanks();
   const [scope, setScope] = useState<BoardScope>('week');
   const [picked, setPicked] = useState<string | null>(null);

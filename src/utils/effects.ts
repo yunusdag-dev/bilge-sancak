@@ -82,7 +82,7 @@ export function goldenHit(el: Element | null) {
     const long = 9 + Math.random() * 15;
     const angle = Math.atan2(down * (0.5 + Math.random()), side * 1.3);
     const far = 50 + Math.random() * 120;
-    p.style.cssText = `position:absolute;left:${r.left + r.width * (0.5 + side * 0.48)}px;top:${down < 0 ? r.top : r.bottom}px;width:${long}px;height:4px;margin:-2px 0 0 ${-long / 2}px;border-radius:9px;opacity:0;background:linear-gradient(90deg,#e8590000,#f07800 45%,#ffc21a 85%,#fff3b0);box-shadow:0 0 6px #ff8c00aa`;
+    p.style.cssText = `position:absolute;left:${r.left + r.width * (0.5 + side * 0.48)}px;top:${down < 0 ? r.top : r.bottom}px;width:${long}px;height:4px;margin:-2px 0 0 ${-long / 2}px;border-radius:9px;opacity:0;background:linear-gradient(90deg,#e8590000,#f07800 45%,#ffc21a 85%,#fff3b0)`;
     const [dx, dy, turn] = [Math.cos(angle) * far, Math.sin(angle) * far, `rotate(${angle}rad)`];
     p.animate([
       { transform: `translate(0,0) ${turn} scale(1)`, opacity: 1, easing: 'cubic-bezier(.1,.7,.3,1)' },
@@ -93,6 +93,32 @@ export function goldenHit(el: Element | null) {
   }
   document.body.append(box);
   setTimeout(() => box.remove(), 1150);
+}
+
+/** Doğru cevabın ödülü: şıktan havalanan altınlar yay çizip kazanılan altının yazısına düşer. */
+export function coinFlight(from: Element | null, to: Element | null) {
+  if (!from || !to || reduce() || typeof document.body.animate !== 'function') return;
+  const [a, b] = [from.getBoundingClientRect(), to.getBoundingClientRect()];
+  const box = document.createElement('div');
+  box.setAttribute('aria-hidden', 'true');
+  box.style.cssText = 'position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:101;contain:strict';
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('i');
+    const x = a.left + a.width * (0.12 + Math.random() * 0.76);
+    const y = a.top + a.height / 2;
+    p.style.cssText = `position:absolute;left:${x - 9}px;top:${y - 9}px;width:18px;height:18px;border-radius:50%;opacity:0;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffcf3a 38%,#d98a00 78%);box-shadow:inset 0 0 0 2px #a96200,0 1px 3px #0006`;
+    const [dx, dy] = [b.left + b.width / 2 - x, b.top + b.height / 2 - y];
+    const [sway, up] = [(Math.random() - 0.5) * 90, 45 + Math.random() * 75];
+    p.animate([
+      { transform: 'translate(0,0) scale(.3) rotateY(0)', opacity: 0, easing: 'cubic-bezier(.15,.7,.4,1)' },
+      { transform: `translate(${sway}px,${-up}px) scale(1.1) rotateY(360deg)`, opacity: 1, offset: 0.45, easing: 'cubic-bezier(.6,0,.9,.6)' },
+      { transform: `translate(${dx}px,${dy}px) scale(.6) rotateY(900deg)`, opacity: 1, offset: 0.96 },
+      { transform: `translate(${dx}px,${dy}px) scale(.2) rotateY(900deg)`, opacity: 0 },
+    ], { duration: 720, delay: i * 32, fill: 'both' });
+    box.append(p);
+  }
+  document.body.append(box);
+  setTimeout(() => box.remove(), 1300);
 }
 
 /** Yanlış cevabın darbesi: gökten şıkka inen yıldırım, kenarları saran kızıllık ve karttan dökülen kırıklar. */

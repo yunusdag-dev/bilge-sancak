@@ -1,5 +1,5 @@
 /** 3D harita ile düz haritadan hangisinin gösterileceğine karar verir; 3D bozulursa oyun düz haritayla sürer. */
-import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import { Component, lazy, memo, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react';
 import { markTrying, setMapSettings, useMapSettings, webglWorks } from '../map3d/settings';
 import { t } from '../utils/i18n';
 import { sfx } from '../utils/sound';
@@ -14,10 +14,12 @@ class Guard extends Component<{ onFail: () => void; children: ReactNode }, { fai
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-export function GameMap(props: MapProps) {
+/** Süre, puan ve pencereler değişince harita yeniden kurulmasın diye memo'ludur; verilen her şey kararlı olmalıdır. */
+export const GameMap = memo(function GameMap(props: MapProps) {
   const { mode, perf, follow: wanted } = useMapSettings();
   const follow = wanted && props.follow !== false;
   const [failed, setFailed] = useState(false);
+  const fail = useCallback(() => setFailed(true), []);
   const flat = mode === 'off' || failed || !webglWorks();
   useEffect(() => { if (!flat) markTrying(); }, [flat]);
   const [notice, setNotice] = useState(false);
@@ -41,7 +43,7 @@ export function GameMap(props: MapProps) {
   return (
     <Guard onFail={() => setFailed(true)}>
       <Suspense fallback={<div className="sea h-full w-full" />}>
-        <Map3DCanvas {...props} follow={follow} perf={perf} onFail={() => setFailed(true)} />
+        <Map3DCanvas {...props} follow={follow} perf={perf} onFail={fail} />
       </Suspense>
       {mode === 'new' && (props.myTurn || props.game.phase === 'pickCapital') && (
         <div role="dialog" aria-label={t(props.lang, 'map3dAsk')} className="parchment absolute inset-x-3 bottom-14 mx-auto max-w-sm rounded-xl border-2 border-amber-900 p-3 text-center shadow-2xl">
@@ -54,4 +56,4 @@ export function GameMap(props: MapProps) {
       )}
     </Guard>
   );
-}
+});

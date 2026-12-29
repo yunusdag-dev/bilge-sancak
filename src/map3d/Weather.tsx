@@ -12,7 +12,7 @@ import { RAIN_AT, STORM_AT } from './mood';
 import { tide } from './Water';
 
 const FRAG = /* glsl */ `
-uniform float uMood; uniform float uRain; uniform float uFlash; uniform float uClock; uniform vec2 uSize;
+uniform float uMood; uniform float uPaper; uniform float uRain; uniform float uFlash; uniform float uClock; uniform vec2 uSize;
 float grain(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float drops(vec2 uv, float cells, float speed, float seed) {
   vec2 p = vec2(uv.x * uSize.x / uSize.y + uv.y * .13, uv.y) * cells;
@@ -39,7 +39,13 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor)
     float r = drops(uv, 46., 2.6, 1.) * .5 + drops(uv, 78., 2., 7.) * .3;
     c += vec3(.62, .74, .86) * r * uRain * .5;
   }
-  if (good > .05) {
+  if (uPaper > .5) {
+    float f1 = 1. + sin(uClock * 7.3) * .05 + sin(uClock * 12.7 + 1.) * .035 + sin(uClock * 2.1) * .04, f2 = 1. + sin(uClock * 6.1 + 2.) * .05 + sin(uClock * 14.3) * .03;
+    float a1 = exp(-dot((uv - vec2(-.05, .72)) * vec2(1.5, 1.7), (uv - vec2(-.05, .72)) * vec2(1.5, 1.7)) * 2.6) * f1, a2 = exp(-dot((uv - vec2(1.06, .42)) * vec2(1.6, 1.7), (uv - vec2(1.06, .42)) * vec2(1.6, 1.7)) * 2.8) * f2;
+    c *= .84 + vec3(.62, .46, .26) * (a1 + a2);
+    c += vec3(1., .5, .16) * (a1 + a2) * .022;
+  }
+  if (good > .05 && uPaper < .5) {
     // Sol üstten süzülen güneş huzmeleri
     vec2 d = uv - vec2(-.15, 1.2);
     float a = atan(d.y, d.x);
@@ -52,7 +58,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor)
 
 class Sky extends Effect {
   constructor() {
-    super('Sky', FRAG, { uniforms: new Map<string, Uniform>([['uMood', new Uniform(0)], ['uRain', new Uniform(0)], ['uFlash', new Uniform(0)], ['uClock', new Uniform(0)], ['uSize', new Uniform(new Vector2(1, 1))]]) });
+    super('Sky', FRAG, { uniforms: new Map<string, Uniform>([['uMood', new Uniform(0)], ['uPaper', new Uniform(0)], ['uRain', new Uniform(0)], ['uFlash', new Uniform(0)], ['uClock', new Uniform(0)], ['uSize', new Uniform(new Vector2(1, 1))]]) });
   }
 }
 
@@ -71,6 +77,7 @@ export const Weather = memo(function Weather({ mood, theme }: { mood: number; th
     const m = now.current;
     const u = effect.uniforms;
     // Savaş odasında yağmur yağmaz, yalnızca mum söner; gece zaten karanlıktır, okunmaz hâle gelmesin
+    u.get('uPaper')!.value = theme.paper ? 1 : 0;
     u.get('uMood')!.value = m < 0 && theme.torches ? m * 0.6 : m;
     u.get('uRain')!.value = calm || theme.table ? 0 : Math.min(1, Math.max(0, (RAIN_AT - m) / 0.3));
     u.get('uFlash')!.value = calm || theme.table || m > STORM_AT ? 0 : flash(tide.value);
