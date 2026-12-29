@@ -63,13 +63,13 @@ export function Council({ onClose }: { onClose: () => void }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose}
       className="fixed inset-0 z-40 flex items-center justify-center wide-safe bg-black/70 px-3 py-6 wide:py-2">
       <div role="dialog" aria-label={t(lang, 'council')} onClick={(e) => e.stopPropagation()}
-        className="parchment flex max-h-full w-full max-w-md wide:max-w-3xl flex-col rounded-2xl border-4 border-amber-900 shadow-2xl">
+        className="sheet framed flex max-h-full w-full max-w-md wide:max-w-3xl flex-col shadow-2xl">
         <div className="flex items-center gap-1.5 p-3 pb-2">
           {(['realms', 'market'] as const).map((k) => (
             <button key={k} onClick={() => { sfx.click(); setTab(k); }} aria-pressed={tab === k}
-              className={`font-display rounded-lg px-3 py-1.5 text-base font-extrabold ${tab === k ? 'bg-amber-900 text-amber-50' : 'bg-amber-900/10'}`}>{t(lang, k)}</button>
+              className={`font-display px-3 py-1 text-base font-extrabold ${tab === k ? 'gilt gilt-s' : 'rounded-lg bg-[#7a4a1a]/12'}`}>{t(lang, k)}</button>
           ))}
-          <button onClick={() => { sfx.click(); onClose(); }} aria-label={t(lang, 'close')} className="ml-auto rounded-full bg-amber-900/15 p-2 active:scale-90"><X size={16} /></button>
+          <button onClick={() => { sfx.click(); onClose(); }} aria-label={t(lang, 'close')} className="medal ml-auto flex h-9 w-9 items-center justify-center active:scale-90"><X size={16} /></button>
         </div>
         <div className="flex gap-4 px-4 pb-2 text-xs font-bold">
           <span className="flex items-center gap-1"><Coins size={13} /> {me.gold}</span>
@@ -86,10 +86,10 @@ export function Council({ onClose }: { onClose: () => void }) {
           {tab === 'realms' ? (
             <ul className="space-y-2 wide:grid wide:grid-cols-2 wide:gap-2 wide:space-y-0">
               {rows.map(({ r, owned, total }) => (
-                <li key={r.id} className={`rounded-xl p-2.5 ${owned === total ? 'bg-emerald-800 text-emerald-50' : 'bg-black/8'}`}>
+                <li key={r.id} className={`rounded-xl p-2.5 ${owned === total ? 'bg-[#35621f] text-[#f4ffe6]' : 'bg-[#7a4a1a]/12'}`}>
                   <div className="flex justify-between text-sm font-extrabold"><span>{r.name[lang]}</span><span className="tabular-nums">{owned}/{total}</span></div>
                   <div className="my-1 h-1.5 overflow-hidden rounded-full bg-black/15">
-                    <div className={`h-full ${owned === total ? 'bg-emerald-300' : 'bg-amber-800'}`} style={{ width: `${(owned / total) * 100}%` }} />
+                    <div className={`h-full ${owned === total ? 'bg-[#ffd873]' : 'bg-amber-800'}`} style={{ width: `${(owned / total) * 100}%` }} />
                   </div>
                   <div className="text-xs font-semibold">{perkText(lang, r)}</div>
                   <div className="mt-0.5 text-[11px] opacity-75">
@@ -103,14 +103,14 @@ export function Council({ onClose }: { onClose: () => void }) {
               {JOKERS.map((k) => {
                 const Icon = JOKER_ICONS[k];
                 return (
-                  <li key={k} className="flex items-center gap-3 rounded-xl bg-black/8 p-2.5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-900 text-white"><Icon size={20} /></span>
+                  <li key={k} className="flex items-center gap-3 rounded-xl bg-[#7a4a1a]/12 p-2.5">
+                    <span className="flex medal h-12 w-12 shrink-0 items-center justify-center"><Icon size={20} /></span>
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-extrabold">{t(lang, `joker_${k}`)} <span className="opacity-60">×{me.jokers[k]}</span></div>
                       <div className="text-xs">{t(lang, `jokerInfo_${k}`, { n: TIME_JOKER_SECONDS })}</div>
                       {chestOpen && k !== 'catapult' && chest[k] > 0 && (
                         <button onClick={() => { if (takeFromChest(k)) sfx.joker(); }}
-                          className="mr-1.5 mt-1 inline-flex items-center gap-1 rounded-lg bg-indigo-900 px-2 py-1.5 text-[11px] font-bold text-amber-100 active:scale-95">
+                          className="mr-1.5 mt-1 inline-flex items-center gap-1 gilt gilt-s gilt-violet px-2 py-1 text-[11px] font-bold">
                           <Gift size={12} /> {t(lang, 'chestTake', { n: chest[k] })}
                         </button>
                       )}
@@ -123,7 +123,7 @@ export function Council({ onClose }: { onClose: () => void }) {
                     </div>
                     <button disabled={!canBuy || me.gold < JOKER_PRICES[k]} onClick={() => { if (buyJoker(k)) sfx.gold(); }}
                       aria-label={`${t(lang, 'buy')}: ${t(lang, `joker_${k}`)}`}
-                      className="flex shrink-0 items-center gap-1 rounded-lg bg-amber-500 px-3 py-2 text-sm font-extrabold text-black disabled:opacity-40 active:scale-95">
+                      className="flex shrink-0 items-center gap-1 gilt gilt-gold gilt-s px-3 py-1.5 text-sm font-extrabold">
                       <Coins size={14} /> {JOKER_PRICES[k]}
                     </button>
                   </li>

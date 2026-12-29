@@ -80,7 +80,7 @@ function RanksPage() {
   const saved = boards[scope];
   const view = saved?.view;
   const row = (r: BoardRow) => (
-    <li key={r.tag} className={`rounded-lg ${r.me ? 'bg-amber-900 text-amber-50' : 'bg-black/8'}`}>
+    <li key={r.tag} className={r.me ? 'plate text-[#ffe9c0] [--c:#5a3418] [--d:#2b190d]' : 'rounded-lg bg-[#7a4a1a]/12'}>
       <button disabled={r.me || !r.name} onClick={() => { sfx.click(); setReported(false); setPicked(picked === r.tag ? null : r.tag); }} className="flex min-h-11 w-full items-center gap-2 px-2 text-left text-sm">
         <span className="w-7 shrink-0 text-center font-extrabold tabular-nums">{r.rank}</span>
         <BannerBadge bannerId={r.banner} size={26} />
@@ -103,20 +103,20 @@ function RanksPage() {
   );
 
   return (
-    <div className="sea flex h-full flex-col items-center wide-safe px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-[max(env(safe-area-inset-top),0.75rem)]">
-      <div className="parchment flex min-h-0 w-full max-w-md wide:max-w-3xl flex-1 flex-col rounded-2xl border-4 border-amber-900 shadow-2xl">
+    <div className="hall-end flex h-full flex-col items-center wide-safe px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-[max(env(safe-area-inset-top),0.75rem)]">
+      <div className="sheet framed flex min-h-0 w-full max-w-md wide:max-w-3xl flex-1 flex-col shadow-2xl">
         <div className="wide:flex wide:items-center wide:pr-3">
         <div className="flex items-center gap-2 p-3 pb-2 wide:flex-1">
-          <button onClick={back} aria-label={t(lang, 'back')} className="rounded-full bg-amber-900/15 p-2.5 active:scale-90"><ArrowLeft size={16} /></button>
+          <button onClick={back} aria-label={t(lang, 'back')} className="medal flex h-10 w-10 shrink-0 items-center justify-center active:scale-90"><ArrowLeft size={16} /></button>
           <h1 className="font-display min-w-0 flex-1 text-xl font-extrabold">{t(lang, 'ranks')}</h1>
-          <button onClick={() => { sfx.click(); void load(scope, true); }} disabled={busy} aria-label={t(lang, 'ranksRetry')} className="rounded-full bg-amber-900/15 p-2.5 active:scale-90 disabled:opacity-50">
+          <button onClick={() => { sfx.click(); void load(scope, true); }} disabled={busy} aria-label={t(lang, 'ranksRetry')} className="medal flex h-10 w-10 shrink-0 items-center justify-center active:scale-90 disabled:opacity-50">
             <RefreshCw size={16} className={busy ? 'animate-spin' : ''} />
           </button>
         </div>
-        <div role="tablist" className="mx-3 wide:mx-0 wide:w-80 flex gap-1.5 rounded-xl bg-black/15 p-1">
+        <div role="tablist" className="mx-3 wide:mx-0 wide:w-80 flex gap-1.5 rounded-xl bg-[#7a4a1a]/15 p-1">
           {(['week', 'all'] as const).map((k) => (
             <button key={k} role="tab" aria-selected={scope === k} onClick={() => { sfx.click(); setScope(k); setPicked(null); }}
-              className={`flex-1 rounded-lg py-2 text-sm font-bold active:scale-95 ${scope === k ? 'bg-amber-900 text-amber-50 shadow' : ''}`}>{t(lang, k === 'week' ? 'ranksWeek' : 'ranksAll')}</button>
+              className={`flex-1 py-2 text-sm font-bold ${scope === k ? 'gilt gilt-s' : 'border-[1.5px] border-transparent'}`}>{t(lang, k === 'week' ? 'ranksWeek' : 'ranksAll')}</button>
           ))}
         </div>
         </div>
@@ -125,7 +125,7 @@ function RanksPage() {
           {error && (
             <div role="alert" className="rounded-lg bg-red-900/10 p-3 text-center text-sm font-bold text-red-900">
               {t(lang, error === 'rateLimited' ? 'ranksBusy' : 'ranksError')}
-              {!view && <button onClick={() => void load(scope, true)} className="mx-auto mt-2 block rounded-lg bg-red-800 px-4 py-2 text-white active:scale-95">{t(lang, 'ranksRetry')}</button>}
+              {!view && <button onClick={() => void load(scope, true)} className="gilt gilt-s gilt-red mx-auto mt-2 block px-4 py-2">{t(lang, 'ranksRetry')}</button>}
             </div>
           )}
           {!view && !error && <div className="flex justify-center py-16"><Hourglass size={28} className="animate-spin text-amber-900" /></div>}
@@ -137,16 +137,16 @@ function RanksPage() {
                   <Podium rows={view.rows} lang={lang} />
                   <ol className="space-y-1.5">{view.rows.map(row)}</ol>
                 </>
-              ) : <p className="rounded-lg bg-black/8 px-3 py-8 text-center text-sm font-bold">{t(lang, scope === 'week' ? 'ranksEmptyWeek' : 'ranksEmptyAll')}</p>}
+              ) : <p className="rounded-lg bg-[#7a4a1a]/12 px-3 py-8 text-center text-sm font-bold">{t(lang, scope === 'week' ? 'ranksEmptyWeek' : 'ranksEmptyAll')}</p>}
 
               {view.listed === null && view.me && (
-                <section className="rounded-xl border-2 border-amber-900 bg-amber-50/70 p-3">
+                <section className="chip p-3">
                   <p className="text-sm font-extrabold">{t(lang, 'ranksAsk')}</p>
                   <p className="mt-0.5 text-xs">{t(lang, 'ranksAskInfo')}</p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     {[true, false].map((on) => (
                       <button key={String(on)} onClick={() => { sfx.click(); void setListed(on).then(() => load(scope, true)); }}
-                        className="rounded-xl border-2 border-amber-900 bg-amber-50 py-2.5 text-sm font-bold active:scale-95">{t(lang, on ? 'ranksShow' : 'ranksHide')}</button>
+                        className="chip py-2.5 text-sm font-bold active:scale-95">{t(lang, on ? 'ranksShow' : 'ranksHide')}</button>
                     ))}
                   </div>
                 </section>
@@ -169,7 +169,7 @@ function RanksPage() {
               )}
 
               {scope === 'week' && (
-                <section className="rounded-xl bg-black/8 p-3">
+                <section className="rounded-xl bg-[#7a4a1a]/12 p-3">
                   <h2 className="flex items-center gap-1.5 text-sm font-extrabold"><Gift size={15} /> {t(lang, 'ranksPrize')}</h2>
                   <ul className="my-1.5 space-y-1 text-xs font-semibold">
                     {([1, 2, 3] as const).map((r) => (
@@ -179,7 +179,7 @@ function RanksPage() {
                   <p className="text-xs">{t(lang, 'ranksPrizeInfo')}</p>
                 </section>
               )}
-              <section className="rounded-xl bg-black/8 p-3">
+              <section className="rounded-xl bg-[#7a4a1a]/12 p-3">
                 <h2 className="text-sm font-extrabold">{t(lang, 'ranksHow')}</h2>
                 <p className="mt-1 text-xs">{t(lang, 'ranksHowInfo', { a: rankedPoints('short', 2, true), b: rankedPoints('short', 2, false), c: RANKED.sameRivalPerDay, s: RANKED.minMinutes.short, n: RANKED.minMinutes.normal, l: RANKED.minMinutes.long })}</p>
               </section>
@@ -195,7 +195,7 @@ function RanksPage() {
         </div>
 
         {view && (
-          <div className="flex items-center gap-3 rounded-b-xl border-t-2 border-amber-900/40 bg-amber-900 px-3 py-2.5 text-amber-50">
+          <div className="flex items-center gap-3 wood brass-t relative px-3 pb-2.5 pt-3 text-[#ffe9c0]">
             {view.me ? (
               <>
                 <span className="text-2xl font-extrabold tabular-nums">{view.me.rank}.</span>
@@ -205,7 +205,7 @@ function RanksPage() {
                 </span>
               </>
             ) : <span className="min-w-0 flex-1 text-xs font-semibold">{t(lang, 'ranksNone')}</span>}
-            <button onClick={() => { sfx.click(); openLobby(); }} className="flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2.5 text-sm font-extrabold text-black active:scale-95"><Swords size={15} /> {t(lang, 'ranksPlay')}</button>
+            <button onClick={() => { sfx.click(); openLobby(); }} className="gilt gilt-s gilt-gold flex shrink-0 items-center gap-1.5 px-3 py-2.5 text-sm font-extrabold"><Swords size={15} /> {t(lang, 'ranksPlay')}</button>
           </div>
         )}
       </div>
@@ -235,7 +235,7 @@ export function ChestDialog() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4">
       <motion.div role="dialog" aria-label={t(lang, 'chestTitle', { r: rank })} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-5 text-center shadow-2xl wide:space-y-1.5 wide:p-3">
+        className="sheet framed w-full max-w-sm space-y-3 p-5 text-center shadow-2xl wide:space-y-1.5 wide:p-3">
         <div className="flex items-center justify-center gap-2">
           <Medal size={26} fill={metal} color="#3a2414" strokeWidth={1.5} />
           <h2 className="font-display text-xl font-extrabold">{rankTitle(lang, rank)}</h2>
@@ -260,18 +260,18 @@ export function ChestDialog() {
                 return (
                   <motion.li key={k} initial={{ y: -50, scale: 0, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }} transition={{ type: 'spring', delay: 0.25 + i * 0.13, damping: 11 }}
                     className="flex flex-col items-center text-xs font-extrabold" aria-label={`${t(lang, `joker_${k}`)} ×${WEEKLY_CHEST[got - 1]}`}>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-900 text-white"><Icon size={20} /></span>×{WEEKLY_CHEST[got - 1]}
+                    <span className="flex medal h-12 w-12 items-center justify-center"><Icon size={20} /></span>×{WEEKLY_CHEST[got - 1]}
                   </motion.li>
                 );
               })}
             </ul>
             <p className="text-xs">{t(lang, 'chestGot', { n: CHEST_PER_MATCH })}</p>
-            <button onClick={close} className="w-full rounded-xl bg-red-800 py-3 font-extrabold text-white active:scale-95">{t(lang, 'great')}</button>
+            <button onClick={close} className="gilt gilt-red w-full py-3 font-extrabold">{t(lang, 'great')}</button>
           </>
         ) : (
           <>
             <p className="text-sm">{t(lang, 'chestInfo', { p: reward!.points })}</p>
-            <button onClick={open} className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-800 py-3 font-extrabold text-white active:scale-95"><Gift size={18} /> {t(lang, 'chestOpen')}</button>
+            <button onClick={open} className="gilt gilt-red flex w-full items-center justify-center gap-2 py-3 font-extrabold"><Gift size={18} /> {t(lang, 'chestOpen')}</button>
           </>
         )}
       </motion.div>

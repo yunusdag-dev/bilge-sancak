@@ -24,6 +24,15 @@ watchErrors();
 initNative();
 initDirection();
 
+// Arayüz dokuları baştan çözülür: ilk kart ve Divan açılırken takılma olmasın
+const SKINS = ['ahsap', 'parsomen', 'cerceve', 'inci', 'halka', 'muhur', 'pusula', 'pusula-altin', 'pusula-yesil', 'pusula-kirmizi'].map((name) => {
+  const im = new Image();
+  im.src = `/ui/${name}.webp`;
+  void im.decode().catch(() => {});
+  return im;
+});
+Object.assign(window, { __skins: SKINS }); // başvuru kalsın ki bellekten atılmasınlar
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {/* App'in kendisi bozulursa da boş ekran kalmasın; içerideki koruma yalnız oyun ekranlarını kapsar */}

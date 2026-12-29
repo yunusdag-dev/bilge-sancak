@@ -21,7 +21,7 @@ export function BannerFlag({ bannerId, className = '', width = 64 }: { bannerId:
   const h = ((width - pole) * 2) / 3;
   return (
     <div className={`flex shrink-0 items-start drop-shadow ${className}`} style={{ width, height: h * 1.3 }}>
-      <span className="h-full shrink-0 rounded-full bg-[#5b4326]" style={{ width: pole }} />
+      <span className="h-full shrink-0 rounded-full bg-gradient-to-b from-[#e8c47c] to-[#6b431a]" style={{ width: pole }} />
       <img src={flagSrc(b.id)} alt="" draggable={false} style={{ width: width - pole, height: h, marginTop: h * 0.06 }} />
     </div>
   );

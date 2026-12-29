@@ -13,10 +13,10 @@ import { pickerName } from './FieldPick';
 import { RaceRows } from './RaceRows';
 
 const VERDICT = {
-  right: { style: 'bg-red-800 text-white', icon: Check },
-  late: { style: 'bg-sky-900 text-white', icon: Check },
-  wrong: { style: 'bg-emerald-800 text-white', icon: X },
-  retreat: { style: 'bg-stone-700 text-white', icon: Flag },
+  right: { style: 'gilt gilt-s gilt-red', icon: Check },
+  late: { style: 'gilt gilt-s gilt-blue', icon: Check },
+  wrong: { style: 'gilt gilt-s gilt-green', icon: X },
+  retreat: { style: 'gilt gilt-s gilt-iron', icon: Flag },
 } as const;
 
 /** Rakibin sırası: önce ordusu yürür (kart küçük kalır, harita görünür), sonra sorusu görünür, düşünür, sonra yalnızca bilip bilmediği söylenir. Doğru şık bu bileşene hiç gelmez. */
@@ -64,7 +64,7 @@ export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrives
   return (
     <motion.section aria-label={title}
       initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
-      className="parchment absolute inset-x-2 bottom-2 z-10 mx-auto max-w-lg rounded-2xl border-2 border-amber-900 p-3 shadow-2xl wide:fixed wide:inset-x-auto wide:bottom-[max(env(safe-area-inset-bottom),0.5rem)] wide:right-[max(env(safe-area-inset-right),0.5rem)] wide:z-30 wide:max-h-[calc(100dvh_-_3.5rem)] wide:w-[calc(var(--side)_-_1rem)] wide:overflow-y-auto">
+      className="sheet framed framed-s absolute inset-x-2 bottom-2 z-10 mx-auto max-w-lg p-2.5 shadow-2xl wide:fixed wide:inset-x-auto wide:bottom-[max(env(safe-area-inset-bottom),0.5rem)] wide:right-[max(env(safe-area-inset-right),0.5rem)] wide:z-30 wide:max-h-[calc(100dvh_-_3.5rem)] wide:w-[calc(var(--side)_-_1rem)] wide:overflow-y-auto">
       <div className={`flex items-center gap-2 ${walking ? '' : 'mb-1.5'}`}>
         {contest ? <span className="flex -space-x-2">{contest.ids.map((id) => <BannerBadge key={id} bannerId={game.players.find((p) => p.id === id)!.bannerId} size={26} />)}</span> : <BannerBadge bannerId={rival.bannerId} size={26} />}
         <span className="min-w-0 flex-1 text-sm font-extrabold leading-tight">
@@ -72,7 +72,7 @@ export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrives
           {walking && <span className="flex items-center gap-1 text-xs font-bold text-amber-900"><Footprints size={13} className="animate-pulse" /> {t(lang, 'watchMarch')}</span>}
         </span>
         {watch.id > 0 && (
-          <button onClick={onSkip} className="-my-1 flex shrink-0 items-center gap-1 rounded-lg bg-amber-900/15 px-3 py-2.5 text-xs font-bold active:scale-95">
+          <button onClick={onSkip} className="-my-1 flex shrink-0 items-center gap-1 gilt gilt-s px-3 py-2 text-xs font-bold">
             <FastForward size={14} /> {t(lang, 'watchSkip')}
           </button>
         )}
@@ -90,9 +90,9 @@ export function RivalWatch({ watch, arrivesAt, onSkip }: { watch: Watch; arrives
       </div>
       <p className="text-[15px] font-bold leading-snug">{step.question.question}</p>
       <ul className="mt-2 grid grid-cols-2 gap-1.5 text-xs font-semibold">
-        {step.question.options.map((o, k) => <li key={k} className="rounded-lg border border-amber-900/30 bg-amber-50/60 px-2 py-1.5"><b>{'ABCD'[k]}</b> {o}</li>)}
+        {step.question.options.map((o, k) => <li key={k} className="slip px-1 py-0.5"><b>{'ABCD'[k]}</b> {o}</li>)}
       </ul>
-      <div role="status" className={`mt-2 flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-2 text-center text-sm font-extrabold ${verdict ? VERDICT[verdict].style : 'bg-black/8'}`}>
+      <div role="status" className={`mt-2 flex min-h-9 items-center justify-center gap-1.5 px-2 text-center text-sm font-extrabold ${verdict ? VERDICT[verdict].style : 'rounded-lg bg-[#7a4a1a]/12'}`}>
         {verdict && Icon ? <><Icon size={16} className="shrink-0" /> {t(lang, `watch_${verdict}`)}</> : (
           <>
             {t(lang, 'watchThinking')}

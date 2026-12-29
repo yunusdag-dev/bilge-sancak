@@ -208,7 +208,7 @@ export default memo(function Map3DCanvas({ game: live, lang, selectedId, highlig
           { icon: <LocateFixed size={18} />, f: () => api.current?.overview(), l: t(lang, 'recenter') },
         ].map((b) => (
           <button key={b.l} aria-label={b.l} onClick={b.f}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-amber-200/40 bg-black/65 text-amber-100 shadow-lg active:scale-90">{b.icon}</button>
+            className="flex h-10 w-10 items-center justify-center medal drop-shadow-lg active:scale-90">{b.icon}</button>
         ))}
       </div>
     </div>

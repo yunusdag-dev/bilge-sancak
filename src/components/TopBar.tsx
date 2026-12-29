@@ -19,17 +19,17 @@ export function TopBar() {
   const me = game.players.find((p) => p.id === myId)!;
 
   return (
-    <header className="relative z-20 border-b border-amber-900/60 bg-gradient-to-b from-[#2a1d14] to-[#1b1410] px-2 pb-2 pt-[max(env(safe-area-inset-top),0.5rem)] wide:col-start-2 wide:row-start-1 wide:border-l wide:pr-[max(env(safe-area-inset-right),0.5rem)] wide:has-[.fixed]:z-40">
+    <header className="relative z-20 wood brass-b px-2 pb-3 pt-[max(env(safe-area-inset-top),0.5rem)] wide:col-start-2 wide:row-start-1 wide:pr-[max(env(safe-area-inset-right),0.5rem)] wide:has-[.fixed]:z-40">
       <div className="mb-1.5 flex items-center justify-between text-xs">
-        <button onClick={() => { sfx.click(); goMenu(); }} aria-label={t(lang, 'quit')} className="rounded-full bg-black/40 p-2 text-amber-100 active:scale-90">
+        <button onClick={() => { sfx.click(); goMenu(); }} aria-label={t(lang, 'quit')} className="medal flex h-9 w-9 items-center justify-center rounded-full active:scale-90">
           <Home size={16} />
         </button>
 
         <div className="flex items-center gap-2 wide:flex-wrap wide:justify-center wide:gap-x-1.5 wide:gap-y-0.5">
-          <span className="font-display text-sm tracking-wider text-amber-200">
+          <span className="font-display text-sm font-bold tracking-wider text-[#ffdf9a] [text-shadow:0_1px_2px_#000]">
             {t(lang, 'round')} {Math.min(game.round, game.maxRounds)}/{game.maxRounds}
           </span>
-          <span className="rounded-full border border-amber-500/40 bg-amber-950/70 px-2 py-0.5 text-[10px] font-bold text-amber-200">
+          <span className="groove rounded-full px-2 py-0.5 text-[10px] font-bold text-amber-200">
             {realmRank(regionCount(game, me.id), lang)}
           </span>
           {(me.streak ?? 0) >= 2 && (
@@ -40,7 +40,7 @@ export function TopBar() {
         </div>
 
         <div className="flex gap-1.5">
-          <button onClick={() => { sfx.click(); setCouncil(true); }} className="flex items-center gap-1.5 rounded-full bg-amber-500 px-3 py-1.5 font-extrabold text-black active:scale-90">
+          <button onClick={() => { sfx.click(); setCouncil(true); }} className="flex items-center gap-1.5 gilt gilt-gold gilt-s px-3 py-1.5 font-extrabold">
             <ScrollText size={15} /> {t(lang, 'council')}
           </button>
           <AudioSettingsButton />
@@ -56,8 +56,8 @@ export function TopBar() {
           return (
             <div
               key={p.id}
-              className={`flex min-w-0 flex-1 items-center gap-1.5 rounded-lg border px-1.5 py-1 wide:py-0.5 transition ${active ? 'scale-[1.03] shadow-[0_0_12px_rgba(255,210,74,.5)]' : 'opacity-80'} ${p.alive ? '' : 'grayscale line-through opacity-40'}`}
-              style={{ borderColor: active ? '#ffd24a' : b.dark, background: `linear-gradient(135deg, ${b.dark}, ${b.color}66)` }}
+              className={`flex min-w-0 flex-1 items-center gap-1.5 px-1.5 py-1 wide:py-0.5 ${active ? 'plate plate-on' : 'plate'} ${p.alive ? '' : 'grayscale line-through opacity-40'}`}
+              style={{ '--d': b.dark, '--c': `color-mix(in srgb, ${b.color} 62%, ${b.dark})` } as React.CSSProperties}
             >
               <BannerBadge bannerId={p.bannerId} size={22} />
               <div className="min-w-0 flex-1 leading-tight">
@@ -75,7 +75,7 @@ export function TopBar() {
       </div>
 
       {/* Canlı Harita Hakimiyet Çubuğu */}
-      <div className="mt-1.5 flex h-1.5 w-full overflow-hidden rounded-full bg-stone-800/90">
+      <div className="groove mt-2 flex h-2 w-full overflow-hidden rounded-full p-px">
         {game.players.map((p) => {
           const b = getBanner(p.bannerId);
           const pct = (regionCount(game, p.id) / totalRegions) * 100;

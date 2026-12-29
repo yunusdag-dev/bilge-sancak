@@ -59,11 +59,11 @@ export function FieldPick({ duel, game, myId, lang, head }: { head: ReactNode; d
             const Icon = ICONS[f] ?? Landmark;
             return (
               <button key={f} disabled={late} onClick={() => choose(f)}
-                className="flex min-h-[3.25rem] items-center gap-2 rounded-xl border-2 border-amber-900/50 bg-amber-50/70 px-2.5 py-2 text-left text-sm font-bold leading-tight active:scale-95 active:bg-amber-200 disabled:opacity-50 wide:min-h-[2.5rem] wide:py-1">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-900 text-amber-100"><Icon size={17} /></span>
+                className="flex min-h-[3.25rem] items-center gap-2 slip px-1.5 py-1 text-left text-sm font-bold leading-tight active:scale-95 disabled:opacity-50 wide:min-h-[2.5rem] wide:py-1">
+                <span className="flex medal h-9 w-9 shrink-0 items-center justify-center"><Icon size={17} /></span>
                 <span className="min-w-0">
                   {FIELD_NAMES[f][lang]}
-                  {(SUBJECT_CATEGORY[f as Subject] ?? f) === expert && <span className="flex items-center gap-1 whitespace-nowrap text-xs font-extrabold text-emerald-800"><Coins size={12} /> {t(lang, 'fieldExpert', { n: Math.round(perk.categoryBonus * 100) })}</span>}
+                  {(SUBJECT_CATEGORY[f as Subject] ?? f) === expert && <span className="flex items-center gap-1 whitespace-nowrap text-xs font-extrabold text-[#2c5a14]"><Coins size={12} /> {t(lang, 'fieldExpert', { n: Math.round(perk.categoryBonus * 100) })}</span>}
                 </span>
               </button>
             );

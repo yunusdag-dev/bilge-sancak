@@ -123,10 +123,10 @@ export function MainMenu({ hold = false }: { hold?: boolean }) {
             </div>
           </div>
         ) : (
-          <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl wide:grid wide:max-w-3xl wide:grid-cols-2 wide:gap-x-4 wide:gap-y-2 wide:space-y-0 wide:p-3">
+          <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="sheet framed w-full max-w-sm space-y-3 p-3 shadow-2xl wide:grid wide:max-w-3xl wide:grid-cols-2 wide:gap-x-4 wide:gap-y-2 wide:space-y-0 wide:p-3">
             <h2 className="font-display text-center text-xl font-extrabold wide:col-span-2 wide:text-lg">{t(lang, 'setupTitle')}</h2>
             {keptDuel && (
-              <button onClick={() => { sfx.conquer(); resumeGame('duel'); }} className="wide:col-span-2 flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-2.5 text-sm font-extrabold text-black active:scale-95">
+              <button onClick={() => { sfx.conquer(); resumeGame('duel'); }} className="gilt gilt-s gilt-gold wide:col-span-2 flex w-full items-center justify-center gap-2 py-2.5 text-sm font-extrabold">
                 <Play size={15} fill="currentColor" /> {t(lang, 'resumeRound', { n: keptDuel.round, m: keptDuel.maxRounds })}
               </button>
             )}
@@ -144,7 +144,7 @@ export function MainMenu({ hold = false }: { hold?: boolean }) {
               <div className="grid grid-cols-3 gap-1.5">
                 {BANNERS.map((b) => (
                   <button key={b.id} onClick={() => { sfx.click(); setBannerId(b.id); }} aria-pressed={bannerId === b.id}
-                    className={`flex flex-col items-center rounded-xl border-2 p-1.5 transition active:scale-95 ${bannerId === b.id ? 'scale-105 border-amber-900 bg-amber-200 shadow-lg' : 'border-transparent opacity-70'}`}>
+                    className={`flex flex-col items-center rounded-xl border-2 p-1.5 transition active:scale-95 ${bannerId === b.id ? 'chosen scale-105' : 'border-transparent opacity-70'}`}>
                     <BannerFlag bannerId={b.id} width={72} />
                     <span className="mt-1 text-center text-[11px] font-bold leading-tight">{b.name[lang]}</span>
                   </button>

@@ -13,7 +13,7 @@ import { SignInScreen } from './Account';
 import { BannerFlag } from './Banner';
 
 const DOT: Record<Friend['status'], string> = { online: 'bg-emerald-600', game: 'bg-amber-600', off: 'bg-stone-500' };
-const FIELD = 'min-w-0 flex-1 select-text rounded-lg border-2 border-amber-900/40 bg-amber-50/80 px-3 py-2 text-base font-semibold outline-none focus:border-amber-900';
+const FIELD = 'min-w-0 flex-1 select-text inkwell px-3 py-2 text-base font-semibold outline-none focus:border-amber-900';
 
 /** Çevrimiçi noktası ve yazısı; renk körü oyuncu yazıdan okur. */
 function Status({ status }: { status: Friend['status'] }) {
@@ -37,8 +37,8 @@ function HandleForm({ first, onDone }: { first: boolean; onDone: () => void }) {
       </label>
       <p className="text-xs">{t(lang, 'frHandleRule')}</p>
       <div className="flex gap-2">
-        {!first && <button type="button" onClick={onDone} className="flex-1 rounded-xl bg-amber-900/15 py-2.5 text-sm font-bold active:scale-95">{t(lang, 'back')}</button>}
-        <button disabled={!ok || busy} className="flex flex-[2] items-center justify-center gap-2 rounded-xl bg-red-800 py-2.5 font-extrabold text-white shadow active:scale-95 disabled:opacity-40">
+        {!first && <button type="button" onClick={onDone} className="flex-1 chip py-2.5 text-sm font-bold active:scale-95">{t(lang, 'back')}</button>}
+        <button disabled={!ok || busy} className="gilt gilt-red flex flex-[2] items-center justify-center gap-2 py-2.5 font-extrabold">
           {busy ? <Hourglass size={16} className="animate-spin" /> : <Check size={16} />} {t(lang, first ? 'frTake' : 'frSave')}
         </button>
       </div>
@@ -72,10 +72,10 @@ function FriendsPage() {
   const send = (h: string) => { sfx.click(); void add(h).then((ok) => { if (ok) { setWho(''); haptic('correct'); } }); };
 
   return (
-    <div className="sea flex h-full flex-col items-center justify-center-safe overflow-y-auto wide-safe px-5 py-10 wide:py-3">
-      <div className="parchment w-full max-w-sm wide:max-w-xl space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
+    <div className="hall-end flex h-full flex-col items-center justify-center-safe overflow-y-auto wide-safe px-5 py-10 wide:py-3">
+      <div className="sheet framed w-full max-w-sm wide:max-w-xl space-y-3 p-3 shadow-2xl">
         <div className="flex items-center gap-2">
-          <button onClick={back} aria-label={t(lang, 'back')} className="rounded-full bg-amber-900/15 p-2.5 active:scale-90"><ArrowLeft size={16} /></button>
+          <button onClick={back} aria-label={t(lang, 'back')} className="medal flex h-10 w-10 shrink-0 items-center justify-center active:scale-90"><ArrowLeft size={16} /></button>
           <h2 className="font-display min-w-0 flex-1 text-xl font-extrabold">{t(lang, 'friends')}</h2>
           <Users size={18} className="text-amber-900" />
         </div>
@@ -91,7 +91,7 @@ function FriendsPage() {
         ) : (
           <>
             {editing ? <HandleForm first={false} onDone={() => { useFriends.setState({ error: null }); setEditing(false); }} /> : (
-              <div className="flex items-center gap-1.5 rounded-xl border-2 border-dashed border-amber-900/50 bg-amber-50/60 py-1.5 pl-3 pr-1.5">
+              <div className="flex items-center gap-1.5 slip py-0.5 pl-3 pr-1.5">
                 <span className="min-w-0 flex-1">
                   <span className="block text-[11px] font-bold opacity-70">{t(lang, 'frHandle')}</span>
                   <span className="block truncate text-lg font-extrabold leading-tight">@{handle}</span>
@@ -107,7 +107,7 @@ function FriendsPage() {
               <div className="flex gap-2">
                 <input value={who} onChange={(e) => { setWho(toHandle(e.target.value)); if (error || note) useFriends.setState({ error: null, note: null }); }} maxLength={17}
                   autoCapitalize="none" autoComplete="off" spellCheck={false} placeholder={t(lang, 'frAddHint')} aria-label={t(lang, 'frAdd')} className={FIELD} />
-                <button disabled={!validHandle(who) || busy} className="flex items-center gap-1.5 rounded-xl bg-emerald-800 px-4 font-bold text-white active:scale-95 disabled:opacity-40">
+                <button disabled={!validHandle(who) || busy} className="gilt gilt-green flex items-center gap-1.5 px-4 font-bold">
                   <UserPlus size={16} /> {t(lang, 'frAddGo')}
                 </button>
               </div>
@@ -122,7 +122,7 @@ function FriendsPage() {
                     <li key={p.handle} className="flex items-center gap-2 rounded-lg bg-emerald-800/15 px-2 py-1.5">
                       <BannerFlag bannerId={p.banner} width={30} />
                       <span className="min-w-0 flex-1 truncate text-sm font-bold">@{p.handle}</span>
-                      <button disabled={busy} onClick={() => send(p.handle)} aria-label={t(lang, 'frAccept', { a: p.handle })} className="rounded-lg bg-emerald-800 p-2.5 text-white active:scale-90 disabled:opacity-50"><Check size={17} /></button>
+                      <button disabled={busy} onClick={() => send(p.handle)} aria-label={t(lang, 'frAccept', { a: p.handle })} className="gilt gilt-s gilt-green p-2.5"><Check size={17} /></button>
                       <button disabled={busy} onClick={() => { sfx.click(); void remove(p.handle); }} aria-label={t(lang, 'frReject', { a: p.handle })} className="rounded-lg bg-amber-900/20 p-2.5 active:scale-90 disabled:opacity-50"><X size={17} /></button>
                     </li>
                   ))}
@@ -135,12 +135,12 @@ function FriendsPage() {
               {!friends.length && <p className="rounded-lg border-2 border-dashed border-amber-900/30 p-3 text-center text-sm">{t(lang, 'frEmpty')}</p>}
               <ul className="space-y-1.5">
                 {friends.map((f) => (
-                  <li key={f.handle} className="rounded-lg bg-black/10 px-2 py-1.5">
+                  <li key={f.handle} className="rounded-lg bg-[#7a4a1a]/12 px-2 py-1.5">
                     <div className="flex items-center gap-2">
                       <BannerFlag bannerId={f.banner} width={32} />
                       <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">@{f.handle}</span><Status status={f.status} /></span>
                       {f.status === 'online' && (
-                        <button disabled={busy} onClick={() => { sfx.conquer(); void call(f.handle); }} className="flex items-center gap-1.5 rounded-xl bg-red-800 px-3 py-2.5 text-xs font-extrabold text-white shadow active:scale-95 disabled:opacity-50">
+                        <button disabled={busy} onClick={() => { sfx.conquer(); void call(f.handle); }} className="gilt gilt-s gilt-red flex items-center gap-1.5 px-3 py-2.5 text-xs font-extrabold">
                           <Swords size={14} /> {t(lang, 'frInvite')}
                         </button>
                       )}
@@ -164,7 +164,7 @@ function FriendsPage() {
                 <h3 className="mb-1 text-xs font-bold">{t(lang, 'frOutgoing')}</h3>
                 <ul className="flex flex-wrap gap-1.5">
                   {view.outgoing.map((p) => (
-                    <li key={p.handle} className="flex items-center rounded-full bg-black/10 pl-3 text-xs font-bold">
+                    <li key={p.handle} className="flex items-center rounded-full bg-[#7a4a1a]/12 pl-3 text-xs font-bold">
                       @{p.handle}
                       <button disabled={busy} onClick={() => { sfx.click(); void remove(p.handle); }} aria-label={t(lang, 'frCancel', { a: p.handle })} className="p-2.5 active:scale-90"><X size={14} /></button>
                     </li>
@@ -174,7 +174,7 @@ function FriendsPage() {
             )}
 
             <button disabled={busy} onClick={() => { sfx.click(); void setVisible(!view.visible); }} aria-pressed={view.visible}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-900/15 py-2.5 text-xs font-bold active:scale-95">
+              className="flex w-full items-center justify-center gap-2 chip py-2.5 text-xs font-bold active:scale-95">
               {view.visible ? <Eye size={15} /> : <EyeOff size={15} />} {t(lang, view.visible ? 'frVisible' : 'frHidden')}
             </button>
           </>
@@ -203,7 +203,7 @@ export function CallFriends({ roomId }: { roomId: string }) {
             return (
               <li key={f.handle}>
                 <button disabled={busy || done} onClick={() => { sfx.click(); void call(f.handle); }}
-                  className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold active:scale-95 ${done ? 'bg-black/10' : 'bg-red-800 text-white shadow'}`}>
+                  className={`flex items-center gap-1.5 px-3 py-2 text-xs font-bold ${done ? 'chip' : 'gilt gilt-s gilt-red'}`}>
                   {done ? <Check size={14} /> : <Swords size={14} />} @{f.handle}{done && ` · ${t(lang, 'frCalled')}`}
                 </button>
               </li>
@@ -226,10 +226,10 @@ export function InviteToast({ quiet }: { quiet: boolean }) {
     <AnimatePresence>
       {show && (
         <motion.div key={show.code} role="alert" initial={{ y: -120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -120, opacity: 0 }} transition={{ type: 'spring', damping: 18 }}
-          className="fixed inset-x-3 top-[max(env(safe-area-inset-top),0.75rem)] z-40 mx-auto flex max-w-sm items-center gap-2 rounded-2xl border-4 border-amber-900 bg-amber-100 p-2.5 text-stone-900 shadow-2xl">
+          className="fixed inset-x-3 top-[max(env(safe-area-inset-top),0.75rem)] z-40 mx-auto flex max-w-sm items-center gap-2 sheet framed framed-s p-2 shadow-2xl">
           <BannerFlag bannerId={show.banner} width={34} />
           <span className="min-w-0 flex-1 text-sm font-bold leading-tight">{t(lang, 'frCalls', { a: `@${show.handle}` })}</span>
-          <button onClick={() => { sfx.conquer(); accept(show); }} className="rounded-xl bg-red-800 px-3 py-2.5 text-sm font-extrabold text-white active:scale-95">{t(lang, 'mpJoin')}</button>
+          <button onClick={() => { sfx.conquer(); accept(show); }} className="gilt gilt-s gilt-red px-3 py-2.5 text-sm font-extrabold">{t(lang, 'mpJoin')}</button>
           <button onClick={() => { sfx.click(); dismiss(show); }} aria-label={t(lang, 'close')} className="rounded-lg p-2.5 active:scale-90"><X size={17} /></button>
         </motion.div>
       )}

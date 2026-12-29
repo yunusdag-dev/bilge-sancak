@@ -17,7 +17,7 @@ interface Props {
   onDone: () => void;
 }
 
-const btn = 'flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold shadow-lg transition active:scale-95 wide:basis-auto wide:whitespace-nowrap wide:py-2.5 disabled:opacity-40 disabled:active:scale-100';
+const btn = 'flex flex-1 items-center justify-center gap-2 gilt px-3 py-2.5 text-sm font-bold wide:basis-auto wide:gap-1.5 wide:whitespace-nowrap wide:px-2 wide:py-1.5 wide:text-[13px]';
 
 /** Alt panel: seçili bölgeye göre Başkent Yap ya da bu turun emri (saldırı, kale, pas). Emir verilince değişmez. */
 export function RegionActionPanel({ selectedId, attackable, clock, onDone }: Props) {
@@ -51,18 +51,18 @@ export function RegionActionPanel({ selectedId, attackable, clock, onDone }: Pro
   const waiting = !me.alive ? t(lang, 'spectate') : scene || duel ? t(lang, 'playing') : t(lang, game.battles ? 'waitOthers' : 'orderWait');
 
   return (
-    <div className="z-10 border-t-2 border-amber-700/70 bg-gradient-to-t from-[#1b1410] to-[#2a1d14] px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2.5 wide:col-start-2 wide:row-start-2 wide:min-h-0 wide:overflow-y-auto wide:border-l wide:border-t-0 wide:pb-0 wide:pr-[max(env(safe-area-inset-right),0.75rem)]">
+    <div className="wood brass-t relative z-10 px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-3 wide:col-start-2 wide:row-start-2 wide:min-h-0 wide:overflow-y-auto wide:pb-0 wide:pr-[max(env(safe-area-inset-right),0.75rem)]">
       <div className="mx-auto max-w-2xl wide:flex wide:min-h-full wide:flex-col">
       {region && st ? (
-        <motion.div key={selectedId} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-2.5 flex items-center justify-between gap-2 wide:mb-0 wide:items-start">
+        <motion.div key={selectedId} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="slip mb-2.5 flex items-center justify-between gap-2 px-2.5 py-1 wide:mb-0 wide:px-1.5 wide:py-0 wide:items-start">
           <div className="min-w-0">
-            <div className="font-display truncate text-lg font-extrabold leading-tight text-amber-100">{region.name[lang]}</div>
-            <div className="text-xs font-semibold text-amber-200">
+            <div className="font-display truncate text-lg font-extrabold leading-tight">{region.name[lang]}</div>
+            <div className="text-xs font-semibold text-[#5a3512]">
               {realm!.name[lang]} {progress!.owned}/{progress!.total} · {perkText(lang, realm!)}{GREAT_CITIES.has(region.id) && ` · ${t(lang, 'greatCity')}`}
             </div>
-            <div className="flex items-center gap-1 truncate text-xs text-amber-200/80">
+            <div className="flex items-center gap-1 truncate text-xs text-[#5a3512]">
               {attackFrom && REGION_MAP[attackFrom] ? (
-                <span className="flex items-center gap-1 text-amber-300">
+                <span className="flex items-center gap-1 font-bold text-red-900">
                   {REGION_MAP[attackFrom].name[lang]} <ArrowRight size={12} /> {region.name[lang]}
                 </span>
               ) : (
@@ -71,77 +71,77 @@ export function RegionActionPanel({ selectedId, attackable, clock, onDone }: Pro
               )}
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2 text-xs text-amber-100">
-            <span className="flex items-center gap-1 rounded-md bg-black/40 px-2 py-1"><Shield size={13} /> {st.shields}</span>
-            {st.hasFortress && <span className="flex items-center gap-1 rounded-md bg-black/40 px-2 py-1"><Castle size={13} /></span>}
-            {st.isCapital && <span className="flex items-center gap-1 rounded-md bg-black/40 px-2 py-1"><Crown size={13} /></span>}
+          <div className="flex shrink-0 items-center gap-1 text-xs font-extrabold text-[#f6d68c]">
+            <span className="flex items-center gap-1 groove rounded-full px-2 py-1"><Shield size={13} /> {st.shields}</span>
+            {st.hasFortress && <span className="flex items-center gap-1 groove rounded-full px-2 py-1"><Castle size={13} /></span>}
+            {st.isCapital && <span className="flex items-center gap-1 groove rounded-full px-2 py-1"><Crown size={13} /></span>}
           </div>
         </motion.div>
       ) : (
-        <div className="mb-2.5 text-center text-xs text-amber-200/70">
+        <div className="mb-2 text-center text-[13px] font-semibold text-[#ffe3ad] [text-shadow:0_1px_2px_#000]">
           {picking ? t(lang, forRival ? 'pickRival' : 'pickCapital', { a: getBanner(settler.bannerId).name[lang] }) : game.phase === 'pickCapital' ? t(lang, 'botTurn', { name: getBanner(game.players[game.currentPlayer].bannerId).name[lang] }) : myTurn ? t(lang, 'orderHint') : waiting}
         </div>
       )}
 
       {/* Yan modda düğmeler sütunun dibinde, başparmağın altında durur; açıklamalar üstte kalır */}
-      <div className="flex gap-2 wide:sticky wide:bottom-0 wide:order-2 wide:mt-auto wide:flex-wrap wide:gap-1.5 wide:bg-[#1b1410] wide:pb-[max(env(safe-area-inset-bottom),0.75rem)] wide:pt-2">
+      <div className="flex gap-2 pb-1.5 wide:sticky wide:bottom-0 wide:order-2 wide:mt-auto wide:flex-wrap wide:gap-2 wide:bg-[#24140b] wide:pb-[max(env(safe-area-inset-bottom),0.6rem)] wide:pt-1">
         {picking && (
-          <button className={`${btn} bg-amber-500 text-black`} disabled={!settles}
+          <button className={`${btn} gilt-gold`} disabled={!settles}
             onClick={() => { sfx.conquer(); onDone(); pickCapital(selectedId!, forRival); }}>
             <Crown size={18} className="shrink-0" /> {t(lang, forRival ? 'placeRivalBtn' : online ? 'pickCapitalBtn' : 'startHereBtn', { a: getBanner(settler.bannerId).short[lang] })}
           </button>
         )}
         {picking && !online && (
-          <button className={`${btn} bg-stone-700 text-amber-100`} disabled={!forRival && !settles}
+          <button className={`${btn} gilt-iron`} disabled={!forRival && !settles}
             onClick={() => { sfx.click(); onDone(); if (forRival) settleOthers(); else pickCapital(selectedId!, true); }}>
             {forRival ? <Shuffle size={16} className="shrink-0" /> : <Flag size={16} className="shrink-0" />} {t(lang, forRival ? 'settleOthers' : 'placeRivals')}
           </button>
         )}
         {!picking && canAttack && (
-          <button className={`${btn} bg-gradient-to-b from-red-700 to-red-900 text-white border border-red-400/40`}
+          <button className={`${btn} gilt-red gilt-rivets`}
             onClick={() => { sfx.attackCharge(); if (order({ type: 'attack', regionId: selectedId! })) onDone(); }}>
             <Swords size={18} /> {t(lang, price ? 'orderSiege' : 'orderAttack')}{price > 0 && <> · <Coins size={14} />{price}</>}
           </button>
         )}
         {!picking && canAttack && st!.hasFortress && me.jokers.catapult > 0 && (
-          <button className={`${btn} bg-indigo-800 text-white`}
+          <button className={`${btn} gilt-violet`}
             onClick={() => { sfx.catapult(); if (order({ type: 'attack', regionId: selectedId!, catapult: true })) onDone(); }}>
             <Bomb size={18} /> {t(lang, 'catapultBtn')} ×{me.jokers.catapult}
           </button>
         )}
         {isMine && myTurn && (
-          <button className={`${btn} bg-amber-500 text-black`} disabled={!canBuild}
+          <button className={`${btn} gilt-gold`} disabled={!canBuild}
             onClick={() => { sfx.build(); if (order({ type: 'build', regionId: selectedId! })) onDone(); }}>
             <Hammer size={18} /> {st!.hasFortress ? t(lang, 'fortressBuilt') : <>{t(lang, 'buildFortress')} {forts.n}/{forts.m} · <Coins size={14} />{cost}</>}
           </button>
         )}
         {!picking && myTurn && (
-          <button className={`${btn} max-w-[7rem] bg-stone-700 text-amber-100 wide:max-w-none`} onClick={() => { sfx.click(); if (order({ type: 'pass' })) onDone(); }}>
+          <button className={`${btn} max-w-[7rem] gilt-iron wide:max-w-none`} onClick={() => { sfx.click(); if (order({ type: 'pass' })) onDone(); }}>
             <SkipForward size={16} /> {t(lang, 'pass')}
           </button>
         )}
       </div>
       {isMine && myTurn && !st!.hasFortress && fortFull && (
-        <div className="mt-1.5 text-center text-xs text-amber-200 wide:text-left">{t(lang, 'fortFull', { ...forts, k: FORT_QUOTA.perRegions, x: FORT_QUOTA.max })}</div>
+        <div className="mt-1.5 text-center text-xs text-[#ffe3ad] wide:text-left">{t(lang, 'fortFull', { ...forts, k: FORT_QUOTA.perRegions, x: FORT_QUOTA.max })}</div>
       )}
       {canBuild && isStrategic(game, me.id, selectedId!) && (
-        <div className="mt-1.5 text-center text-xs text-amber-200 wide:text-left">{t(lang, 'fortStrategic')}</div>
+        <div className="mt-1.5 text-center text-xs text-[#ffe3ad] wide:text-left">{t(lang, 'fortStrategic')}</div>
       )}
       {isMine && myTurn && !st!.hasFortress && !fortFull && me.gold < cost && (
         <div className="mt-1.5 text-center text-[11px] text-red-300 wide:text-left">{t(lang, 'notEnoughGold')} ({me.gold}/{cost})</div>
       )}
       {block && (
-        <div className="mt-1.5 text-center text-xs text-amber-200 wide:text-left">
+        <div className="mt-1.5 text-center text-xs text-[#ffe3ad] wide:text-left">
           {!inPlay(game, selectedId!) ? t(lang, 'outOfChapter') : block === 'ring' ? t(lang, 'siegeRing', siegeRing(game, me.id, selectedId!))
             : block === 'gold' ? t(lang, 'siegeGold', { n: CAPITAL_SIEGE.cost, m: me.gold }) : t(lang, block === 'rest' ? 'armyRests' : 'cantReach')}
         </div>
       )}
       {selectedId && !myTurn && !picking && !scene && game.phase === 'play' && <div role="status" className="text-center text-xs font-semibold text-amber-200 wide:mt-1.5 wide:text-left">{waiting}</div>}
       {clock !== null && (myTurn || picking) && <div role="status" className="mt-1.5 text-center text-xs font-extrabold text-red-300 wide:text-left">{t(lang, picking ? 'capitalClock' : 'orderClock', { n: clock })}</div>}
-      {!selectedId && myTurn && resting(game, me) && <div className="text-center text-xs text-amber-200 wide:mt-1.5 wide:text-left">{t(lang, 'armyRests')}</div>}
-      {picking && selectedId && !settles && <div role="status" className="mt-1.5 text-center text-xs text-amber-200 wide:text-left">{t(lang, !inPlay(game, selectedId) ? 'outOfChapter' : settleBlock === 'room' ? 'capitalRoom' : settleBlock === 'taken' ? 'capitalTaken' : 'capitalClose', { n: CAPITAL_ROOM })}</div>}
+      {!selectedId && myTurn && resting(game, me) && <div className="text-center text-xs text-[#ffe3ad] wide:mt-1.5 wide:text-left">{t(lang, 'armyRests')}</div>}
+      {picking && selectedId && !settles && <div role="status" className="mt-1.5 text-center text-xs text-[#ffe3ad] wide:text-left">{t(lang, !inPlay(game, selectedId) ? 'outOfChapter' : settleBlock === 'room' ? 'capitalRoom' : settleBlock === 'taken' ? 'capitalTaken' : 'capitalClose', { n: CAPITAL_ROOM })}</div>}
       {canAttack && (
-        <div className="mt-1.5 text-center text-xs text-amber-200 wide:text-left">
+        <div className="mt-1.5 text-center text-xs text-[#ffe3ad] wide:text-left">
           {t(lang, st!.shields > 1 ? (st!.isCapital ? 'capitalInfo' : 'shieldInfo') : st!.breach === me.id ? 'breachOpen' : 'needAnswers', { n: answersNeeded(game, me.id, selectedId!) })}
         </div>
       )}

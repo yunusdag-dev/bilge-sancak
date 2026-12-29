@@ -47,6 +47,8 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 
 Oyunun açılış jeneriği (`src/studio/baykus.mp4`, `baykus.webp`), sesiyle birlikte Yunus DAĞ tarafından sağlandı; sondaki logo ve yazılar (Cinzel, OFL) ile yavaş kapanan son dört saniye bu projede eklendi.
 
+Arayüz dokuları (`public/ui/`: ahşap, parşömen, pirinç çerçeve, kâğıt, mühür, halka) bu projede hesapla üretildi: `scripts/ui/dokular.mjs`. Dışarıdan resim kullanılmadı.
+
 Logo (baykuş; `public/logo.webp`, uygulama simgeleri ve `magaza/logo/`) bu projede kodla çizildi: `magaza/logo/logo.html`.
 
 ## İstisnalar

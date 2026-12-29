@@ -20,16 +20,16 @@ import { FieldPick, pickerName, TAP_GUARD_MS } from './FieldPick';
 import { RaceRows, wonOnTime } from './RaceRows';
 
 const DIFF_STYLE = {
-  easy: 'bg-emerald-600 text-white',
-  medium: 'bg-amber-500 text-black',
-  hard: 'bg-red-700 text-white',
+  easy: 'bg-[#35621f] text-white',
+  medium: 'bg-[#b8670a] text-white',
+  hard: 'bg-[#8f1620] text-white',
 } as const;
 
 const PHASE_ICON = { contest: Swords, fort: Castle, breach: Hammer, keep: DoorOpen, storm: Flag } as const;
 const TACTICS: { id: Tactic; icon: typeof Swords; style: string }[] = [
-  { id: 'assault', icon: Swords, style: 'bg-red-800 text-white' },
-  { id: 'elite', icon: Crown, style: 'bg-indigo-800 text-white' },
-  { id: 'raid', icon: Coins, style: 'bg-amber-500 text-black' },
+  { id: 'assault', icon: Swords, style: 'gilt-red' },
+  { id: 'elite', icon: Crown, style: 'gilt-violet' },
+  { id: 'raid', icon: Coins, style: 'gilt-gold' },
 ];
 
 /** Kuşatma adımları: (kale) → gedik → (başkentte iç kale) → fetih. keepDown: iç kale önceki bir hamlede yıkılmıştı. */
@@ -43,7 +43,7 @@ function SiegeSteps({ siege, capital, keepDown, phase, won, lang }: { siege: boo
         const Icon = done ? Check : capital && s === 'storm' ? Crown : PHASE_ICON[s];
         return (
           <li key={s} aria-current={i === now ? 'step' : undefined}
-            className={`flex flex-1 items-center justify-center gap-1 rounded-lg py-1.5 ${done ? 'bg-emerald-700 text-white' : i === now ? 'bg-stone-800 text-amber-100' : 'bg-black/10 text-stone-700'}`}>
+            className={`flex flex-1 items-center justify-center gap-1 ${done ? 'gilt gilt-s gilt-green py-1' : i === now ? 'gilt gilt-s py-1' : 'rounded-[0.6rem] border-[1.5px] border-[#8a5c22]/50 bg-[#7a4a1a]/10 py-1 text-[#5a3512]'}`}>
             <Icon size={14} className="shrink-0" /> {i + 1}. {t(lang, capital && s === 'storm' ? 'step_throne' : `step_${s}`)}
           </li>
         );
@@ -55,7 +55,7 @@ function SiegeSteps({ siege, capital, keepDown, phase, won, lang }: { siege: boo
 /** Yarışın kaçıncı sorusu ve kuralı. */
 function RaceSteps({ now, total, lang }: { now: number; total: number; lang: Lang }) {
   return (
-    <div className="mb-2 rounded-lg bg-red-900 px-2.5 py-1.5 text-white">
+    <div className="gilt gilt-s gilt-red mb-2.5 px-2.5 py-1.5">
       <div className="flex items-center justify-between text-sm font-extrabold">
         <span>{t(lang, 'raceTitle')}</span>
         <span className="flex items-center gap-1.5 text-xs">{t(lang, 'raceQ', { n: now, m: total })}
@@ -226,8 +226,8 @@ export function DuelModal() {
           {contest ? contest.ids.filter((id) => id !== me.id).map((id) => <BannerBadge key={id} bannerId={game.players.find((p) => p.id === id)!.bannerId} size={30} />) : defender ? <BannerBadge bannerId={defender.bannerId} size={30} /> : <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-stone-500 text-white"><Shield size={16} /></span>}
         </div>
         <div className="min-w-0 text-right">
-          <div className="font-display truncate text-sm font-extrabold">{REGION_MAP[duel.regionId]?.name[lang]}</div>
-          <div className={`text-[11px] font-bold ${youAttack ? 'text-red-900' : 'text-sky-900'}`}>
+          <div className="font-display engraved truncate text-base font-extrabold">{REGION_MAP[duel.regionId]?.name[lang]}</div>
+          <div className={`gilt gilt-s inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold ${youAttack ? 'gilt-red' : 'gilt-blue'}`}>
             {youAttack ? t(lang, 'duelAttack') : t(lang, 'duelDefend')}
           </div>
         </div>
@@ -246,7 +246,7 @@ export function DuelModal() {
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}
           onClick={hurry}
           style={held.qid === qid && held.h ? { minHeight: `min(${held.h}px, calc(100dvh - 3rem))`, transition: 'min-height 0.35s ease-out' } : undefined}
-          className={`parchment max-h-[calc(100dvh_-_max(env(safe-area-inset-top),0.5rem))] w-full max-w-lg overflow-y-auto rounded-t-3xl border-4 p-3.5 pb-[max(env(safe-area-inset-bottom),0.9rem)] shadow-2xl sm:rounded-3xl wide:flex wide:max-h-[calc(100dvh_-_0.75rem)] wide:max-w-4xl wide:gap-3.5 wide:overflow-hidden wide:rounded-2xl wide:p-3 ${youAttack ? 'border-red-900' : 'border-sky-900'}`}
+          className={`sheet framed max-h-[calc(100dvh_-_max(env(safe-area-inset-top),0.5rem))] w-full max-w-lg overflow-y-auto p-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] shadow-2xl wide:flex wide:max-h-[calc(100dvh_-_0.75rem)] wide:max-w-4xl wide:gap-3.5 wide:overflow-hidden wide:p-2`}
         >
           {duel.pick ? <FieldPick key={qid} duel={duel} game={game} myId={me.id} lang={lang} head={head} /> : <>
           {/* Yan modda solda soru, sağda şıklar; dik modda alt alta */}
@@ -255,11 +255,11 @@ export function DuelModal() {
 
           {/* rozetler */}
           <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-            <span className="rounded-full bg-stone-800 px-2.5 py-1 text-amber-100">{game.exam ? `${EXAM_NAMES[game.exam]} · ` : ''}{topicName(lang, q)}</span>
+            <span className="rounded-full bg-[#2b190d] px-2.5 py-1 text-[#ffe3ad]">{game.exam ? `${EXAM_NAMES[game.exam]} · ` : ''}{topicName(lang, q)}</span>
             {(contest || duel.pickedBy) && <span className="rounded-full bg-amber-900 px-2.5 py-1 text-amber-50">{!duel.pickedBy ? t(lang, 'fieldGame') : duel.pickedBy === me.id ? t(lang, 'fieldMine') : t(lang, 'fieldBy', { a: pickerName(game, duel.pickedBy, lang) })}</span>}
             <span className={`rounded-full px-2.5 py-1 ${DIFF_STYLE[q.difficulty]}`}>{DIFFICULTY_NAMES[q.difficulty][lang]}</span>
-            <span className="flex items-center gap-1 rounded-full bg-yellow-500 px-2.5 py-1 text-black"><Coins size={12} />{REWARDS[q.difficulty] * PHASE_PAY[duel.phase]}</span>
-            {q.category === expertCategory(myPerk, game.exam) && <span className="rounded-full bg-emerald-800 px-2.5 py-1 text-white">{t(lang, 'perkExpert', { n: Math.round(myPerk.categoryBonus * 100) })}</span>}
+            <span className="flex items-center gap-1 rounded-full bg-gradient-to-b from-[#ffe08a] to-[#c98a22] px-2.5 py-1 text-[#2c1500]"><Coins size={12} />{REWARDS[q.difficulty] * PHASE_PAY[duel.phase]}</span>
+            {q.category === expertCategory(myPerk, game.exam) && <span className="rounded-full bg-[#2c5a14] px-2.5 py-1 text-white">{t(lang, 'perkExpert', { n: Math.round(myPerk.categoryBonus * 100) })}</span>}
             {youAttack && !contest && !game.chapter && frontRunner(game)?.id === me.id && <span className="rounded-full bg-orange-800 px-2.5 py-1 text-white">{t(lang, 'frontRunner')}</span>}
             {defPerk?.perk.defenceSeconds && <span className="rounded-full bg-sky-900 px-2.5 py-1 text-white">{t(lang, 'perkRivalDefence', { a: defPerk.name[lang], n: defPerk.perk.defenceSeconds.toLocaleString(lang) })}</span>}
           </div>
@@ -293,13 +293,13 @@ export function DuelModal() {
                   disabled={gone}
                   aria-disabled={answered || undefined}
                   onClick={() => pick(i)}
-                  className={`flex w-full min-h-[3rem] wide:min-h-[2.5rem] wide:py-1 wide:leading-tight items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-left text-[15px] font-semibold transition duration-200
+                  className={`flex w-full min-h-[3rem] wide:min-h-[2.5rem] wide:py-1 wide:leading-tight items-center gap-2.5 px-2 py-1 text-left text-[15px] font-semibold
                     ${gone ? 'invisible' : ''}
-                    ${mineWaiting ? 'border-amber-900 bg-amber-300 shadow-[0_0_16px_#f59e0b]' : isCorrect ? (choice === i ? 'border-amber-500 bg-emerald-400 text-emerald-950 shadow-[0_0_0_2px_#fde68a,0_0_18px_#f59e0b]' : 'border-emerald-800 bg-emerald-400 text-emerald-950') : isWrong ? 'border-red-800 bg-red-400 text-red-950' : answered ? 'border-amber-900/50 bg-amber-50/70 opacity-45' : 'border-amber-900/50 bg-amber-50/70 active:bg-amber-200'}`}
+                    slip ${mineWaiting ? 'slip-gold' : isCorrect ? `slip-green ${choice === i ? 'shadow-[0_0_18px_#f59e0b]' : ''}` : isWrong ? 'slip-red' : answered ? 'opacity-45' : 'active:brightness-110'}`}
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-900 text-xs font-extrabold text-amber-100">{'ABCD'[i]}</span>
+                  <span className="seal flex h-8 w-8 shrink-0 items-center justify-center font-display text-sm font-extrabold">{'ABCD'[i]}</span>
                   <span className="min-w-0 flex-1">{o}</span>
-                  {isCorrect && choice !== i && <span className="shrink-0 rounded-full bg-emerald-800 px-2 py-0.5 text-[11px] font-extrabold text-white">{t(lang, 'rightAnswer')}</span>}
+                  {isCorrect && choice !== i && <span className="shrink-0 rounded-full bg-[#2c5a14] px-2 py-0.5 text-[11px] font-extrabold text-white">{t(lang, 'rightAnswer')}</span>}
                   {isCorrect && <Check size={22} strokeWidth={3} className="shrink-0" />}
                   {isWrong && <X size={22} strokeWidth={3} className="shrink-0" />}
                 </motion.button>
@@ -310,16 +310,16 @@ export function DuelModal() {
           </div>
 
           {!answered && (
-            <div className="mt-1 grid grid-cols-4 gap-1.5 wide:mt-0.5">
+            <div className="mt-1.5 grid grid-cols-4 gap-2 wide:mt-1">
               {(['fifty', 'time', 'swap', 'double'] as const).map((k) => {
                 const Icon = JOKER_ICONS[k];
                 const used = duel.used.includes(k);
                 const locked = k === 'swap' && !canSwap(duel);
                 return (
                   <button key={k} onClick={() => joker(k)} disabled={used || locked || me.jokers[k] <= 0} title={t(lang, `jokerInfo_${k}`, { n: TIME_JOKER_SECONDS })}
-                    className={`relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 wide:gap-0.5 wide:py-1.5 text-[11px] font-bold leading-tight text-white shadow active:scale-95 ${used ? 'bg-emerald-800' : 'bg-indigo-800 disabled:opacity-40'}`}>
+                    className={`relative flex flex-col items-center gilt gilt-s gap-1 px-1 py-2 wide:gap-0.5 wide:py-1.5 text-[11px] font-bold leading-tight ${used ? 'gilt-green' : ''}`}>
                     <Icon size={18} /> {t(lang, `joker_${k}`)}
-                    <span className="absolute -right-1 -top-1.5 rounded-full bg-amber-400 px-1.5 text-[11px] font-extrabold text-black">{me.jokers[k]}</span>
+                    <span className="absolute -right-1.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full border border-[#5d380a] bg-gradient-to-b from-[#ffe9a0] to-[#c98a22] px-1 text-[11px] font-extrabold text-[#2c1500] [text-shadow:none]">{me.jokers[k]}</span>
                   </button>
                 );
               })}
@@ -328,7 +328,7 @@ export function DuelModal() {
 
           {!answered && youAttack && !contest && (
             <button onClick={() => { if (retreat()) sfx.click(); }} disabled={me.retreats <= 0}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-amber-900/50 px-3 py-2 text-left wide:mt-1.5 wide:py-1 wide:leading-tight active:scale-95 disabled:opacity-50">
+              className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-lg border-[1.5px] border-[#8a5c22]/60 bg-[#7a4a1a]/10 px-3 py-2 text-left wide:mt-1.5 wide:py-1 wide:leading-tight active:scale-95 disabled:opacity-50">
               <Undo2 size={18} className="shrink-0" />
               <span className="shrink-0 text-sm font-extrabold">{t(lang, 'retreat')}</span>
               <span className="text-xs font-semibold">{me.retreats > 0 ? t(lang, 'retreatInfo', { n: me.retreats }) : t(lang, 'retreatNone')}</span>
@@ -343,9 +343,9 @@ export function DuelModal() {
 
           {/* sonuç */}
           {res && (
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={`mt-1 rounded-2xl border-2 p-3 text-center wide:mt-0 wide:p-2 wide:leading-tight ${right && !iRetreated ? 'border-emerald-700 bg-emerald-100/80' : 'border-amber-900/60 bg-amber-100/80'}`}>
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={`mt-1 rounded-lg border-[1.5px] p-3 text-center wide:mt-0 wide:p-2 wide:leading-tight ${right && !iRetreated ? 'border-[#4c7a2a]/60 bg-[#5f9a35]/15' : 'border-[#8a5c22]/60 bg-[#7a4a1a]/10'}`}>
               <motion.div initial={{ scale: iRetreated ? 1 : 2.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                className={`font-display text-3xl font-extrabold leading-tight wide:text-2xl ${iRetreated ? 'text-stone-800' : right ? 'text-emerald-800' : 'text-red-800'}`}>
+                className={`font-display text-3xl font-extrabold leading-tight wide:text-2xl ${iRetreated ? 'text-stone-800' : right ? 'text-[#2c5a14]' : 'text-[#8f1620]'}`}>
                 {iRetreated ? t(lang, 'retreatTitle') : choice === null ? t(lang, 'timeUp') : right ? t(lang, 'correct') : t(lang, 'wrong')}
               </motion.div>
               {right && myGold > 0 && (
@@ -358,12 +358,12 @@ export function DuelModal() {
                   )}
                 </div>
               )}
-              {settled && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} transition={{ duration: 0.3 }} className="overflow-hidden">
+              {settled && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} transition={{ duration: 0.3 }} className="-mx-1.5 overflow-hidden px-1.5 pb-3">
               {contest && (
                 <div className="mt-2 grid gap-1.5">
                   <RaceRows game={game} contest={contest} myId={me.id} lang={lang} />
                   {contest.winnerId !== undefined && (
-                    <div className={`font-display text-lg font-extrabold ${contest.winnerId === me.id ? 'text-emerald-800' : 'text-red-800'}`}>
+                    <div className={`font-display text-lg font-extrabold ${contest.winnerId === me.id ? 'text-[#2c5a14]' : 'text-[#8f1620]'}`}>
                       {contest.winnerId === me.id ? t(lang, 'raceWon') : contest.winnerId ? t(lang, 'raceLost', { a: getBanner(game.players.find((p) => p.id === contest.winnerId)!.bannerId).name[lang] }) : t(lang, 'raceNone')}
                     </div>
                   )}
@@ -380,10 +380,10 @@ export function DuelModal() {
               )}
               {q.explanation && <div className={game.exam ? 'mt-1.5 rounded-lg bg-amber-900/10 px-2 py-1.5 text-sm font-semibold' : 'mt-1 text-xs italic opacity-80'}>{q.explanation}</div>}
               {youAttack && res.outcome === 'breached' ? (
-                <div className="mt-2.5 grid gap-1.5 wide:mt-1.5 wide:gap-1">
+                <div className="mt-2.5 grid gap-2.5 pb-1.5 wide:mt-1.5 wide:gap-1">
                   {TACTICS.map(({ id, icon: Icon, style }) => (
                     <button key={id} onClick={() => close(id)}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-2 wide:py-1 text-left shadow active:scale-95 ${style}`}>
+                      className={`gilt flex items-center gap-3 px-3 py-1.5 wide:py-1 text-left ${style}`}>
                       <Icon size={20} className="shrink-0" />
                       <span>
                         <span className="block text-sm font-extrabold">{t(lang, `tac_${id}` as 'tac_raid')}</span>
@@ -393,7 +393,7 @@ export function DuelModal() {
                   ))}
                 </div>
               ) : (
-                <button onClick={() => close()} className="mt-2.5 w-full rounded-xl bg-amber-900 py-3 font-bold text-amber-50 shadow active:scale-95">
+                <button onClick={() => close()} className="gilt gilt-gold gilt-rivets mb-1.5 mt-2.5 w-full py-2.5 font-extrabold">
                   {t(lang, contest ? (contest.winnerId === undefined ? 'raceNext' : 'proceed') : youAttack && (res.outcome === 'fortressBroken' || (res.outcome === 'shieldDown' && capital)) ? 'nextStage' : 'proceed')}
                 </button>
               )}

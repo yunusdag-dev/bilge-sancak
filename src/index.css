@@ -27,7 +27,7 @@ html, body, #root {
 @media (orientation: landscape) and (max-height: 560px) and (min-width: 560px) {
   .wide-safe { padding-left: max(env(safe-area-inset-left), 1rem); padding-right: max(env(safe-area-inset-right), 1rem); }
   /* Uzun kartta asıl düğme ekranın altına yapışır; aşağı kaydırmadan basılır */
-  .wide-foot { position: sticky; bottom: -0.75rem; z-index: 1; margin: 0 -0.75rem -0.75rem; padding: 0.5rem 0.75rem 0.75rem; border-radius: 0 0 0.75rem 0.75rem; background: #e6d5a8; box-shadow: 0 -8px 10px -8px rgb(69 26 3 / 0.45); }
+  .wide-foot { position: sticky; bottom: -0.75rem; z-index: 1; margin: 0 -0.75rem -0.75rem; padding: 0.5rem 0.75rem 0.75rem; border-radius: 0 0 4px 4px; background: #e6cf9f; box-shadow: 0 -8px 10px -8px rgb(69 26 3 / 0.45); }
 }
 
 .font-display { font-family: var(--font-display); }
@@ -92,3 +92,43 @@ html, body, #root {
 .gilt-rivets::before { left: 9px; }
 .gilt-rivets::after { right: 9px; }
 .gilt-title { background: linear-gradient(#fff6cf 8%, #ffd873 38%, #c98a22 62%, #ffe08a 80%, #a86a12); background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #3a1f05) drop-shadow(0 5px 10px #000b); }
+
+
+/* ——— Oyun içi malzemeler: ceviz ahşap, pirinç, parşömen. Resimler scripts/ui/dokular.mjs ile üretilir ——— */
+.wood { background: linear-gradient(#0000 55%, #0006), url('/ui/ahsap.webp') 0 0 / 256px; }
+/* Pirinç inci dizisi: üst şeridin altı, alt panelin üstü */
+.brass-b::after, .brass-t::before { content: ''; position: absolute; left: 0; right: 0; height: 9px; background: url('/ui/inci.webp') 50% 0 / auto 9px; pointer-events: none; }
+.brass-b::after { bottom: -5px; box-shadow: 0 4px 8px #0009; }
+.brass-t::before { top: -5px; box-shadow: 0 -3px 8px #0007; }
+.sheet { color: #2b1a0c; background: radial-gradient(130% 110% at 50% 45%, #0000 55%, #6b3d1555), url('/ui/parsomen.webp') 0 0 / 300px; }
+/* Ceviz çerçeve ve pirinç köşelik: kenar 12 px, köşe parçası içeri taşar */
+.framed { border: 12px solid #3a2214; border-image: url('/ui/cerceve.webp') 108 / 32px stretch; border-radius: 13px; background-clip: padding-box, padding-box; }
+.framed-s { border-width: 9px; border-image-width: 24px; border-radius: 10px; }
+/* Kenarı yıpranmış kâğıt parçası */
+.slip { border: 5px solid #0000; border-image: url('/ui/pusula.webp') 42 fill / 14px / 2px stretch; color: #2b1a0c; }
+.slip-gold { border-image-source: url('/ui/pusula-altin.webp'); }
+.slip-green { border-image-source: url('/ui/pusula-yesil.webp'); }
+.slip-red { border-image-source: url('/ui/pusula-kirmizi.webp'); }
+.seal { background: url('/ui/muhur.webp') center / 100% 100%; color: #ffe9cf; text-shadow: 0 1px 1px #3a0000, 0 -1px 0 #0006; }
+.medal { background: url('/ui/halka.webp') center / 100% 100%; color: #f6d68c; }
+/* Tahtaya gömülü oluk */
+.groove { background: #1a0e07; box-shadow: inset 0 1px 3px #000, 0 1px 0 #ffe0a033; }
+/* Pirinç çerçeveli sancak levhası: --c sancağın rengi, --d koyusu */
+.plate { border: 1.5px solid transparent; border-radius: 7px; background: linear-gradient(#fff3, #0000 45%, #0004) padding-box, linear-gradient(120deg, var(--d), var(--c)) padding-box, linear-gradient(#e8c47c, #8a5c22 45%, #4a2d0e 70%, #c99c50) border-box; box-shadow: inset 0 0 0 1px #0006, 0 2px 4px #000a; }
+.plate-on { border-color: #0000; background: linear-gradient(#fff4, #0000 45%, #0003) padding-box, linear-gradient(120deg, var(--d), var(--c)) padding-box, linear-gradient(#fff6cf, #ffcf5c 45%, #b8801f 70%, #ffe9a0) border-box; box-shadow: inset 0 0 0 1px #0006, 0 0 0 1px #ffd24a, 0 0 12px #ffc23c99; }
+.gilt-s { border-width: 1.5px; border-radius: 0.6rem; box-shadow: inset 0 1px 1px #ffffff55, inset 0 -5px 8px #0005, 0 2px 0 #2c1705, 0 4px 6px #0008; }
+.gilt-s:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 1px 1px #ffffff55, 0 0 0 #2c1705; }
+.gilt-iron { --a: #5d5850; --b: #26221e; }
+.gilt-violet { --a: #5a3a96; --b: #211040; }
+.engraved { text-shadow: 0 1px 0 #fff5d680; }
+/* Maç sonu: mum ışığında ceviz duvar */
+.hall-end { background: radial-gradient(90% 55% at 50% 26%, #ffb14a40, #0000 70%), radial-gradient(130% 90% at 50% 40%, #0000 35%, #000c), url('/ui/ahsap.webp') 50% 0 / 300px; }
+/* Kâğıdın üstündeki düğmenin gölgesi yumuşaktır */
+.sheet .gilt:not(.gilt-s) { box-shadow: inset 0 2px 1px #ffffff55, inset 0 -7px 12px #0005, inset 0 0 0 1.5px #0006, 0 3px 0 #2c1705, 0 5px 5px #3a1c0855; }
+/* Alçak dik ekran (360 × 640): şıklar ve jokerler biraz sıkışır, kart kaydırmadan sığar */
+@media (max-height: 680px) and (orientation: portrait) { .sheet .slip { min-height: 2.75rem; padding-block: 0; } .sheet.framed { padding-block: 0.4rem; } .sheet .gilt:not(.gilt-s) { padding-block: 0.3rem; } }
+/* Seçilebilen ama seçili olmayan kutu, seçili sancak ve yazı alanı */
+.chip { border: 1.5px solid #8a5c2299; border-radius: 0.6rem; background: #fff3d466; color: #2b1a0c; }
+.chosen { border: 2px solid #b8801f; border-radius: 0.7rem; background: linear-gradient(#ffe9a0cc, #e8b84c99); box-shadow: 0 0 0 1px #5d380a66, 0 2px 6px #3a1c0866; }
+.inkwell { border: 1.5px solid #8a5c22; border-radius: 0.45rem; background: #fff8e4; color: #2b1a0c; box-shadow: inset 0 1px 4px #6b3d1566; }
+.framed-lit { box-shadow: 0 0 0 2px #ffcf5c, 0 0 18px #ffb03c80; }

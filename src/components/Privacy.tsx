@@ -9,8 +9,8 @@ import { useBack } from '../utils/native';
 import { sfx } from '../utils/sound';
 import { t } from '../utils/i18n';
 
-const card = 'parchment flex max-h-full w-full max-w-sm flex-col gap-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl wide:max-w-2xl wide:gap-2 wide:overflow-y-auto wide:p-3';
-const plain = 'w-full rounded-xl border-2 border-amber-900 bg-amber-50/70 py-3 text-sm font-bold active:scale-95';
+const card = 'sheet framed flex max-h-full w-full max-w-sm flex-col gap-3 p-3 shadow-2xl wide:max-w-2xl wide:gap-2 wide:overflow-y-auto wide:p-3';
+const plain = 'chip w-full py-3 text-sm font-bold active:scale-95';
 
 function NoticeText() {
   const lang = useGame((s) => s.lang);
@@ -35,7 +35,7 @@ export function PrivacyGate() {
   const [adult, setAdult] = useState<boolean | null>(null);
 
   return (
-    <div className="sea flex h-full items-center justify-center wide-safe px-4 py-[max(env(safe-area-inset-top),1.5rem)] wide:py-2">
+    <div className="hall-end flex h-full items-center justify-center wide-safe px-4 py-[max(env(safe-area-inset-top),1.5rem)] wide:py-2">
       {!informed(p) ? (
         <div className={card}>
           <div className="flex items-center justify-between gap-2">
@@ -48,14 +48,14 @@ export function PrivacyGate() {
             <div className="grid grid-cols-2 gap-2">
               {[false, true].map((v) => (
                 <button key={String(v)} aria-pressed={adult === v} onClick={() => { sfx.click(); setAdult(v); }}
-                  className={`rounded-xl border-2 py-2.5 text-sm font-bold active:scale-95 ${adult === v ? 'border-amber-900 bg-amber-900 text-amber-50' : 'border-amber-900/40 bg-amber-50/70'}`}>
+                  className={`py-2.5 text-sm font-bold ${adult === v ? 'gilt gilt-s' : 'chip'}`}>
                   {t(lang, v ? 'pvAdult' : 'pvMinor')}
                 </button>
               ))}
             </div>
           </fieldset>
           <button disabled={adult === null} onClick={() => { sfx.click(); acknowledge(adult!); }}
-            className="w-full rounded-xl bg-red-800 py-3 font-extrabold text-white active:scale-95 disabled:opacity-40">{t(lang, 'pvRead')}</button>
+            className="gilt gilt-red w-full py-3 font-extrabold">{t(lang, 'pvRead')}</button>
         </div>
       ) : needsAdChoice(p) && (
         <div className={card}>
@@ -96,7 +96,7 @@ export function PrivacyButton() {
           <div role="dialog" aria-label={t(lang, 'pvMenu')} className={card}>
             <div className="flex items-center justify-between border-b border-amber-900/25 pb-2">
               <h2 className="font-display text-lg font-extrabold">{t(lang, view === 'text' ? 'pvTitle' : view === 'erase' ? 'pvErase' : 'pvMenu')}</h2>
-              <button onClick={back} aria-label={t(lang, 'close')} className="rounded-full bg-amber-900/15 p-2 active:scale-90"><X size={16} /></button>
+              <button onClick={back} aria-label={t(lang, 'close')} className="medal flex h-9 w-9 shrink-0 items-center justify-center active:scale-90"><X size={16} /></button>
             </div>
             {view === 'text' && <NoticeText />}
             {view === 'home' && (
@@ -109,7 +109,7 @@ export function PrivacyButton() {
                     <div className="grid grid-cols-2 gap-2">
                       {[true, false].map((v) => (
                         <button key={String(v)} aria-pressed={p.ads === v} onClick={() => { sfx.click(); setAdConsent(v); }}
-                          className={`rounded-xl border-2 px-1 py-2 text-xs font-bold active:scale-95 ${p.ads === v ? 'border-amber-900 bg-amber-900 text-amber-50' : 'border-amber-900/40'}`}>
+                          className={`px-1 py-2 text-xs font-bold ${p.ads === v ? 'gilt gilt-s' : 'chip'}`}>
                           {t(lang, v ? 'pvAllow' : 'pvDeny')}
                         </button>
                       ))}
@@ -126,7 +126,7 @@ export function PrivacyButton() {
               <>
                 <p className="text-sm">{t(lang, 'pvEraseWarn')}</p>
                 {state === 'failed' && <p role="alert" className="text-sm font-bold text-red-800">{t(lang, 'pvEraseFailed')}</p>}
-                <button disabled={state === 'busy'} onClick={() => void erase()} className="w-full rounded-xl bg-red-800 py-3 font-extrabold text-white active:scale-95 disabled:opacity-50">
+                <button disabled={state === 'busy'} onClick={() => void erase()} className="gilt gilt-red w-full py-3 font-extrabold">
                   {t(lang, state === 'busy' ? 'pvErasing' : 'pvEraseYes')}
                 </button>
                 <button disabled={state === 'busy'} className={plain} onClick={back}>{t(lang, 'back')}</button>

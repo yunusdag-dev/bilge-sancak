@@ -243,7 +243,7 @@ export function MapScreen() {
         <AnimatePresence mode="wait">
           {game.log[0] && !realmNotice && (
             <motion.div key={game.log[0]} initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }}
-              className="pointer-events-none absolute left-1/2 top-2 max-w-[92%] -translate-x-1/2 rounded-full border border-amber-700/60 bg-black/75 px-3 py-1 text-center text-[11px] font-semibold text-amber-100 shadow-lg">
+              className="pointer-events-none absolute left-1/2 top-2 max-w-[92%] -translate-x-1/2 plate px-3 py-1 text-center text-[11px] font-semibold text-[#ffe3ad] [--c:#3a2214] [--d:#1d1009]">
               {game.log[0]}
             </motion.div>
           )}
@@ -251,7 +251,7 @@ export function MapScreen() {
         <AnimatePresence>
           {realmNotice && noticeRealm && (
             <motion.div key={realmNotice.realmId} role="status" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }}
-              className="parchment pointer-events-none absolute inset-x-4 top-14 mx-auto max-w-sm rounded-xl border-2 border-amber-900 px-4 py-3 text-center font-bold shadow-2xl">
+              className="sheet framed framed-s pointer-events-none absolute inset-x-4 top-14 mx-auto max-w-sm px-4 py-2 text-center font-bold shadow-2xl">
               {realmNotice.playerId === myId
                 ? t(lang, 'realmDone', { m: noticeRealm.name[lang], p: perkText(lang, noticeRealm) })
                 : t(lang, 'realmDoneRival', { a: pName(lang, game.players.find((p) => p.id === realmNotice.playerId)), m: noticeRealm.name[lang] })}
@@ -260,7 +260,7 @@ export function MapScreen() {
         </AnimatePresence>
         {stand && (
           <button type="button" disabled={stand === 'over'} onClick={() => { sfx.click(); wake(); }}
-            className="absolute inset-x-4 top-20 z-10 mx-auto max-w-sm rounded-xl border-2 border-amber-500 bg-[#2a1d14] px-4 py-3 text-center text-sm font-bold text-amber-100 shadow-2xl">
+            className="gilt !absolute inset-x-4 top-20 z-10 mx-auto max-w-sm px-4 py-3 text-center text-sm font-bold">
             {t(lang, stand === 'back' ? 'botPlaysBack' : 'botPlaysOver')}
           </button>
         )}

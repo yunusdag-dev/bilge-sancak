@@ -5,10 +5,10 @@ export function Seg({ label, value, onChange, items }: { label: string; value: s
   return (
     <div>
       <div className="mb-1 text-xs font-bold opacity-70">{label}</div>
-      <div className="flex gap-1.5 rounded-xl bg-black/15 p-1">
+      <div className="flex gap-1.5 rounded-xl bg-[#7a4a1a]/15 p-1">
         {items.map(([v, l]) => (
           <button key={v} onClick={() => { sfx.click(); onChange(v); }} aria-pressed={value === v}
-            className={`flex-1 rounded-lg py-2 text-sm font-bold transition active:scale-95 ${value === v ? 'bg-amber-900 text-amber-50 shadow' : ''}`}>{l}</button>
+            className={`flex-1 py-2 text-sm font-bold ${value === v ? 'gilt gilt-s' : 'border-[1.5px] border-transparent'}`}>{l}</button>
         ))}
       </div>
     </div>

@@ -11,7 +11,7 @@ export function ExamReport({ exam, report }: { exam: Exam; report: NonNullable<G
   const asked = rows.reduce((n, [, r]) => n + r[0], 0);
   const right = rows.reduce((n, [, r]) => n + r[1], 0);
   return (
-    <section className="parchment w-full max-w-sm rounded-xl border-2 border-amber-900 p-3 text-left">
+    <section className="sheet framed framed-s w-full max-w-sm p-3 text-left">
       <h2 className="flex items-center gap-2 font-extrabold"><GraduationCap size={18} /> {t(lang, 'report', { e: EXAM_NAMES[exam] })}</h2>
       <p className="text-xs font-semibold">{asked ? t(lang, 'reportSum', { n: asked, d: right }) : t(lang, 'reportNone')}</p>
       <ul className="mt-2 space-y-1.5">

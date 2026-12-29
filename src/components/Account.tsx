@@ -52,15 +52,15 @@ export function SignInScreen({ title }: { title: string }) {
   const back = () => { sfx.click(); goMenu(); };
   useBack(true, back);
   return (
-    <div className="sea flex h-full flex-col items-center justify-center-safe overflow-y-auto wide-safe px-5 py-10 wide:py-3">
-      <div className="parchment w-full max-w-sm space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
+    <div className="hall-end flex h-full flex-col items-center justify-center-safe overflow-y-auto wide-safe px-5 py-10 wide:py-3">
+      <div className="sheet framed w-full max-w-sm space-y-3 p-3 shadow-2xl">
         <div className="flex items-center gap-2">
-          <button onClick={back} aria-label={t(lang, 'back')} className="rounded-full bg-amber-900/15 p-2.5 active:scale-90"><ArrowLeft size={16} /></button>
+          <button onClick={back} aria-label={t(lang, 'back')} className="medal flex h-10 w-10 shrink-0 items-center justify-center active:scale-90"><ArrowLeft size={16} /></button>
           <h2 className="font-display min-w-0 flex-1 text-xl font-extrabold">{title}</h2>
         </div>
         <p className="text-sm font-semibold">{t(lang, 'signInWhy')}</p>
         <SignInButtons />
-        <p className="rounded-lg bg-black/8 px-3 py-2 text-xs font-semibold">{t(lang, 'signInNotNeeded')}</p>
+        <p className="rounded-lg bg-[#7a4a1a]/12 px-3 py-2 text-xs font-semibold">{t(lang, 'signInNotNeeded')}</p>
       </div>
     </div>
   );
@@ -84,15 +84,15 @@ export function AccountButton() {
       {open && (
         <div onClick={close} className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
           <div role="dialog" aria-label={t(lang, 'account')} onClick={(e) => e.stopPropagation()}
-            className="parchment max-h-[96dvh] w-full max-w-sm space-y-3 overflow-y-auto rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
+            className="sheet framed max-h-[96dvh] w-full max-w-sm space-y-3 overflow-y-auto p-3 shadow-2xl">
             <div className="flex items-center justify-between border-b border-amber-900/25 pb-2">
               <h2 className="font-display text-lg font-extrabold">{t(lang, 'account')}</h2>
-              <button onClick={close} aria-label={t(lang, 'close')} className="rounded-full bg-amber-900/15 p-2 active:scale-90"><X size={16} /></button>
+              <button onClick={close} aria-label={t(lang, 'close')} className="medal flex h-9 w-9 shrink-0 items-center justify-center active:scale-90"><X size={16} /></button>
             </div>
             {status === 'member' ? (
               <>
                 <p className="text-sm font-semibold">{t(lang, 'signedInAs', { a: name ?? '' })}</p>
-                <button onClick={() => { sfx.click(); void signOut(); }} className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-900 py-3 font-bold text-amber-50 active:scale-95">
+                <button onClick={() => { sfx.click(); void signOut(); }} className="gilt flex w-full items-center justify-center gap-2 py-3 font-bold">
                   <LogOut size={18} /> {t(lang, 'signOut')}
                 </button>
               </>
@@ -100,7 +100,7 @@ export function AccountButton() {
               <>
                 <p className="text-sm">{t(lang, 'signInWhy')}</p>
                 <SignInButtons />
-                <button onClick={close} className="w-full rounded-xl bg-amber-900/15 py-3 text-sm font-bold active:scale-95">{t(lang, 'signInLater')}</button>
+                <button onClick={close} className="w-full chip py-3 text-sm font-bold active:scale-95">{t(lang, 'signInLater')}</button>
               </>
             )}
           </div>

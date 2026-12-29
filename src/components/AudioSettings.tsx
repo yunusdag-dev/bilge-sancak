@@ -47,7 +47,7 @@ export function AudioSettingsButton() {
           setOpen(true);
         }}
         aria-label={t(lang, 'audioSettings')}
-        className="flex items-center gap-1 rounded-full bg-black/50 p-2 text-amber-100 active:scale-90"
+        className="medal flex h-9 w-9 items-center justify-center active:scale-90"
       >
         {anyOn ? <Settings size={16} /> : <VolumeX size={16} className="text-red-300" />}
       </button>
@@ -66,14 +66,14 @@ export function AudioSettingsButton() {
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.9, y: 20, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="parchment max-h-[92dvh] w-full max-w-sm space-y-3 overflow-y-auto rounded-2xl border-4 border-amber-900 p-4 shadow-2xl wide:grid wide:max-w-3xl wide:grid-cols-2 wide:items-start wide:gap-3 wide:space-y-0 wide:p-3"
+              className="sheet framed max-h-[92dvh] w-full max-w-sm space-y-3 overflow-y-auto p-3 shadow-2xl wide:grid wide:max-w-3xl wide:grid-cols-2 wide:items-start wide:gap-3 wide:space-y-0 wide:p-3"
             >
               <div className="flex items-center justify-between border-b border-amber-900/25 pb-2 wide:col-span-2">
                 <h3 className="font-display text-lg font-extrabold">{t(lang, 'audioSettings')}</h3>
                 <button
                   onClick={() => { sfx.click(); setOpen(false); }}
                   aria-label={t(lang, 'close')}
-                  className="rounded-full bg-amber-900/15 p-1.5 active:scale-90"
+                  className="medal flex h-9 w-9 shrink-0 items-center justify-center active:scale-90"
                 >
                   <X size={16} />
                 </button>
@@ -93,7 +93,7 @@ export function AudioSettingsButton() {
                   <div key={key} className="flex items-center justify-between">
                     <span className="flex items-center gap-2 text-sm font-bold"><MapIcon size={16} className="text-amber-900" /> {t(lang, key)}</span>
                     <button onClick={() => { sfx.click(); flip(); }} aria-pressed={on} aria-label={t(lang, key)}
-                      className={`rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${on ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}>
+                      className={`gilt gilt-s px-3 py-1 text-xs font-extrabold ${on ? 'gilt-green' : 'gilt-iron'}`}>
                       {on ? t(lang, 'on') : t(lang, 'off')}
                     </button>
                   </div>
@@ -102,7 +102,7 @@ export function AudioSettingsButton() {
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2 text-sm font-bold"><Footprints size={16} className="shrink-0 text-amber-900" /> {t(lang, 'followRivals')}</span>
                   <button onClick={() => { sfx.click(); setMapSettings({ follow: !view.follow }); }} aria-pressed={view.follow} aria-label={t(lang, 'followRivals')}
-                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${view.follow ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}>
+                    className={`shrink-0 gilt gilt-s px-3 py-1 text-xs font-extrabold ${view.follow ? 'gilt-green' : 'gilt-iron'}`}>
                     {view.follow ? t(lang, 'on') : t(lang, 'off')}
                   </button>
                 </div>
@@ -116,7 +116,7 @@ export function AudioSettingsButton() {
                         return (
                           <button key={id} role="radio" aria-checked={on} aria-label={`${name[lang]}: ${info[lang]}`}
                             onClick={() => { sfx.click(); setActiveTheme(id); }}
-                            className={`overflow-hidden rounded-lg border-2 text-center transition active:scale-95 ${on ? 'border-amber-900 bg-amber-900 text-amber-50 shadow' : 'border-amber-900/25 bg-amber-900/10'}`}>
+                            className={`overflow-hidden border-2 text-center active:scale-95 ${on ? 'chosen' : 'chip'}`}>
                             <svg viewBox="0 0 60 34" className="block w-full" aria-hidden="true">
                               {paper ? (
                                 <>
@@ -155,7 +155,7 @@ export function AudioSettingsButton() {
                   </span>
                   <button
                     onClick={() => { sfx.click(); toggleMusic(); }} aria-pressed={musicOn} aria-label={t(lang, 'musicLabel')}
-                    className={`rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${musicOn ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}
+                    className={`gilt gilt-s px-3 py-1 text-xs font-extrabold ${musicOn ? 'gilt-green' : 'gilt-iron'}`}
                   >
                     {musicOn ? t(lang, 'on') : t(lang, 'off')}
                   </button>
@@ -176,7 +176,7 @@ export function AudioSettingsButton() {
                       <button
                         key={tr.id}
                         onClick={() => { sfx.click(); setMusicTrack(tr.id); }}
-                        className={`flex items-center gap-1.5 rounded-lg px-2 py-2 text-left text-xs font-bold transition active:scale-95 ${musicTrack === tr.id ? 'bg-amber-900 text-amber-50 shadow' : 'bg-amber-900/15'}`}
+                        className={`flex items-center gap-1.5 px-2 py-1.5 text-left text-xs font-bold ${musicTrack === tr.id ? 'gilt gilt-s' : 'chip'}`}
                       >
                         <BannerBadge bannerId={BANNERS.find((b) => b.track === tr.id)!.id} size={20} /> {tr.name[lang]}
                       </button>
@@ -191,7 +191,7 @@ export function AudioSettingsButton() {
                   <div className="flex items-center justify-between border-b border-amber-900/25 pb-2.5">
                     <span className="flex items-center gap-2 text-sm font-bold"><Vibrate size={16} className="text-amber-900" /> {t(lang, 'haptics')}</span>
                     <button onClick={() => { sfx.click(); setHaptics(!buzz); }} aria-pressed={buzz} aria-label={t(lang, 'haptics')}
-                      className={`rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${buzz ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}>
+                      className={`gilt gilt-s px-3 py-1 text-xs font-extrabold ${buzz ? 'gilt-green' : 'gilt-iron'}`}>
                       {buzz ? t(lang, 'on') : t(lang, 'off')}
                     </button>
                   </div>
@@ -202,7 +202,7 @@ export function AudioSettingsButton() {
                   </span>
                   <button
                     onClick={() => { toggleSound(); }} aria-pressed={soundOn} aria-label={t(lang, 'sfxLabel')}
-                    className={`rounded-full px-3 py-1 text-xs font-extrabold transition active:scale-95 ${soundOn ? 'bg-emerald-700 text-white' : 'bg-stone-500 text-stone-100'}`}
+                    className={`gilt gilt-s px-3 py-1 text-xs font-extrabold ${soundOn ? 'gilt-green' : 'gilt-iron'}`}
                   >
                     {soundOn ? t(lang, 'on') : t(lang, 'off')}
                   </button>
@@ -219,16 +219,16 @@ export function AudioSettingsButton() {
                 <div className="pt-1">
                   <div className="mb-1 text-[11px] font-bold uppercase opacity-70">{t(lang, 'testSfx')}</div>
                   <div className="grid grid-cols-2 gap-1.5 text-xs font-bold">
-                    <button onClick={() => sfx.attackCharge()} className="flex items-center justify-center gap-1 rounded-lg bg-red-800/90 py-1.5 text-white active:scale-95">
+                    <button onClick={() => sfx.attackCharge()} className="gilt gilt-s gilt-red flex items-center justify-center gap-1 py-1.5">
                       <Swords size={13} /> {t(lang, 'testAttack')}
                     </button>
-                    <button onClick={() => sfx.defendBrace()} className="flex items-center justify-center gap-1 rounded-lg bg-sky-900/90 py-1.5 text-white active:scale-95">
+                    <button onClick={() => sfx.defendBrace()} className="gilt gilt-s gilt-blue flex items-center justify-center gap-1 py-1.5">
                       <Shield size={13} /> {t(lang, 'testDefend')}
                     </button>
-                    <button onClick={() => sfx.correct()} className="flex items-center justify-center gap-1 rounded-lg bg-emerald-700/90 py-1.5 text-white active:scale-95">
+                    <button onClick={() => sfx.correct()} className="gilt gilt-s gilt-green flex items-center justify-center gap-1 py-1.5">
                       <CheckCircle2 size={13} /> {t(lang, 'testCorrect')}
                     </button>
-                    <button onClick={() => sfx.wrong()} className="flex items-center justify-center gap-1 rounded-lg bg-stone-700 py-1.5 text-white active:scale-95">
+                    <button onClick={() => sfx.wrong()} className="gilt gilt-s gilt-iron flex items-center justify-center gap-1 py-1.5">
                       <XCircle size={13} /> {t(lang, 'testWrong')}
                     </button>
                   </div>

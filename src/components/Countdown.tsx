@@ -39,7 +39,7 @@ export function Countdown({ start, seconds, stopped, onTimeUp }: { start: React.
 
   return (
     <div className="mb-3 flex items-center gap-2">
-      <div className="h-3 flex-1 overflow-hidden rounded-full bg-black/25">
+      <div className="groove h-3.5 flex-1 overflow-hidden rounded-full border border-[#a8772f] p-px">
         <div ref={bar} className="h-full origin-left rounded-full" />
       </div>
       <span className="flex w-10 items-center justify-end gap-1 text-xs font-extrabold tabular-nums"><Zap size={13} className="text-amber-700" />{left}s</span>

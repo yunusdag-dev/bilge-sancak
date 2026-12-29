@@ -91,10 +91,10 @@ function Rooms() {
   const bots = Math.min(setup.bots, maxBots);
 
   return (
-    <div className="sea flex h-full flex-col items-center justify-center-safe overflow-y-auto wide-safe px-5 py-10 wide:py-3">
-      <div className="parchment w-full max-w-sm wide:max-w-3xl space-y-3 rounded-2xl border-4 border-amber-900 p-4 shadow-2xl">
+    <div className="hall-end flex h-full flex-col items-center justify-center-safe overflow-y-auto wide-safe px-5 py-10 wide:py-3">
+      <div className="sheet framed w-full max-w-sm wide:max-w-3xl space-y-3 p-3 shadow-2xl">
         <div className="flex items-center gap-2">
-          <button onClick={back} aria-label={t(lang, room ? 'mpLeave' : 'back')} className="rounded-full bg-amber-900/15 p-2.5 active:scale-90">
+          <button onClick={back} aria-label={t(lang, room ? 'mpLeave' : 'back')} className="medal flex h-10 w-10 shrink-0 items-center justify-center active:scale-90">
             <ArrowLeft size={16} />
           </button>
           <h2 className="font-display min-w-0 flex-1 text-xl font-extrabold">{room ? t(lang, room.open ? 'mpOpenRoom' : 'mpClosedRoom') : t(lang, 'multiplayer')}</h2>
@@ -104,14 +104,14 @@ function Rooms() {
         {!room || !self ? (
           <>
             {saved && (
-              <button onClick={() => { sfx.conquer(); void resume(); }} disabled={busy} className="w-full rounded-xl bg-amber-500 py-3 font-extrabold text-black shadow active:scale-95">
+              <button onClick={() => { sfx.conquer(); void resume(); }} disabled={busy} className="gilt gilt-gold w-full py-3 font-extrabold">
                 {t(lang, 'mpResume')} · {saved.code}
               </button>
             )}
             <label className="block text-xs font-bold">
               {t(lang, 'mpName')}
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={16} placeholder={t(lang, 'mpDefaultName')}
-                className="mt-1 w-full select-text rounded-lg border-2 border-amber-900/40 bg-amber-50/80 px-3 py-2 text-base font-semibold outline-none focus:border-amber-900" />
+                className="mt-1 w-full select-text inkwell px-3 py-2 text-base font-semibold outline-none focus:border-amber-900" />
             </label>
 
             {making ? (
@@ -119,16 +119,16 @@ function Rooms() {
                 <Seg label={t(lang, 'mpWho')} value={open} onChange={setOpen} items={[['invite', t(lang, 'mpWhoInvited')], ['all', t(lang, 'mpWhoAll')]]} />
                 {open === 'all' && <p className="text-xs">{t(lang, 'mpWhoAllInfo')}</p>}
                 <button onClick={() => { sfx.conquer(); void create(profile(), open === 'all'); }} disabled={busy}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-800 py-3 font-extrabold text-white shadow active:scale-95 disabled:opacity-50">
+                  className="gilt gilt-red flex w-full items-center justify-center gap-2 py-3 font-extrabold">
                   {busy ? <Hourglass size={18} className="animate-spin" /> : <Plus size={18} />} {t(lang, 'mpCreate')}
                 </button>
               </>
             ) : (
               <>
                 <div className="space-y-3 wide:grid wide:grid-cols-2 wide:gap-3 wide:space-y-0">
-                {([['mpRandom', Shuffle, 'bg-red-800 text-white', () => { sfx.conquer(); void quick(profile()); }],
-                  ['mpCreate', Plus, 'bg-emerald-800 text-white', () => { sfx.click(); setMaking(true); }]] as const).map(([key, Icon, style, go]) => (
-                  <button key={key} onClick={go} disabled={busy} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left shadow active:scale-95 disabled:opacity-50 ${style}`}>
+                {([['mpRandom', Shuffle, 'gilt-red', () => { sfx.conquer(); void quick(profile()); }],
+                  ['mpCreate', Plus, 'gilt-green', () => { sfx.click(); setMaking(true); }]] as const).map(([key, Icon, style, go]) => (
+                  <button key={key} onClick={go} disabled={busy} className={`flex w-full items-center gap-3 gilt px-3 py-2.5 text-left ${style}`}>
                     {busy && key === 'mpRandom' ? <Hourglass size={24} className="shrink-0 animate-spin" /> : <Icon size={24} className="shrink-0" />}
                     <span className="min-w-0 flex-1">
                       <span className="block font-extrabold leading-tight">{t(lang, key)}</span>
@@ -143,8 +143,8 @@ function Rooms() {
                   <div className="flex gap-2">
                     <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6))}
                       placeholder={t(lang, 'mpCode')} aria-label={t(lang, 'mpCode')} autoCapitalize="characters" autoComplete="off"
-                      className="min-w-0 flex-1 select-text rounded-lg border-2 border-amber-900/40 bg-amber-50/80 px-3 py-2 text-center text-base font-extrabold tracking-[0.25em] outline-none placeholder:text-sm placeholder:tracking-normal focus:border-amber-900" />
-                    <button disabled={code.length !== 6 || busy} className="flex items-center gap-2 rounded-xl bg-amber-900 px-4 font-bold text-amber-50 disabled:opacity-40 active:scale-95">
+                      className="min-w-0 flex-1 select-text inkwell px-3 py-2 text-center text-base font-extrabold tracking-[0.25em] outline-none placeholder:text-sm placeholder:tracking-normal focus:border-amber-900" />
+                    <button disabled={code.length !== 6 || busy} className="gilt flex items-center gap-2 px-4 font-bold">
                       <DoorOpen size={16} /> {t(lang, 'mpJoin')}
                     </button>
                   </div>
@@ -158,13 +158,13 @@ function Rooms() {
             <div className="space-y-3 wide:min-w-0">
             <div className="flex gap-2">
               <button onClick={() => navigator.clipboard?.writeText(room.code).then(() => flash('copied'), () => {})}
-                className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-dashed border-amber-900/50 bg-amber-50/60 py-2 active:scale-95">
+                className="flex min-w-0 flex-1 items-center justify-center gap-2 slip py-1.5 active:scale-95">
                 <span className="text-xl font-extrabold tracking-[0.2em]">{room.code}</span>
                 {note === 'copied' ? <Check size={18} className="text-emerald-700" /> : <Copy size={18} aria-label={t(lang, 'mpCopy')} />}
               </button>
             </div>
             <button onClick={() => { sfx.click(); void sendInvite(lang, room.code).then((r) => { if (r === 'copied') flash('inviteCopied'); else if (r === 'failed') flash('inviteFailed'); }); }}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 py-3 font-extrabold text-white shadow active:scale-95">
+              className="gilt gilt-green flex w-full items-center justify-center gap-2 py-3 font-extrabold">
               {note === 'inviteCopied' ? <><Check size={18} /> {t(lang, 'inviteCopied')}</> : <><Send size={18} /> {t(lang, 'invite')}</>}
             </button>
             <CallFriends roomId={room.id} />
@@ -174,7 +174,7 @@ function Rooms() {
               <AnimatePresence initial={false}>
                 {room.players.map((p) => (
                   <motion.li key={p.name + p.me + p.seat} initial={{ x: -40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 40, opacity: 0 }}
-                    className="flex h-12 items-center gap-2 rounded-lg bg-black/10 px-2 text-sm">
+                    className="flex h-12 items-center gap-2 rounded-lg bg-[#7a4a1a]/12 px-2 text-sm">
                     <BannerFlag bannerId={p.banner} width={34} />
                     <span className="min-w-0 flex-1 truncate font-bold">{p.name}{p.me && ` (${t(lang, 'you')})`}</span>
                     {p.host && <Crown size={16} className="text-amber-700" />}
@@ -196,7 +196,7 @@ function Rooms() {
                 const taken = room.players.some((p) => p.banner === b.id && !p.me);
                 return (
                   <button key={b.id} disabled={taken} aria-label={b.name[lang]} onClick={() => { sfx.click(); setBannerId(b.id); void setBanner(profile(b.id)); }}
-                    className={`flex justify-center rounded-xl border-2 p-1.5 active:scale-95 disabled:opacity-25 ${self.banner === b.id ? 'border-amber-900 bg-amber-200' : 'border-transparent'}`}>
+                    className={`flex justify-center rounded-xl border-2 p-1.5 active:scale-95 disabled:opacity-25 ${self.banner === b.id ? 'chosen' : 'border-transparent'}`}>
                     <BannerFlag bannerId={b.id} width={40} />
                   </button>
                 );
@@ -217,7 +217,7 @@ function Rooms() {
                   items={Array.from({ length: maxBots + 1 }, (_, i) => [String(i), String(i)] as [string, string])} />
                 <div className="wide-foot">
                   <button disabled={busy || crowd < 2} onClick={() => { sfx.conquer(); void start(); }}
-                    className="w-full rounded-xl bg-red-800 py-3 font-extrabold text-white active:scale-95 disabled:opacity-40">{t(lang, left !== null ? 'mpStartNow' : 'start')}</button>
+                    className="gilt gilt-red w-full py-3 font-extrabold">{t(lang, left !== null ? 'mpStartNow' : 'start')}</button>
                 </div>
                 {crowd < 2 && !room.open && <p className="text-center text-xs font-semibold opacity-75">{t(lang, 'mpNeedTwo')}</p>}
               </>
@@ -230,7 +230,7 @@ function Rooms() {
               </>
             )}
             {lonely && (
-              <button onClick={() => { sfx.click(); leave(); goMenu(); }} className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-amber-900 bg-amber-50/70 py-2.5 text-sm font-bold active:scale-95">
+              <button onClick={() => { sfx.click(); leave(); goMenu(); }} className="flex w-full items-center justify-center gap-2 chip py-2.5 text-sm font-bold active:scale-95">
                 <Bot size={16} /> {t(lang, 'mpPlayBots')}
               </button>
             )}

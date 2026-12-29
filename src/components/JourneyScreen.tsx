@@ -34,9 +34,9 @@ export function JourneyScreen() {
   const total = Object.values(journey.stars).reduce((a, b) => a + b, 0);
 
   return (
-    <div className="sea flex h-full flex-col">
-      <header className="flex items-center gap-3 wide-safe px-4 pb-3 pt-[max(env(safe-area-inset-top),0.75rem)]">
-        <button onClick={() => { sfx.click(); goMenu(); }} aria-label={t(lang, 'back')} className="rounded-full bg-black/50 p-2.5 text-amber-100 active:scale-90"><ArrowLeft size={18} /></button>
+    <div className="hall-end flex h-full flex-col">
+      <header className="wood brass-b relative z-10 mb-3 flex items-center gap-3 wide-safe px-4 pb-3 pt-[max(env(safe-area-inset-top),0.75rem)]">
+        <button onClick={() => { sfx.click(); goMenu(); }} aria-label={t(lang, 'back')} className="medal flex h-10 w-10 shrink-0 items-center justify-center active:scale-90"><ArrowLeft size={18} /></button>
         <h1 className="font-display min-w-0 flex-1 text-xl font-extrabold text-amber-200">{t(lang, 'journey')}</h1>
         <span className="flex items-center gap-1 text-sm font-bold text-amber-200"><Star size={15} fill="currentColor" /> {total}/{CHAPTERS.length * 3}</span>
       </header>
@@ -44,7 +44,7 @@ export function JourneyScreen() {
       <div className="flex min-h-0 flex-1 flex-col wide-safe wide:flex-row wide:gap-4">
       {/* Listeyle kaymaz: hangi soruların geleceği bölüme girmeden hep görünür */}
       <div className="px-4 pb-3 wide:w-72 wide:shrink-0 wide:px-0">
-        <div className="parchment mx-auto max-w-md rounded-xl border-2 border-amber-900 px-3 pb-2.5 pt-2">
+        <div className="sheet framed framed-s mx-auto max-w-md px-3 pb-2.5 pt-2">
           <Seg label={t(lang, 'questionKind')} value={journey.exam ?? 'general'} onChange={(v) => setJourneyExam(v === 'general' ? null : v as Exam)}
             items={[['general', t(lang, 'kindGeneral')], ...EXAMS.map((e) => [e, EXAM_NAMES[e]])]} />
           <p role="status" className="mt-1.5 text-xs font-semibold opacity-80">{journey.exam ? <>{t(lang, `exam_${journey.exam}`)}. {t(lang, 'examNote')}</> : t(lang, 'journeyGeneral')}</p>
@@ -57,7 +57,7 @@ export function JourneyScreen() {
           <div className="mb-4 grid grid-cols-6 gap-1">
             {BANNERS.map((b) => (
               <button key={b.id} onClick={() => { sfx.click(); setJourneyBanner(b.id); }} aria-pressed={journey.bannerId === b.id} aria-label={b.name[lang]}
-                className={`flex flex-col items-center rounded-lg border-2 py-1 active:scale-95 ${journey.bannerId === b.id ? 'border-amber-300 bg-amber-200/20' : 'border-transparent opacity-65'}`}>
+                className={`flex flex-col items-center rounded-lg border-2 py-1 active:scale-95 ${journey.bannerId === b.id ? 'chosen' : 'border-transparent opacity-65'}`}>
                 <BannerFlag bannerId={b.id} width={40} />
                 <span className="mt-0.5 text-[10px] font-bold leading-tight text-amber-50">{b.short[lang]}</span>
               </button>
@@ -73,7 +73,7 @@ export function JourneyScreen() {
               const fresh = level.categories.filter((k) => i > 0 && !JOURNEY_LEVELS[CHAPTERS[i - 1].id].categories.includes(k));
               return (
                 <li key={c.id} ref={c.id === current ? here : undefined} aria-current={c.id === current ? 'step' : undefined}
-                  className={`rounded-2xl border-2 p-3.5 ${open ? `parchment ${c.id === current ? 'border-amber-400 shadow-xl' : 'border-amber-900'}` : 'border-stone-600/60 bg-black/45 text-stone-300'}`}>
+                  className={`${open ? `sheet framed framed-s p-2.5 ${c.id === current ? 'framed-lit' : ''}` : 'plate p-3 text-[#e9d3a8] [--c:#3a2214] [--d:#1d1009]'}`}>
                   <div className="flex items-start justify-between gap-2">
                     <h2 className="font-display text-lg font-extrabold leading-tight">{i + 1}. {c.name[lang]}</h2>
                     {open ? <Stars n={stars} size={18} label={t(lang, 'starsOf', { n: stars })} /> : <Lock size={18} aria-label={t(lang, 'locked')} />}
@@ -87,12 +87,12 @@ export function JourneyScreen() {
                       </p>
                       <div className="mt-2.5 flex gap-2">
                         {paused && (
-                          <button onClick={() => { sfx.conquer(); resumeGame('journey'); }} className="flex flex-[2] items-center justify-center gap-1.5 rounded-xl bg-amber-500 py-2.5 text-sm font-extrabold text-black active:scale-95">
+                          <button onClick={() => { sfx.conquer(); resumeGame('journey'); }} className="gilt gilt-s gilt-gold flex flex-[2] items-center justify-center gap-1.5 py-2.5 text-sm font-extrabold">
                             <Play size={15} fill="currentColor" /> {t(lang, 'resumeRound', { n: paused.round, m: paused.maxRounds })}
                           </button>
                         )}
                         <button onClick={() => { sfx.conquer(); startChapter(c.id); }}
-                          className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-extrabold text-white active:scale-95 ${paused || stars ? 'bg-stone-600' : 'bg-red-800'}`}>
+                          className={`flex flex-1 items-center justify-center gap-1.5 gilt py-2 text-sm font-extrabold ${paused || stars ? 'gilt-iron' : 'gilt-red'}`}>
                           {paused || stars ? <RotateCcw size={15} /> : <Swords size={15} />} {t(lang, paused ? 'restart' : stars ? 'replay' : 'start')}
                         </button>
                       </div>
