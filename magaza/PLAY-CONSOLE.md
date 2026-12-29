@@ -26,6 +26,7 @@ HARİTAYA HÜKMET
 • Üç boyutlu haritada Kuzey Afrika'dan İskandinavya'ya uzanan bölgeler
 • Osmanlı, Memlük, Safevî, Habsburg, Fransa ve Rusya; her devletin kendine özgü gücü
 • Diyarları tamamla, bonus kazan; kale yap, başkent kuşat
+• Hava seferini izler: kazanırken güneş açar, kaybederken fırtına kopar
 
 İSTEDİĞİN GİBİ OYNA
 • 1 ile 5 bota karşı, üç zorluk seviyesi
@@ -83,11 +84,21 @@ Aktarımda şifreleniyor: **Evet**. Kullanıcı silme isteyebilir: **Evet**. Sil
 
 1. Uygulama oluştur: ad, paket adı `com.bilgesancak.app`, Türkçe, Oyun, Ücretsiz.
 2. Yukarıdaki formları doldur.
-3. Test > Kapalı test: `C:\Projeler\bilge-sancak-0.9.20.aab` dosyasını yükle, Play App Signing'i kabul et.
+3. Test > Kapalı test: `C:\Projeler\bilge-sancak-0.9.21.aab` dosyasını yükle, Play App Signing'i kabul et.
 4. En az 12 test oyuncusunun e-postasını ekle, katılım bağlantısını gönder. 14 gün kesintisiz testte kalmalılar.
 5. 14 gün sonunda "Üretime erişim" için başvur.
 6. Yayınlanınca AdMob'da uygulamayı mağaza kaydına bağla.
 
 ## Sürüm notu (0.9.20)
 
-İlk sürüm: üç boyutlu harita, altı devlet, başkentini ve rakiplerin yerini seçme, aynı anda açılan hamleler, gidişata göre değişen hava, yarışta ve kale savunmasında soru alanını seçme, bota karşı ve arkadaşla oyun, Fetih Yolculuğu, KPSS/TYT/AYT sınav modu, dik ya da yan oynama, 1550 soru.
+Bilge Sancak'ın ilk sürümü!
+• Üç boyutlu harita ve gidişata göre değişen hava
+• Altı devlet, kendi seçtiğin başkent
+• Aynı anda açılan hamleler, yarışta ve kale savunmasında soru alanını seçme
+• Bota karşı ya da arkadaşınla oyun, altı bölümlük Fetih Yolculuğu
+• KPSS, TYT ve AYT sınav modu
+• 1550 soru
+
+## Sürüm notu (0.9.21)
+
+• Açılış filminin bitişi yenilendi: görüntü yavaşça kararıyor

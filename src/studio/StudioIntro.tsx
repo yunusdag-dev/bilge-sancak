@@ -16,7 +16,7 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
 const SPARE_MS = 4800; // film takılırsa bitişinden en çok bu kadar sonra yine de geçilir
 const FADE_MS = 700;
 
-const END_S = 13.6; // görüntü ve ses 10,8'den beri yavaşça sönüyor; burada ikisi de bitmiş olur
+const END_S = 11.7; // görüntü 8,5-10 arası kararır, yazılar ve ses 11,7'ye kadar söner; burada hepsi bitmiş olur
 const LABEL = 'Bilge Sancak. Bilgiyle fethet, sancağını dikili tut. Developed by Yunus DAĞ';
 
 /**
