@@ -76,12 +76,12 @@ export function MainMenu({ hold = false }: { hold?: boolean }) {
         <AudioSettingsButton />
       </div>
 
-      <div className={`relative z-[1] flex h-full flex-col items-center justify-center-safe gap-5 overflow-y-auto wide-safe px-5 pb-10 ${setup ? 'pt-[calc(max(env(safe-area-inset-top),0.75rem)+3.5rem)] wide:pb-3 wide:pt-3' : 'pt-10 wide:flex-row wide:items-center wide:justify-center wide:gap-[clamp(1.25rem,4vw,2.5rem)] wide:pb-4 wide:pt-12'}`}>
+      <div className={`relative z-[1] flex h-full flex-col items-center justify-center-safe gap-5 overflow-y-auto wide-safe px-5 pb-10 ${setup ? 'pt-[calc(max(env(safe-area-inset-top),0.75rem)+3.5rem)] wide:pb-3 wide:pt-3' : 'pt-[calc(max(env(safe-area-inset-top),0.75rem)+2.1rem)] wide:flex-row wide:items-center wide:justify-center wide:gap-[clamp(1.25rem,4vw,2.5rem)] wide:pb-4 wide:pt-12'}`}>
         {/* arma ve ad (hazırlık ekranında yer karta kalsın) */}
         {!setup && (
           <div className="pointer-events-none flex flex-col items-center text-center wide:min-w-0 wide:flex-1 wide:flex-row wide:justify-center wide:gap-3 wide:self-start wide:text-left">
             <motion.img src="/logo.webp" alt="" width={464} height={560} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
-              className="h-28 w-auto shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,.7)] wide:h-14 [@media(max-height:700px)]:h-20 wide:[@media(max-height:700px)]:h-14" />
+              className="h-[6.5rem] w-auto shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,.7)] wide:h-14 [@media(max-height:700px)]:h-20 wide:[@media(max-height:700px)]:h-14" />
             <div>
             <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
               className="gilt-title font-display mt-1 text-[2.6rem] font-extrabold leading-tight tracking-wide wide:mt-0 wide:text-[1.7rem]">

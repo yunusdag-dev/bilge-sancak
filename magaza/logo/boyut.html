@@ -1,21 +1,33 @@
 <!doctype html><meta charset=utf-8><script>
-// Logonun bütün boyları tek yerden: node ciz.mjs boyut.html
+// Logonun bütün boyları tek yerden: asıl resim bilge-sancak-logo-2048.webp;  node ciz.mjs boyut.html
 const al=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u});
-(async()=>{const [L,M]=await Promise.all([al('logo.png'),al('mono.png')]);const X0=177,Y0=123,W=670,H=809;const c={};
 const tuval=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d');x.imageSmoothingQuality='high';return x};
-// adım adım küçült: ince altın çizgiler kırılmasın
-const koy=(x,im,cx,cy,h)=>{let w=h*W/H,s=im,sx=X0,sy=Y0,sw=W,sh=H;while(sh/2>h*1.02){const t=tuval(Math.ceil(sw/2),Math.ceil(sh/2));t.drawImage(s,sx,sy,sw,sh,0,0,t.canvas.width,t.canvas.height);s=t.canvas;sx=sy=0;sw=s.width;sh=s.height}x.drawImage(s,sx,sy,sw,sh,cx-w/2,cy-h/2,w,h)};
-const zemin=(x,w,h)=>{const g=x.createRadialGradient(w*.5,h*.44,0,w*.5,h*.5,w*.74);g.addColorStop(0,'#701022');g.addColorStop(.5,'#4a0a17');g.addColorStop(1,'#1f0309');x.fillStyle=g;x.fillRect(0,0,w,h);x.save();x.translate(w/2,h*.48);for(let i=0;i<24;i++){x.rotate(Math.PI/12);const r=x.createRadialGradient(0,0,w*.1,0,0,w*.7);r.addColorStop(0,'#ff4a5a2c');r.addColorStop(1,'#ff4a5a08');x.fillStyle=r;x.beginPath();x.moveTo(0,0);x.lineTo(w,-w*.066);x.lineTo(w,w*.066);x.fill()}x.restore();const p=x.createRadialGradient(w/2,h*.47,w*.1,w/2,h*.47,w*.46);p.addColorStop(0,'#ff6a5a3c');p.addColorStop(1,'#ff6a5a00');x.fillStyle=p;x.fillRect(0,0,w,h)};
-const golge=(x,s)=>{x.shadowColor='#0009';x.shadowBlur=s;x.shadowOffsetY=s*.35};
-const ver=(ad,x)=>c[ad]=x.canvas.toDataURL('image/png').split(',')[1];let x;
-x=tuval(464,560);koy(x,L,232,280,558);ver('oyun',x);
-x=tuval(96,96);koy(x,L,48,48,95);ver('favicon',x);
+(async()=>{const ham=await al('bilge-sancak-logo-2048.webp');const N=ham.width;const c={};
+// kenar boşluğunu bul, görünmez tozu at
+const L=tuval(N,N);L.drawImage(ham,0,0);const v=L.getImageData(0,0,N,N),d=v.data;let a=N,b=0,u=N,z=0;
+for(let i=3;i<d.length;i+=4){if(d[i]<10){d[i]=0;continue}if(d[i]<40)continue;const q=(i-3)/4,X=q%N,Y=q/N|0;if(X<a)a=X;if(X>b)b=X;if(Y<u)u=Y;if(Y>z)z=Y}
+L.putImageData(v,0,0);const W=b-a+1,H=z-u+1;
+// tek renkli simge (Android 13): altın ve gözler dolu, kırmızı tüyler hafif
+const M=tuval(N,N);const m=M.createImageData(N,N);for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],p=d[i+2];const s=Math.min(1,Math.max(0,(g-62)/70));m.data[i]=m.data[i+1]=m.data[i+2]=255;m.data[i+3]=d[i+3]*(.3+.7*s)}M.putImageData(m,0,0);
+const koy=(x,im,cx,cy,h)=>{let w=h*W/H,s=im.canvas,sx=a,sy=u,sw=W,sh=H;while(sh/2>h*1.02){const t=tuval(Math.ceil(sw/2),Math.ceil(sh/2));t.drawImage(s,sx,sy,sw,sh,0,0,t.canvas.width,t.canvas.height);s=t.canvas;sx=sy=0;sw=s.width;sh=s.height}x.drawImage(s,sx,sy,sw,sh,cx-w/2,cy-h/2,w,h)};
+// zemin: koyu bordo; baykuşu zeminden hale() ayırır
+const zemin=(x,w,h)=>{const g=x.createRadialGradient(w*.5,h*.46,0,w*.5,h*.5,w*.72);g.addColorStop(0,'#6d1420');g.addColorStop(.45,'#430a14');g.addColorStop(1,'#170307');x.fillStyle=g;x.fillRect(0,0,w,h);x.save();x.translate(w/2,h*.47);for(let i=0;i<20;i++){x.rotate(Math.PI/10);const r=x.createRadialGradient(0,0,w*.1,0,0,w*.7);r.addColorStop(0,'#ff9a5a26');r.addColorStop(1,'#ff9a5a0a');x.fillStyle=r;x.beginPath();x.moveTo(0,0);x.lineTo(w,-w*.075);x.lineTo(w,w*.075);x.fill()}x.restore()};
+const golge=(x,s)=>{x.shadowColor='#000b';x.shadowBlur=s;x.shadowOffsetY=s*.35};
+// baykuşun çevresinde ince altın ışık
+const hale=(x,cx,cy,h)=>{x.save();x.shadowColor='#ffc65c';for(const k of [.075,.03]){x.shadowBlur=h*k;koy(x,L,cx,cy,h)}x.restore()};
+const ver=(ad,x)=>c[ad]=x.canvas.toDataURL('image/png').split(',')[1];let x;const sig=(w,h)=>Math.min(h,w*H/W);
+x=tuval(464,560);koy(x,L,232,280,sig(460,558));ver('oyun',x);
+x=tuval(96,96);koy(x,L,48,48,sig(95,95));ver('favicon',x);
 x=tuval(432,432);zemin(x,432,432);ver('ic_launcher_background',x);
-x=tuval(432,432);golge(x,14);koy(x,L,216,221,236);ver('ic_launcher_foreground',x);
-x=tuval(432,432);koy(x,M,216,221,232);ver('ic_launcher_monochrome',x);
-x=tuval(1152,1152);koy(x,L,576,586,640);ver('splash_logo',x);
-x=tuval(512,512);zemin(x,512,512);golge(x,26);koy(x,L,256,262,424);ver('play-store-simge-512',x);
-x=tuval(1024,1024);koy(x,L,512,512,1000);ver('bilge-sancak-logo-1024',x);
-x=tuval(1024,1024);zemin(x,1024,1024);golge(x,50);koy(x,L,512,524,850);ver('bilge-sancak-zeminli-1024',x);
-window.cikti=c;window.hazir=true})()
+x=tuval(432,432);hale(x,216,218,254);golge(x,8);koy(x,L,216,218,254);ver('ic_launcher_foreground',x);
+x=tuval(432,432);koy(x,M,216,218,252);ver('ic_launcher_monochrome',x);
+x=tuval(1152,1152);koy(x,L,576,580,660);ver('splash_logo',x);
+x=tuval(512,512);zemin(x,512,512);hale(x,256,258,430);golge(x,14);koy(x,L,256,258,430);ver('play-store-simge-512',x);
+x=tuval(1024,1024);koy(x,L,512,512,sig(1000,1000));ver('bilge-sancak-logo-1024',x);
+x=tuval(1024,1024);zemin(x,1024,1024);hale(x,512,516,860);golge(x,28);koy(x,L,512,516,860);ver('bilge-sancak-zeminli-1024',x);
+// deneme: telefonda nasıl görünür (daire, yuvarlak köşe, tek renk)
+x=tuval(1000,420);x.fillStyle='#31465e';x.fillRect(0,0,1000,420);
+const simge=(cx,cy,s,daire,mono)=>{x.save();x.beginPath();daire?x.arc(cx,cy,s/2,0,7):x.roundRect(cx-s/2,cy-s/2,s,s,s*.24);x.clip();const t=tuval(432,432);if(mono){t.fillStyle='#cfe0f5';t.fillRect(0,0,432,432);const k=tuval(432,432);koy(k,M,216,218,252);k.globalCompositeOperation='source-in';k.fillStyle='#17324f';k.fillRect(0,0,432,432);t.drawImage(k.canvas,0,0)}else{zemin(t,432,432);hale(t,216,218,254);golge(t,8);koy(t,L,216,218,254)}const o=s*1.5;x.drawImage(t.canvas,cx-o/2,cy-o/2,o,o);x.restore()};
+simge(140,140,220,1);simge(390,140,220,0);simge(640,140,220,1,1);simge(860,90,96,1);simge(860,190,64,0);simge(860,260,48,1);simge(140,340,96,0);ver('simge-deneme',x);
+window.cikti=c;window.olcu=[W,H];window.hazir=true})()
 </script>

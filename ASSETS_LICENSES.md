@@ -49,7 +49,7 @@ Oyunun açılış jeneriği (`src/studio/baykus.mp4`, `baykus.webp`), sesiyle bi
 
 Arayüz dokuları (`public/ui/`: ahşap, parşömen, pirinç çerçeve, kâğıt, mühür, halka) bu projede hesapla üretildi: `scripts/ui/dokular.mjs`. Dışarıdan resim kullanılmadı.
 
-Logo (baykuş; `public/logo.webp`, uygulama simgeleri ve `magaza/logo/`) bu projede kodla çizildi: `magaza/logo/logo.html`.
+Logo (taçlı baykuş; `public/logo.webp`, uygulama simgeleri, açılış filminin sonu ve `magaza/logo/`) 30 Aralık 2026'da Yunus DAĞ'ın ElevenLabs hesabında (Starter plan) GPT Image 2.5 ile, projenin kendi baykuş logosundan yola çıkılarak üretildi. ElevenLabs'in ücretli planı ticari kullanıma izin verir; OpenAI koşullarına göre çıktının sahibi kullanıcıdır. Boyları `magaza/logo/boyut.html` ile bu projede hazırlandı.
 
 ## İstisnalar
 
