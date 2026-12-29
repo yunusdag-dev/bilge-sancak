@@ -108,6 +108,9 @@ export default function App() {
     };
   }, []);
 
+  const inMatch = screen === 'game' || !!netPhase;
+  useEffect(() => music.setScene(inMatch ? 'match' : 'menu'), [inMatch]);
+
   // Müzik açma/kapama senkronizasyonu
   useEffect(() => {
     if (musicOn && !intro) {

@@ -43,7 +43,7 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 | `scripts/yukleniyor/baykus.webp`, `menu/yukleniyor.webp`, `src/studio/yukleniyor.mp4` (yükleniyor ekranı: masadaki baykuş) | Resmi Yunus DAĞ yapay zekâ aracıyla tasarladı; haritadaki yazılar silindi, piyonlar altı devletin yerine kondu, kıpırtısı bu projede kodla eklendi (`scripts/yukleniyor`) | Yunus DAĞ / bu proje | Projenin kendisi |
 | Patlama, taş çatlaması ve kılıç sesi (`src/utils/synth.ts`) | Bu proje için kodla üretildi | Proje | Projenin kendisi |
 | Diğer `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) (16 bit 48 kHz'e çevrildi) | Kaynak sayfasında | CC0 |
-| `music/*.mp3` | `scripts/music` (bu oyun için bestelendi; `folya` anonim La Folia teması; her parça 6 dilim) | Bu proje | Beste dış varlık değil |
+| `music/*.mp3` (altı devletin müziği ve menü müziği) | [ElevenLabs Music v2.5](https://elevenlabs.io/music-terms), yapay zekâ ile üretildi (29-30 Aralık 2026, Starter plan), `scripts/music/album.mjs` ile dilimlendi | Yunus DAĞ hesabı | ElevenLabs Music Terms (9 Ekim 2026): bağımsız oyunlarda ticari kullanım serbest. Oyun dışında kullanım için lisans verilmez; dosyalar bu depodan alınıp başka işte kullanılamaz |
 
 Oyunun açılış jeneriği (`src/studio/baykus.mp4`, `baykus.webp`), sesiyle birlikte Yunus DAĞ tarafından sağlandı; sondaki logo ve yazılar (Cinzel, OFL) ile yavaş kapanan son dört saniye bu projede eklendi.
 
@@ -55,7 +55,8 @@ Logo (baykuş; `public/logo.webp`, uygulama simgeleri ve `magaza/logo/`) bu proj
 
 | Varlık | Kaynak | Yazar | Lisans | Neden kabul edildi |
 |---|---|---|---|---|
-| Müzikteki ve `sfx/cagri-*` ezgilerindeki çalgı sesleri | [GeneralUser GS 2.0.3](https://github.com/mrbumpy409/GeneralUser-GS) | S. Christian Collins | Kendi lisansı | Müzik üretiminde özel ve ticari kullanım serbest; ses bankasının kendisi oyunla dağıtılmıyor |
+| Oyun müziği (`music/*.mp3`) | [ElevenLabs Music](https://elevenlabs.io/music-terms) | Yunus DAĞ hesabıyla üretildi | ElevenLabs Music Terms | Proje sahibinin isteği; bağımsız oyunda ticari kullanım serbest |
+| `sfx/cagri-*` ezgilerindeki çalgı sesleri | [GeneralUser GS 2.0.3](https://github.com/mrbumpy409/GeneralUser-GS) | S. Christian Collins | Kendi lisansı | Müzik üretiminde özel ve ticari kullanım serbest; ses bankasının kendisi oyunla dağıtılmıyor |
 
 ## Yazılım paketleri (3D)
 

@@ -14,7 +14,8 @@ import { Seg } from './Seg';
 import { t } from '../utils/i18n';
 
 /** Üst çubuk ve ana menüde kullanılan Ayarlar (harita teması, performans, müzik, ses) butonu + açılır modalı. */
-export function AudioSettingsButton() {
+/** `melody`: maçta çalan parça seçilebilir; menünün müziği tektir. */
+export function AudioSettingsButton({ melody = false }: { melody?: boolean }) {
   const [open, setOpen] = useState(false);
   useBack(open, () => setOpen(false));
   const {
@@ -168,8 +169,7 @@ export function AudioSettingsButton() {
                   onChange={(e) => setMusicVolume(Number(e.target.value) / 100)}
                   className="h-2 w-full accent-amber-900"
                 />
-                {/* Melodi seçimi */}
-                <div className="pt-1">
+                {melody && <div className="pt-1">
                   <div className="mb-1 text-[11px] font-bold uppercase opacity-70">{t(lang, 'trackLabel')}</div>
                   <div className="grid grid-cols-2 gap-1.5">
                     {TRACKS.map((tr) => (
@@ -182,7 +182,7 @@ export function AudioSettingsButton() {
                       </button>
                     ))}
                   </div>
-                </div>
+                </div>}
               </div>
 
               {/* Savaş & Efekt Sesleri, titreşim */}

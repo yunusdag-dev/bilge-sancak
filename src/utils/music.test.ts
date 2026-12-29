@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 
 interface Src { at: number; offset: number; length: number; stopped: number | null; onended?: () => void; off: boolean }
 let now = 0;
@@ -21,7 +21,7 @@ vi.stubGlobal('window', globalThis);
 vi.stubGlobal('document', { hidden: false, addEventListener() {} });
 vi.stubGlobal('AudioContext', function AudioContext() { return ctx; });
 vi.stubGlobal('fetch', async (u: string) => { urls.push(u); return { ok: !broken, status: 500, arrayBuffer: async () => new ArrayBuffer(0) }; });
-const { music, TRACKS } = await import('./music');
+const { music, PIECES, TRACKS } = await import('./music');
 
 /** Ses saati ile zamanlayıcıyı birlikte ilerletir, biten kaynakların olayını çalıştırır. */
 async function pass(seconds: number) {
@@ -31,22 +31,45 @@ async function pass(seconds: number) {
     for (const s of srcs) if (!s.off && now >= Math.min(s.at + s.length, s.stopped ?? Infinity)) s.onended?.();
   }
 }
-beforeEach(() => { vi.useFakeTimers(); srcs = []; urls.length = 0; broken = false; });
+const heard = () => urls.filter((u) => u.endsWith('-1.mp3')).map((u) => /music\/(.+)-1/.exec(u)![1]);
+beforeEach(() => { vi.useFakeTimers(); music.setScene('match'); srcs = []; urls.length = 0; broken = false; });
 afterEach(async () => { music.stop(); await pass(3); vi.useRealTimers(); });
 
-it('her parçanın bütün dilimleri pakette durur ve her parça 90 saniyeden uzundur', () => {
-  for (const t of TRACKS) {
-    expect((t.part * 6) / 44100).toBeGreaterThan(150);
+it('her parçanın bütün dilimleri pakette durur, altı devletin müziği 13 dakikadan uzundur', () => {
+  expect(PIECES).toHaveLength(TRACKS.length + 1);
+  expect(PIECES.slice(0, 6).reduce((sum, p) => sum + (p.part * 6) / 44100, 0)).toBeGreaterThan(13 * 60);
+  for (const t of PIECES) {
+    expect((t.part * 6) / 44100).toBeGreaterThan(80);
     for (let i = 1; i <= 6; i++) expect(existsSync(`public/audio/music/${t.file}-${i}.mp3`), `${t.file}-${i}`).toBe(true);
   }
+  expect(readdirSync('public/audio/music')).toHaveLength(PIECES.length * 6); // kullanılmayan dosya pakete girmesin
 });
-it('dilimler aralıksız eklenir, parça başa döner, bellekte en çok iki dilim durur', async () => {
+it('bir parçanın dilimleri aralıksız eklenir, bellekte en çok iki dilim durur', async () => {
   music.start();
-  const length = TRACKS[music.getTrack()].part / 44100;
-  for (let i = 0; i < 9; i++) { await pass(length); expect(srcs.filter((s) => !s.off).length).toBeLessThanOrEqual(2); }
-  expect(srcs.length).toBeGreaterThan(8);
-  srcs.slice(1).forEach((s, i) => expect(s.at - srcs[i].at).toBeCloseTo(length, 6));
-  expect(urls.slice(0, 8).map((u) => /-(\d)\.mp3/.exec(u)![1]).join('')).toBe('12345612');
+  const length = PIECES[music.getTrack()].part / 44100;
+  for (let i = 0; i < 5; i++) { await pass(length); expect(srcs.filter((s) => !s.off).length).toBeLessThanOrEqual(2); }
+  srcs.slice(1, 6).forEach((s, i) => expect(s.at - srcs[i].at).toBeCloseTo(length, 6));
+  expect(urls.slice(0, 6).map((u) => /-(\d)\.mp3/.exec(u)![1]).join('')).toBe('123456');
+});
+it('maçta seçilen devletten başlar, altı parça sırayla döner', async () => {
+  music.setTrack(4);
+  music.start();
+  await pass(PIECES.slice(0, 6).reduce((sum, p) => sum + (p.part * 6) / 44100 + 1, 0) + 20);
+  expect(heard()).toEqual([4, 5, 0, 1, 2, 3, 4].map((i) => PIECES[i].file));
+  music.setTrack(0);
+}, 30_000);
+it('menü müziği kendini tekrarlar, devlet seçilince değişmez; maça girince devletin parçası başlar', async () => {
+  music.setScene('menu');
+  music.start();
+  await pass((PIECES[6].part * 6) / 44100 + 5);
+  music.setTrack(2);
+  await pass(2);
+  expect(heard()).toEqual(['menu', 'menu']);
+  music.setScene('match');
+  await pass(3);
+  expect(heard().slice(-1)).toEqual([PIECES[2].file]);
+  expect(srcs.filter((s) => !s.off)).toHaveLength(1);
+  music.setTrack(0);
 });
 it('parça değişince ya da müzik kapanınca eski sesler durur, yeni dilim hazırlanmaz', async () => {
   music.start();

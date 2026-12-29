@@ -1,26 +1,41 @@
 /**
- * Arka plan müziği: oyuna özgü parçalar (public/audio/music, notaları scripts/music).
+ * Arka plan müziği: maçta art arda çalan altı parça ve maç dışında çalan menü müziği (public/audio/music).
  * Efektlerden ayrı, büyük arabellekli bir AudioContext kullanır: harita kaydırılırken işlemci
  * meşgul olsa bile ses kesilmez. Her parça ~28 sn'lik dilimlere bölünmüştür; bellekte yalnızca çalan
  * dilim ile sıradaki durur (~20 MB), parça üç dakikaya yaklaşsa da artmaz.
  */
 import { getMusicLevel, onMusicLevel, registerContext } from './sound';
 
-/** Sıra banners.ts içindeki `track` ile eşleşir. part: bir dilimin örnek sayısı (render.mjs yazar). */
+/** Devletlerin müzikleri. Sıra banners.ts içindeki `track` ile eşleşir. */
 export const TRACKS = [
-  { id: 0, name: { tr: 'Mehter Yürüyüşü', en: 'Janissary March' }, file: 'mehter', part: 1265478 },
-  { id: 1, name: { tr: 'Çöl Süvarileri', en: 'Desert Riders' }, file: 'kervan', part: 1199520 },
-  { id: 2, name: { tr: 'İsfahan Bahçeleri', en: 'Gardens of Isfahan' }, file: 'isfahan', part: 1274000 },
-  { id: 3, name: { tr: 'Habsburg Folyası', en: 'Habsburg Folia' }, file: 'folya', part: 1197000 },
-  { id: 4, name: { tr: 'Kral Alayı', en: 'The King\'s Parade' }, file: 'kral', part: 1199520 },
-  { id: 5, name: { tr: 'Rus Bozkırı', en: 'Russian Steppe' }, file: 'bozkir', part: 1234800 },
+  { id: 0, name: { tr: 'Mehter Yürüyüşü', en: 'Janissary March' } },
+  { id: 1, name: { tr: 'Çöl Süvarileri', en: 'Desert Riders' } },
+  { id: 2, name: { tr: 'İsfahan Bahçeleri', en: 'Gardens of Isfahan' } },
+  { id: 3, name: { tr: 'Habsburg Sarayı', en: 'Habsburg Court' } },
+  { id: 4, name: { tr: 'Kral Alayı', en: 'The King\'s Parade' } },
+  { id: 5, name: { tr: 'Rus Bozkırı', en: 'Russian Steppe' } },
 ] as const;
+
+/** Altı devletin parçaları TRACKS sırasında, sonra menü müziği. part: bir dilimin örnek sayısı, scripts/music/album.mjs yazar. */
+export const PIECES = [
+  { file: 'mehter2', part: 907747 },
+  { file: 'kervan2', part: 1029000 },
+  { file: 'isfahan2', part: 1029000 },
+  { file: 'folya2', part: 1023842 },
+  { file: 'kral2', part: 1024779 },
+  { file: 'bozkir2', part: 1020186 },
+  { file: 'menu', part: 658640 },
+];
 
 /** Saniye. Müzik gecikmeyi umursamaz; tarayıcı izin verdiği en büyük arabelleği seçer. */
 const LATENCY = 0.2;
 const FADE = 0.9;
+/** Parça bitip sıradaki başlarken: sönme, arada kalan nefes ve giriş süresi. */
+const OUTRO = 2.5;
+const BREATH = 0.4;
+const INTRO = 0.6;
 const RETRY_MS = 4000;
-/** scripts/music/render.mjs ile aynı olmalı: dilim sayısı, örnekleme hızı ve her dilimin iki ucundaki pay. */
+/** scripts/music/album.mjs ile aynı olmalı: dilim sayısı, örnekleme hızı ve her dilimin iki ucundaki pay. */
 const PARTS = 6;
 const RATE = 44100;
 const PAD = 0.25;
@@ -29,10 +44,15 @@ const BLEND = 0.03;
 /** Sıradaki dilim, başlamasına bu kadar kala hazırlanır. */
 const LEAD = 12;
 
+const MENU = TRACKS.length;
+/** Maçta seçilen devletten başlayıp altı parça sırayla döner; menü müziği kendini tekrarlar. */
+const after = (idx: number) => (idx === MENU ? MENU : (idx + 1) % TRACKS.length);
+
 let ctx: AudioContext | null = null;
-interface Voice { idx: number; gain: GainNode; live: Set<AudioBufferSourceNode>; timer: number }
+interface Voice { idx: number; start: number; gain: GainNode; live: Set<AudioBufferSourceNode>; timer: number }
 let current: Voice | null = null;
 let trackIdx = 0;
+let scene: 'menu' | 'match' = 'menu';
 let running = false;
 let request = 0; // her çalma/durdurma isteği öncekini geçersiz kılar
 
@@ -61,24 +81,26 @@ function release() {
 }
 
 async function load(c: AudioContext, idx: number, part: number): Promise<AudioBuffer> {
-  const res = await fetch(`${import.meta.env.BASE_URL}audio/music/${TRACKS[idx].file}-${part + 1}.mp3`);
+  const res = await fetch(`${import.meta.env.BASE_URL}audio/music/${PIECES[idx].file}-${part + 1}.mp3`);
   if (!res.ok) throw new Error(`${res.status}`);
   return c.decodeAudioData(await res.arrayBuffer());
 }
 
-/** Bir dilimi `at` anında başlatır; önceki dilim aynı anda söner. */
-function ring(v: Voice, buffer: AudioBuffer, at: number, first: boolean) {
+/** Bir dilimi `at` anında başlatır; önceki dilim aynı anda söner. `lead`: giriş süresi. Son dilim yavaşça biter. */
+function ring(v: Voice, buffer: AudioBuffer, at: number, part: number, lead: number) {
   const c = v.gain.context;
-  const length = TRACKS[v.idx].part / RATE;
+  const length = PIECES[v.idx].part / RATE;
+  const last = part === PARTS - 1;
+  const tail = last ? 0 : BLEND;
   const src = c.createBufferSource();
   const edge = c.createGain();
   src.buffer = buffer;
   src.connect(edge).connect(v.gain);
-  edge.gain.setValueAtTime(first ? 1 : 0, at);
-  if (!first) edge.gain.linearRampToValueAtTime(1, at + BLEND);
-  edge.gain.setValueAtTime(1, at + length);
-  edge.gain.linearRampToValueAtTime(0, at + length + BLEND);
-  src.start(at, PAD, length + BLEND);
+  edge.gain.setValueAtTime(lead ? 0 : 1, at);
+  if (lead) edge.gain.linearRampToValueAtTime(1, at + lead);
+  edge.gain.setValueAtTime(1, at + length - (last ? OUTRO : 0));
+  edge.gain.linearRampToValueAtTime(0, at + length + tail);
+  src.start(at, PAD, length + tail);
   v.live.add(src);
   src.onended = () => {
     src.disconnect();
@@ -88,32 +110,40 @@ function ring(v: Voice, buffer: AudioBuffer, at: number, first: boolean) {
   };
 }
 
+/** Çalan dilimden sonra gelen: aynı parçanın devamı ya da sıradaki parçanın başı. */
+function advance(v: Voice, part: number, at: number) {
+  const end = at + PIECES[v.idx].part / RATE;
+  if (part + 1 < PARTS) return follow(v, v.idx, part + 1, end);
+  follow(v, after(v.idx), 0, end + BREATH);
+}
+
 /** Sıradaki dilimi vaktinde hazırlar. Saat olarak ses donanımınınki kullanılır: uygulama arka plandayken o da durur. */
-function follow(v: Voice, part: number, at: number) {
+function follow(v: Voice, idx: number, part: number, at: number) {
   const c = v.gain.context as AudioContext;
   const wait = at - LEAD - c.currentTime;
   v.timer = window.setTimeout(async () => {
     if (current !== v) return;
-    if (at - LEAD - c.currentTime > 0.5) return follow(v, part, at);
+    if (at - LEAD - c.currentTime > 0.5) return follow(v, idx, part, at);
     try {
-      const buffer = await load(c, v.idx, part);
+      const buffer = await load(c, idx, part);
       if (current !== v) return;
       const start = Math.max(at, c.currentTime + 0.05); // hazırlık geciktiyse kaldığı yerden sürer
-      ring(v, buffer, start, false);
-      follow(v, (part + 1) % PARTS, start + TRACKS[v.idx].part / RATE);
+      v.idx = idx;
+      ring(v, buffer, start, part, part ? BLEND : INTRO);
+      advance(v, part, start);
     } catch (e) {
       console.warn('Müzik yüklenemedi', e);
-      v.timer = window.setTimeout(() => { if (current === v) follow(v, part, at); }, RETRY_MS);
+      v.timer = window.setTimeout(() => { if (current === v) follow(v, idx, part, at); }, RETRY_MS);
     }
   }, Math.max(0, wait * 1000));
 }
 
 async function play() {
   const mine = ++request;
-  const idx = trackIdx;
+  const idx = scene === 'menu' ? MENU : trackIdx;
   const c = context();
   if (c.state !== 'running' && !document.hidden) void c.resume().catch(() => {});
-  if (current?.idx === idx) return ramp(current.gain, getMusicLevel(), FADE);
+  if (current?.start === idx) return ramp(current.gain, getMusicLevel(), FADE);
   release();
   try {
     const buffer = await load(c, idx, 0);
@@ -121,11 +151,11 @@ async function play() {
     const gain = c.createGain();
     gain.gain.value = 0;
     gain.connect(c.destination);
-    const v: Voice = { idx, gain, live: new Set(), timer: 0 };
+    const v: Voice = { idx, start: idx, gain, live: new Set(), timer: 0 };
     current = v;
     const at = c.currentTime + 0.05;
-    ring(v, buffer, at, true);
-    follow(v, 1, at + TRACKS[idx].part / RATE);
+    ring(v, buffer, at, 0, 0);
+    advance(v, 0, at);
     ramp(gain, getMusicLevel(), FADE);
   } catch (e) {
     console.warn('Müzik yüklenemedi', e);
@@ -155,6 +185,12 @@ export const music = {
     const next = ((idx % TRACKS.length) + TRACKS.length) % TRACKS.length;
     if (next === trackIdx) return;
     trackIdx = next;
+    if (running) void play();
+  },
+  /** Menü ekranlarının müziği ayrıdır; maça girince devletin parçası baştan başlar. */
+  setScene(next: 'menu' | 'match') {
+    if (next === scene) return;
+    scene = next;
     if (running) void play();
   },
   getTrack() {

@@ -43,7 +43,7 @@ export function TopBar() {
           <button onClick={() => { sfx.click(); setCouncil(true); }} className="flex items-center gap-1.5 gilt gilt-gold gilt-s px-3 py-1.5 font-extrabold">
             <ScrollText size={15} /> {t(lang, 'council')}
           </button>
-          <AudioSettingsButton />
+          <AudioSettingsButton melody />
         </div>
       </div>
 
