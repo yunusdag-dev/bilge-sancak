@@ -43,13 +43,15 @@ Kabul edilen lisanslar: CC0, kamu malı, MIT, CC BY. Bunların dışındakiler "
 | `scripts/yukleniyor/baykus.webp`, `menu/yukleniyor.webp`, `src/studio/yukleniyor.mp4` (yükleniyor ekranı: masadaki baykuş) | Resmi Yunus DAĞ yapay zekâ aracıyla tasarladı; haritadaki yazılar silindi, piyonlar altı devletin yerine kondu, kıpırtısı bu projede kodla eklendi (`scripts/yukleniyor`) | Yunus DAĞ / bu proje | Projenin kendisi |
 | Patlama, taş çatlaması ve kılıç sesi (`src/utils/synth.ts`) | Bu proje için kodla üretildi | Proje | Projenin kendisi |
 | Diğer `sfx/*.wav` | [OpenGameArt, RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) (16 bit 48 kHz'e çevrildi) | Kaynak sayfasında | CC0 |
-| `music/*.mp3` (altı devletin müziği ve menü müziği) | [ElevenLabs Music v2.5](https://elevenlabs.io/music-terms), yapay zekâ ile üretildi (29-30 Aralık 2026, Starter plan), `scripts/music/album.mjs` ile dilimlendi | Yunus DAĞ hesabı | ElevenLabs Music Terms (9 Ekim 2026): bağımsız oyunlarda ticari kullanım serbest. Oyun dışında kullanım için lisans verilmez; dosyalar bu depodan alınıp başka işte kullanılamaz |
+| `music/*.mp3` (altı devletin müziği, menü ve düello müziği) | [ElevenLabs Music v2.5](https://elevenlabs.io/music-terms), yapay zekâ ile üretildi (29-30 Aralık 2026, Starter plan), `scripts/music/album.mjs` ile dilimlendi | Yunus DAĞ hesabı | ElevenLabs Music Terms (9 Ekim 2026): bağımsız oyunlarda ticari kullanım serbest. Oyun dışında kullanım için lisans verilmez; dosyalar bu depodan alınıp başka işte kullanılamaz |
 
 Oyunun açılış jeneriği (`src/studio/baykus.mp4`, `baykus.webp`), sesiyle birlikte Yunus DAĞ tarafından sağlandı; sondaki logo ve yazılar (Cinzel, OFL) ile yavaş kapanan son dört saniye bu projede eklendi.
 
 Arayüz dokuları (`public/ui/`: ahşap, parşömen, pirinç çerçeve, kâğıt, mühür, halka) bu projede hesapla üretildi: `scripts/ui/dokular.mjs`. Dışarıdan resim kullanılmadı.
 
 Logo (taçlı baykuş; `public/logo.webp`, uygulama simgeleri, açılış filminin sonu ve `magaza/logo/`) 30 Aralık 2026'da Yunus DAĞ'ın ElevenLabs hesabında (Starter plan) GPT Image 2.5 ile, projenin kendi baykuş logosundan yola çıkılarak üretildi. ElevenLabs'in ücretli planı ticari kullanıma izin verir; OpenAI koşullarına göre çıktının sahibi kullanıcıdır. Boyları `magaza/logo/boyut.html` ile bu projede hazırlandı.
+
+Düello sahnesinin askerleri ve meydanı (`public/duel/*.webp`) 29-30 Aralık 2026'da Yunus DAĞ'ın ElevenLabs hesabında (Starter plan) GPT Image 2.5 ile üretildi; `guard-*` dosyaları aynı Habsburg askerinin grileştirilmiş halidir. Hareketler, kılıç izi ve kıvılcımlar oyunun kendi kodudur (`src/components/DuelScene.tsx`).
 
 ## İstisnalar
 

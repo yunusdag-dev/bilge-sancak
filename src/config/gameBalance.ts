@@ -209,6 +209,8 @@ export const DUEL_WAIT = { minMs: 900, maxMs: 2800 };
  * right / wrong: sonuç kartı ve "Devam" gelmeden önce şıkların ekranda kaldığı süre. Ekrana dokunan beklemez.
  */
 export const ANSWER_SHOW = { suspenseMs: 900, truthMs: 700, rightMs: 1900, wrongMs: 2700 };
+/** Düello sahnesi (ms): ara sorudaki kılıç çarpışması ve savaşı bitiren son hücum. Ekrana dokunan beklemez. */
+export const DUEL_SCENE = { clashMs: 1500, finalMs: 2600 };
 
 /**
  * Bu sayıya kadar oyuncusu olan maç "az oyunculu" sayılır (devletlerin `vassals` üstünlüğü için).

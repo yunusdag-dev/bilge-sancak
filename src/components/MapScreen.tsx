@@ -15,6 +15,7 @@ import { GameMap } from './GameMap';
 import { TopBar } from './TopBar';
 import { RegionActionPanel } from './RegionActionPanel';
 import { DuelModal } from './DuelModal';
+import { preloadDuel } from './DuelScene';
 import { RivalWatch } from './RivalWatch';
 import { perkText } from './Council';
 import { t } from '../utils/i18n';
@@ -197,6 +198,7 @@ export function MapScreen() {
   const settler = picking ? (online ? myId : game!.players[game!.currentPlayer].id) : null;
   // Bota karşı maç başlamadan sorulur: başkentleri oyun mu belirlesin, oyuncu mu?
   const [choosing, setChoosing] = useState(false);
+  useEffect(() => { if (game) preloadDuel(game.players.map((p) => p.bannerId)); }, [!!game]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!picking) setChoosing(false); }, [picking]);
   const asking = picking && !online && !choosing && settler === myId;
   useEffect(() => {

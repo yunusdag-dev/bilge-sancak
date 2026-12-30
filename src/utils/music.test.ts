@@ -36,7 +36,7 @@ beforeEach(() => { vi.useFakeTimers(); music.setScene('match'); srcs = []; urls.
 afterEach(async () => { music.stop(); await pass(3); vi.useRealTimers(); });
 
 it('her parçanın bütün dilimleri pakette durur, altı devletin müziği 13 dakikadan uzundur', () => {
-  expect(PIECES).toHaveLength(TRACKS.length + 1);
+  expect(PIECES).toHaveLength(TRACKS.length + 2);
   expect(PIECES.slice(0, 6).reduce((sum, p) => sum + (p.part * 6) / 44100, 0)).toBeGreaterThan(13 * 60);
   for (const t of PIECES) {
     expect((t.part * 6) / 44100).toBeGreaterThan(80);
@@ -70,6 +70,25 @@ it('menü müziği kendini tekrarlar, devlet seçilince değişmez; maça girinc
   expect(heard().slice(-1)).toEqual([PIECES[2].file]);
   expect(srcs.filter((s) => !s.off)).toHaveLength(1);
   music.setTrack(0);
+});
+it('düello müziği kendi parçasını çalar; bitince maç müziği kaldığı saniyeden sürer', async () => {
+  music.start();
+  await pass(30); // ikinci dilimin ortası
+  const before = srcs.filter((s) => s.at <= now).slice(-1)[0];
+  const heardFor = now - before.at;
+  music.setScene('duel');
+  await pass(10);
+  expect(urls[urls.length - 1]).toContain('duello-');
+  expect(srcs.filter((s) => !s.off).length).toBeLessThanOrEqual(2);
+  const n = srcs.length;
+  music.setScene('match');
+  await pass(3);
+  expect(srcs[n].offset - before.offset).toBeCloseTo(heardFor, 1);
+  expect(srcs[n].length + srcs[n].offset).toBeCloseTo(before.length + before.offset, 6);
+  music.setScene('menu');
+  music.setScene('match');
+  await pass(1);
+  expect(heard().slice(-1)[0]).toBe(PIECES[0].file);
 });
 it('parça değişince ya da müzik kapanınca eski sesler durur, yeni dilim hazırlanmaz', async () => {
   music.start();

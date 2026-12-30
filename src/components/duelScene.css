@@ -1,0 +1,21 @@
+/* Düello meydanı: hareketler yalnızca transform ve opacity ile, bkz. DuelScene.tsx */
+.duel-light { box-shadow: 0 -200px 0 #0009; background: radial-gradient(75% 26% at 50% var(--f), #ffb45a2e, #0000), linear-gradient(#0009, #0000 26%, #0000 46%, #140a05 78%); }
+.duel-light-wide { background: linear-gradient(#0008, #0000 30%, #0000 80%, #0007); }
+.duel-man { position: absolute; animation: duel-in 0.55s cubic-bezier(0.1, 0.7, 0.3, 1) backwards; }
+.duel-from-left { --from: -60%; }
+.duel-from-right { --from: 60%; }
+@keyframes duel-in { from { transform: translateX(var(--from)); opacity: 0; } }
+.duel-body { position: absolute; inset: 0; transform-origin: 50% 93%; }
+.duel-body img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; will-change: opacity; pointer-events: none; }
+.duel-breathe { animation: duel-breathe 1.7s ease-in-out infinite alternate; }
+@keyframes duel-breathe { to { transform: scaleY(1.009); } }
+.duel-shade { position: absolute; left: 18%; right: 18%; border-radius: 50%; background: radial-gradient(closest-side, #000b, #0000); }
+.duel-pole { position: absolute; inset: 0; border-radius: 3px; background: linear-gradient(90deg, #7a4c22, #c8965a 40%, #4a2c12); }
+.duel-pole::before { content: ''; position: absolute; left: -3px; top: -8px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff0b5, #d29a35 50%, #6a420e); }
+.duel-cloth { position: absolute; top: 0; }
+.duel-wave { animation: duel-wave 0.8s ease-in-out infinite alternate; }
+@keyframes duel-wave { from { transform: translateY(calc(var(--w) * -1)); } to { transform: translateY(var(--w)); } }
+.duel-word { position: absolute; left: 0; right: 0; text-align: center; font-size: clamp(2rem, 11vw, 3.2rem); font-weight: 800; line-height: 1.1; pointer-events: none; animation: duel-word 1.2s 1.35s cubic-bezier(0.1, 0.7, 0.3, 1) both; }
+@keyframes duel-word { from { transform: scale(1.7); opacity: 0; } 30%, 85% { transform: none; opacity: 1; } to { transform: none; opacity: 0; } }
+@media (orientation: landscape) and (max-height: 560px) { .duel-word { font-size: 2.1rem; } }
+@media (prefers-reduced-motion: reduce) { .duel-man, .duel-word { animation: none; } }

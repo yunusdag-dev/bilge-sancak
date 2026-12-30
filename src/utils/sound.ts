@@ -101,7 +101,7 @@ const musicListeners: ((level: number) => void)[] = [];
 
 /** Müziğin şu anki hedef ses seviyesi (0-1). */
 export function getMusicLevel(): number {
-  return musicEnabled ? musicVolume * (ducked ? 0.35 : 1) : 0;
+  return musicEnabled ? musicVolume * (ducked ? 0.6 : 1) : 0;
 }
 
 export function onMusicLevel(fn: (level: number) => void) {

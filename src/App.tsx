@@ -109,7 +109,7 @@ export default function App() {
   }, []);
 
   const inMatch = screen === 'game' || !!netPhase;
-  useEffect(() => music.setScene(inMatch ? 'match' : 'menu'), [inMatch]);
+  useEffect(() => music.setScene(!inMatch ? 'menu' : inDuel ? 'duel' : 'match'), [inMatch, inDuel]);
 
   // Müzik açma/kapama senkronizasyonu
   useEffect(() => {

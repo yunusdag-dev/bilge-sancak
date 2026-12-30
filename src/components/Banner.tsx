@@ -1,7 +1,7 @@
 import { getBanner } from '../data/banners';
 
 /** Sancak görselleri public/flags içindedir; rozetler ortadaki sembole yakınlaştırılmış karelerdir. */
-const flagSrc = (id: string) => `/flags/${id}.${id === 'russia' ? 'png' : 'svg'}`;
+export const flagSrc = (id: string) => `/flags/${id}.${id === 'russia' ? 'png' : 'svg'}`;
 const badgeSrc = (id: string) => (id === 'russia' ? flagSrc(id) : `/flags/${id}-badge.svg`);
 
 /** Küçük sancak rozeti (yuvarlak). */
