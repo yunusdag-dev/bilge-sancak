@@ -4,12 +4,12 @@ import { BANNERS, getBanner } from '../data/banners';
 import { REALMS, GREAT_CITIES } from '../data/realms';
 import { REALM_REGIONS, REGIONS, REGION_MAP } from '../data/regions';
 import { chooseBotCapital, settleRest } from './botAI';
-import {
-  applyResult, build, canBuild, computeResult, duelSeconds, endRound, fireCatapult, joinVassal, fortressCost, frontRunner,
+import { vassalCount,
+  applyResult, build, canBuild, computeResult, headStart, endRound, fireCatapult, joinVassal, fortressCost, frontRunner,
   answersNeeded, heldRealms, incomeOf, newGameState, pickDifficulty, raid, regionCount, setCapital, siegePhase,
 } from './engine';
 import { TRACKS } from './music';
-import { CAPITAL_LOOT, DUEL_SECONDS, FORTRESS_COST, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION, RAID_GOLD } from '../config/gameBalance';
+import { CAPITAL_LOOT, FORTRESS_COST, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION, RAID_GOLD } from '../config/gameBalance';
 
 const right = { correct: true, timeMs: 1000, choice: 0 };
 const wrong = { correct: false, timeMs: 1000, choice: 1 };
@@ -48,74 +48,74 @@ describe('harita', () => {
 });
 
 describe('kuşatma', () => {
-  beforeEach(() => { g.regions.aegean = { owner: 'p1', shields: 1, hasFortress: true, isCapital: false }; });
+  beforeEach(() => { g.regions.bursa = { owner: 'p1', shields: 1, hasFortress: true, isCapital: false }; });
 
   it('kaleli bölge üç doğru ister: kale, gedik, fetih', () => {
-    expect(answersNeeded(g, 'p0', 'aegean')).toBe(3);
-    const first = fight(g, 'aegean', right);
+    expect(answersNeeded(g, 'p0', 'bursa')).toBe(3);
+    const first = fight(g, 'bursa', right);
     expect(first.res.outcome).toBe('fortressBroken');
     expect(first.continues).toBe(true);
-    expect(g.regions.aegean).toMatchObject({ owner: 'p1', hasFortress: false });
-    const second = fight(g, 'aegean', right, wrong, { stage: 2 });
+    expect(g.regions.bursa).toMatchObject({ owner: 'p1', hasFortress: false });
+    const second = fight(g, 'bursa', right, wrong, { stage: 2 });
     expect(second.res.outcome).toBe('breached');
     expect(second.continues).toBe(true);
-    expect(g.regions.aegean.owner).toBe('p1');
-    expect(fight(g, 'aegean', right, wrong, { stage: 3 }).continues).toBe(false);
-    expect(g.regions.aegean.owner).toBe('p0');
+    expect(g.regions.bursa.owner).toBe('p1');
+    expect(fight(g, 'bursa', right, wrong, { stage: 3 }).continues).toBe(false);
+    expect(g.regions.bursa.owner).toBe('p0');
   });
   it('ikinci soru kaçarsa kale yıkık kalır, bölge el değiştirmez', () => {
-    fight(g, 'aegean', right);
-    expect(fight(g, 'aegean', wrong, right).continues).toBe(false);
-    expect(g.regions.aegean).toMatchObject({ owner: 'p1', hasFortress: false });
+    fight(g, 'bursa', right);
+    expect(fight(g, 'bursa', wrong, right).continues).toBe(false);
+    expect(g.regions.bursa).toMatchObject({ owner: 'p1', hasFortress: false });
   });
   it('ilk soru kaçarsa kale ayakta kalır', () => {
-    fight(g, 'aegean', wrong, right);
-    expect(g.regions.aegean).toMatchObject({ owner: 'p1', hasFortress: true });
+    fight(g, 'bursa', wrong, right);
+    expect(g.regions.bursa).toMatchObject({ owner: 'p1', hasFortress: true });
   });
   it('mancınık kaleyi yıkar ve jokeri harcar; kalesiz bölgede harcanmaz', () => {
     g.players[0].jokers.catapult = 1;
-    expect(fireCatapult(g, 'p0', 'central')).toBe(false);
-    expect(fireCatapult(g, 'p0', 'aegean')).toBe(true);
+    expect(fireCatapult(g, 'p0', 'ankara')).toBe(false);
+    expect(fireCatapult(g, 'p0', 'bursa')).toBe(true);
     expect(g.players[0].jokers.catapult).toBe(0);
-    expect(fight(g, 'aegean', right).res.outcome).toBe('breached');
-    expect(fight(g, 'aegean', right).res.outcome).toBe('captured');
+    expect(fight(g, 'bursa', right).res.outcome).toBe('breached');
+    expect(fight(g, 'bursa', right).res.outcome).toBe('captured');
   });
 });
 
 describe('gedik', () => {
   it('tarafsız bölge de tek doğruyla alınmaz', () => {
-    expect(fight(g, 'aegean', right, null).res.outcome).toBe('breached');
-    expect(g.regions.aegean.owner).toBeNull();
-    expect(fight(g, 'aegean', right, null, { stage: 2 }).res.outcome).toBe('captured');
-    expect(g.regions.aegean).toMatchObject({ owner: 'p0', shields: 1, breach: null });
+    expect(fight(g, 'bursa', right, null).res.outcome).toBe('breached');
+    expect(g.regions.bursa.owner).toBeNull();
+    expect(fight(g, 'bursa', right, null, { stage: 2 }).res.outcome).toBe('captured');
+    expect(g.regions.bursa).toMatchObject({ owner: 'p0', shields: 1, breach: null });
   });
   it('ikinci soru kaçarsa gedik kalır ve sonraki saldırıda tek doğru yeter; o da kaçarsa kapanır', () => {
-    fight(g, 'aegean', right, null);
-    fight(g, 'aegean', wrong, null, { stage: 2 });
-    expect(answersNeeded(g, 'p0', 'aegean')).toBe(1);
-    expect(answersNeeded(g, 'p1', 'aegean')).toBe(2); // gedik yalnızca açana yarar
-    fight(g, 'aegean', wrong, null);
-    expect(answersNeeded(g, 'p0', 'aegean')).toBe(2);
+    fight(g, 'bursa', right, null);
+    fight(g, 'bursa', wrong, null, { stage: 2 });
+    expect(answersNeeded(g, 'p0', 'bursa')).toBe(1);
+    expect(answersNeeded(g, 'p1', 'bursa')).toBe(2); // gedik yalnızca açana yarar
+    fight(g, 'bursa', wrong, null);
+    expect(answersNeeded(g, 'p0', 'bursa')).toBe(2);
   });
   it('seçkin birlik zor soru getirir, alınan bölge korunaklı olur', () => {
-    fight(g, 'aegean', right, null);
-    expect(pickDifficulty(g, 'p0', 'aegean', 'storm', 'elite')).toBe('hard');
-    fight(g, 'aegean', right, null, { stage: 2, tactic: 'elite' });
-    expect(g.regions.aegean).toMatchObject({ owner: 'p0', shields: GARRISON_SHIELDS });
+    fight(g, 'bursa', right, null);
+    expect(pickDifficulty(g, 'p0', 'bursa', 'storm', 'elite')).toBe('hard');
+    fight(g, 'bursa', right, null, { stage: 2, tactic: 'elite' });
+    expect(g.regions.bursa).toMatchObject({ owner: 'p0', shields: GARRISON_SHIELDS });
   });
   it('gedik sorusu yarım, fetih sorusu tam altın verir', () => {
-    const pay = (phase: DuelState['phase']) => computeResult(g, duelOn(g, 'aegean', { phase }), right, null).gold.p0;
+    const pay = (phase: DuelState['phase']) => computeResult(g, duelOn(g, 'bursa', { phase }), right, null).gold.p0;
     expect(Math.abs(pay('storm') - pay('breach') * 2)).toBeLessThanOrEqual(5);
   });
   it('yağma altını sahibinden alır, bölge kalır, gedik kapanır; altın eksiye düşmez', () => {
-    g.regions.aegean.owner = 'p1';
-    fight(g, 'aegean', right);
+    g.regions.bursa.owner = 'p1';
+    fight(g, 'bursa', right);
     g.players[1].gold = 40;
     const before = g.players[0].gold;
-    raid(g, duelOn(g, 'aegean'), 'tr');
+    raid(g, duelOn(g, 'bursa'), 'tr');
     expect(g.players[0].gold).toBe(before + RAID_GOLD);
     expect(g.players[1].gold).toBe(0);
-    expect(g.regions.aegean).toMatchObject({ owner: 'p1', breach: null });
+    expect(g.regions.bursa).toMatchObject({ owner: 'p1', breach: null });
   });
   it('kale dikmek gediği kapatır', () => {
     Object.assign(g.regions.istanbul, { breach: 'p1' });
@@ -161,10 +161,10 @@ describe('başkent', () => {
     expect(computeResult(g, duelOn(g, 'paris'), right, slow).attackerWins).toBe(false);
   });
   it('arayı açan oyuncuya saldırı soruları zorlaşır; yolculukta bölümün zorluğu geçerlidir', () => {
-    const hard = () => Array.from({ length: 2000 }, () => pickDifficulty(g, 'p0', 'aegean', 'breach')).filter((d) => d === 'hard').length;
+    const hard = () => Array.from({ length: 2000 }, () => pickDifficulty(g, 'p0', 'bursa', 'breach')).filter((d) => d === 'hard').length;
     expect(frontRunner(g)).toBeNull();
     const even = hard();
-    for (const id of REALM_REGIONS.anatolia) if (id !== 'aegean') g.regions[id].owner = 'p0';
+    for (const id of REALM_REGIONS.anatolia) if (id !== 'bursa') g.regions[id].owner = 'p0';
     expect(frontRunner(g)).toBeNull(); // ilk turlarda sayılmaz
     g.round = FRONT_RUNNER.fromRound;
     expect(frontRunner(g)?.id).toBe('p0');
@@ -219,7 +219,7 @@ describe('diyar bonusu', () => {
     take('anatolia');
     take('arabia');
     expect(fortressCost(g, 'p0')).toBeLessThan(FORTRESS_COST);
-    expect(duelSeconds(g, 'p0')).toBeGreaterThan(DUEL_SECONDS);
+    expect(headStart(g, 'p0')).toBeGreaterThan(0);
   });
   it('joker hediyesi üç turda bir gelir', () => {
     take('rumelia');
@@ -230,7 +230,7 @@ describe('diyar bonusu', () => {
 });
 
 it('çift altın jokeri ödülü ikiye katlar', () => {
-  const gold = (used: DuelState['used']) => computeResult(g, duelOn(g, 'aegean', { used }), right, null).gold.p0;
+  const gold = (used: DuelState['used']) => computeResult(g, duelOn(g, 'bursa', { used }), right, null).gold.p0;
   expect(gold(['double'])).toBe(gold([]) * 2);
 });
 
@@ -280,7 +280,7 @@ describe('devletler', () => {
   it('gelir, süre, kale ve joker üstünlükleri işler', () => {
     const plain = as('russia');
     expect(incomeOf(as('mamluk'), 'p0')).toBeGreaterThan(incomeOf(plain, 'p0'));
-    expect(duelSeconds(as('safavid'), 'p0')).toBeGreaterThan(duelSeconds(plain, 'p0'));
+    expect(headStart(as('safavid'), 'p0')).toBeGreaterThan(headStart(plain, 'p0'));
     expect(fortressCost(as('habsburg'), 'p0')).toBeLessThan(FORTRESS_COST);
     const s = as('ottoman');
     expect(s.players[0].jokers.catapult).toBe(1);
@@ -297,8 +297,11 @@ describe('devletler', () => {
     expect(late(right.timeMs + head - 100)).toBe(false);
     expect(late(right.timeMs + head + 100)).toBe(true);
   });
+  it('1v1 maçta hiçbir devlete bölge katılmaz', () => {
+    for (const b of BANNERS) expect(vassalCount(b.perk, 2)).toBe(0);
+  });
   it('ilk fetihlerde komşu boş bölge de katılır; sahipli bölge asla, hak bitince hiçbiri', () => {
-    const s = newGameState('1v1', 'russia', 'medium', 'normal');
+    const s = newGameState('1v2', 'russia', 'medium', 'normal');
     s.players[1].bannerId = 'mamluk';
     setCapital(s, 'p0', 'moscow', 'tr');
     s.phase = 'play';

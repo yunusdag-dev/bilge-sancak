@@ -14,6 +14,7 @@ const FIRE = 0; // alevle doğar, dumana döner
 const EMBER = 1; // yerçekimiyle düşen kor
 const DUST = 2;
 const FLASH = 3;
+const CLOD = 4; // sıçrayan toprak, kar topağı ya da su damlası
 
 /** Hep aynı diziyi veren sayaç: iki telefonda aynı patlama görünür, testte de aynı kare çıkar */
 const dice = (seed: number) => () => {
@@ -75,20 +76,23 @@ export function crackTexture(): Texture {
   return cracks;
 }
 
+const shade = new Color();
 const blend = { transparent: true, depthWrite: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor } as const;
 
 const PARTICLE_VERT = /* glsl */ `
-attribute vec3 aFrom; attribute vec3 aVel; attribute vec4 aInfo; attribute float aSeed;
+attribute vec3 aFrom; attribute vec3 aVel; attribute vec4 aInfo; attribute float aSeed; attribute vec3 aTint;
 uniform float uTime; uniform float uBig;
-varying vec2 vUv; varying float vK; varying float vKind; varying float vSeed;
+varying vec2 vUv; varying float vK; varying float vKind; varying float vSeed; varying vec3 vTint;
 void main() {
+  vTint = aTint;
   float age = uTime - aInfo.x;
   vK = age / aInfo.y; vKind = aInfo.w; vSeed = aSeed; vUv = uv;
   if (vK <= 0. || vK >= 1.) { gl_Position = vec4(2., 2., 2., 1.); return; }
   bool ember = vKind > .5 && vKind < 1.5;
-  float drag = ember ? .9 : 3.4;
+  bool clod = vKind > 3.5;
+  float drag = ember || clod ? .9 : 3.4;
   float run = (1. - exp(-drag * age)) / drag;
-  float pull = ember ? -58. : 5.;
+  float pull = ember || clod ? -58. : 5.;
   vec3 p = aFrom + (aVel * run + vec3(0., pull * age * age, 0.)) * uBig;
   p.y = max(p.y, .8);
   vec4 mv = modelViewMatrix * vec4(p, 1.);
@@ -102,20 +106,23 @@ void main() {
     mv.xy += d * q.x * (w + speed * .055 * uBig) + vec2(-d.y, d.x) * q.y * w;
   } else {
     float a = aSeed * 6.28 + (aSeed - .5) * age * 1.6;
-    float s = aInfo.z * uBig * (vKind > 2.5 ? 1. - vK * .5 : .4 + 1.15 * (1. - exp(-vK * 4.5)));
+    float s = aInfo.z * uBig * (clod ? 1. - vK * .35 : vKind > 2.5 ? 1. - vK * .5 : .4 + 1.15 * (1. - exp(-vK * 4.5)));
     mv.xy += mat2(cos(a), sin(a), -sin(a), cos(a)) * q * s;
   }
   gl_Position = projectionMatrix * mv;
 }`;
 
 const PARTICLE_FRAG = /* glsl */ `
-uniform sampler2D uNoise; uniform vec3 uDust; uniform vec3 uSpark;
-varying vec2 vUv; varying float vK; varying float vKind; varying float vSeed;
+uniform sampler2D uNoise; uniform vec3 uSpark; uniform float uThick;
+varying vec2 vUv; varying float vK; varying float vKind; varying float vSeed; varying vec3 vTint;
 void main() {
   vec2 c = vUv * 2. - 1.;
   float r = length(c);
   vec4 o;
-  if (vKind > 2.5) {
+  if (vKind > 3.5) {
+    float a = smoothstep(1., .7, r + (vSeed - .5) * .3) * (1. - smoothstep(.75, 1., vK));
+    o = vec4(vTint * (.72 + c.y * .28) * a, a);
+  } else if (vKind > 2.5) {
     float star = max(0., 1. - r) * .55 + max(0., 1. - abs(c.x) * 13.) * max(0., 1. - abs(c.y)) + max(0., 1. - abs(c.y) * 13.) * max(0., 1. - abs(c.x));
     float f = star * star * (1. - vK) * (1. - vK);
     o = vec4((uSpark + .7) * 2.2 * f, f * .25);
@@ -129,7 +136,7 @@ void main() {
     float body = smoothstep(1., .35, r + (n - .5) * 1.7) * smoothstep(1., .66, r); // karenin kenarı hiç görünmez
     float alpha = body * smoothstep(0., .06, vK) * (1. - smoothstep(.45, 1., vK + (.5 - n) * .5));
     float light = clamp(.62 + (n - up) * 3.2 + c.y * .22, .2, 1.25);
-    if (vKind > 1.5) o = vec4(uDust * light * alpha * .8, alpha * .8);
+    if (vKind > 1.5) o = vec4(vTint * light * alpha * uThick, alpha * uThick);
     else {
       float heat = clamp((1. - vK * 2.7) * 1.25 + (n - .5) * 2.1 - r * .35, 0., 1.);
       vec3 fire = mix(vec3(.75, .06, .01), vec3(1.9, .62, .07), smoothstep(.08, .5, heat));
@@ -164,10 +171,11 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
-/** `blast` surda patlayan gülle, `fall` düşen başkent, `plant` yere saplanan sancak, `clash` kılıç kılıca */
-export type BlastKind = 'blast' | 'fall' | 'plant' | 'clash';
+/** `march` yürüyen ordunun tozu (taneleri `extra` ile gelir), `blast` surda patlayan gülle, `fall` düşen başkent, `plant` yere saplanan sancak, `clash` kılıç kılıca */
+export type BlastKind = 'blast' | 'fall' | 'plant' | 'clash' | 'march';
 
-interface Grain { from: [number, number, number]; vel: [number, number, number]; at: number; life: number; size: number; kind: number }
+export interface Grain { from: [number, number, number]; vel: [number, number, number]; at: number; life: number; size: number; kind: number; tint?: string }
+export const GRAIN = { DUST, CLOD };
 
 function grains(kind: BlastKind, few: boolean, trail: Curve<Vector3> | null, home: Vector3, flight: number): Grain[] {
   const rnd = dice(kind.length * 97 + 3);
@@ -192,7 +200,7 @@ function grains(kind: BlastKind, few: boolean, trail: Curve<Vector3> | null, hom
     list.push({ from: [0, 4, 0], vel: [0, 0, 0], at: 0, life: 0.2, size: 46, kind: FLASH });
     burst(20, DUST, (a) => ({ vel: out(a, 48 + rnd() * 32, 3 + rnd() * 8), at: 0, life: 0.8 + rnd() * 0.5, size: 11 + rnd() * 7 }));
     burst(46, EMBER, (a) => ({ vel: out(a, 16 + rnd() * 50, 36 + rnd() * 50), at: 0, life: 0.6 + rnd() * 0.7, size: 1 + rnd() * 0.8 }));
-  } else {
+  } else if (kind === 'clash') {
     // Üç vuruş: her birinde çakan ışık ve saçılan kıvılcım
     for (const [at, x, y] of [[0.1, -6, 8], [0.27, 5, 10], [0.46, 0, 7]]) {
       list.push({ from: [x, y, 0], vel: [0, 0, 0], at, life: 0.16, size: 22, kind: FLASH });
@@ -213,9 +221,9 @@ function grains(kind: BlastKind, few: boolean, trail: Curve<Vector3> | null, hom
   return list;
 }
 
-const GROUND: Record<BlastKind, { size: number; heat: number } | null> = { blast: { size: 92, heat: 1 }, fall: { size: 122, heat: 1 }, plant: { size: 64, heat: 0.3 }, clash: null };
+const GROUND: Record<BlastKind, { size: number; heat: number } | null> = { blast: { size: 92, heat: 1 }, fall: { size: 122, heat: 1 }, plant: { size: 64, heat: 0.3 }, clash: null, march: null };
 
-export function Blast({ kind, start, at, end, position, color, few, trail = null, flight = 0, loop = 0 }: {
+export function Blast({ kind, start, at, end, position, color, few, trail = null, flight = 0, loop = 0, extra, dust = '#d3c2a0' }: {
   kind: BlastKind;
   start: RefObject<number>; // savaşın başladığı an (performance.now)
   at: number; // çarpma anı (sn)
@@ -225,12 +233,14 @@ export function Blast({ kind, start, at, end, position, color, few, trail = null
   few: boolean;
   trail?: Curve<Vector3> | null;
   flight?: number;
+  extra?: Grain[];
+  dust?: string; // havalanan tozun rengi: toprağa göre
   loop?: number; // bekleyen birlik bu aralıkla yeniden vurur
 }) {
   const group = useRef<Group>(null);
   const ground = GROUND[kind];
   const { geometry, puffs, plane, floor } = useMemo(() => {
-    const list = grains(kind, few, trail, position, flight);
+    const list = extra ? extra.filter((_, i) => !few || i % 4 === 0) : grains(kind, few, trail, position, flight);
     const quad = new PlaneGeometry(1, 1);
     const g = new InstancedBufferGeometry();
     g.index = quad.index;
@@ -241,11 +251,12 @@ export function Blast({ kind, start, at, end, position, color, few, trail = null
     put('aVel', 3, (p) => p.vel);
     put('aInfo', 4, (p) => [p.at, p.life, p.size, p.kind]);
     put('aSeed', 1, (_, i) => [(i * 0.618) % 1]);
+    put('aTint', 3, (p) => shade.set(p.tint ?? dust).toArray());
     g.instanceCount = list.length;
     const spark = new Color(kind === 'plant' ? color : '#ffc25a');
     return {
       geometry: g,
-      puffs: new ShaderMaterial({ ...blend, vertexShader: PARTICLE_VERT, fragmentShader: PARTICLE_FRAG, uniforms: { uTime: { value: -9 }, uBig: { value: 1 }, uNoise: { value: noiseTexture() }, uDust: { value: new Color('#d3c2a0') }, uSpark: { value: spark } } }),
+      puffs: new ShaderMaterial({ ...blend, vertexShader: PARTICLE_VERT, fragmentShader: PARTICLE_FRAG, depthTest: kind !== 'march', uniforms: { uThick: { value: kind === 'march' ? 0.5 : 0.8 }, uTime: { value: -9 }, uBig: { value: 1 }, uNoise: { value: noiseTexture() }, uSpark: { value: spark } } }),
       plane: new PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
       floor: new ShaderMaterial({
         ...blend, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
@@ -254,7 +265,7 @@ export function Blast({ kind, start, at, end, position, color, few, trail = null
         uniforms: { uTime: { value: 0 }, uEnd: { value: end - at }, uHeat: { value: ground?.heat ?? 0 }, uGlow: { value: new Color(kind === 'plant' ? color : '#ff7a1e') }, uCracks: { value: crackTexture() } },
       }),
     };
-  }, [kind, few, trail, position, flight, color, end, at, ground]);
+  }, [kind, few, trail, position, flight, color, end, at, ground, extra, dust]);
   useEffect(() => () => { geometry.dispose(); puffs.dispose(); plane.dispose(); floor.dispose(); }, [geometry, puffs, plane, floor]);
 
   useFrame(({ camera }) => {
@@ -275,7 +286,7 @@ export function Blast({ kind, start, at, end, position, color, few, trail = null
 
   return (
     <group ref={group} position={position}>
-      <mesh geometry={geometry} material={puffs} frustumCulled={false} renderOrder={6} />
+      <mesh geometry={geometry} material={puffs} frustumCulled={false} renderOrder={kind === 'march' ? 4 : 6} />
       {ground && <mesh geometry={plane} material={floor} position-y={2.6} frustumCulled={false} renderOrder={4} visible={false} />}
     </group>
   );

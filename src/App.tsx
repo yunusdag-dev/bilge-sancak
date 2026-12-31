@@ -10,7 +10,7 @@ import { FriendsScreen, InviteToast } from './components/Friends';
 import { initFriends, useFriends } from './multiplayer/friends';
 import { initInvites } from './multiplayer/invite';
 import { useNet } from './multiplayer/net';
-import { duelOf } from './utils/round';
+import { duelOf, staged } from './utils/round';
 import { checkForPack } from './questions/pack';
 import { initAds } from './ads';
 import { initAuth, useAuth } from './utils/auth';
@@ -24,8 +24,9 @@ import type { FxEvent } from './types';
 import { ErrorBoundary, Quiet } from './components/ErrorBoundary';
 import { StudioIntro } from './studio/StudioIntro';
 import { LoadingScreen } from './studio/LoadingScreen';
-import { leavesGame } from './studio/leaving';
-import { atRoot } from './utils/native';
+import { goBackThere, markPlace } from './studio/returning';
+import { exitGame, useRootBack } from './utils/native';
+import { askLeave, LeaveDialog } from './components/LeaveDialog';
 
 /** Son fethin sancağı dikiliyor; bitiş ekranı bunu bekler. Harita ekranı olayı kendisi temizler. */
 const planting = (fx: FxEvent | null) => !!fx && plantAt(fx) >= 0;
@@ -36,14 +37,14 @@ function introVolume() {
   return soundOn ? sfxVolume : 0;
 }
 
-export default function App() {
-  const [film, setFilm] = useState(true);
-  const [filmed, setFilmed] = useState(false); // ilk film bitti, yükleme başlasın
-  const [loading, setLoading] = useState(true); // bir kez yapılır: oyuna geri dönüşte yalnız film oynar
+/** `restored`: arkadaki oyunu telefon kapatmıştı; film oynamaz, oyuncu bıraktığı yere döner. */
+export default function App({ restored = false }: { restored?: boolean }) {
+  const [film, setFilm] = useState(!restored);
+  const [filmed, setFilmed] = useState(restored); // film bitti, yükleme başlasın
+  const [loading, setLoading] = useState(true);
   const intro = film || loading; // ikisi de bitince müzik başlar
   const filming = useRef(intro);
   filming.current = intro;
-  const [away, setAway] = useState(false); // ana menüden çıkıldı; dönünce açılış yeniden oynar
   const screen = useGame((s) => s.screen);
   const localEnded = useGame((s) => s.game?.phase === 'ended' && !s.scenes.length && !planting(s.fx)); // son savaş ekranda bitsin
   const netPhase = useNet((s) => s.match?.game.phase ?? null);
@@ -54,6 +55,10 @@ export default function App() {
   const localDuel = useGame((s) => !!s.duel || s.scenes[0]?.kind === 'result');
   const netDuel = useNet((s) => !!s.match && (!!duelOf(s.match, `p${s.seat}`) || s.scenes[0]?.kind === 'result'));
   const inDuel = netPhase ? netDuel : localDuel;
+  // Düello müziği yalnızca düello meydanında çalar; sahipsiz yere saldırıda harita müziği sürer
+  const localStage = useGame((s) => { const d = s.scenes[0]?.duel ?? s.duel; return !!d && staged(d); });
+  const netStage = useNet((s) => { const d = s.match && (s.scenes[0]?.duel ?? duelOf(s.match, `p${s.seat}`)); return !!d && staged(d); });
+  const onStage = inDuel && (netPhase ? netStage : localStage);
 
   // Soru güncellemesi: yalnızca açılışta ve ana menüdeyken; maç sırasında ağ isteği yok
   // Aydınlatma okunmadan dışarıya hiçbir bağlantı kurulmaz; reklam SDK'sı reklam tercihini de bekler
@@ -91,12 +96,10 @@ export default function App() {
   // Telefonda başka uygulamaya geçilince müzik arkada çalmaya devam etmesin
   useEffect(() => {
     const onVis = () => {
-      if (!document.hidden) setAway(false);
-      else if (leavesGame({ atRoot: atRoot(), screen: useGame.getState().screen, inMatch: !!useNet.getState().match, informed: informed(usePrivacy.getState()) })) {
-        setFilm(true); // müzik de susar
-        setAway(true);
-      }
+      if (document.hidden) markPlace();
       setAudioPaused(document.hidden);
+      const net = useNet.getState(); // rakip beni boşuna beklemesin
+      if (document.hidden) net.away(); else net.back();
     };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('focus', wakeAudio);
@@ -109,7 +112,7 @@ export default function App() {
   }, []);
 
   const inMatch = screen === 'game' || !!netPhase;
-  useEffect(() => music.setScene(!inMatch ? 'menu' : inDuel ? 'duel' : 'match'), [inMatch, inDuel]);
+  useEffect(() => music.setScene(!inMatch ? 'menu' : onStage ? 'duel' : 'match'), [inMatch, onStage]);
 
   // Müzik açma/kapama senkronizasyonu
   useEffect(() => {
@@ -125,6 +128,10 @@ export default function App() {
     setMusicDucked(inDuel);
   }, [inDuel]);
 
+  useEffect(() => { if (restored) goBackThere(); }, [restored]);
+  // Açık pencere ve alt ekran yokken geri tuşu: çıkmadan önce sorulur
+  useRootBack(() => askLeave('game', exitGame));
+
   const filmOver = () => { setFilmed(true); setFilm(false); };
 
   return (
@@ -134,7 +141,8 @@ export default function App() {
       </ErrorBoundary>
       <Quiet><InviteToast quiet={intro || !mayConnect || askAds || inDuel || !!netPhase} /></Quiet>
       <Quiet onFail={() => setLoading(false)}><LoadingScreen go={filmed} lang={lang} onDone={() => setLoading(false)} /></Quiet>
-      {away ? <div className="studio studio-back" /> : <Quiet onFail={filmOver}><StudioIntro onDone={filmOver} volume={introVolume} cover={!loading} /></Quiet>}
+      {!restored && <Quiet onFail={filmOver}><StudioIntro onDone={filmOver} volume={introVolume} cover={!loading} /></Quiet>}
+      <LeaveDialog lang={lang} />
     </div>
   );
 }

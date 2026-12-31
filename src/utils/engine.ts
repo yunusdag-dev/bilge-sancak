@@ -3,18 +3,19 @@
  * Verilen GameState kopyasını değiştirir; kopyayı almak çağıranın işidir.
  */
 import type {
-  AnswerResult, Banner, Difficulty, DuelOutcome, DuelResult, DuelState, Exam, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Player, Question, SiegePhase, StatePerk, Tactic,
+  AnswerResult, Banner, Difficulty, DuelOutcome, DuelResult, DuelState, FxEvent, GameLength, GameMode, GameState, JokerKind, Kind, Lang, Player, Question, SiegePhase, StatePerk, Tactic,
 } from '../types';
-import { BANNERS, getBanner } from '../data/banners';
+import { examOf } from '../data/questions/exam';
+import { BANNERS, getBanner, landsFor } from '../data/banners';
 import { CHAPTER_MAP } from '../data/journey';
 import { GREAT_CITIES, REALMS, REALM_MAP, type Realm } from '../data/realms';
 import { REALM_REGIONS, REGION_MAP } from '../data/regions';
 import { outcomeKey, t } from './i18n';
 import { random, shuffle } from './rng';
 import {
-  BOT_GUARD_HARDER, CAPITAL_GAP, CAPITAL_LOOT, CAPITAL_ROOM, CAPITAL_SHIELDS, CAPITAL_SIEGE, CITY_INCOME, DUEL_SECONDS, EXAM_SPORTS_AS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION,
+  BOT_GUARD_HARDER, CAPITAL_GAP, CAPITAL_LOOT, CAPITAL_ROOM, CAPITAL_SHIELDS, CAPITAL_SIEGE, CITY_INCOME, EXAM_SPORTS_AS, EXTRA_TIME_PERK, FORTRESS_COST, FORTRESS_DISCOUNT, FORTRESS_MIN, FRONT_RUNNER, GARRISON_SHIELDS, INCOME_PER_REGION,
   JOKER_EVERY, PHASE_PAY, QUESTION_MIX, RAID_GOLD, REALM_SCORE, RETREATS, REWARDS, ROUNDS, START_GOLD, START_JOKERS,
-  JOURNEY_LEVELS, VASSAL_FEW_PLAYERS,
+  JOURNEY_LEVELS,
 } from '../config/gameBalance';
 import { fortLimit, speedBonus, streakMultiplier } from './rules';
 
@@ -64,11 +65,11 @@ export const isStrategic = (g: GameState, pid: string, regionId: string): boolea
   || REGION_MAP[regionId].neighbors.some((n) => g.regions[n].owner && g.regions[n].owner !== pid);
 
 /** Devletin uzman olduğu kategori; sınav modunda spor sorusu çıkmadığı için yerine başka bir kategori geçer. */
-export const expertCategory = (perk: StatePerk, exam?: Exam) => (exam && perk.category === 'sports' ? EXAM_SPORTS_AS : perk.category);
+export const expertCategory = (perk: StatePerk, kind?: Kind) => (examOf(kind) && perk.category === 'sports' ? EXAM_SPORTS_AS : perk.category);
 
-export const duelSeconds = (g: GameState, pid: string) =>
-  DUEL_SECONDS + heldRealms(g, pid).filter((r) => r.extraTime).length * EXTRA_TIME_PERK
-  + (perkOf(player(g, pid)!).seconds ?? 0);
+/** Herkesin süresi aynıdır (DUEL_SECONDS). Diyar ve devlet üstünlüğü süreyi uzatmaz: verilen cevap bu kadar saniye daha hızlı sayılır. */
+export const headStart = (g: GameState, pid: string) =>
+  heldRealms(g, pid).filter((r) => r.extraTime).length * EXTRA_TIME_PERK + (perkOf(player(g, pid)!).seconds ?? 0);
 
 export const scoreOf = (g: GameState, p: Player) => {
   const rs = Object.values(g.regions).filter((r) => r.owner === p.id);
@@ -135,21 +136,33 @@ export const answersNeeded = (g: GameState, pid: string, regionId: string) => {
   return (r.hasFortress ? 1 : 0) + (r.breach === pid ? 1 : 2) + (r.isCapital ? r.shields - 1 : 0);
 };
 
-export function pickDifficulty(g: GameState, attackerId: string, regionId: string, phase: SiegePhase, tactic?: Tactic): Difficulty {
-  if (tactic === 'elite') return 'hard';
+/** Bu adımda sorunun kolay ve orta çıkma olasılığı. */
+function mixOf(g: GameState, attackerId: string, regionId: string, phase: SiegePhase): { easy: number; medium: number } {
   const r = g.regions[regionId];
   const w = phase === 'contest' ? QUESTION_MIX.contest : phase === 'fort' ? QUESTION_MIX.strong : r.isCapital ? QUESTION_MIX.capital[phase] : QUESTION_MIX[phase === 'breach' ? 'breach' : 'storm'];
-  const x = random();
   const owner = player(g, r.owner);
   const guard = owner?.isBot && !player(g, attackerId)!.isBot ? BOT_GUARD_HARDER[owner.botLevel ?? 'medium'] : 0;
   // Yarışta soru ortaktır: kimin önde olduğu ya da kimin savunduğu zorluğu değiştirmez
   const easy = w.easy - (g.chapter ? JOURNEY_LEVELS[g.chapter].harder : phase === 'contest' ? 0 : guard + (frontRunner(g)?.id === attackerId ? FRONT_RUNNER.harder : 0));
-  return x < easy ? 'easy' : x < easy + w.medium ? 'medium' : 'hard';
+  return { easy, medium: w.medium };
 }
+
+/** Bir soruyu cevaplayan savaşlar. */
+export interface Ask { attackerId: string; regionId: string; phase: SiegePhase }
+/** Ortak sorunun zorluğu: soruyu paylaşan savaşların ortalaması. Tek savaş varsa o adımın kendi zorluğudur. */
+export function sharedDifficulty(g: GameState, asks: Ask[]): Difficulty {
+  const x = random();
+  const mixes = asks.map((a) => mixOf(g, a.attackerId, a.regionId, a.phase));
+  const easy = mixes.reduce((n, m) => n + m.easy, 0) / mixes.length;
+  const medium = mixes.reduce((n, m) => n + m.medium, 0) / mixes.length;
+  return x < easy ? 'easy' : x < easy + medium ? 'medium' : 'hard';
+}
+export const pickDifficulty = (g: GameState, attackerId: string, regionId: string, phase: SiegePhase, tactic?: Tactic): Difficulty =>
+  (tactic === 'elite' ? 'hard' : sharedDifficulty(g, [{ attackerId, regionId, phase }]));
 
 // ---------- kurulum ----------
 
-export function newGameState(mode: GameMode, bannerId: string, botLevel: Difficulty, length: GameLength, exam?: Exam): GameState {
+export function newGameState(mode: GameMode, bannerId: string, botLevel: Difficulty, length: GameLength, exam?: Kind): GameState {
   return { ...newMatchState([bannerId], Number(mode[2]), botLevel, length), mode, ...(exam ? { exam } : {}) };
 }
 
@@ -202,7 +215,8 @@ export function newMatchState(humans: string[], bots: number, botLevel: Difficul
 const seatsOf = (g: GameState) => CHAPTER_MAP[g.chapter ?? '']?.seats;
 /** Devletin önerilen başkentleri, tercih sırasıyla: bölümün hazır yeri ya da tarihî başkenti ve ata toprakları. */
 export function historicSeats(g: GameState, p: Player): string[] {
-  const { home, lands } = getBanner(p.bannerId);
+  const banner = getBanner(p.bannerId);
+  const [home, lands] = [banner.home, landsFor(banner, g.players.length)];
   const seats = seatsOf(g);
   return seats ? [seats[g.players.indexOf(p)] ?? home].filter((id) => inPlay(g, id)) : [home, ...lands];
 }
@@ -235,7 +249,8 @@ export const canSettle = (g: GameState, pid: string, regionId: string): boolean 
  * Ata toprağı alınamıyorsa (dolu ya da başka bir devlete bitişik) yerine başkente en yakın uygun bölge gelir.
  */
 function grantLands(g: GameState, p: Player) {
-  const { home, lands } = getBanner(p.bannerId);
+  const banner = getBanner(p.bannerId);
+  const [home, lands] = [banner.home, landsFor(banner, g.players.length)];
   const mine = [p.capitalId!];
   const waiting = new Set(g.players.filter((x) => !x.capitalId).flatMap((x) => historicSeats(g, x)));
   const free = (id: string) => inPlay(g, id) && g.regions[id].owner === null && REGION_MAP[id].neighbors.every((n) => g.regions[n].owner === null || g.regions[n].owner === p.id);
@@ -269,7 +284,7 @@ export function setCapital(g: GameState, pid: string, regionId: string, lang: La
 function finish(g: GameState) {
   g.phase = 'ended';
   g.orders = {};
-  for (const k of ['battles', 'done', 'taken', 'front'] as const) delete g[k];
+  for (const k of ['battles', 'volley', 'bouts', 'taken', 'front'] as const) delete g[k];
   const alive = g.players.filter((p) => p.alive);
   g.winnerId = [...alive].sort((a, b) => scoreOf(g, b) - scoreOf(g, a))[0]?.id ?? null;
 }
@@ -287,7 +302,7 @@ export function endIfDecided(g: GameState): boolean {
 export function endRound(g: GameState) {
   if (endIfDecided(g)) return;
   g.orders = {};
-  for (const k of ['battles', 'done', 'taken', 'front'] as const) delete g[k];
+  for (const k of ['battles', 'volley', 'bouts', 'taken', 'front'] as const) delete g[k];
   g.round++;
   if (g.round > g.maxRounds) return finish(g);
   for (const p of g.players) {
@@ -350,20 +365,20 @@ export function outpaced(attacker: Player, defender: Player, attMs: number, defM
 
 /** Sınav karnesi: oyuncunun cevapladığı (veya süresi dolan) her soru dersine yazılır; geri çekilme sayılmaz. */
 export function markReport(g: Pick<GameState, 'exam' | 'report'>, q: Question, correct: boolean) {
-  if (!g.exam || !q.subject) return;
+  if (!examOf(g.exam) || !q.subject) return;
   const [asked, right] = g.report?.[q.subject] ?? [0, 0];
   g.report = { ...g.report, [q.subject]: [asked + 1, right + (correct ? 1 : 0)] };
 }
 
 /** Bir sorudan kazanılan altın; bilemeyen 0 alır. Doğrudan ödenmez (payAnswers). */
-export function rewardFor(g: GameState, duel: DuelState, p: Player, r: AnswerResult): { gold: number; bonus: number } {
+export function rewardFor(g: GameState, duel: DuelState, p: Player, r: AnswerResult, pay = PHASE_PAY[duel.phase]): { gold: number; bonus: number } {
   if (!r.correct) return { gold: 0, bonus: 0 };
   const q = duel.question;
   const own = duel.sides?.[p.id] ?? duel; // süre ve jokerler kişiye özeldir
   const mult = streakMultiplier(p.streak + 1);
   const perk = perkOf(p);
   const expert = q.category === expertCategory(perk, g.exam) ? 1 + perk.categoryBonus : 1;
-  const base = Math.round(((REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, own.seconds)) * PHASE_PAY[duel.phase] * expert) / 5) * 5;
+  const base = Math.round(((REWARDS[q.difficulty] + speedBonus(q.difficulty, r.timeMs, own.seconds)) * pay * expert) / 5) * 5;
   const total = Math.round((base * mult) / 5) * 5;
   return { gold: total * (!p.isBot && own.used.includes('double') ? 2 : 1), bonus: !p.isBot && mult > 1 ? total - base : 0 };
 }
@@ -402,7 +417,7 @@ export function computeResult(g: GameState, duel: DuelState, att: AnswerResult, 
 }
 
 /** Kaç fethe komşu bölge de katılır; az oyunculu maçta toprak yarışı öne çıktığı için sayı ayrıdır. */
-export const vassalCount = (perk: StatePerk, players: number) => perk.vassals?.[players <= VASSAL_FEW_PLAYERS ? 0 : 1] ?? 0;
+export const vassalCount = (perk: StatePerk, players: number) => perk.vassals?.[players - 2] ?? 0;
 
 /** Bu maçta bu oyuncunun hakkı. Başkentleri belirlenmiş bölümde herkes tek bölgeyle, eşit başladığı için telafi yoktur. */
 export const vassalsIn = (g: GameState, p: Player) =>

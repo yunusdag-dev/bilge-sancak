@@ -24,16 +24,18 @@ export const REALM_SCORE = 7;
 
 // ---------- soru ve ödül ----------
 
-/** Genel ve sınav sorularında aynı: uzun soruyu da acele etmeden okumaya yeter. Değişirse match.ts içindeki PROTO artırılır. */
-export const DUEL_SECONDS = 20;
-/** Arabistan ve Acem diyarının ek süresi; iki diyarı birden almak yarım soru süresi kazandırır. */
-export const EXTRA_TIME_PERK = 3;
+/** Her modda ve her savaşta aynı: uzun soruyu da acele etmeden okumaya yeter. Süre uygulama arkadayken de işler (utils/clock.ts). Değişirse match.ts içindeki PROTO artırılır. */
+export const DUEL_SECONDS = 30;
+/** Arabistan ve Acem diyarının üstünlüğü: herkesin süresi aynıdır, bu diyarların sahibi bu kadar saniye önce cevaplamış sayılır; iki diyarı birden almak belirgin ama kesin olmayan bir üstünlüktür. */
+export const EXTRA_TIME_PERK = 1;
 /** Zor soru kolayın 2,5 katı öder: riskli soruyu göze almak (ör. seçkin birlik) buna değsin. */
 export const REWARDS: ByLevel<number> = { easy: 100, medium: 150, hard: 250 };
 /** Hız en fazla yarım ödül ekler: acele eden değil, bilen kazansın. */
 export const SPEED_BONUS_MAX = 0.5;
 /** Gedik sorusu yarım öder: fetih iki soruya çıkınca altın iki katına çıkmasın. */
 export const PHASE_PAY: Record<SiegePhase, number> = { fort: 1, breach: 0.5, keep: 1, storm: 1, contest: 0.5 };
+/** O tur savaşı olmayan ya da biten oyuncu da aynı soruyu aynı anda görür; bilirse savaşanın alacağının bu kadarını alır. */
+export const BENCH_PAY = 0.5;
 /** Üst üste doğru sayısı -> altın çarpanı. 4'ten sonra artmaz: öndeki oyuncu iyice kopmasın. */
 export const STREAK_MULTIPLIER: [streak: number, multiplier: number][] = [[4, 1.5], [3, 1.3], [2, 1.15]];
 /** Sorunun kolay ve orta çıkma olasılığı (kalanı zor). Kale belirgin biçimde zor; başkentte her adım bir öncekinden zor. */
@@ -76,12 +78,23 @@ export const BOT_CONTEST_SECONDS: ByLevel<[number, number]> = { easy: [6, 11], m
 export const ORDER_SECONDS = 60;
 /** Arkadaş maçında sonuç ekranı bu kadar saniye sonra kendiliğinden kapanır; herkes o savaşın bitmesini bekliyor. */
 export const RESULT_SECONDS = 30;
+/** Arkadaş maçında karar istemeyen sonuç kartı bu kadar sonra kendiliğinden kapanır: sıradaki soru iki ekrana da aynı anda gelsin. */
+export const NEXT_SECONDS = 10;
+/** Sorum hazır ama öteki telefon hâlâ görüntü oynatıyorsa en çok bu kadar (ms) beklenir, sonra soru açılır. */
+export const GATE_MS = 15_000;
 /**
  * Arkadaş maçında oyalayan ya da kopan oyuncu maçı kilitlemesin: süresi üstüne grace saniye geçince koltuğuna bot oturur.
  * Oyuncu dönünce yerini geri alır; ama en çok max kez, sonra maçı bot tamamlar. Emir süresi iki kez üst üste dolan
  * telefon (skips) koltuğunu kendisi bota bırakır ve dokununca geri alır.
  */
-export const TAKEOVER = { grace: 60, max: 6, skips: 2 };
+export const TAKEOVER = {
+  grace: 25, // emir, başkent, alan ve gedik kararı: olağan süresinin üstüne
+  answer: 8, // soru: iki ekranda da açıldıktan sonraki süresinin üstüne
+  scenes: 25, // sorum açılacak ama ekranı hâlâ önceki olayları oynatan telefona tanınan pay
+  away: 2, // uygulamadan çıktığını bildirenin sorusu, süresi dolunca beklenmez
+  awayOrder: 30, // uygulamadan çıkanın emri
+  max: 10, skips: 2,
+};
 /** Soruyu okumadan verilen cevap en az bu kadar sürmüş sayılır (ms): hız altını ve eşitlik, insanca olmayan bir süreyle kazanılmaz. */
 export const MIN_ANSWER_MS = 1000;
 /** Emirlerin açıldığı kartın ekranda kalması (ms): başlangıç + oyuncu başına, en çok max. */
@@ -146,6 +159,9 @@ export const RETREATS: Record<GameLength, number> = { short: 1, normal: 2, long:
 // ---------- jokerler ----------
 
 export const JOKERS: JokerKind[] = ['fifty', 'time', 'swap', 'double', 'catapult'];
+export const DUEL_JOKERS = ['fifty', 'time', 'swap', 'double'] as const;
+/** Yolculukta kaybeden oyuncunun reklam izleyip bölüme yeniden başlarken aldığı ek jokerler. */
+export const HELP_JOKERS = { fifty: 1, time: 1, double: 1 } as const;
 /** Yeni oyuncu her jokeri ilk maçında tanısın. Mancınık kaleyi tek hamlede yıktığı için hediye edilmez. */
 export const START_JOKERS: Record<JokerKind, number> = { fifty: 2, time: 1, swap: 1, double: 1, catapult: 0 };
 /** Yaklaşık bir soru ödülü. Mancınık bir kaleden pahalı: kaleyi parayla yıkmak dikmekten ucuz olmamalı. */
@@ -169,6 +185,11 @@ export const BOT_ACCURACY: ByLevel<ByLevel<number>> = {
 export const BOT_SIEGE: ByLevel<{ relief: number; ring: number; crown: number }> = {
   easy: { relief: 0, ring: 0, crown: 0.5 }, medium: { relief: 1.2, ring: 0.5, crown: 1 }, hard: { relief: 2.5, ring: 1.2, crown: 2.5 },
 };
+/**
+ * Sahibi sefere çıkmış toprağı kimse korumaz; saldıranın bilmesi yeter. Bot böyle bir yere saldırırken bilme şansı bu oranla çarpılır:
+ * yoksa her tur sefere çıkan oyuncunun toprağı, eskiden kendi cevabıyla koruduğundan çok daha hızlı erirdi.
+ */
+export const BOT_RAID_KNOWS: ByLevel<number> = { easy: 0.3, medium: 0.27, hard: 0.22 };
 /** Botun cevap süresi (saniye, en az–en çok). Aralık geniş: aynı bot her soruda aynı hızda olmasın. */
 export const BOT_ANSWER_SECONDS: ByLevel<[number, number]> = { easy: [5, 10], medium: [3.3, 7.8], hard: [2.3, 5.8] };
 /** Ek süre üstünlüğünün bota çevrimi: her saniye bilme şansını bu kadar artırır. */
@@ -212,13 +233,6 @@ export const ANSWER_SHOW = { suspenseMs: 900, truthMs: 700, rightMs: 1900, wrong
 /** Düello sahnesi (ms): ara sorudaki kılıç çarpışması ve savaşı bitiren son hücum. Ekrana dokunan beklemez. */
 export const DUEL_SCENE = { clashMs: 1500, finalMs: 2600 };
 
-/**
- * Bu sayıya kadar oyuncusu olan maç "az oyunculu" sayılır (devletlerin `vassals` üstünlüğü için).
- * Az oyunculu maç bir toprak yarışıdır: 1 bölgeyle başlayan Rusya, 5 bölgeyle başlayan Osmanlı'ya yetişemiyordu.
- * Kalabalık maçta ise rakipler birbirini durdurur ve arkası boş olan devletler kendiliğinden toparlanır.
- */
-export const VASSAL_FEW_PLAYERS = 3;
-
 // ---------- Fetih Yolculuğu ----------
 
 export interface JourneyLevel {
@@ -230,24 +244,20 @@ export interface JourneyLevel {
   knows: ByLevel<number>;
   /** Kolay soru olasılığından düşülür (eksi değer kolaylaştırır). */
   harder: number;
-  /** Sorunun bölgeye özgü havuzdan gelme olasılığı. */
-  localShare: number;
-  categories: readonly Category[];
 }
 
 /**
- * Her bölüm bir öncekinden yalnızca birkaç adım zor: önce yeni soru türü ya da yeni rakip, sonra daha bilgili bot.
- * İlk bölüm öğretici: tek rakip, kısa maç, tanıdık üç kategori. Son bölümde bilgi az artar ama strateji ve hız zor bota çıkar;
+ * Her bölüm bir öncekinden yalnızca birkaç adım zor: önce yeni rakip, sonra daha bilgili bot. Sorular bütün bölümlerde her konudan karışık gelir.
+ * İlk bölüm öğretici: tek rakip, kısa maç. Son bölümde bilgi az artar ama strateji ve hız zor bota çıkar;
  * rakip sayısı bu yüzden 3: ölçümde 5 usta rakibe karşı ortalama oyuncu yirmi maçta bir kazanıyordu.
- * Bölgeye özgü sorular çoğunlukta; tamamı olsaydı bölümü tekrar oynayan aynı soruları görürdü.
  */
 export const JOURNEY_LEVELS: Record<string, JourneyLevel> = {
-  ortadogu: { rounds: 12, retreats: 2, bots: 1, botLevel: 'easy', knows: { easy: 0.78, medium: 0.58, hard: 0.36 }, harder: -0.17, localShare: 0.75, categories: ['history', 'geography', 'general'] },
-  horasan: { rounds: 14, retreats: 2, bots: 2, botLevel: 'easy', knows: { easy: 0.83, medium: 0.64, hard: 0.42 }, harder: -0.08, localShare: 0.75, categories: ['history', 'geography', 'general', 'art'] },
-  anadolu: { rounds: 16, retreats: 2, bots: 2, botLevel: 'medium', knows: { easy: 0.86, medium: 0.68, hard: 0.46 }, harder: 0, localShare: 0.75, categories: ['history', 'geography', 'general', 'art', 'sports'] },
-  kuzey: { rounds: 18, retreats: 2, bots: 3, botLevel: 'medium', knows: { easy: 0.89, medium: 0.72, hard: 0.5 }, harder: 0.05, localShare: 0.7, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
-  avrupa: { rounds: 22, retreats: 2, bots: 4, botLevel: 'medium', knows: { easy: 0.92, medium: 0.75, hard: 0.54 }, harder: 0.1, localShare: 0.7, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
-  cihan: { rounds: 30, retreats: 2, bots: 3, botLevel: 'hard', knows: { easy: 0.95, medium: 0.8, hard: 0.6 }, harder: 0.2, localShare: 0, categories: ['history', 'geography', 'general', 'art', 'sports', 'science'] },
+  ortadogu: { rounds: 12, retreats: 2, bots: 1, botLevel: 'easy', knows: { easy: 0.78, medium: 0.58, hard: 0.36 }, harder: -0.17 },
+  horasan: { rounds: 14, retreats: 2, bots: 2, botLevel: 'easy', knows: { easy: 0.83, medium: 0.64, hard: 0.42 }, harder: -0.08 },
+  anadolu: { rounds: 16, retreats: 2, bots: 2, botLevel: 'medium', knows: { easy: 0.86, medium: 0.68, hard: 0.46 }, harder: 0 },
+  kuzey: { rounds: 18, retreats: 2, bots: 3, botLevel: 'medium', knows: { easy: 0.89, medium: 0.72, hard: 0.5 }, harder: 0.05 },
+  avrupa: { rounds: 22, retreats: 2, bots: 4, botLevel: 'medium', knows: { easy: 0.92, medium: 0.75, hard: 0.54 }, harder: 0.1 },
+  cihan: { rounds: 30, retreats: 2, bots: 3, botLevel: 'hard', knows: { easy: 0.95, medium: 0.8, hard: 0.6 }, harder: 0.2 },
 };
 /** Yıldızlar: kazanmak 1; en yakın rakibin puanının bu katına ulaşmak 2 ve 3. Bölümü tekrar oynamanın nedeni. */
 export const STAR_LEAD: [two: number, three: number] = [1.5, 2.2];
@@ -271,6 +281,11 @@ export const RANKED = {
 export const rankedPoints = (length: GameLength, players: number, won: boolean) =>
   Math.round((won ? RANKED.win + RANKED.perRival * (players - 1) : RANKED.loss) * RANKED.length[length]);
 /**
+ * Çevrimiçi maçta günlük hak. KAPALI. Haklar sunucuda sayılır (docs/sunucu/0007-gunluk-hak.sql); buradaki sayılar yalnız bilgidir, test eşitliği denetler.
+ * Açmak için: 0007 sunucuya uygulanır, enabled burada true olur, güncelleme yayılınca sunucudaki anahtar açılır.
+ */
+export const QUOTA = { enabled: false as boolean, free: 3, extra: 3 };
+/**
  * Haftalık ilk üçün hazine sandığı: birinci, ikinci ve üçüncü, dört düello jokerinin her birinden kaçar tane alır.
  * Yalnızca bota karşı maçta ve yolculukta kullanılır; gerçek rakibe karşı üstünlük sağlamaz.
  */
@@ -288,13 +303,19 @@ export const OPEN_ROOM = { autoStart: 20, takeover: 34 };
 
 // ---------- sınav modu ----------
 
+/**
+ * Genel sorularda alanların gelme ağırlığı (düello, yolculuk ve arkadaş maçı): 1'den büyük olan daha sık gelir.
+ * Tarih ve sanat dosyaları kalabalıktır; ağırlıksız bırakılınca maç tarih sınavına dönüyordu. Değişirse PROTO artırılır.
+ */
+export const CATEGORY_WEIGHTS: Record<Category, number> = { history: 0.6, art: 0.75, sports: 0.9, geography: 1.1, science: 1.2, general: 1.25 };
+
 /** Sınav soruları daha uzundur: yarışta bot da okumak için bu kadar saniye fazla harcar. */
 export const BOT_EXAM_READ_SECONDS = 2;
-/** Derslerin gelme ağırlığı; gerçek sınavdaki soru sayılarına yakındır. Güncel bilgiler ve küçük dersler oyunda biraz daha sık gelir. */
+/** Derslerin gelme ağırlığı: sınavdaki yeri ve dersin soru sayısı birlikte gözetilir. Türkçe ve matematik sınavdakinden seyrektir; soruları azdır, 30 saniyede çözülecek olanları sorulur. */
 export const EXAM_WEIGHTS: Record<Exam, Partial<Record<Subject, number>>> = {
-  kpss: { tarih: 27, cografya: 18, vatandaslik: 10, guncel: 8 },
-  tyt: { tarih: 6, cografya: 6, felsefe: 5, din: 4, fizik: 6, kimya: 6, biyoloji: 6 },
-  ayt: { edebiyat: 24, tarih: 16, cografya: 14, felsefe: 7, fizik: 9, kimya: 9, biyoloji: 9 },
+  kpss: { tarih: 27, cografya: 18, vatandaslik: 16, guncel: 8, turkce: 9, matematik: 8 },
+  tyt: { tarih: 12, cografya: 10, turkce: 8, matematik: 7, felsefe: 5, din: 4, fizik: 6, kimya: 6, biyoloji: 6 },
+  ayt: { edebiyat: 24, tarih: 16, cografya: 14, felsefe: 7, fizik: 9, kimya: 9, biyoloji: 9, matematik: 5 },
 };
 /** Sınavda spor dersi yoktur: spor uzmanı devletin bonusu bu kategoride işler. */
 export const EXAM_SPORTS_AS: Category = 'general';

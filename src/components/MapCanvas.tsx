@@ -26,7 +26,7 @@ export interface MapProps {
   onSelect: (id: string | null) => void;
 }
 
-const NEUTRAL_STROKE = '#5d4d32';
+const NEUTRAL_STROKE = '#33281a';
 /** Kıyı gölgesi: tüm oynanabilir toprakların altına tek parça çizilir (filtreden çok daha hızlı). */
 const ALL_LAND = REGIONS.map((r) => r.d).join('');
 const HOME = REGION_MAP.istanbul;
@@ -34,10 +34,10 @@ const LABEL_SIZE = 10.5;
 
 /** Üst üste binmeyen bölge adlarını seçer. Öncelik: seçili bölge, büyük şehirler, sonra diğerleri. */
 function visibleLabels(lang: Lang, mark: number, selectedId: string | null, chapter?: string): Set<string> {
-  const rank = (id: string) => (id === selectedId ? 0 : GREAT_CITIES.has(id) ? 1 : 2);
+  const rank = (id: string) => (!inPlay({ chapter }, id) ? 3 : id === selectedId ? 0 : GREAT_CITIES.has(id) ? 1 : 2);
   const placed: { x: number; y: number; w: number }[] = [];
   const shown = new Set<string>();
-  for (const r of REGIONS.filter((x) => inPlay({ chapter }, x.id)).sort((a, b) => rank(a.id) - rank(b.id))) {
+  for (const r of [...REGIONS].sort((a, b) => rank(a.id) - rank(b.id))) {
     const w = r.name[lang].length * LABEL_SIZE * 0.56 * mark;
     if (placed.some((p) => Math.abs(p.x - r.cx) < (p.w + w) / 2 && Math.abs(p.y - r.cy) < LABEL_SIZE * 1.5 * mark)) continue;
     placed.push({ x: r.cx, y: r.cy, w });
@@ -66,8 +66,8 @@ interface ShapeProps {
 const RegionShape = memo(function RegionShape(p: Pick<ShapeProps, 'id' | 'bannerId' | 'highlighted' | 'fxKind' | 'fxId'> & { closed: boolean; dim: boolean }) {
   const r = REGION_MAP[p.id];
   const b = p.bannerId ? getBanner(p.bannerId) : null;
-  const fill = p.closed ? '#4a4231' : b ? b.color : REALM_MAP[r.realm].tint;
-  const stroke = p.highlighted ? '#ffd24a' : b ? b.accent : NEUTRAL_STROKE;
+  const fill = p.closed ? '#4a4231' : b ? b.field ?? b.color : REALM_MAP[r.realm].tint;
+  const stroke = p.highlighted ? '#ffd24a' : b ? b.ink ?? b.dark : NEUTRAL_STROKE;
   const shake = p.fxKind === 'breach' || p.fxKind === 'capital';
 
   return (
@@ -80,10 +80,10 @@ const RegionShape = memo(function RegionShape(p: Pick<ShapeProps, 'id' | 'banner
         data-rid={p.id}
         d={r.d}
         fill={fill}
-        fillOpacity={p.dim ? 0.5 : b ? 0.92 : 1}
+        fillOpacity={p.dim ? 0.5 : b ? 0.96 : 1}
         stroke={stroke}
         strokeOpacity={p.dim ? 0.6 : 1}
-        strokeWidth={p.highlighted ? 2.8 : 1.1}
+        strokeWidth={p.highlighted ? 2.8 : 1.6}
         vectorEffect="non-scaling-stroke"
         strokeLinejoin="round"
         style={{
@@ -276,19 +276,28 @@ const MapLayers = memo(function MapLayers({ game, lang, selectedId, highlight, d
         })}
       </g>
 
+      {/* Fetih bölümünün dışında kalan yerlerin adı: sönük, dokunulmaz */}
+      <g pointerEvents="none" opacity="0.55">
+        {REGIONS.filter((r) => labels.has(r.id) && !inPlay(game, r.id)).map((r) => (
+          <text key={r.id} transform={`translate(${r.cx} ${r.cy}) scale(${mark})`} textAnchor="middle" fontSize={LABEL_SIZE} fontWeight="700" fill="#fff8e7" stroke="#160f09" strokeWidth="2.4" paintOrder="stroke" fontFamily="Inter, sans-serif">
+            {r.name[lang]}
+          </text>
+        ))}
+      </g>
+
       {/* Taktik Saldırı Önizleme Rotası (seçili düşman/tarafsız bölgeye doğru akan kesikli ok) */}
       {routes.map((r) => {
         const [a, b] = [REGION_MAP[r.fromId], REGION_MAP[r.toId]];
         const arc = arcPath(a.cx, a.cy, b.cx, b.cy);
         return (
         <g key={`${r.fromId}>${r.toId}`} pointerEvents="none">
-          <path d={arc.d} fill="none" stroke="#00000080" strokeWidth="5.5" strokeLinecap="round" />
+          <path d={arc.d} fill="none" stroke="#00000080" strokeWidth="7.5" strokeLinecap="round" />
           <path
             d={arc.d}
             fill="none"
             stroke={r.color}
-            strokeWidth="3"
-            strokeDasharray="8 6"
+            strokeWidth="4.5"
+            strokeDasharray="26 5"
             strokeLinecap="round"
             markerEnd="url(#arrowGold)"
             className="march"

@@ -1,22 +1,25 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Castle, Check, Coins, Crown, DoorOpen, Flag, Flame, Hammer, Swords, Undo2, X } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { DIFFICULTY_NAMES, EXAM_NAMES, outcomeKey, t, topicName } from '../utils/i18n';
-import { ANSWER_SHOW, DUEL_SCENE, PHASE_PAY, RAID_GOLD, RESULT_SECONDS, REWARDS, TIME_JOKER_SECONDS } from '../config/gameBalance';
+import { DIFFICULTY_NAMES, KIND_NAMES, outcomeKey, t, topicName } from '../utils/i18n';
+import { ANSWER_SHOW, BENCH_PAY, DUEL_SCENE, NEXT_SECONDS, PHASE_PAY, RAID_GOLD, RESULT_SECONDS, REWARDS, TIME_JOKER_SECONDS } from '../config/gameBalance';
 import { duelWait } from '../utils/botAI';
 import { expertCategory, frontRunner } from '../utils/engine';
-import type { DuelJoker, Lang, SiegePhase, Tactic } from '../types';
+import type { DuelJoker, GameState, Lang, Peer, SiegePhase, Tactic } from '../types';
+import { BannerBadge } from './Banner';
 import { JOKER_ICONS } from './jokerIcons';
 import { sfx } from '../utils/sound';
+import { startedAt } from '../utils/clock';
 import { haptic } from '../utils/native';
 import { coinFlight, goldenHit, shatter } from '../utils/effects';
-import { canSwap } from '../utils/round';
+import { canSwap, staged } from '../utils/round';
 import { useMapSettings } from '../map3d/settings';
 import { calm, DuelScene, sideways, type Act } from './DuelScene';
 import { Countdown } from './Countdown';
+import { WaitNote } from './WaitNote';
 import { FieldPick, pickerName, TAP_GUARD_MS } from './FieldPick';
 import { RaceRows, wonOnTime } from './RaceRows';
 
@@ -68,6 +71,33 @@ function RaceSteps({ now, total, lang }: { now: number; total: number; lang: Lan
   );
 }
 
+/** Soruyu benimle aynı anda cevaplayanlar: düşünen, cevaplayan ve sonunda kimin bildiği canlı görünür. */
+function Peers({ peers, game, lang, told, openedAt }: { peers: Peer[]; game: GameState; lang: Lang; told: boolean; openedAt: number }) {
+  // Botların cevabı kendi süresinde gelir
+  const [, tick] = useState(0);
+  useEffect(() => {
+    if (told || !openedAt) return;
+    const ids = peers.flatMap((p) => (p.ms ? [setTimeout(() => tick((n) => n + 1), Math.max(0, openedAt + p.ms - Date.now()) + 20)] : []));
+    return () => ids.forEach(clearTimeout);
+  }, [openedAt, told]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!peers.length) return null;
+  return (
+    <div className="mb-2 flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#5a3512]">
+      <span>{t(lang, told ? 'peersTold' : 'peersNow')}</span>
+      {peers.map(({ id, knew, said, ms }) => {
+        const done = said || (!!ms && Date.now() >= openedAt + ms);
+        return (
+          <span key={id} className={`flex items-center gap-1 rounded-full py-0.5 pl-0.5 pr-1.5 ${done && !told ? 'bg-[#c98a22]/35' : 'bg-[#7a4a1a]/12'}`}>
+            <BannerBadge bannerId={game.players.find((p) => p.id === id)!.bannerId} size={18} />
+            {told ? (knew ? <Check size={14} strokeWidth={3} className="text-[#2c5a14]" aria-label={t(lang, 'peerKnew')} /> : <X size={14} strokeWidth={3} className="text-[#8f1620]" aria-label={t(lang, 'peerMissed')} />)
+              : done ? t(lang, 'peerSaid') : <span className="animate-pulse">{t(lang, 'peerThinks')}…</span>}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 /** Şıkların altında "Doğru!" kutusunun kapladığı yer (px, kartın alt boşluğuyla). */
 const VERDICT_ROOM = 122;
 /** Açıklanış adımı: kart iner, askerler çarpışır; bitince sonuç kartı gelir. */
@@ -104,12 +134,17 @@ export function DuelModal() {
   useEffect(() => {
     startRef.current = performance.now();
   }, [qid]);
+  // Süre duvar saatiyle işler: uygulamadan çıkıp dönen oyuncunun sorusu beklemez
+  const clock = `${myId}-${game?.volley?.seed ?? 0}-${game?.volley?.n ?? 0}-${qid}`;
+  const openedAt = useMemo(() => (duel && !duel.result ? startedAt(clock) : 0), [clock]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Bot da benimle aynı soruyu düşünür: sonuç, o da cevaplayana dek açıklanmaz (kayıttan dönünce beklenmez)
   const [told, setTold] = useState<string | null>(duel?.result ? qid : null);
   const rivalBot = duel?.botResult && game?.players.find((p) => p.id === duel.botId && p.isBot) ? duel.botResult : null;
   const contest = duel?.contest ?? null;
-  const rivalMs = contest ? Math.max(0, ...Object.values(contest.bots).map((a) => a.timeMs)) : rivalBot?.timeMs ?? 0;
+  // Soru herkese aynı anda soruldu: hepsi cevaplamadan kimsenin sonucu açılmaz
+  const rivalMs = Math.max(rivalBot?.timeMs ?? 0, ...(duel?.peers ?? []).map((p) => p.ms ?? 0));
+  const idle = !!duel?.idle; // savaşım yok, soruyu altın için cevaplıyorum
   useEffect(() => {
     if (!duel?.result || told === qid) return;
     // Rakip yoksa da renk dokunur dokunmaz yanmaz: önce kısa bir merak anı. Süre dolduysa ya da çekilindiyse beklenmez
@@ -127,9 +162,10 @@ export function DuelModal() {
   // Sahne: kim kazandı ve bu soru savaşı bitirdi mi? Yarışta kazanan son soruda belli olur
   const resumed = useRef(!!duel?.result);
   const out = contest ? contest.outcome : res?.outcome;
-  const iWin = !res || !duel ? false : contest ? (contest.winnerId === undefined ? choice === duel.question.correctIndex : contest.winnerId === myId) : (duel.attackerId === myId) === res.attackerWins;
-  const over = !!res && (contest ? !!contest.winnerId : ['captured', 'capitalFell', 'failed', 'repelled'].includes(res.outcome));
-  const cut = !!res && res.outcome !== 'retreated' && contest?.winnerId !== null && (over || sideways()) && !calm();
+  const iWin = !res || !duel || idle ? false : contest ? (contest.winnerId === undefined ? choice === duel.question.correctIndex : contest.winnerId === myId) : (duel.attackerId === myId) === res.attackerWins;
+  const over = !!res && !idle && (contest ? !!contest.winnerId : ['captured', 'capitalFell', 'failed', 'repelled'].includes(res.outcome));
+  const stage = !!duel && !idle && staged(duel);
+  const cut = stage && !!res && res.outcome !== 'retreated' && contest?.winnerId !== null && (over || sideways()) && !calm();
   const low = useMapSettings((s) => s.perf);
   useEffect(() => {
     if (!res || !duel || step === 2) return;
@@ -162,8 +198,10 @@ export function DuelModal() {
   };
   useEffect(() => {
     if (!res || !online) return;
-    const id = setTimeout(() => closeDuel(), RESULT_SECONDS * 1000);
-    return () => clearTimeout(id);
+    // Bağlantı o an kopuksa karar gitmez: gidene dek yinelenir
+    let again = 0;
+    const id = setTimeout(() => { closeDuel(); again = window.setInterval(() => closeDuel(), 2000); }, (duel?.attackerId === myId && res.outcome === 'breached' ? RESULT_SECONDS : NEXT_SECONDS) * 1000);
+    return () => { clearTimeout(id); clearInterval(again); };
   }, [!!res, qid]); // eslint-disable-line react-hooks/exhaustive-deps
   /** Şıkka iki kez dokunan, yerine gelen düğmeye farkında olmadan basmasın. */
   const close = (tactic?: Tactic) => {
@@ -174,8 +212,8 @@ export function DuelModal() {
     closeDuel(tactic);
   };
   const me = game?.players.find((p) => p.id === myId);
-  const youAttack = contest ? duel?.defenderId !== me?.id : duel?.attackerId === me?.id;
-  const myWins = res ? (youAttack ? res.attackerWins : !res.attackerWins) : false;
+  const youAttack = idle ? false : contest ? duel?.defenderId !== me?.id : duel?.attackerId === me?.id;
+  const myWins = res ? idle || (youAttack ? res.attackerWins : !res.attackerWins) : false;
   const myGold = res && me ? res.gold[me.id] ?? 0 : 0;
   const myBonus = res && me ? res.bonus?.[me.id] ?? 0 : 0;
   const streakBefore = useRef(0);
@@ -192,7 +230,7 @@ export function DuelModal() {
     const chosen = () => card.current?.querySelector('[data-mine]') ?? null;
     const frame = requestAnimationFrame(() => (correct ? goldenHit(chosen()) : shatter(chosen() ?? card.current, card.current)));
     if (correct) {
-      if (!youAttack && myWins) sfx.defendSuccess();
+      if (!youAttack && myWins && !idle) sfx.defendSuccess();
       else sfx.correct();
       coins = window.setTimeout(() => {
         if (myBonus > 0) sfx.streak();
@@ -214,12 +252,12 @@ export function DuelModal() {
   const bot = game.players.find((p) => p.id === duel.botId);
   const myPerk = getBanner(me.bannerId).perk;
   const attacker = game.players.find((p) => p.id === duel.attackerId)!;
-  const defPerk = defender && defender.isBot === attacker.isBot ? getBanner(defender.bannerId) : null; // hız yalnızca denk taraflar arasında sayılır
+  const defPerk = !idle && defender && defender.isBot === attacker.isBot ? getBanner(defender.bannerId) : null; // hız yalnızca denk taraflar arasında sayılır
   const capital = game.regions[duel.regionId].isCapital;
 
   const pick = (i: number) => {
     if (answered || removed.includes(i) || performance.now() - startRef.current < TAP_GUARD_MS) return;
-    myMs.current = Math.min(seconds * 1000, performance.now() - startRef.current);
+    myMs.current = Math.max(0, Math.min(seconds * 1000, Date.now() - openedAt));
     answeredAt.current = performance.now();
     hold();
     sfx.click();
@@ -232,29 +270,36 @@ export function DuelModal() {
 
   // Benim askerim hep soldadır. Yarışta karşımda bölgenin sahibi, yoksa sıradaki yarışçı; yarış bitince kazanan
   const foes = contest ? contest.ids.filter((id) => id !== me.id) : [];
-  const foe = contest ? (res && contest.winnerId && contest.winnerId !== me.id ? contest.winnerId : foes.includes(duel.defenderId ?? '') ? duel.defenderId : foes[0]) : youAttack ? duel.defenderId : duel.attackerId;
-  const foeBanner = game.players.find((p) => p.id === foe)?.bannerId ?? null;
+  const foe = idle ? null : contest ? (res && contest.winnerId && contest.winnerId !== me.id ? contest.winnerId : foes.includes(duel.defenderId ?? '') ? duel.defenderId : foes[0]) : youAttack ? duel.defenderId : duel.attackerId;
+  const foeBanner = game.players.find((p) => p.id === foe)?.bannerId;
   const attacks = (id: string | null | undefined) => (contest ? id !== duel.defenderId : id === duel.attackerId);
   const kind: Act['kind'] | null = !res ? null : res.outcome === 'retreated' ? 'leave' : contest?.winnerId === null ? null : over ? (step >= CUT ? 'final' : null) : !sideways() || step >= CUT ? 'clash' : null;
   const taken = out === 'captured' || out === 'capitalFell';
-  const act: Act | null = kind && {
+  const act: Act | null = stage && kind ? {
     key: `${qid}-${kind}`, kind, win: iWin, instant: resumed.current,
     text: t(lang, out === 'capitalFell' ? 'sceneCapital' : taken ? 'sceneTaken' : attacks(iWin ? me.id : foe) ? 'sceneWon' : 'sceneHeld'),
-  };
+  } : null;
 
   const head = (
     <>
-      {contest ? <RaceSteps now={duel.stage} total={contest.total} lang={lang} /> : <SiegeSteps siege={duel.siege} capital={capital} keepDown={duel.phase !== 'keep' && game.regions[duel.regionId].shields === 1} phase={duel.phase} won={!!res?.attackerWins} lang={lang} />}
+      {!foeBanner && (
+        <div className="mb-2 flex items-center gap-2">
+          <BannerBadge bannerId={me.bannerId} size={28} />
+          <span className="font-display engraved min-w-0 flex-1 truncate text-lg font-extrabold leading-tight">{idle ? t(lang, 'idleTitle') : REGION_MAP[duel.regionId]?.name[lang]}</span>
+          <span className="gilt gilt-s gilt-red flex shrink-0 items-center gap-1 px-2 py-0.5 text-[11px] font-bold">{idle ? <><Coins size={13} /> {t(lang, 'gold')}</> : <><Swords size={13} /> {t(lang, 'duelAttack')}</>}</span>
+        </div>
+      )}
+      {idle ? <p className="mb-2 text-xs font-semibold">{t(lang, 'idleInfo')}</p> : contest ? <RaceSteps now={duel.stage} total={contest.total} lang={lang} /> : <SiegeSteps siege={duel.siege} capital={capital} keepDown={duel.phase !== 'keep' && game.regions[duel.regionId].shields === 1} phase={duel.phase} won={!!res?.attackerWins} lang={lang} />}
     </>
   );
 
   return (
     <AnimatePresence>
-      <motion.div className="fixed inset-0 z-50 flex wide-safe items-end justify-center bg-[#0b0706] wide:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-        <DuelScene me={{ bannerId: me.bannerId, name: getBanner(me.bannerId).short[lang], role: `${t(lang, 'you')} · ${t(lang, attacks(me.id) ? 'sideAttack' : 'sideDefend')}` }}
-          rival={{ bannerId: foeBanner, name: foeBanner ? getBanner(foeBanner).short[lang] : t(lang, 'neutral'), role: t(lang, attacks(foe) ? 'sideAttack' : 'sideDefend') }}
+      <motion.div className={`fixed inset-0 z-50 flex wide-safe items-end justify-center ${foeBanner ? 'bg-[#0b0706]' : 'bg-gradient-to-t from-black/75 to-black/10'} wide:items-center`} onClick={foeBanner ? undefined : hurry} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        {foeBanner && <DuelScene me={{ bannerId: me.bannerId, name: getBanner(me.bannerId).short[lang], role: `${t(lang, 'you')} · ${t(lang, attacks(me.id) ? 'sideAttack' : 'sideDefend')}` }}
+          rival={{ bannerId: foeBanner, name: getBanner(foeBanner).short[lang], role: t(lang, attacks(foe) ? 'sideAttack' : 'sideDefend') }}
           others={foes.filter((id) => id !== foe).map((id) => game.players.find((p) => p.id === id)!.bannerId)}
-          place={REGION_MAP[duel.regionId]?.name[lang] ?? ''} act={act} skip={settled} low={low} onTap={hurry} />
+          place={REGION_MAP[duel.regionId]?.name[lang] ?? ''} act={act} skip={settled} low={low} onTap={hurry} />}
         <motion.div
           ref={card}
           initial={{ y: 80, scale: 0.9, opacity: 0 }} animate={{ y: step === CUT ? window.innerHeight : 0, scale: 1, opacity: 1 }}
@@ -263,17 +308,17 @@ export function DuelModal() {
           style={held.qid === qid && held.h ? { minHeight: `min(${held.h}px, calc(100dvh - 3rem))`, transition: 'min-height 0.35s ease-out' } : undefined}
           className={`sheet framed relative max-h-[calc(100dvh_-_max(env(safe-area-inset-top),0.5rem))] w-full max-w-lg overflow-y-auto p-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] shadow-2xl wide:flex wide:max-h-[calc(100dvh_-_0.75rem)] wide:max-w-[min(66vw,46rem)] wide:gap-3.5 wide:overflow-hidden wide:p-2`}
         >
-          {duel.pick ? <FieldPick key={qid} duel={duel} game={game} myId={me.id} lang={lang} head={head} /> : <>
+          {duel.pick ? <FieldPick key={qid} duel={duel} game={game} myId={me.id} lang={lang} head={head} clock={clock} /> : <>
           {/* Yan modda solda soru, sağda şıklar; dik modda alt alta */}
           <div className="wide:min-w-0 wide:flex-1 wide:overflow-y-auto">
           {head}
 
           {/* rozetler */}
           <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-            <span className="rounded-full bg-[#2b190d] px-2.5 py-1 text-[#ffe3ad]">{game.exam ? `${EXAM_NAMES[game.exam]} · ` : ''}{topicName(lang, q)}</span>
+            <span className="rounded-full bg-[#2b190d] px-2.5 py-1 text-[#ffe3ad]">{game.exam ? `${KIND_NAMES[game.exam][lang]} · ` : ''}{topicName(lang, q)}</span>
             {(contest || duel.pickedBy) && <span className="rounded-full bg-amber-900 px-2.5 py-1 text-amber-50">{!duel.pickedBy ? t(lang, 'fieldGame') : duel.pickedBy === me.id ? t(lang, 'fieldMine') : t(lang, 'fieldBy', { a: pickerName(game, duel.pickedBy, lang) })}</span>}
             <span className={`rounded-full px-2.5 py-1 ${DIFF_STYLE[q.difficulty]}`}>{DIFFICULTY_NAMES[q.difficulty][lang]}</span>
-            <span className="flex items-center gap-1 rounded-full bg-gradient-to-b from-[#ffe08a] to-[#c98a22] px-2.5 py-1 text-[#2c1500]"><Coins size={12} />{REWARDS[q.difficulty] * PHASE_PAY[duel.phase]}</span>
+            <span className="flex items-center gap-1 rounded-full bg-gradient-to-b from-[#ffe08a] to-[#c98a22] px-2.5 py-1 text-[#2c1500]"><Coins size={12} />{REWARDS[q.difficulty] * PHASE_PAY[duel.phase] * (idle ? BENCH_PAY : 1)}</span>
             {q.category === expertCategory(myPerk, game.exam) && <span className="rounded-full bg-[#2c5a14] px-2.5 py-1 text-white">{t(lang, 'perkExpert', { n: Math.round(myPerk.categoryBonus * 100) })}</span>}
             {youAttack && !contest && !game.chapter && frontRunner(game)?.id === me.id && <span className="rounded-full bg-orange-800 px-2.5 py-1 text-white">{t(lang, 'frontRunner')}</span>}
             {defPerk?.perk.defenceSeconds && <span className="rounded-full bg-sky-900 px-2.5 py-1 text-white">{t(lang, 'perkRivalDefence', { a: defPerk.name[lang], n: defPerk.perk.defenceSeconds.toLocaleString(lang) })}</span>}
@@ -281,9 +326,10 @@ export function DuelModal() {
 
           {/* Kısa ekranda biten sayacın yeri karar düğmelerine kalır */}
           <div className={settled ? '[@media(max-height:680px)_and_(orientation:portrait)]:hidden' : ''}>
-          <Countdown key={qid} start={startRef} seconds={seconds} stopped={answered} onTimeUp={() => { hold(); myMs.current = seconds * 1000; answerDuel(null, myMs.current); }} />
+          <Countdown key={qid} start={openedAt} seconds={seconds} stopped={answered} onTimeUp={() => { hold(); myMs.current = seconds * 1000; answerDuel(null, myMs.current); }} />
           </div>
 
+          <Peers peers={duel.peers ?? []} game={game} lang={lang} told={!!res} openedAt={openedAt} />
           <p className={`mb-3 text-[17px] ${settled ? '' : 'min-h-[3.5rem]'} font-bold leading-snug`}>{q.question}</p>
           </div>
 
@@ -351,8 +397,8 @@ export function DuelModal() {
           )}
 
           {(duel.waiting || (duel.result && !res)) && (
-            <div role="status" className="mt-3 animate-pulse text-center text-sm font-bold">
-              {bot?.isBot && !contest ? t(lang, 'rivalThinking', { name: getBanner(bot.bannerId).name[lang] }) : bot || contest ? t(lang, 'mpWaitRival') : t(lang, 'answerOpening')}
+            online && duel.waiting ? <div className="mt-3"><WaitNote idle={t(lang, 'answerOpening')} /></div> : <div role="status" className="mt-3 animate-pulse text-center text-sm font-bold">
+              {duel.peers?.some((p) => !p.said && !p.ms) ? t(lang, 'mpWaitRival') : bot?.isBot && !contest ? t(lang, 'rivalThinking', { name: getBanner(bot.bannerId).name[lang] }) : bot || contest ? t(lang, 'mpWaitRival') : t(lang, 'answerOpening')}
             </div>
           )}
 
@@ -386,7 +432,7 @@ export function DuelModal() {
                   {wonOnTime(contest) && <div className="text-xs font-semibold">{t(lang, 'raceTie')}</div>}
                 </div>
               )}
-              {!contest && <div className="text-sm font-semibold">{!youAttack && res.outcome === 'retreated' ? t(lang, 'out_repelled') : t(lang, (duel.phase === 'storm' || duel.phase === 'keep') && !res.attackerWins && res.outcome !== 'retreated' ? (duel.stage > 1 ? 'breachKept' : 'breachLost') : res.outcome === 'shieldDown' && capital ? 'out_keepDown' : outcomeKey(res.outcome))}</div>}
+              {!contest && !idle && <div className="text-sm font-semibold">{!youAttack && res.outcome === 'retreated' ? t(lang, 'out_repelled') : t(lang, (duel.phase === 'storm' || duel.phase === 'keep') && !res.attackerWins && res.outcome !== 'retreated' ? (duel.stage > 1 ? 'breachKept' : 'breachLost') : res.outcome === 'shieldDown' && capital ? 'out_keepDown' : outcomeKey(res.outcome))}</div>}
               {!contest && !myWins && !iRetreated && right && <div className="mt-1 text-sm font-bold text-red-900">{t(lang, 'out_outpaced')}</div>}
               {bot && duel.botResult && (
                 <div className="mt-1 text-xs opacity-75">

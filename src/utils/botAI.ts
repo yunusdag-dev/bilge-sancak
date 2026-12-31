@@ -1,11 +1,11 @@
 import type { Difficulty, Field, GameState, Lang, Order, Player, AnswerResult, Question, SiegePhase, Subject } from '../types';
-import { SUBJECT_CATEGORY } from '../data/questions/exam';
+import { SUBJECT_CATEGORY, examOf } from '../data/questions/exam';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
-import { attackableRegions, canBuild, distance, duelSeconds, expertCategory, fortressCost, historicSeats, isStrategic, perkOf, realmProgress, resting, scoreOf, setCapital, settleBlocks, siegeRing, spendJoker } from './engine';
+import { attackableRegions, canBuild, distance, expertCategory, fortressCost, headStart, historicSeats, isStrategic, perkOf, realmProgress, resting, scoreOf, setCapital, settleBlocks, siegeRing, spendJoker } from './engine';
 import {
   BOT_ACCURACY, BOT_ANSWER_SECONDS, BOT_BUILD_CHANCE, BOT_DECIDE_FULL_SPEED, BOT_DECIDE_MS, BOT_EXTRA_SECOND_ACCURACY, BOT_RETREAT_CHANCE,
-  BOT_CONTEST_SECONDS, BOT_EXAM_READ_SECONDS, BOT_PICK_EXPERT, BOT_SIEGE, BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
+  BOT_CONTEST_SECONDS, BOT_EXAM_READ_SECONDS, BOT_PICK_EXPERT, BOT_RAID_KNOWS, BOT_SIEGE, BOT_STOCK, BOT_STORM_SECONDS, DUEL_SECONDS, DUEL_WAIT, JOKER_PRICES, JOURNEY_LEVELS, WATCH,
 } from '../config/gameBalance';
 import { random } from './rng';
 
@@ -38,15 +38,17 @@ export function botAnswer(level: Difficulty, q: Question, extraSeconds = 0, know
 
 /**
  * Maçtaki botun cevabı: ek süre doğruluğunu artırır, yanlışta elindeki yardım jokerini harcar.
- * attacking: bot saldırıyorsa kuşatmanın aşaması; o zaman bilemeyeceği soruda geri de çekilebilir.
+ * attacking: bot saldırıyorsa kuşatmanın aşaması; o zaman bilemeyeceği soruda geri de çekilebilir. open: saldırdığı yeri koruyan yok. thrifty: soru yalnız altın için, jokerini harcamaz.
  */
-export function botReply(g: GameState, bot: Player, q: Question, attacking: SiegePhase | null = null): AnswerResult {
+export function botReply(g: GameState, bot: Player, q: Question, attacking: SiegePhase | null = null, open = false, thrifty = false): AnswerResult {
   const level = bot.botLevel ?? 'medium';
-  const extra = duelSeconds(g, bot.id) - DUEL_SECONDS - (attacking === 'storm' ? BOT_STORM_SECONDS : 0);
+  const extra = headStart(g, bot.id) - (attacking === 'storm' ? BOT_STORM_SECONDS : 0);
   // Yolculukta botun bilgisi bölümle artar (p0 oyuncudur; denge ölçümünde onu da bot oynatır)
-  const knows = g.chapter && bot.id !== 'p0' ? JOURNEY_LEVELS[g.chapter].knows : undefined;
+  const base = g.chapter && bot.id !== 'p0' ? JOURNEY_LEVELS[g.chapter].knows : BOT_ACCURACY[level];
+  const dim = open ? BOT_RAID_KNOWS[level] : 1;
+  const knows = { easy: base.easy * dim, medium: base.medium * dim, hard: base.hard * dim };
   let reply = botAnswer(level, q, extra, knows);
-  if (!reply.correct && (spendJoker(g, bot.id, 'swap') || spendJoker(g, bot.id, 'fifty'))) reply = botAnswer(level, q, extra, knows);
+  if (!reply.correct && !thrifty && (spendJoker(g, bot.id, 'swap') || spendJoker(g, bot.id, 'fifty'))) reply = botAnswer(level, q, extra, knows);
   const atStake = attacking === 'storm' || attacking === 'keep' || bot.streak >= 2;
   if (!reply.correct && attacking && attacking !== 'contest' && atStake && bot.retreats > 0 && random() < BOT_RETREAT_CHANCE[level]) {
     return { correct: false, timeMs: reply.timeMs, choice: null, passed: true };
@@ -54,7 +56,7 @@ export function botReply(g: GameState, bot: Player, q: Question, attacking: Sieg
   // Yarışta süre sonucu belirler: bot da soruyu bir insan gibi okur
   if (attacking === 'contest') {
     const [a, b] = BOT_CONTEST_SECONDS[level];
-    return { ...reply, timeMs: rnd(a, b) * 1000 + (g.exam ? BOT_EXAM_READ_SECONDS * 1000 : 0) };
+    return { ...reply, timeMs: rnd(a, b) * 1000 + (examOf(g.exam) ? BOT_EXAM_READ_SECONDS * 1000 : 0) };
   }
   return reply;
 }

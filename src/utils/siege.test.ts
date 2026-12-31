@@ -1,7 +1,7 @@
 /** Başkente giden yol: çevreyi sarma, kuşatma parası, ordunun dinlenmesi ve başkentlerin arası. Bir de soruların karışması. */
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { GameMode, GameState } from '../types';
-import { BANNERS, getBanner } from '../data/banners';
+import { BANNERS, getBanner, landsFor } from '../data/banners';
 import { questionsAt, difficultyOf } from '../data/questions';
 import { REGIONS, REGION_MAP, SEA_ROUTES } from '../data/regions';
 import { CAPITAL_GAP, CAPITAL_ROOM, CAPITAL_SIEGE } from '../config/gameBalance';
@@ -37,7 +37,7 @@ const surround = (n = CAPITAL_SIEGE.neighbors) => REGION_MAP.paris.neighbors.fil
 describe('komşuluk', () => {
   it('uzun açık deniz yolu yoktur; kalan geçişler kısadır ve haritada çizilir', () => {
     expect(REGION_MAP.rome.neighbors).not.toContain('algiers');
-    expect(REGION_MAP.crimea.neighbors).not.toContain('pontus');
+    expect(REGION_MAP.crimea.neighbors).not.toContain('trabzon');
     for (const s of SEA_ROUTES) {
       expect(REGION_MAP[s.a].neighbors).toContain(s.b);
       expect(Math.hypot(s.from[0] - s.to[0], s.from[1] - s.to[1]), `${s.a}-${s.b}`).toBeLessThan(35);
@@ -108,7 +108,7 @@ describe('başkente giden yol', () => {
       for (const p of s.players) {
         const label = `${i} ${p.bannerId} ${p.capitalId}`;
         const mine = Object.keys(s.regions).filter((id) => s.regions[id].owner === p.id);
-        expect(mine.length, label).toBe(getBanner(p.bannerId).lands.length + 1);
+        expect(mine.length, label).toBe(landsFor(getBanner(p.bannerId), s.players.length).length + 1);
         expect(REGION_MAP[p.capitalId!].neighbors.length, label).toBeGreaterThanOrEqual(CAPITAL_ROOM);
         for (const id of mine) for (const n of REGION_MAP[id].neighbors) expect([null, p.id], `${label} ${id}-${n}`).toContain(s.regions[n].owner);
         for (const q of s.players) if (p.id < q.id) expect(steps(p.capitalId!, q.capitalId!), `${label} ${q.capitalId}`).toBeGreaterThanOrEqual(CAPITAL_GAP.historic);
@@ -119,7 +119,7 @@ describe('başkente giden yol', () => {
     const s = newGameState('1v1', 'ottoman', 'medium', 'normal');
     setCapital(s, 'p0', 'istanbul', 'tr');
     const blocks = settleBlocks(s, 'p1');
-    expect(blocks).toMatchObject({ istanbul: 'taken', aegean: 'taken', central: 'close' });
+    expect(blocks).toMatchObject({ istanbul: 'taken', bursa: 'taken', ankara: 'close' });
     const corner = REGIONS.find((r) => r.neighbors.length < CAPITAL_ROOM && !s.regions[r.id].owner)!;
     expect(blocks[corner.id]).toBe('room');
   });

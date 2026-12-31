@@ -1,16 +1,16 @@
 /** Fetih Yolculuğu'nun kuralları: bölüm maçının kurulması, yıldızlar ve ilerleme. */
-import type { Exam, GameState } from '../types';
+import type { GameState, Kind } from '../types';
 import { BANNERS } from '../data/banners';
 import { CHAPTERS, CHAPTER_MAP, type Chapter } from '../data/journey';
 import { JOURNEY_LEVELS, STAR_LEAD } from '../config/gameBalance';
 import { newMatchState, scoreOf } from './engine';
 import { recall } from './seen';
-import { EXAMS } from '../data/questions/exam';
+import { KINDS } from '../data/questions/exam';
 
 export interface Journey {
   bannerId: string;
   stars: Record<string, number>; // bölüm id -> en iyi yıldız; kaydı olan bölüm geçilmiştir
-  exam: Exam | null; // yeni bölümlerin soru türü; null: genel. Yıldızlar iki türde ortaktır
+  exam: Kind | null; // yeni bölümlerin soru türü; null: genel. Yıldızlar iki türde ortaktır
 }
 
 export const newJourney = (): Journey => ({ bannerId: BANNERS[0].id, stars: {}, exam: null });
@@ -27,7 +27,7 @@ export function readJourney(raw: unknown): Journey {
   const j = newJourney();
   const r = (raw && typeof raw === 'object' ? raw : {}) as Partial<Record<keyof Journey, unknown>>;
   if (BANNERS.some((b) => b.id === r.bannerId)) j.bannerId = r.bannerId as string;
-  if (EXAMS.includes(r.exam as Exam)) j.exam = r.exam as Exam;
+  if (KINDS.includes(r.exam as Kind)) j.exam = r.exam as Kind;
   const stars = (r.stars && typeof r.stars === 'object' ? r.stars : {}) as Record<string, unknown>;
   for (const c of CHAPTERS) {
     const n = stars[c.id];
@@ -38,7 +38,7 @@ export function readJourney(raw: unknown): Journey {
 }
 
 /** Bölümün maçı. Başkentlerin yeri önerilir; oyuncu olduğu gibi başlar ya da değiştirir. seen: her modda sorulmuş olanlar (utils/seen.ts). */
-export function newChapterGame(id: string, bannerId: string, seen: string[], exam: Exam | null = null): GameState {
+export function newChapterGame(id: string, bannerId: string, seen: string[], exam: Kind | null = null): GameState {
   const chapter = CHAPTER_MAP[id]!;
   const level = JOURNEY_LEVELS[id];
   const g = newMatchState([bannerId], level.bots, level.botLevel, 'normal', chapter.rivals?.filter((b) => b !== bannerId));

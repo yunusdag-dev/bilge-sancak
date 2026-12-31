@@ -30,3 +30,6 @@ keystore.properties
 
 # Yalnızca bu bilgisayarda kalan notlar
 magaza/ozel/
+
+# TypeScript ara dosyasi
+*.tsbuildinfo

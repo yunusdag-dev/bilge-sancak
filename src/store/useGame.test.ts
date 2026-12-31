@@ -270,7 +270,7 @@ it('7. sürümün (sıralı) kaydı silinmez: maç emir aşamasından sürer, ya
     old.players[i].capitalId = at;
     Object.assign(old.regions[at], { owner: `p${i}`, isCapital: true, shields: 3 });
   }
-  memory.set('bilge-sancak-save', JSON.stringify({ state: { lang: 'tr', game: old, duel: { attackerId: 'p0', regionId: 'aegean' } }, version: 7 }));
+  memory.set('bilge-sancak-save', JSON.stringify({ state: { lang: 'tr', game: old, duel: { attackerId: 'p0', regionId: 'bursa' } }, version: 7 }));
   await useGame.persist.rehydrate();
   expect(S().duel).toBeNull();
   expect(attack(attackableRegions(S().game!, 'p0')[0])).toBe(true);
@@ -301,10 +301,11 @@ it('emirler açılırken ve rakip savaşırken harita önceki halini, sahne biti
       pass();
       while (S().scenes.length || S().duel) {
         const now = S().scenes[0];
-        if (now?.kind === 'watch' && now.fx?.kind === 'capture') {
-          expect(now.before.regions[now.watch!.regionId].owner).not.toBe(now.watch!.attackerId);
+        if (now?.kind === 'result' && now.fx?.kind === 'capture' && now.duel!.attackerId !== 'p0') {
+          expect(now.duel!.sides!.p0.answer).toBeTruthy(); // rakibin sorusunu izlemedim, ben de cevapladım
+          expect(now.before.regions[now.duel!.regionId].owner).not.toBe(now.duel!.attackerId);
           S().nextScene();
-          expect(S().fx).toMatchObject({ kind: 'capture', regionId: now.watch!.regionId });
+          expect(S().fx).toMatchObject({ kind: 'capture', regionId: now.duel!.regionId });
           seen++;
         } else if (now) S().nextScene();
         else if (S().duel!.pick) S().pickField(null);

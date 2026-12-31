@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_THEME, MAP_THEMES, mapTheme, THEME_IDS } from './mapThemes';
 import { BANNERS } from '../data/banners';
+import { REALMS } from '../data/realms';
 import { regionAt } from '../map3d/geometry';
 import { PAPER_CANDLES } from '../map3d/Parchment';
 import { INTRO, lifeOf, marches, plantAt } from '../map3d/timing';
@@ -28,6 +29,20 @@ describe('harita temaları', () => {
     const kept = useGame.persist.getOptions().partialize!(useGame.getState()) as { activeTheme: string };
     expect(kept.activeTheme).toBe('night_siege');
     useGame.getState().setActiveTheme(DEFAULT_THEME);
+  });
+});
+
+describe('devletlerin haritadaki rengi', () => {
+  const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  /** Gözün gördüğüne yakın renk uzaklığı ("redmean"): 0 aynı, 765 kara ile ak. */
+  const far = (a: string, b: string) => { const [p, q] = [rgb(a), rgb(b)]; const m = (p[0] + q[0]) / 2; const d = p.map((v, i) => v - q[i]); return Math.sqrt((2 + m / 256) * d[0] ** 2 + 4 * d[1] ** 2 + (2 + (255 - m) / 256) * d[2] ** 2); };
+  it('hiçbir devlet boş toprağa ya da başka bir devlete karışmaz', () => {
+    const fields = BANNERS.map((b) => b.field ?? b.color);
+    for (const f of fields) {
+      expect(far(f, MAP_THEMES.parchment.ground.soft[0]), f).toBeGreaterThan(110);
+      for (const m of REALMS) expect(far(f, m.tint), `${f} ${m.id}`).toBeGreaterThan(110);
+      for (const o of fields) if (o !== f) expect(far(f, o), `${f} ${o}`).toBeGreaterThan(150);
+    }
   });
 });
 

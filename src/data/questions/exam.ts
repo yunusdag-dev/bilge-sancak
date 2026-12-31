@@ -4,18 +4,21 @@
  * etiket değişince multiplayer/match.ts içindeki PROTO artırılır (match.test.ts parmak iziyle denetler).
  * Yeni soru eklemek için: node scripts/import-exam.mjs parti.txt --yaz
  */
-import type { Category, Difficulty, Exam, Question, Subject } from '../../types';
+import type { Category, Difficulty, Exam, Kind, Question, Subject } from '../../types';
 import { EXAM_WEIGHTS } from '../../config/gameBalance';
-import { random } from '../../utils/rng';
-import { isValid, oldest, questionsAt } from './index';
+import { bankEdition, bankVersion, isValid, pickFrom, questionsAt, type Picked } from './index';
 import own from './sinav.json';
 import tags from './sinav-etiket.json';
 
 export const EXAMS: Exam[] = ['kpss', 'tyt', 'ayt'];
+/** Genel dışında seçilebilen soru türleri. */
+export const KINDS: Kind[] = [...EXAMS, 'genc'];
+/** Dersleri ve karnesi olan tür mü? Genç Bilge genel mod gibi kategorilerle oynanır. */
+export const examOf = (kind?: Kind | null): Exam | undefined => (kind && kind !== 'genc' ? kind : undefined);
 /** Dersin oyundaki kategorisi: devlet uzmanlıkları sınav modunda da işlesin. */
 export const SUBJECT_CATEGORY: Record<Subject, Category> = {
   tarih: 'history', cografya: 'geography', vatandaslik: 'general', guncel: 'general', felsefe: 'general', din: 'general',
-  edebiyat: 'art', fizik: 'science', kimya: 'science', biyoloji: 'science',
+  edebiyat: 'art', turkce: 'art', matematik: 'science', fizik: 'science', kimya: 'science', biyoloji: 'science',
 };
 
 export type ExamQuestion = Question & { subject: Subject; exams: Exam[] };
@@ -28,35 +31,20 @@ const BORROWED = new Map(Object.entries(tags as Record<string, string[]>).flatMa
   return ids.map((id) => [id, { subject: subject as Subject, exams: exams.split(',') as Exam[] }] as const);
 }));
 
+let cache = { edition: -1, lists: new Map<string, ExamQuestion[]>() };
 /** qv: arkadaş maçında iki telefonun ortak ana paket sürümü. */
-export function examQuestions(exam: Exam, qv?: number): ExamQuestion[] {
-  const borrowed = questionsAt(qv).filter((q) => BORROWED.has(q.id)).map((q) => ({ ...q, ...BORROWED.get(q.id)! }));
-  return [...OWN, ...borrowed].filter((q) => q.exams.includes(exam)).sort((a, b) => (a.id < b.id ? -1 : 1));
-}
-
-/**
- * Sınavın sorusu: istenen zorlukta sorulmamışlardan, ders ağırlığına göre. Aynı ders art arda gelmez.
- * O zorluk biterse en eskiden sorulmuş yarısı yeniden karışıma girer; `back` listeden düşecek kimliklerdir.
- */
-export function pickExamQuestion(exam: Exam, difficulty: Difficulty, used: string[], qv?: number, only?: Subject): { question: ExamQuestion; back: Set<string> | null } {
-  const bank = examQuestions(exam, qv).filter((q) => !only || q.subject === only);
-  const byId = new Map(bank.map((q) => [q.id, q]));
-  const level = bank.filter((q) => q.difficulty === difficulty);
-  const seen = new Set(used);
-  let pool = level.filter((q) => !seen.has(q.id));
-  let back: Set<string> | null = null;
-  if (!pool.length) {
-    back = oldest(used, difficulty, (id) => byId.get(id)?.difficulty);
-    pool = level.filter((q) => back!.has(q.id));
+export function examQuestions(exam: Exam, qv = bankVersion()): ExamQuestion[] {
+  if (cache.edition !== bankEdition()) cache = { edition: bankEdition(), lists: new Map() };
+  const key = `${exam}${qv}`;
+  let list = cache.lists.get(key);
+  if (!list) {
+    const borrowed = questionsAt(qv).filter((q) => BORROWED.has(q.id)).map((q) => ({ ...q, ...BORROWED.get(q.id)! }));
+    list = [...OWN, ...borrowed].filter((q) => q.exams.includes(exam)).sort((a, b) => (a.id < b.id ? -1 : 1));
+    cache.lists.set(key, list);
   }
-  const last = byId.get(used[used.length - 1])?.subject;
-  const other = pool.filter((q) => q.subject !== last);
-  if (other.length) pool = other;
-
-  const weight = EXAM_WEIGHTS[exam];
-  const subjects = [...new Set(pool.map((q) => q.subject))];
-  let roll = random() * subjects.reduce((sum, s) => sum + (weight[s] ?? 1), 0);
-  const subject = subjects.find((s) => (roll -= weight[s] ?? 1) < 0) ?? subjects[subjects.length - 1];
-  const picks = pool.filter((q) => q.subject === subject);
-  return { question: picks[Math.floor(random() * picks.length)], back };
+  return list;
 }
+
+/** Sınavın sorusu: dersler sınavdaki ağırlığına göre gelir. */
+export const pickExamQuestion = (exam: Exam, difficulty: Difficulty, used: string[], qv?: number, only?: Subject): Picked<ExamQuestion> =>
+  pickFrom(examQuestions(exam, qv), difficulty, used, { topicOf: (q) => q.subject, weightOf: (s) => EXAM_WEIGHTS[exam][s as Subject] ?? 1, only });

@@ -1,7 +1,7 @@
 {
   "name": "bilge-sancak",
   "private": true,
-  "version": "0.9.24",
+  "version": "0.9.32",
   "type": "module",
   "scripts": {
     "dev": "vite",

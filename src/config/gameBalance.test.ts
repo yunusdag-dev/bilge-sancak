@@ -2,11 +2,11 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type { AnswerResult, DuelState, GameState } from '../types';
 import { REGIONS, REGION_MAP } from '../data/regions';
 import { applyMove, createMatch, digest, replay, type Match, type Move } from '../multiplayer/match';
-import { forViewer, viewDuel } from '../utils/round';
 import { botReply, duelWait, watchDelay } from '../utils/botAI';
 import { applyResult, attackableRegions, build, canAttack, canBuild, computeResult, fortCount, fortQuota, newGameState, setCapital } from '../utils/engine';
 import { fortLimit } from '../utils/rules';
-import { openStage, resolveBotAttack, startAttack } from '../utils/turn';
+import { openStage, startAttack } from '../utils/turn';
+import { forViewer, giveAnswer, giveOrder, pickField, run, viewDuel, type Ctx, type Table } from '../utils/round';
 import { DUEL_WAIT, FORT_QUOTA, RETREATS, WATCH } from './gameBalance';
 
 const right: AnswerResult = { correct: true, timeMs: 1000, choice: null };
@@ -66,11 +66,11 @@ describe('kale kotası', () => {
 
 describe('geri çekilme', () => {
   const attack = (a: AnswerResult, extra: Partial<DuelState> = {}) => {
-    const duel = { ...openStage(g, startAttack(g, 'p0', 'aegean', false) ?? { attackerId: 'p0', regionId: 'aegean', fromId: 'istanbul', stage: 1, siege: false }), ...extra };
+    const duel = { ...openStage(g, startAttack(g, 'p0', 'bursa', false) ?? { attackerId: 'p0', regionId: 'bursa', fromId: 'istanbul', stage: 1, siege: false }), ...extra };
     const res = computeResult(g, duel, a, duel.defenderId ? right : null);
     return { res, ...applyResult(g, duel, res, 'tr') };
   };
-  beforeEach(() => { Object.assign(g.regions.aegean, { owner: 'p1', breach: 'p0' }); g.players[0].streak = 3; });
+  beforeEach(() => { Object.assign(g.regions.bursa, { owner: 'p1', breach: 'p0' }); g.players[0].streak = 3; });
 
   it('hak maç uzunluğuna göre verilir', () => {
     for (const len of ['short', 'normal', 'long'] as const) expect(newGameState('1v1', 'ottoman', 'easy', len).players.every((p) => p.retreats === RETREATS[len])).toBe(true);
@@ -81,17 +81,17 @@ describe('geri çekilme', () => {
     expect(res.outcome).toBe('retreated');
     expect(continues).toBe(false);
     expect(g.players[0]).toMatchObject({ streak: 3, retreats: RETREATS.normal - 1, gold: gold[0] });
-    expect(g.regions.aegean).toMatchObject({ owner: 'p1', breach: 'p0' });
+    expect(g.regions.bursa).toMatchObject({ owner: 'p1', breach: 'p0' });
     expect(g.players[1].gold).toBeGreaterThan(gold[1]);
   });
   it('yanlış cevapta ise ikisi de gider', () => {
     attack(wrong);
     expect(g.players[0].streak).toBe(0);
-    expect(g.regions.aegean.breach).toBeNull();
+    expect(g.regions.bursa.breach).toBeNull();
   });
   it('bot hakkı bitince geri çekilmez ve savunurken hiç çekilmez', () => {
     const bot = g.players[1];
-    const q = { ...openStage(g, startAttack(g, 'p0', 'thessaloniki', false) ?? { attackerId: 'p0', regionId: 'aegean', fromId: 'istanbul', stage: 1, siege: false }).question, difficulty: 'hard' as const };
+    const q = { ...openStage(g, startAttack(g, 'p0', 'thessaloniki', false) ?? { attackerId: 'p0', regionId: 'bursa', fromId: 'istanbul', stage: 1, siege: false }).question, difficulty: 'hard' as const };
     const runs = (attacking: 'storm' | null) => Array.from({ length: 300 }, () => botReply(g, bot, q, attacking)).filter((a) => a.passed).length;
     expect(runs('storm')).toBeGreaterThan(0);
     expect(runs(null)).toBe(0);
@@ -101,9 +101,17 @@ describe('geri çekilme', () => {
 });
 
 describe('rakibin sırası', () => {
-  it('izlenen soruda doğru şık, açıklama ve seçilen şık yoktur', () => {
-    g.players[0].isBot = true;
-    const { steps } = resolveBotAttack(g, startAttack(g, 'p1', attackableRegions(g, 'p1')[0], false)!, 'tr');
+  it('elenen oyuncunun izlediği soruda doğru şık, açıklama ve seçilen şık yoktur', () => {
+    const c: Ctx = { lang: 'tr', scenes: [] };
+    const tb = { game: g, duels: [] };
+    const tb0 = tb as Table;
+    for (let i = 0; i < 40 && !c.scenes.some((s) => s.kind === 'result'); i++) {
+      if (!tb0.duels.length) giveOrder(tb0, 'p0', { type: 'pass' });
+      else if (tb0.duels[0].pick) pickField(tb0, 'p0', null, c);
+      else giveAnswer(tb0, 'p0', { correct: false, choice: null, timeMs: 3000 }, c);
+      run(tb0, c);
+    }
+    const steps = forViewer(c.scenes, 'yok', g).flatMap((s) => s.watch?.steps ?? []);
     expect(steps.length).toBeGreaterThan(0);
     for (const s of steps) {
       expect(Object.keys(s).sort()).toEqual(['phase', 'question', 'timeMs', 'verdict']);
@@ -135,8 +143,8 @@ describe('arkadaş maçı', () => {
   /** p0, p1'e ait komşu bir bölgeye saldırır: iki insan aynı soruda. */
   const clash = (seed: number) => {
     const m = start(seed);
-    m.game.regions.aegean.owner = 'p1';
-    expect(applyMove(m, 0, ['a', 'aegean', 0], 'tr')).not.toBeNull();
+    m.game.regions.bursa.owner = 'p1';
+    expect(applyMove(m, 0, ['a', 'bursa', 0], 'tr')).not.toBeNull();
     expect(applyMove(m, 1, ['p'], 'tr')).not.toBeNull();
     return m;
   };
@@ -150,12 +158,19 @@ describe('arkadaş maçı', () => {
     expect(seen.choice).toBe(seen.question.correctIndex);
     expect(seen.botResult).toMatchObject({ correct: false, choice: null });
   });
-  it('üçüncü kişinin izlediği soru doğru şıkkı içermez', () => {
+  it('savaşı olmayan oyuncu da soruyu aynı anda görür; elenen yalnızca izler ve doğru şıkkı öğrenemez', () => {
     const m = start(22);
     const to = attackableRegions(m.game, 'p0').find((id) => !m.game.regions[id].owner)!;
     applyMove(m, 0, ['a', to, 0], 'tr');
     applyMove(m, 1, ['p'], 'tr');
-    const [seen] = forViewer(applyMove(m, 0, ['q', 0, 900], 'tr')!, 'p1', m.game);
+    // Pas geçen de soruyu aynı anda görür; cevaplayana dek rakibin bilip bilmediği hiçbir ekrana çıkmaz
+    expect(applyMove(m, 0, ['q', 0, 900], 'tr')).toEqual([]);
+    const live = viewDuel(m.duels[0], 'p1', null, m.duels)!;
+    expect(live).toMatchObject({ idle: true, waiting: false, result: null, botResult: null, peers: [{ id: 'p0', said: true }] });
+    expect(live.peers![0].knew).toBeUndefined();
+    const scenes = applyMove(m, 1, ['q', 1, 900], 'tr')!;
+    expect(viewDuel(forViewer(scenes, 'p1', m.game)[0].duel!, 'p1')).toMatchObject({ idle: true, peers: [{ id: 'p0', knew: false }] });
+    const [seen] = forViewer(scenes, 'yok', m.game); // soruyu hiç görmeyen (elenen) oyuncu
     expect(seen).toMatchObject({ kind: 'watch', watch: { steps: [{ verdict: 'wrong' }] } });
     expect(seen.duel).toBeUndefined();
     expect(JSON.stringify(seen.watch)).not.toMatch(/correctIndex|explanation|choice/);

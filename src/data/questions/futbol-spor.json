@@ -1295,7 +1295,7 @@
   {
     "id": "sports-h-020",
     "category": "sports",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "lang": "tr",
     "question": "Sualtı dalışında tüpsüz, tek nefesle yapılan dala ne ad verilir?",
     "options": [
@@ -2346,5 +2346,1895 @@
     "region": "kuzey",
     "source": "Vikipedi: Sergey Bubka",
     "v": 4
+  },
+  {
+    "id": "sports-h-042",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Yüksek atlamada sırt üstü geçiş tekniğine adını veren Amerikalı atlet kimdir?",
+    "options": [
+      "Javier Sotomayor",
+      "Dick Fosbury",
+      "Jesse Owens",
+      "Bob Beamon"
+    ],
+    "correctIndex": 1,
+    "explanation": "'Fosbury Flop' tekniği, günümüzde dünyadaki neredeyse tüm yüksek atlamacıların kullandığı standart stildir.",
+    "region": "dunya",
+    "source": "Paket: BS-P12-086",
+    "v": 5
+  },
+  {
+    "id": "sports-h-043",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Satrançta her hamlenin konumu kötüleştirdiği duruma ne ad verilir?",
+    "options": [
+      "Gambit",
+      "Fork",
+      "Zugzwang",
+      "Fianchetto"
+    ],
+    "correctIndex": 2,
+    "explanation": "Oyun sonlarında sık görülen Zugzwang durumunda oyuncu 'pas geçebilseydi' kazanacak veya berabere kalacakken hamle zorunluluğu yüzünden kaybeder.",
+    "region": "dunya",
+    "source": "Paket: BS-P12-094",
+    "v": 5
+  },
+  {
+    "id": "sports-h-044",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1979 ve 1980'de Şampiyon Kulüpler Kupası'nı kazanan İngiliz kulübü hangisidir?",
+    "options": [
+      "Aston Villa",
+      "Nottingham Forest",
+      "Everton",
+      "Leeds United"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nottingham Forest, 1 kez İngiltere ligi şampiyonu olmasına karşın 2 kez Avrupa'nın en büyük kupasını kazanmıştır.",
+    "region": "dunya",
+    "source": "Paket: BS-P12-097",
+    "v": 5
+  },
+  {
+    "id": "sports-e-048",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Futbolda topu elle tutabilen oyuncu kimdir?",
+    "options": [
+      "Forvet",
+      "Kaleci",
+      "Stoper",
+      "Kanat"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kaleci topu yalnız kendi ceza sahasında elle tutabilir.",
+    "region": "dunya",
+    "source": "Özgün: spor-001",
+    "v": 5
+  },
+  {
+    "id": "sports-e-049",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Futbolda ikinci sarı kartı gören oyuncuya ne olur?",
+    "options": [
+      "Uyarılır",
+      "Kaptan olur",
+      "Penaltı atar",
+      "Oyundan atılır"
+    ],
+    "correctIndex": 3,
+    "explanation": "İkinci sarı kart kırmızı kart sayılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-002",
+    "v": 5
+  },
+  {
+    "id": "sports-e-050",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Futbolda köşeden kullanılan vuruşa ne ad verilir?",
+    "options": [
+      "Korner",
+      "Penaltı",
+      "Frikik",
+      "Aut"
+    ],
+    "correctIndex": 0,
+    "explanation": "Top savunmadan dışarı çıkınca hücum takımı kullanır.",
+    "region": "dunya",
+    "source": "Özgün: spor-003",
+    "v": 5
+  },
+  {
+    "id": "sports-e-051",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Futbol maçını yöneten kişiye ne ad verilir?",
+    "options": [
+      "Antrenör",
+      "Kaptan",
+      "Hakem",
+      "Menajer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Orta hakeme çizgide iki yardımcı eşlik eder.",
+    "region": "dunya",
+    "source": "Özgün: spor-004",
+    "v": 5
+  },
+  {
+    "id": "sports-e-052",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Futbolda takımın sahadaki lideri ne takar?",
+    "options": [
+      "Kırmızı şapka",
+      "Madalya",
+      "Kaptanlık pazubandı",
+      "Eldiven"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kaptan, takım adına hakemle konuşabilir.",
+    "region": "dunya",
+    "source": "Özgün: spor-005",
+    "v": 5
+  },
+  {
+    "id": "sports-e-053",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Basketbolda topu yere vurarak ilerlemeye ne denir?",
+    "options": [
+      "Dripling",
+      "Smaç",
+      "Ribaund",
+      "Asist"
+    ],
+    "correctIndex": 0,
+    "explanation": "Topu tutup koşmak hatalı yürüme sayılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-006",
+    "v": 5
+  },
+  {
+    "id": "sports-e-054",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Topu potanın içine yukarıdan bastırmaya ne ad verilir?",
+    "options": [
+      "Asist",
+      "Turnike",
+      "Blok",
+      "Smaç"
+    ],
+    "correctIndex": 3,
+    "explanation": "Smaç NBA maçlarının en sevilen hareketlerindendir.",
+    "region": "dunya",
+    "source": "Özgün: spor-007",
+    "v": 5
+  },
+  {
+    "id": "sports-m-051",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Basketbolda çemberden dönen topu almaya ne denir?",
+    "options": [
+      "Asist",
+      "Ribaund",
+      "Blok",
+      "Faul"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hücum ve savunma ribaundu olarak ikiye ayrılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-008",
+    "v": 5
+  },
+  {
+    "id": "sports-m-052",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Arkadaşına sayı yaptıran pasa ne ad verilir?",
+    "options": [
+      "Ribaund",
+      "Asist",
+      "Blok",
+      "Aut"
+    ],
+    "correctIndex": 1,
+    "explanation": "Asist, futbol ve basketbolda ayrıca sayılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-009",
+    "v": 5
+  },
+  {
+    "id": "sports-m-053",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir NBA maçında her çeyrek kaç dakikadır?",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "12"
+    ],
+    "correctIndex": 3,
+    "explanation": "FIBA kurallarında ise çeyrekler 10 dakikadır.",
+    "region": "dunya",
+    "source": "Özgün: spor-010",
+    "v": 5
+  },
+  {
+    "id": "sports-m-054",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "NBA'de kariyer sayı rekorunu LeBron James kimden aldı?",
+    "options": [
+      "Kareem Abdul-Jabbar",
+      "Kobe Bryant",
+      "Karl Malone",
+      "Magic Johnson"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rekor Şubat 2023'te el değiştirdi.",
+    "region": "dunya",
+    "source": "Özgün: spor-011",
+    "v": 5
+  },
+  {
+    "id": "sports-m-055",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Black Mamba\" lakaplı efsane Lakers oyuncusu kimdir?",
+    "options": [
+      "Shaquille O'Neal",
+      "Magic Johnson",
+      "Kobe Bryant",
+      "Tim Duncan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kobe Bryant bir maçta 81 sayı attı.",
+    "region": "dunya",
+    "source": "Özgün: spor-012",
+    "v": 5
+  },
+  {
+    "id": "sports-m-056",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "NBA'de şampiyonluk yaşayan ilk Türk oyuncu kimdir?",
+    "options": [
+      "Hidayet Türkoğlu",
+      "Ersan İlyasova",
+      "Mehmet Okur",
+      "Enes Kanter"
+    ],
+    "correctIndex": 2,
+    "explanation": "Okur, 2004'te Detroit ile şampiyon oldu.",
+    "region": "dunya",
+    "source": "Özgün: spor-013",
+    "v": 5
+  },
+  {
+    "id": "sports-m-057",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Orlando Magic'le NBA finali oynayan Türk basketbolcu kimdir?",
+    "options": [
+      "Hidayet Türkoğlu",
+      "Mehmet Okur",
+      "İbrahim Kutluay",
+      "Semih Erden"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"Hido\" 2009'da finalde oynadı.",
+    "region": "dunya",
+    "source": "Özgün: spor-014",
+    "v": 5
+  },
+  {
+    "id": "sports-h-045",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Avrupa'nın en büyük kulüpler basketbol turnuvası hangisidir?",
+    "options": [
+      "EuroCup",
+      "Şampiyonlar Kupası",
+      "Laver Kupası",
+      "EuroLeague"
+    ],
+    "correctIndex": 3,
+    "explanation": "Anadolu Efes 2021 ve 2022'de şampiyon oldu.",
+    "region": "dunya",
+    "source": "Özgün: spor-015",
+    "v": 5
+  },
+  {
+    "id": "sports-e-055",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Voleybolda topu yere değdirmeden fileden sertçe geçirmeye ne denir?",
+    "options": [
+      "Servis",
+      "Smaç",
+      "Manşet",
+      "Pas"
+    ],
+    "correctIndex": 1,
+    "explanation": "Smaç genellikle üçüncü vuruşta yapılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-016",
+    "v": 5
+  },
+  {
+    "id": "sports-m-058",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Voleybolda takım en fazla kaç vuruşta topu karşıya atmalıdır?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctIndex": 1,
+    "explanation": "Blok teması bu sayıya katılmaz.",
+    "region": "dunya",
+    "source": "Özgün: spor-017",
+    "v": 5
+  },
+  {
+    "id": "sports-m-059",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Filenin Sultanları 2023'te hangi kupayı kazandı?",
+    "options": [
+      "Dünya Kupası",
+      "Olimpiyat",
+      "Akdeniz Kupası",
+      "Avrupa Şampiyonası"
+    ],
+    "correctIndex": 3,
+    "explanation": "Takım aynı yıl Milletler Ligi'ni de kazandı.",
+    "region": "dunya",
+    "source": "Özgün: spor-018",
+    "v": 5
+  },
+  {
+    "id": "sports-m-060",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uzun süre A Milli Kadın Voleybol Takımı'nın kaptanı olan orta oyuncu kimdir?",
+    "options": [
+      "Eda Erdem",
+      "Hande Baladın",
+      "Zehra Güneş",
+      "Cansu Özbay"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eda Erdem, Fenerbahçe formasıyla da efsaneleşti.",
+    "region": "dunya",
+    "source": "Özgün: spor-019",
+    "v": 5
+  },
+  {
+    "id": "sports-e-056",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Teniste oyuncular topu neyin üzerinden geçirir?",
+    "options": [
+      "Potanın",
+      "Kalenin",
+      "Filenin",
+      "Çemberin"
+    ],
+    "correctIndex": 2,
+    "explanation": "File ortada 91 santimetre yüksekliktedir.",
+    "region": "dunya",
+    "source": "Özgün: spor-020",
+    "v": 5
+  },
+  {
+    "id": "sports-m-061",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Teniste rakibin dokunamadığı servis sayısına ne denir?",
+    "options": [
+      "Düs",
+      "Let",
+      "Ace",
+      "Set"
+    ],
+    "correctIndex": 2,
+    "explanation": "Güçlü servis atan oyuncular çok ace yapar.",
+    "region": "dunya",
+    "source": "Özgün: spor-021",
+    "v": 5
+  },
+  {
+    "id": "sports-m-062",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "En çok Wimbledon tek erkekler şampiyonluğu olan İsviçreli kimdir?",
+    "options": [
+      "Roger Federer",
+      "Stan Wawrinka",
+      "Andy Murray",
+      "Björn Borg"
+    ],
+    "correctIndex": 0,
+    "explanation": "Federer Wimbledon'ı sekiz kez kazandı.",
+    "region": "dunya",
+    "source": "Özgün: spor-022",
+    "v": 5
+  },
+  {
+    "id": "sports-e-057",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yüzmede kurbağa hareketine benzeyen stil hangisidir?",
+    "options": [
+      "Kelebek",
+      "Sırtüstü",
+      "Serbest",
+      "Kurbağalama"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bacaklar yana açılıp kapanır.",
+    "region": "dunya",
+    "source": "Özgün: spor-023",
+    "v": 5
+  },
+  {
+    "id": "sports-e-058",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yüzmede sırtı suya dönük yapılan stil hangisidir?",
+    "options": [
+      "Kelebek",
+      "Sırtüstü",
+      "Serbest",
+      "Kurbağalama"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bu stilde çıkış suyun içinden yapılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-024",
+    "v": 5
+  },
+  {
+    "id": "sports-m-063",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Olimpik yüzme havuzunun uzunluğu kaç metredir?",
+    "options": [
+      "25",
+      "50",
+      "100",
+      "75"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kısa kulvar yarışları 25 metrelik havuzda yapılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-025",
+    "v": 5
+  },
+  {
+    "id": "sports-m-064",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sutopunda bir takım kaleci dâhil suda kaç oyuncuyla oynar?",
+    "options": [
+      "6",
+      "5",
+      "11",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "Oyuncular havuzun dibine basamaz.",
+    "region": "dunya",
+    "source": "Özgün: spor-026",
+    "v": 5
+  },
+  {
+    "id": "sports-m-065",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Suda müzik eşliğinde yapılan gösteri sporu hangisidir?",
+    "options": [
+      "Artistik yüzme",
+      "Sutopu",
+      "Kano",
+      "Yelken"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eski adı senkronize yüzmeydi.",
+    "region": "dunya",
+    "source": "Özgün: spor-027",
+    "v": 5
+  },
+  {
+    "id": "sports-m-066",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atletizmde bayrak yarışında koşucular birbirine ne verir?",
+    "options": [
+      "Bayrak bezi",
+      "Top",
+      "Sopa",
+      "Madalya"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sopa belirlenmiş değişim alanında verilmelidir.",
+    "region": "dunya",
+    "source": "Özgün: spor-028",
+    "v": 5
+  },
+  {
+    "id": "sports-m-067",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atletizmde 100 metre engelli yarışı hangi kategoride koşulur?",
+    "options": [
+      "Erkekler",
+      "Yalnız gençler",
+      "Kadınlar",
+      "Karışık"
+    ],
+    "correctIndex": 2,
+    "explanation": "Erkekler 110 metre engelli koşar.",
+    "region": "dunya",
+    "source": "Özgün: spor-029",
+    "v": 5
+  },
+  {
+    "id": "sports-m-068",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uzun atlamada sporcu nereye iner?",
+    "options": [
+      "Kum havuzuna",
+      "Mindere",
+      "Suya",
+      "Çime"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ölçüm kumda kalan en yakın izden yapılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-030",
+    "v": 5
+  },
+  {
+    "id": "sports-m-069",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atletin esnek ve uzun bir çubukla 5-6 metredeki çıtayı aştığı dal hangisidir?",
+    "options": [
+      "Yüksek atlama",
+      "Üç adım atlama",
+      "Uzun atlama",
+      "Sırıkla atlama"
+    ],
+    "correctIndex": 3,
+    "explanation": "İyi sporcular 6 metreyi aşabilir.",
+    "region": "dunya",
+    "source": "Özgün: spor-031",
+    "v": 5
+  },
+  {
+    "id": "sports-m-070",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atletizmde fırlatılan ağır metal topun dalına ne ad verilir?",
+    "options": [
+      "Disk atma",
+      "Gülle atma",
+      "Çekiç atma",
+      "Cirit atma"
+    ],
+    "correctIndex": 1,
+    "explanation": "Erkeklerde gülle 7,26 kilodur.",
+    "region": "dunya",
+    "source": "Özgün: spor-032",
+    "v": 5
+  },
+  {
+    "id": "sports-m-071",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atletizmde tele bağlı ağır topun fırlatıldığı dal hangisidir?",
+    "options": [
+      "Disk atma",
+      "Çekiç atma",
+      "Cirit atma",
+      "Gülle atma"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sporcu dönerek hız kazanır.",
+    "region": "dunya",
+    "source": "Özgün: spor-033",
+    "v": 5
+  },
+  {
+    "id": "sports-h-046",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kadınlarda 7 dalda yarışılan atletizm dalı hangisidir?",
+    "options": [
+      "Dekatlon",
+      "Pentatlon",
+      "Triatlon",
+      "Heptatlon"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yarışmalar iki güne yayılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-034",
+    "v": 5
+  },
+  {
+    "id": "sports-h-047",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Modern pentatlonda kaç ayrı dal vardır?",
+    "options": [
+      "5",
+      "7",
+      "10",
+      "3"
+    ],
+    "correctIndex": 0,
+    "explanation": "Adı Yunanca beş anlamına gelen \"pente\"den gelir.",
+    "region": "dunya",
+    "source": "Özgün: spor-035",
+    "v": 5
+  },
+  {
+    "id": "sports-m-072",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2017'de 200 metrede dünya şampiyonu olan Türk atlet kimdir?",
+    "options": [
+      "Yasmani Copello",
+      "Jak Ali Harvey",
+      "Ramil Guliyev",
+      "İlham Tanui Özbilen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Guliyev yarışı Londra'da kazandı.",
+    "region": "dunya",
+    "source": "Özgün: spor-036",
+    "v": 5
+  },
+  {
+    "id": "sports-m-073",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tokyo Olimpiyatları'nda boksta gümüş madalya alan Türk sporcu kimdir?",
+    "options": [
+      "Hatice Akbaş",
+      "Elif Güneri",
+      "Buse Naz Çakıroğlu",
+      "Nur Tatar"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sineksiklette yarışan Çakıroğlu dünya şampiyonlukları da kazandı.",
+    "region": "dunya",
+    "source": "Özgün: spor-037",
+    "v": 5
+  },
+  {
+    "id": "sports-m-074",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'yi serbest güreşte temsil eden ilk kadın dünya şampiyonu kimdir?",
+    "options": [
+      "Yasemin Adar",
+      "Buse Tosun",
+      "Elif Jale Yeşilırmak",
+      "Evin Demirhan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yasemin Adar 2017'de dünya şampiyonu oldu.",
+    "region": "dunya",
+    "source": "Özgün: spor-038",
+    "v": 5
+  },
+  {
+    "id": "sports-h-048",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Greko-romende birçok kez dünya şampiyonu olan güreşçi kimdir?",
+    "options": [
+      "Taha Akgül",
+      "Selçuk Çebi",
+      "Şeref Eroğlu",
+      "Rıza Kayaalp"
+    ],
+    "correctIndex": 3,
+    "explanation": "Rıza Kayaalp Avrupa'da 12 kez şampiyon oldu.",
+    "region": "dunya",
+    "source": "Özgün: spor-039",
+    "v": 5
+  },
+  {
+    "id": "sports-m-075",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1948 Olimpiyatları'nda altın alan, adına turnuva düzenlenen güreşçimiz kimdir?",
+    "options": [
+      "Hamza Yerlikaya",
+      "Yaşar Doğu",
+      "Mahmut Demir",
+      "Koca Yusuf"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yaşar Doğu Turnuvası her yıl yapılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-040",
+    "v": 5
+  },
+  {
+    "id": "sports-m-076",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Koca\" lakabıyla tanınan, ABD'de de güreşen Osmanlı pehlivanı kimdir?",
+    "options": [
+      "Kel Aliço",
+      "Koca Yusuf",
+      "Adalı Halil",
+      "Kurtdereli Mehmet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Koca Yusuf 1898'de bir deniz kazasında öldü.",
+    "region": "dunya",
+    "source": "Özgün: spor-041",
+    "v": 5
+  },
+  {
+    "id": "sports-m-077",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Londra 2012'de tekvandoda altın alan Türk sporcu kimdir?",
+    "options": [
+      "Bahri Tanrıkulu",
+      "Rıza Kayaalp",
+      "Taha Akgül",
+      "Servet Tazegül"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tazegül 68 kiloda olimpiyat şampiyonu oldu.",
+    "region": "dunya",
+    "source": "Özgün: spor-042",
+    "v": 5
+  },
+  {
+    "id": "sports-e-059",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Judoda ustalık derecesine (dan) ulaşanların kuşağı ne renktir?",
+    "options": [
+      "Siyah",
+      "Beyaz",
+      "Sarı",
+      "Turuncu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yeni başlayanlar beyaz kuşak takar.",
+    "region": "dunya",
+    "source": "Özgün: spor-043",
+    "v": 5
+  },
+  {
+    "id": "sports-e-060",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Boksörlerin ellerine taktığı şey nedir?",
+    "options": [
+      "Raket",
+      "Bilezik",
+      "Eldiven",
+      "Kask"
+    ],
+    "correctIndex": 2,
+    "explanation": "Eldiven hem eli hem rakibi korur.",
+    "region": "dunya",
+    "source": "Özgün: spor-044",
+    "v": 5
+  },
+  {
+    "id": "sports-m-078",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Boksta her raunt profesyonel erkeklerde kaç dakikadır?",
+    "options": [
+      "5",
+      "10",
+      "3",
+      "1"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rauntlar arasında bir dakika dinlenilir.",
+    "region": "dunya",
+    "source": "Özgün: spor-045",
+    "v": 5
+  },
+  {
+    "id": "sports-m-079",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tayland'ın ulusal dövüş sporu hangisidir?",
+    "options": [
+      "Muay Thai",
+      "Judo",
+      "Capoeira",
+      "Sumo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dirsek ve diz vuruşlarına da izin verir.",
+    "region": "dunya",
+    "source": "Özgün: spor-046",
+    "v": 5
+  },
+  {
+    "id": "sports-m-080",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Beyzbolda topa vuran oyuncunun kullandığı alet hangisidir?",
+    "options": [
+      "Raket",
+      "Eldiven",
+      "Çubuk",
+      "Sopa"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vuruştan sonra oyuncu kaleleri dolaşmaya çalışır.",
+    "region": "dunya",
+    "source": "Özgün: spor-047",
+    "v": 5
+  },
+  {
+    "id": "sports-h-049",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Beyzbolda topu saha dışına gönderen vuruşa ne denir?",
+    "options": [
+      "Strike",
+      "Home run",
+      "Touchdown",
+      "Birdie"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vuran oyuncu bütün kaleleri dolaşır.",
+    "region": "dunya",
+    "source": "Özgün: spor-048",
+    "v": 5
+  },
+  {
+    "id": "sports-h-050",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Amerikan futbolunda 6 sayı kazandıran hareket hangisidir?",
+    "options": [
+      "Field goal",
+      "Touchdown",
+      "Home run",
+      "Tackle"
+    ],
+    "correctIndex": 1,
+    "explanation": "Top rakip sayı bölgesine ulaştırılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-049",
+    "v": 5
+  },
+  {
+    "id": "sports-m-081",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Amerikan futbolu ligi finaline ne ad verilir?",
+    "options": [
+      "World Series",
+      "Stanley Cup",
+      "Final Four",
+      "Super Bowl"
+    ],
+    "correctIndex": 3,
+    "explanation": "Devre arası konserleriyle de ünlüdür.",
+    "region": "dunya",
+    "source": "Özgün: spor-050",
+    "v": 5
+  },
+  {
+    "id": "sports-h-051",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "NHL şampiyonuna verilen kupa hangisidir?",
+    "options": [
+      "Stanley Kupası",
+      "Ryder Kupası",
+      "Davis Kupası",
+      "Larry O'Brien"
+    ],
+    "correctIndex": 0,
+    "explanation": "1893'ten beri verilen çok eski bir kupadır.",
+    "region": "dunya",
+    "source": "Özgün: spor-051",
+    "v": 5
+  },
+  {
+    "id": "sports-h-052",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Golfte Avrupa ile ABD takımlarının karşılaştığı kupa hangisidir?",
+    "options": [
+      "Davis Kupası",
+      "Laver Kupası",
+      "Ryder Kupası",
+      "Stanley Kupası"
+    ],
+    "correctIndex": 2,
+    "explanation": "Turnuva iki yılda bir yapılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-052",
+    "v": 5
+  },
+  {
+    "id": "sports-h-053",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Erkekler milli takım tenis kupası hangisidir?",
+    "options": [
+      "Ryder Kupası",
+      "Hopman Kupası",
+      "Davis Kupası",
+      "Stanley Kupası"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yarışma 1900'de başladı.",
+    "region": "dunya",
+    "source": "Özgün: spor-053",
+    "v": 5
+  },
+  {
+    "id": "sports-h-054",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Golfte deliği belirlenen sayıdan bir eksik vuruşla bitirmeye ne denir?",
+    "options": [
+      "Birdie",
+      "Bogey",
+      "Par",
+      "Eagle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bir fazla vuruşla bitirmek ise bogey'dir.",
+    "region": "dunya",
+    "source": "Özgün: spor-054",
+    "v": 5
+  },
+  {
+    "id": "sports-m-082",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Formula 1'de yarışın durdurulduğunu gösteren bayrak hangisidir?",
+    "options": [
+      "Yeşil",
+      "Mavi",
+      "Beyaz",
+      "Kırmızı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kırmızı bayrakta pilotlar yavaşlayıp pite döner.",
+    "region": "dunya",
+    "source": "Özgün: spor-055",
+    "v": 5
+  },
+  {
+    "id": "sports-m-083",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Formula 1'de yarışa en önde başlanan yere ne denir?",
+    "options": [
+      "Pit alanı",
+      "Pole pozisyonu",
+      "Podyum",
+      "Paddock"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yer sıralama turlarıyla belirlenir.",
+    "region": "dunya",
+    "source": "Özgün: spor-056",
+    "v": 5
+  },
+  {
+    "id": "sports-m-084",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yedi kez dünya şampiyonu olan Alman Formula 1 pilotu kimdir?",
+    "options": [
+      "Sebastian Vettel",
+      "Michael Schumacher",
+      "Nico Rosberg",
+      "Niki Lauda"
+    ],
+    "correctIndex": 1,
+    "explanation": "Beş şampiyonluğunu Ferrari ile kazandı.",
+    "region": "dunya",
+    "source": "Özgün: spor-057",
+    "v": 5
+  },
+  {
+    "id": "sports-m-085",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2021'den başlayarak art arda şampiyon olan Hollandalı F1 pilotu kimdir?",
+    "options": [
+      "Lando Norris",
+      "Charles Leclerc",
+      "Carlos Sainz",
+      "Max Verstappen"
+    ],
+    "correctIndex": 3,
+    "explanation": "Verstappen 2021-2024 arasında dört kez şampiyon oldu.",
+    "region": "dunya",
+    "source": "Özgün: spor-058",
+    "v": 5
+  },
+  {
+    "id": "sports-m-086",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "MotoGP'de efsaneleşen, 46 numaralı İtalyan motosikletçi kimdir?",
+    "options": [
+      "Valentino Rossi",
+      "Marc Márquez",
+      "Jorge Lorenzo",
+      "Casey Stoner"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"Doktor\" lakaplı Rossi 9 dünya şampiyonluğu kazandı.",
+    "region": "dunya",
+    "source": "Özgün: spor-059",
+    "v": 5
+  },
+  {
+    "id": "sports-m-087",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Supersport'ta beş kez dünya şampiyonu olan Türk motosikletçi kimdir?",
+    "options": [
+      "Toprak Razgatlıoğlu",
+      "Can Öncü",
+      "Kenan Sofuoğlu",
+      "Deniz Öncü"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sofuoğlu 2018'de sporu bıraktı.",
+    "region": "dunya",
+    "source": "Özgün: spor-060",
+    "v": 5
+  },
+  {
+    "id": "sports-m-088",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Her yıl çöllerde ve zorlu arazide yapılan uzun ralli hangisidir?",
+    "options": [
+      "Le Mans 24 Saat",
+      "Indianapolis 500",
+      "Dakar Rallisi",
+      "Monaco GP"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yarış ilk yıllarda Paris'ten Dakar'a uzanıyordu.",
+    "region": "dunya",
+    "source": "Özgün: spor-061",
+    "v": 5
+  },
+  {
+    "id": "sports-h-055",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "24 saat durmadan süren ünlü Fransız otomobil yarışı hangisidir?",
+    "options": [
+      "Le Mans",
+      "Dakar",
+      "Spa",
+      "Monza"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yarış 1923'te başladı.",
+    "region": "dunya",
+    "source": "Özgün: spor-062",
+    "v": 5
+  },
+  {
+    "id": "sports-m-089",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fransa Bisiklet Turu'nda dağların kralına verilen forma nasıldır?",
+    "options": [
+      "Düz siyah",
+      "Mavi çizgili",
+      "Mor",
+      "Beyaz üstüne kırmızı puanlı"
+    ],
+    "correctIndex": 3,
+    "explanation": "En iyi tırmanıcıya verilir.",
+    "region": "dunya",
+    "source": "Özgün: spor-063",
+    "v": 5
+  },
+  {
+    "id": "sports-m-090",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İtalya'nın üç haftalık büyük bisiklet turu hangisidir?",
+    "options": [
+      "Vuelta",
+      "Giro d'Italia",
+      "Tour de France",
+      "Milano-Sanremo"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lider pembe mayo giyer.",
+    "region": "dunya",
+    "source": "Özgün: spor-064",
+    "v": 5
+  },
+  {
+    "id": "sports-e-061",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kayakçıların elinde dengede kalmak için tuttuğu şey nedir?",
+    "options": [
+      "Raket",
+      "Baton",
+      "Çekiç",
+      "Bayrak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Batonlar dönüşlerde de yardımcı olur.",
+    "region": "dunya",
+    "source": "Özgün: spor-065",
+    "v": 5
+  },
+  {
+    "id": "sports-m-091",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Buz üzerinde sırtüstü yatarak kızakla inilen spor hangisidir?",
+    "options": [
+      "Skeleton",
+      "Bobsled",
+      "Curling",
+      "Luge"
+    ],
+    "correctIndex": 3,
+    "explanation": "Skeleton'da ise sporcu yüzüstü ve başı önde iner.",
+    "region": "dunya",
+    "source": "Özgün: spor-066",
+    "v": 5
+  },
+  {
+    "id": "sports-m-092",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tek geniş tahtayla karda kayılan spor hangisidir?",
+    "options": [
+      "Snowboard",
+      "Kayakla koşu",
+      "Luge",
+      "Biatlon"
+    ],
+    "correctIndex": 0,
+    "explanation": "1998'de Kış Olimpiyatları'na girdi.",
+    "region": "dunya",
+    "source": "Özgün: spor-067",
+    "v": 5
+  },
+  {
+    "id": "sports-m-093",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Olimpiyat meşalesi hangi ülkede yakılır?",
+    "options": [
+      "Fransa",
+      "İngiltere",
+      "Yunanistan",
+      "ABD"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ateş, Olimpia'da güneş ışığıyla yakılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-068",
+    "v": 5
+  },
+  {
+    "id": "sports-h-056",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Olimpiyatların ilk maskotu Waldi hangi hayvandır?",
+    "options": [
+      "Ayı",
+      "Kaplan",
+      "Köpek",
+      "Tavşan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Waldi 1972 Münih Oyunları'nın maskotuydu.",
+    "region": "dunya",
+    "source": "Özgün: spor-069",
+    "v": 5
+  },
+  {
+    "id": "sports-m-094",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2028 Yaz Olimpiyatları hangi şehre verilmiştir?",
+    "options": [
+      "Los Angeles",
+      "Brisbane",
+      "Madrid",
+      "Roma"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kent daha önce 1932 ve 1984'te ev sahipliği yaptı.",
+    "region": "dunya",
+    "source": "Özgün: spor-070",
+    "v": 5
+  },
+  {
+    "id": "sports-m-095",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2016 Yaz Olimpiyatları hangi şehirde yapıldı?",
+    "options": [
+      "Londra",
+      "Pekin",
+      "Atina",
+      "Rio de Janeiro"
+    ],
+    "correctIndex": 3,
+    "explanation": "Güney Amerika'daki ilk olimpiyattı.",
+    "region": "dunya",
+    "source": "Özgün: spor-071",
+    "v": 5
+  },
+  {
+    "id": "sports-m-096",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2008 Yaz Olimpiyatları hangi şehirde yapıldı?",
+    "options": [
+      "Sidney",
+      "Pekin",
+      "Atina",
+      "Seul"
+    ],
+    "correctIndex": 1,
+    "explanation": "\"Kuş Yuvası\" denen stadyum bu oyunlar için yapıldı.",
+    "region": "dunya",
+    "source": "Özgün: spor-072",
+    "v": 5
+  },
+  {
+    "id": "sports-m-097",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2022 Dünya Kupası finalinde Arjantin kimi yendi?",
+    "options": [
+      "Hırvatistan",
+      "Fransa",
+      "Brezilya",
+      "Hollanda"
+    ],
+    "correctIndex": 1,
+    "explanation": "Maç 3-3 bitti, penaltılarla sonuçlandı.",
+    "region": "dunya",
+    "source": "Özgün: spor-073",
+    "v": 5
+  },
+  {
+    "id": "sports-m-098",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2022 Dünya Kupası finalinde üç gol atan Fransız futbolcu kimdir?",
+    "options": [
+      "Antoine Griezmann",
+      "Olivier Giroud",
+      "Karim Benzema",
+      "Kylian Mbappé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Turnuvanın gol kralı da 8 golle o oldu.",
+    "region": "dunya",
+    "source": "Özgün: spor-074",
+    "v": 5
+  },
+  {
+    "id": "sports-m-099",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2010 Dünya Kupası'nın simgesi olan gürültülü üfleme çalgı hangisidir?",
+    "options": [
+      "Vuvuzela",
+      "Zurna",
+      "Davul",
+      "Trompet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Turnuva Güney Afrika'da yapıldı.",
+    "region": "dunya",
+    "source": "Özgün: spor-075",
+    "v": 5
+  },
+  {
+    "id": "sports-m-100",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2018 Dünya Kupası'na hangi ülke ev sahipliği yaptı?",
+    "options": [
+      "Brezilya",
+      "Almanya",
+      "Rusya",
+      "Katar"
+    ],
+    "correctIndex": 2,
+    "explanation": "Şampiyon Fransa oldu.",
+    "region": "dunya",
+    "source": "Özgün: spor-076",
+    "v": 5
+  },
+  {
+    "id": "sports-h-057",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1966 Dünya Kupası finalinde üç gol atan İngiliz futbolcu kimdir?",
+    "options": [
+      "Bobby Charlton",
+      "Bobby Moore",
+      "Geoff Hurst",
+      "Gary Lineker"
+    ],
+    "correctIndex": 2,
+    "explanation": "İngiltere maçı 4-2 kazandı.",
+    "region": "dunya",
+    "source": "Özgün: spor-077",
+    "v": 5
+  },
+  {
+    "id": "sports-h-058",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dünya Kupası'nda toplam 16 gol atan Alman golcü kimdir?",
+    "options": [
+      "Miroslav Klose",
+      "Gerd Müller",
+      "Thomas Müller",
+      "Jürgen Klinsmann"
+    ],
+    "correctIndex": 0,
+    "explanation": "Klose dört ayrı turnuvada gol attı.",
+    "region": "dunya",
+    "source": "Özgün: spor-078",
+    "v": 5
+  },
+  {
+    "id": "sports-m-101",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Portekizli beş Altın Toplu futbolcu kimdir?",
+    "options": [
+      "Luís Figo",
+      "Eusébio",
+      "Pepe",
+      "Cristiano Ronaldo"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ronaldo, milli takımların en golcü oyuncusudur.",
+    "region": "dunya",
+    "source": "Özgün: spor-079",
+    "v": 5
+  },
+  {
+    "id": "sports-m-102",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Brezilyalı efsane, gülen yüzüyle tanınan eski Barcelona yıldızı kimdir?",
+    "options": [
+      "Kaká",
+      "Ronaldinho",
+      "Rivaldo",
+      "Cafu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Altın Top'u 2005'te kazandı.",
+    "region": "dunya",
+    "source": "Özgün: spor-080",
+    "v": 5
+  },
+  {
+    "id": "sports-m-103",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İngiliz Premier Lig'de \"Kırmızı Şeytanlar\" lakaplı takım hangisidir?",
+    "options": [
+      "Manchester City",
+      "Manchester United",
+      "Chelsea",
+      "Everton"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kulübün stadı Old Trafford'dur.",
+    "region": "dunya",
+    "source": "Özgün: spor-081",
+    "v": 5
+  },
+  {
+    "id": "sports-m-104",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Camp Nou hangi kulübün stadıdır?",
+    "options": [
+      "Real Madrid",
+      "Atlético Madrid",
+      "Sevilla",
+      "Barcelona"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avrupa'nın en büyük stadyumlarındandır.",
+    "region": "dunya",
+    "source": "Özgün: spor-082",
+    "v": 5
+  },
+  {
+    "id": "sports-m-105",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Yaşlı Hanımefendi\" lakaplı İtalyan kulübü hangisidir?",
+    "options": [
+      "Juventus",
+      "Milan",
+      "Inter",
+      "Napoli"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kulüp Torino şehrindedir.",
+    "region": "dunya",
+    "source": "Özgün: spor-083",
+    "v": 5
+  },
+  {
+    "id": "sports-m-106",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Borussia Dortmund taraftarının ünlü tribününe ne ad verilir?",
+    "options": [
+      "Kırmızı Kale",
+      "Mavi Deniz",
+      "Sarı Duvar",
+      "Yeşil Orman"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tribün yaklaşık 25 bin kişi alır.",
+    "region": "dunya",
+    "source": "Özgün: spor-084",
+    "v": 5
+  },
+  {
+    "id": "sports-m-107",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2002 Dünya Kupası'nda Türkiye'nin teknik direktörü kimdi?",
+    "options": [
+      "Fatih Terim",
+      "Mustafa Denizli",
+      "Şenol Güneş",
+      "Ersun Yanal"
+    ],
+    "correctIndex": 2,
+    "explanation": "Türkiye turnuvayı üçüncü bitirdi.",
+    "region": "dunya",
+    "source": "Özgün: spor-085",
+    "v": 5
+  },
+  {
+    "id": "sports-m-108",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"İmparator\" lakaplı Türk teknik direktör kimdir?",
+    "options": [
+      "Fatih Terim",
+      "Şenol Güneş",
+      "Aykut Kocaman",
+      "Yılmaz Vural"
+    ],
+    "correctIndex": 0,
+    "explanation": "Galatasaray'la UEFA Kupası'nı kazandı.",
+    "region": "dunya",
+    "source": "Özgün: spor-086",
+    "v": 5
+  },
+  {
+    "id": "sports-m-109",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Metin-Ali-Feyyaz\" üçlüsü hangi takımın efsanesidir?",
+    "options": [
+      "Fenerbahçe",
+      "Trabzonspor",
+      "Göztepe",
+      "Beşiktaş"
+    ],
+    "correctIndex": 3,
+    "explanation": "Üçlü 1990'ların başında üst üste şampiyonluk yaşadı.",
+    "region": "dunya",
+    "source": "Özgün: spor-087",
+    "v": 5
+  },
+  {
+    "id": "sports-h-059",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Taçsız Kral\" lakaplı Galatasaraylı futbolcu kimdir?",
+    "options": [
+      "Turgay Şeren",
+      "Metin Oktay",
+      "Lefter Küçükandonyadis",
+      "Can Bartu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fenerbahçe'ye attığı golde ağları deldiği anlatılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-088",
+    "v": 5
+  },
+  {
+    "id": "sports-h-060",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Ordinaryüs\" lakaplı Fenerbahçeli futbolcu kimdir?",
+    "options": [
+      "Metin Oktay",
+      "Lefter Küçükandonyadis",
+      "Can Bartu",
+      "Cihat Arman"
+    ],
+    "correctIndex": 1,
+    "explanation": "Büyükadalı Lefter, milli takımın da efsanesidir.",
+    "region": "dunya",
+    "source": "Özgün: spor-089",
+    "v": 5
+  },
+  {
+    "id": "sports-h-061",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bir günde hem basketbol hem futbol maçı oynadığı anlatılan sporcu kimdir?",
+    "options": [
+      "Metin Oktay",
+      "Lefter",
+      "Baba Hakkı",
+      "Can Bartu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Can Bartu Avrupa kupası finalinde oynayan ilk Türk futbolcudur.",
+    "region": "dunya",
+    "source": "Özgün: spor-090",
+    "v": 5
+  },
+  {
+    "id": "sports-m-110",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tırmanışta ipi tutup düşmeyi önleyen kişi ne yapar?",
+    "options": [
+      "Emniyet alır",
+      "Hakemlik yapar",
+      "Zaman tutar",
+      "Müzik çalar"
+    ],
+    "correctIndex": 0,
+    "explanation": "İpi kontrol eden kişi tırmanıcıyı güvende tutar.",
+    "region": "dunya",
+    "source": "Özgün: spor-091",
+    "v": 5
+  },
+  {
+    "id": "sports-m-111",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Skateboard ilk kez hangi yaz olimpiyatında yarışıldı?",
+    "options": [
+      "Rio",
+      "Londra",
+      "Tokyo",
+      "Atina"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sörf ve spor tırmanış da aynı oyunlarda başladı.",
+    "region": "dunya",
+    "source": "Özgün: spor-092",
+    "v": 5
+  },
+  {
+    "id": "sports-m-112",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hentbolda bir takım kaleci dâhil sahada kaç kişidir?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "11"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hentbolda top elle oynanır ve kaleye atılır.",
+    "region": "dunya",
+    "source": "Özgün: spor-093",
+    "v": 5
+  },
+  {
+    "id": "sports-m-113",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ragbide sayı bölgesine topu yere değdirerek kazanılan sayıya ne denir?",
+    "options": [
+      "Try",
+      "Gol",
+      "Smaç",
+      "Ace"
+    ],
+    "correctIndex": 0,
+    "explanation": "Try 5 sayı değerindedir.",
+    "region": "dunya",
+    "source": "Özgün: spor-094",
+    "v": 5
+  },
+  {
+    "id": "sports-e-062",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Okçulukta kullanılan iki temel araç hangisidir?",
+    "options": [
+      "Kılıç ve kalkan",
+      "Raket ve top",
+      "Sopa ve disk",
+      "Ok ve yay"
+    ],
+    "correctIndex": 3,
+    "explanation": "Geleneksel Türk okçuluğu UNESCO listesindedir.",
+    "region": "dunya",
+    "source": "Özgün: spor-095",
+    "v": 5
+  },
+  {
+    "id": "sports-e-063",
+    "category": "sports",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Rüzgârla ilerleyen tekneyle yapılan spor hangisidir?",
+    "options": [
+      "Kürek",
+      "Yelken",
+      "Kano",
+      "Sutopu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yelkenin açısı rüzgâra göre ayarlanır.",
+    "region": "dunya",
+    "source": "Özgün: spor-096",
+    "v": 5
+  },
+  {
+    "id": "sports-m-114",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dalgaların üstünde tahtayla kayılan spor hangisidir?",
+    "options": [
+      "Yelken",
+      "Sörf",
+      "Kürek",
+      "Rafting"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sörfün kökeni Polinezya ve Hawaii'dir.",
+    "region": "dunya",
+    "source": "Özgün: spor-097",
+    "v": 5
+  },
+  {
+    "id": "sports-m-115",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Şişme botla azgın nehirde yapılan spor hangisidir?",
+    "options": [
+      "Sörf",
+      "Dalış",
+      "Sutopu",
+      "Rafting"
+    ],
+    "correctIndex": 3,
+    "explanation": "Türkiye'de Köprüçay ve Çoruh bu sporla tanınır.",
+    "region": "dunya",
+    "source": "Özgün: spor-098",
+    "v": 5
+  },
+  {
+    "id": "sports-m-116",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'de develerin güreştirildiği geleneksel etkinlikler en çok hangi bölgede yapılır?",
+    "options": [
+      "Ege",
+      "Karadeniz",
+      "Doğu Anadolu",
+      "İç Anadolu"
+    ],
+    "correctIndex": 0,
+    "explanation": "En ünlülerinden biri Selçuk'ta düzenlenir.",
+    "region": "dunya",
+    "source": "Özgün: spor-099",
+    "v": 5
+  },
+  {
+    "id": "sports-h-062",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Atlı oyunlardan, keçi postunun kapışıldığı Orta Asya sporu hangisidir?",
+    "options": [
+      "Cirit",
+      "Polo",
+      "Kökbörü",
+      "Rahvan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kökbörü Kırgızistan ve Kazakistan'da çok sevilir.",
+    "region": "dunya",
+    "source": "Özgün: spor-100",
+    "v": 5
+  },
+  {
+    "id": "sports-m-117",
+    "category": "sports",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "At üstünde uzun sopayla topa vurulan takım sporu hangisidir?",
+    "options": [
+      "Cirit",
+      "Kriket",
+      "Polo",
+      "Lakros"
+    ],
+    "correctIndex": 2,
+    "explanation": "Eski Türklerde benzeri oyuna çevgen denirdi.",
+    "region": "dunya",
+    "source": "Özgün: spor-101",
+    "v": 5
+  },
+  {
+    "id": "sports-h-063",
+    "category": "sports",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Lefter gibi efsanelerin oynadığı milli takımımız ilk kez hangi Dünya Kupası'na katıldı?",
+    "options": [
+      "1954",
+      "1930",
+      "1966",
+      "1990"
+    ],
+    "correctIndex": 0,
+    "explanation": "Türkiye 1954'te İsviçre'deki kupada oynadı.",
+    "region": "dunya",
+    "source": "Özgün: spor-102",
+    "v": 5
   }
 ]

@@ -16,7 +16,7 @@ it('altın, joker, tur ve sorulan sorular haritayı yeniden kurdurmaz', () => {
 it('sahip, kale, gedik, kalkan, elenme ve başkent değişince harita yenilenir', () => {
   const a = game();
   const changes: ((g: ReturnType<typeof game>) => void)[] = [
-    (g) => { g.regions.aegean.owner = 'p1'; }, (g) => { g.regions.aegean.hasFortress = true; }, (g) => { g.regions.aegean.breach = 'p0'; },
+    (g) => { g.regions.bursa.owner = 'p1'; }, (g) => { g.regions.bursa.hasFortress = true; }, (g) => { g.regions.bursa.breach = 'p0'; },
     (g) => { g.regions.istanbul.shields -= 1; }, (g) => { g.players[1].alive = false; }, (g) => { g.players[1].capitalId = 'paris'; }, (g) => { g.phase = 'ended'; },
   ];
   for (const change of changes) { const b = structuredClone(a); change(b); expect(sameMap(a, b), String(change)).toBe(false); }

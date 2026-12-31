@@ -1,6 +1,7 @@
+import { examOf } from '../data/questions/exam';
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Coins, Crown, Hourglass, List, Map as MapIcon, RotateCcw, Trophy, Skull } from 'lucide-react';
+import { ArrowRight, Coins, Crown, Home, Hourglass, List, Map as MapIcon, RotateCcw, Trophy, Skull } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
 import { useNet } from '../multiplayer/net';
 import { matchEnded, maybeInterstitial } from '../ads';
@@ -13,16 +14,26 @@ import { CHAPTER_MAP } from '../data/journey';
 import { nextChapter, starsOf } from '../utils/journey';
 import { grandConfetti } from '../utils/effects';
 import { sfx } from '../utils/sound';
+import { EndOffer } from './AdOffer';
+import { useBack } from '../utils/native';
 import { ExamReport } from './ExamReport';
 import { t } from '../utils/i18n';
 
 export function EndScreen() {
-  const { game, lang, goMenu, myId } = useBoard();
+  const { game, lang, goMenu, myId, online } = useBoard();
   const { startChapter, openJourney } = useGamePick('startChapter', 'openJourney');
   const earned = useNet((s) => s.earned);
   const openRanks = useGame((s) => s.openRanks);
   const humanWon = !!game && game.winnerId === myId;
   const leaving = useRef(false);
+
+  // Reklam sıklığı kuralı hangi düğmeyle çıkılırsa çıkılsın aynıdır
+  const leave = (go: () => void) => {
+    if (leaving.current) return; // reklam beklenirken ikinci dokunuş iki kez çıkmasın
+    leaving.current = true;
+    sfx.click();
+    void maybeInterstitial().catch(() => {}).then(go).finally(() => { leaving.current = false; });
+  };
 
   useEffect(() => {
     if (!game) return;
@@ -33,18 +44,12 @@ export function EndScreen() {
     matchEnded((game.adJokers ?? 0) > 0);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useBack(true, () => leave(goMenu)); // geri tuşu oyundan çıkarmaz, ana menüye döner
   if (!game) return null;
   const winner = game.players.find((p) => p.id === game.winnerId);
   const human = game.players.find((p) => p.id === myId)!;
   const chapter = CHAPTER_MAP[game.chapter ?? ''];
   const next = chapter && humanWon ? nextChapter(chapter.id) : undefined;
-  // Reklam sıklığı kuralı hangi düğmeyle çıkılırsa çıkılsın aynıdır
-  const leave = (go: () => void) => {
-    if (leaving.current) return; // reklam beklenirken ikinci dokunuş iki kez çıkmasın
-    leaving.current = true;
-    sfx.click();
-    void maybeInterstitial().catch(() => {}).then(go).finally(() => { leaving.current = false; });
-  };
   const sub = chapter ? t(lang, !humanWon ? 'chapterLost' : next ? 'chapterWon' : 'journeyDone', { c: chapter.name[lang], n: next?.name[lang] ?? '' }) : humanWon ? t(lang, 'victorySub') : !human.alive ? t(lang, 'defeatSub') : t(lang, 'timeEndSub');
   const ranked = [...game.players].sort((a, b) => scoreOf(game, b) - scoreOf(game, a));
 
@@ -69,7 +74,7 @@ export function EndScreen() {
       </div>
 
       <div className="flex w-full flex-col items-center gap-4 wide:max-h-full wide:flex-1 wide:gap-2.5 wide:overflow-y-auto">
-      {game.exam && <ExamReport exam={game.exam} report={game.report ?? {}} />}
+      {examOf(game.exam) && <ExamReport exam={examOf(game.exam)!} report={game.report ?? {}} />}
 
       {earned && (
         <div role="status" className="w-full max-w-sm plate [--c:#3a2214] [--d:#1d1009] px-3 py-2.5 text-amber-100">
@@ -100,6 +105,8 @@ export function EndScreen() {
         })}
       </div>
 
+      {!online && <EndOffer game={game} lang={lang} retry={() => leave(() => { startChapter(game.chapter!, true); })} />}
+
       <div className="flex w-full max-w-sm gap-2">
         {chapter ? (
           <>
@@ -118,11 +125,16 @@ export function EndScreen() {
             </button>
           )}
           <button onClick={() => leave(goMenu)} className="flex flex-1 items-center justify-center gap-2 gilt gilt-gold py-2.5 font-bold">
-            <RotateCcw size={18} /> {t(lang, 'mainMenu')}
+            <Home size={18} /> {t(lang, 'mainMenu')}
           </button>
           </>
         )}
       </div>
+      {chapter && (
+        <button onClick={() => leave(goMenu)} className="flex w-full max-w-sm items-center justify-center gap-2 gilt gilt-iron py-2.5 font-bold">
+          <Home size={18} /> {t(lang, 'mainMenu')}
+        </button>
+      )}
       </div>
     </div>
   );

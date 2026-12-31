@@ -1,12 +1,12 @@
-import type { RealtimeChannel } from '@supabase/supabase-js';
-import { RoomError, type Backend, type Packet, type FriendsView, type RoomFailure, type RoomLink, type BoardView, type MatchPoints, type RoomView, type WeeklyReward } from '../types';
+import { RoomError, type Backend, type FriendsView, type RoomFailure, type RoomLink, type BoardView, type MatchPoints, type MatchRights, type RoomView, type WeeklyReward } from '../types';
 import { within } from '../within';
+import { openLink } from './link';
 import { signInRequired, supabase } from './client';
 
 const FAIL: Record<string, RoomFailure> = {
   not_found: 'notFound', full: 'full', started: 'started', version: 'version', server_full: 'serverFull', rate_limited: 'rateLimited',
   taken: 'taken', bad_handle: 'badHandle', no_user: 'noUser', self: 'self', friend_limit: 'friendLimit',
-  sign_in: 'signIn',
+  sign_in: 'signIn', no_rights: 'noRights',
 };
 
 async function session() {
@@ -33,36 +33,11 @@ async function ask<T>(fn: string, args: Record<string, unknown>): Promise<T> {
   return data as T;
 }
 
-/** Her koltuğun kendi kanalı: herkes hepsini dinler, yalnızca kendi kanalına yazar (RLS denetler). */
+/** Odanın canlı hattı (link.ts). */
 async function connect(room: RoomView): Promise<RoomLink> {
   const sb = await within(session());
   await within(sb.realtime.setAuth());
-  const me = room.players.find((p) => p.me)!.seat;
-  let onPacket: (seat: number, p: Packet) => void = () => {};
-  let onStatus: (s: 'open' | 'lost') => void = () => {};
-  const ready = new Set<number>();
-  const channels: RealtimeChannel[] = [];
-  let own: RealtimeChannel | null = null;
-  // Lobide sonradan katılanları duymak için altı koltuğun tamamı dinlenir
-  for (let seat = 0; seat < 6; seat++) {
-    const ch = sb.channel(`r:${room.id}:${seat}`, { config: { private: true, broadcast: { self: false } } });
-    ch.on('broadcast', { event: 'p' }, ({ payload }) => {
-      if (seat !== me && Array.isArray(payload?.d)) onPacket(seat, payload.d as Packet);
-    });
-    ch.subscribe((status) => {
-      if (status === 'SUBSCRIBED') ready.add(seat);
-      else ready.delete(seat);
-      onStatus(ready.size === 6 ? 'open' : 'lost');
-    });
-    if (seat === me) own = ch;
-    channels.push(ch);
-  }
-  return {
-    send: (d) => { if (ready.has(me)) void own!.send({ type: 'broadcast', event: 'p', payload: { d } }); },
-    onPacket: (fn) => { onPacket = fn; },
-    onStatus: (fn) => { onStatus = fn; if (ready.size === 6) fn('open'); },
-    close: () => { for (const ch of channels) void sb.removeChannel(ch); },
-  };
+  return within(openLink(sb, room.id, room.players.find((p) => p.me)!.seat, room.status === 'lobby' ? null : room.players.length));
 }
 
 const token = () => {
@@ -102,6 +77,8 @@ export const supabaseBackend: Backend = {
     leave: (id) => call<void>('leave_room', { p_room: id }),
     finish: async (id, seat) => { await call('finish_room', { p_room: id, p_winner: seat }); },
     points: (id) => call<MatchPoints | null>('match_points', { p_room: id }),
+    rights: () => call<MatchRights>('match_rights', {}),
+    extra: () => call<MatchRights>('extra_match', {}),
     connect,
   },
   ranks: {

@@ -5,7 +5,8 @@ import { attackableRegions, canSettle } from '../utils/engine';
 import { any, mayAct, randomMove } from './testkit';
 import { duelOf } from '../utils/round';
 import { BANNERS } from '../data/banners';
-import { EXAMS, examQuestions } from '../data/questions/exam';
+import { EXAMS, KINDS, examQuestions } from '../data/questions/exam';
+import { bankOf, seenMask, unmask } from '../utils/seen';
 import { bankVersion } from '../data/questions';
 import { hash32 } from '../utils/rng';
 import { DUEL_SECONDS } from '../config/gameBalance';
@@ -90,7 +91,50 @@ it('süre sınavda uzar; genel arkadaş maçında sınav sorusu ve karne yoktur'
 });
 
 it('sınav soruları değiştiyse PROTO artırılmalı: farklı listeli iki telefon aynı odaya giremez', () => {
-  const print = hash32(JSON.stringify(EXAMS.map((e) => examQuestions(e, bankVersion()).map((q) => [q.id, q.subject, q.difficulty, q.question, q.options, q.correctIndex]))));
+  const print = hash32(JSON.stringify(KINDS.map((k) => bankOf(k, bankVersion()).map((q) => [q.id, q.subject ?? q.category, q.difficulty, q.question, q.options, q.correctIndex]))));
   // Bu satır kırılırsa: match.ts içindeki PROTO'yu bir artır, sonra buraya yeni [PROTO, özet] çiftini yaz.
-  expect([PROTO, print]).toEqual([13, 2959863313]);
+  expect([PROTO, print]).toEqual([20, 732563108]);
+});
+
+it('görülmüş soru haritası eksiksiz geri açılır', () => {
+  for (const kind of [null, ...KINDS]) {
+    const bank = bankOf(kind, bankVersion());
+    const seen = bank.filter((_, i) => i % 3 === 1 || i === bank.length - 1).map((q) => q.id);
+    const mask = seenMask([...seen, 'yok'], bank);
+    expect(mask).toMatch(/^[\w-]{1,600}$/);
+    expect(unmask(mask, bank)).toEqual(seen);
+  }
+});
+
+it('iki oyuncunun önceki maçlarda gördüğü sorular odada çıkmaz; bildirimlerin geliş sırası sonucu değiştirmez', () => {
+  for (const kind of [null, 'genc'] as const) {
+    const bank = bankOf(kind, bankVersion());
+    const [mine, his] = [0, 1].map((k) => bank.filter((_, i) => i % 4 === k).map((q) => q.id));
+    const tell = (ids: string[]): Move => ['w', kind ?? '', seenMask(ids, bank)];
+    const [a, b] = [createMatch(cfg(77, 2, 1)), createMatch(cfg(77, 2, 1))];
+    const both = (seat: number, mv: Move) => { for (const m of [a, b]) expect(applyMove(m, seat, mv, 'tr')).not.toBeNull(); };
+    if (kind) both(0, ['e', kind]);
+    expect(applyMove(a, 0, tell(mine), 'tr')).not.toBeNull(); expect(applyMove(a, 1, tell(his), 'tr')).not.toBeNull();
+    expect(applyMove(b, 1, tell(his), 'tr')).not.toBeNull(); expect(applyMove(b, 0, tell(mine), 'tr')).not.toBeNull();
+    expect(applyMove(a, 0, tell([]), 'tr')).toBeNull(); // bir kez bildirilir
+    const asked = new Set<string>();
+    for (let i = 0; i < 400 && a.game.phase !== 'ended'; i++) {
+      const mv = a.game.phase === 'pickCapital' ? settle(a) : choose(a);
+      if (!applyMove(a, ...mv, 'tr')) continue; // jokeri yok gibi: başka hamle denenir
+      expect(applyMove(b, ...mv, 'tr')).not.toBeNull();
+      expect(digest(a)).toBe(digest(b));
+      a.duels.filter((d) => !d.pick).forEach((d) => asked.add(d.question.id));
+    }
+    expect(asked.size).toBeGreaterThan(5);
+    for (const id of asked) expect([...mine, ...his], id).not.toContain(id);
+  }
+});
+
+it('"hepsini gördüm" diyen oyuncu soruları bildiği birkaçına indiremez', () => {
+  const bank = bankOf(null, bankVersion());
+  const m = createMatch(cfg(5, 2, 0));
+  applyMove(m, 0, ['w', '', seenMask(bank.slice(3).map((q) => q.id), bank)], 'tr');
+  applyMove(m, 1, ['w', 'genc', 'ZZZZ'], 'tr'); // başka türün haritası sayılmaz
+  while (m.game.phase === 'pickCapital') applyMove(m, ...settle(m), 'tr');
+  expect(m.game.usedQuestionIds.length).toBeLessThanOrEqual(bank.length / 2);
 });

@@ -4,6 +4,8 @@ import { useBoard } from '../multiplayer/board';
 import { answersNeeded, attackBlock, attackCost, canBuild as mayBuild, fortCount, fortQuota, fortressCost, historicSeats, inPlay, isStrategic, nearestOwnedNeighbor, realmProgress, resting, settleBlocks, siegeRing } from '../utils/engine';
 import { GREAT_CITIES, REALM_MAP } from '../data/realms';
 import { perkText } from './Council';
+import { JokerOffer } from './AdOffer';
+import { WaitNote } from './WaitNote';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
 import { CAPITAL_ROOM, CAPITAL_SIEGE, FORT_QUOTA } from '../config/gameBalance';
@@ -79,7 +81,7 @@ export function RegionActionPanel({ selectedId, attackable, clock, onDone }: Pro
         </motion.div>
       ) : (
         <div className="mb-2 text-center text-[13px] font-semibold text-[#ffe3ad] [text-shadow:0_1px_2px_#000]">
-          {picking ? t(lang, forRival ? 'pickRival' : 'pickCapital', { a: getBanner(settler.bannerId).name[lang] }) : game.phase === 'pickCapital' ? t(lang, 'botTurn', { name: getBanner(game.players[game.currentPlayer].bannerId).name[lang] }) : myTurn ? t(lang, 'orderHint') : waiting}
+          {picking ? t(lang, forRival ? 'pickRival' : 'pickCapital', { a: getBanner(settler.bannerId).name[lang] }) : game.phase === 'pickCapital' ? t(lang, 'botTurn', { name: getBanner(game.players[game.currentPlayer].bannerId).name[lang] }) : myTurn ? t(lang, 'orderHint') : online && !scene && !duel ? <WaitNote idle={waiting} /> : waiting}
         </div>
       )}
 
@@ -142,6 +144,7 @@ export function RegionActionPanel({ selectedId, attackable, clock, onDone }: Pro
       {picking && selectedId && !settles && <div role="status" className="mt-1.5 text-center text-xs text-[#ffe3ad] wide:text-left">{t(lang, !inPlay(game, selectedId) ? 'outOfChapter' : settleBlock === 'room' ? 'capitalRoom' : settleBlock === 'taken' ? 'capitalTaken' : 'capitalClose', { n: CAPITAL_ROOM })}</div>}
       {canAttack && (
         <div className="mt-1.5 text-center text-xs text-[#ffe3ad] wide:text-left">
+          {!online && <JokerOffer game={game} lang={lang} />}
           {t(lang, st!.shields > 1 ? (st!.isCapital ? 'capitalInfo' : 'shieldInfo') : st!.breach === me.id ? 'breachOpen' : 'needAnswers', { n: answersNeeded(game, me.id, selectedId!) })}
         </div>
       )}

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type { Contest, Field, GameState, Order } from '../types';
 import { BANNERS } from '../data/banners';
 import { REGION_MAP } from '../data/regions';
-import { BOT_CONTEST_SECONDS, CAPITAL_SIEGE, CONTEST, FORTRESS_COST, PICK_SECONDS } from '../config/gameBalance';
+import { BOT_CONTEST_SECONDS, CAPITAL_SIEGE, CONTEST, DUEL_SECONDS, FORTRESS_COST, PICK_SECONDS } from '../config/gameBalance';
 import { botReply, chooseBotCapital } from './botAI';
 import { attackableRegions, incomeOf, newGameState, newMatchState, setCapital } from './engine';
 import { CATEGORIES, questionsAt } from '../data/questions';
@@ -24,7 +24,7 @@ function table(n = 2) {
   fresh();
 }
 /** İki oyuncunun da komşu olduğu boş bölge yaratır. */
-const MIDDLE = 'aegean';
+const MIDDLE = 'bursa';
 const meet = (owner: string | null = null) => {
   Object.assign(g().regions[MIDDLE], { owner });
   const near = REGION_MAP[MIDDLE].neighbors.filter((id) => !g().regions[id].isCapital);
@@ -194,7 +194,7 @@ describe('soru alanı seçimi', () => {
   it('sınav modunda dersler seçilir', () => {
     g().exam = 'kpss';
     meet(); orders(attack(MIDDLE), attack(MIDDLE));
-    expect(now().pick!.options.sort()).toEqual(['cografya', 'guncel', 'tarih', 'vatandaslik']);
+    expect(now().pick!.options.sort()).toEqual(['cografya', 'guncel', 'matematik', 'tarih', 'turkce', 'vatandaslik']);
     expect(choose(now().pick!.by, 'guncel')).toBe(true);
     expect(now().question.subject).toBe('guncel');
   });
@@ -209,7 +209,7 @@ describe('soru alanı seçimi', () => {
     meet(); orders(attack(MIDDLE), attack(MIDDLE));
     expect(choose(now().pick!.by, 'sports')).toBe(true);
     expect(now().question.category).toBe('sports');
-    const kept = new Set(now().battle!.used);
+    const kept = new Set(g().usedQuestionIds);
     expect(other.every((id) => kept.has(id))).toBe(true);
     expect(kept.size).toBeLessThan(QUESTIONS.length);
   });
@@ -273,7 +273,7 @@ describe('emirler birlikte açılır', () => {
   });
   it('geçersiz emir kabul edilmez ve hiçbir şey harcanmaz', () => {
     const before = structuredClone(g());
-    for (const o of [attack('moscow'), attack('istanbul'), attack('yok'), { type: 'attack', regionId: 'aegean', catapult: true }, { type: 'build', regionId: 'paris' }] as Order[]) expect(giveOrder(tb, 'p0', o), JSON.stringify(o)).toBe(false);
+    for (const o of [attack('moscow'), attack('istanbul'), attack('yok'), { type: 'attack', regionId: 'bursa', catapult: true }, { type: 'build', regionId: 'paris' }] as Order[]) expect(giveOrder(tb, 'p0', o), JSON.stringify(o)).toBe(false);
     expect(g()).toEqual(before);
   });
   it('sürpriz: saldırılan yere aynı tur kale dikilirse saldıran kaleyle karşılaşır', () => {
@@ -282,34 +282,91 @@ describe('emirler birlikte açılır', () => {
     expect(g().players[1].gold).toBe(200 - FORTRESS_COST);
     expect(duelOf(tb, 'p0')).toMatchObject({ phase: 'fort', defenderId: 'p1' });
   });
-  it('birbirine saldıranların iki savaşı da sırayla oynanır', () => {
+  it('birbirine saldıranlar aynı soruyu görür; ikisi de bilirse topraklar yer değiştirir', () => {
     meet('p1');
     const mine = REGION_MAP[MIDDLE].neighbors.find((id) => id !== 'istanbul' && g().regions[id].owner !== 'p1')!;
     g().regions[mine].owner = 'p0';
     orders(attack(MIDDLE), attack(mine));
-    const seen: string[] = [];
     while (tb.duels.length) {
-      const d = tb.duels[0];
-      expect(tb.duels).toHaveLength(1);
-      seen.push(d.regionId);
-      const def = d.defenderId!;
-      answer(d.attackerId, true); answer(def, false);
-      if (duelOf(tb, d.attackerId)?.result) { decide(tb, d.attackerId, 'assault', c); run(tb, c); }
+      const [a, b] = [duelOf(tb, 'p0')!, duelOf(tb, 'p1')!];
+      expect([a.regionId, b.regionId]).toEqual([MIDDLE, mine]);
+      expect(a.question).toEqual(b.question);
+      expect(a).toMatchObject({ guard: false, shared: true, peers: [{ id: 'p0', regionId: MIDDLE }, { id: 'p1', regionId: mine }] });
+      answer('p0', true); answer('p1', true);
+      for (const id of ['p0', 'p1']) if (duelOf(tb, id)?.result) decide(tb, id, 'assault', c);
+      run(tb, c);
     }
-    expect(new Set(seen)).toEqual(new Set([MIDDLE, mine]));
     expect(g().regions[MIDDLE].owner).toBe('p0'); // iki ordu da hedefini aldı: topraklar yer değiştirdi
     expect(g().regions[mine].owner).toBe('p1');
   });
-  it('farklı boş yerlere saldıranlar aynı anda oynar; biri beklerken ötekinin sorusu görünür', () => {
+  it('farklı boş yerlere saldıranlar aynı soruyu görür; son cevap gelmeden kimsenin sonucu açıklanmaz', () => {
     const [a, b] = [attackableRegions(g(), 'p0')[0], attackableRegions(g(), 'p1')[0]];
     orders(attack(a), attack(b));
     expect(tb.duels.map((d) => d.regionId).sort()).toEqual([a, b].sort());
+    expect(duelOf(tb, 'p0')!.question).toEqual(duelOf(tb, 'p1')!.question);
     answer('p0', false);
-    expect(duelOf(tb, 'p0')).toBeNull();
-    expect(duelOf(tb, 'p1')).not.toBeNull();
+    expect(viewDuel(duelOf(tb, 'p0'), 'p0')).toMatchObject({ waiting: true, result: null });
+    expect(c.scenes.some((s) => s.kind === 'result')).toBe(false);
     expect(g().round).toBe(1);
     answer('p1', false);
     expect(g().round).toBe(2);
+  });
+  it('biri bilemezse onun seferi biter ama soru yine ikisine birden gelir: biten yalnız altın için cevaplar', () => {
+    const [a, b] = [attackableRegions(g(), 'p0')[0], attackableRegions(g(), 'p1')[0]];
+    orders(attack(a), attack(b));
+    answer('p0', true, 25_000); answer('p1', false, 1000); // hız sonucu değiştirmez
+    expect(duelOf(tb, 'p1')).toBeNull();
+    expect(duelOf(tb, 'p0')!.result!.outcome).toBe('breached');
+    decide(tb, 'p0', 'assault'); run(tb, c);
+    expect(duelOf(tb, 'p0')).toMatchObject({ stage: 2, shared: true, bench: ['p1'] });
+    expect(duelOf(tb, 'p1')!.question).toEqual(duelOf(tb, 'p0')!.question); // aynı anda, aynı soru
+    expect(viewDuel(duelOf(tb, 'p1'), 'p1')).toMatchObject({ idle: true, seconds: DUEL_SECONDS });
+    const d = duelOf(tb, 'p0')!;
+    d.question = { ...d.question, category: 'art' }; // ikisinin de uzmanlığı değil: Fransa sporda yüzde 150 fazla alır
+    const gold = g().players[1].gold;
+    answer('p0', true);
+    expect(g().round).toBe(1); // öteki de cevaplayana dek kimsenin sonucu açılmaz
+    answer('p1', true);
+    const paid = c.scenes.filter((s) => s.kind === 'result').slice(-1)[0].duel!.result!.gold;
+    expect(paid.p1).toBeGreaterThan(0);
+    expect(paid.p1).toBeLessThan(paid.p0);
+    expect(g().players[1].gold).toBeGreaterThan(gold);
+    expect(g().regions[a].owner).toBe('p0');
+    expect(g().regions[b].owner).toBeNull();
+  });
+  it('sefere çıkmayan sahibi aynı soruyla yerini korur; çıkanın toprağı korumasızdır', () => {
+    meet('p1');
+    orders(attack(MIDDLE), pass);
+    expect(duelOf(tb, 'p0')).toMatchObject({ guard: true, defenderId: 'p1' });
+    expect(duelOf(tb, 'p1')!.regionId).toBe(MIDDLE);
+    answer('p0', true, 9000); answer('p1', true, 2000);
+    expect(g().regions[MIDDLE].owner).toBe('p1');
+    table(); meet('p1');
+    orders(attack(MIDDLE), attack(attackableRegions(g(), 'p1')[0]));
+    expect(duelOf(tb, 'p0')).toMatchObject({ guard: false, defenderId: 'p1' });
+    answer('p0', true, 9000); answer('p1', true, 2000);
+    expect(duelOf(tb, 'p0')!.result!.outcome).toBe('breached');
+  });
+  it('iki yerini birden koruyan oyuncu soruyu bir kez görür, altını bir kez alır', () => {
+    table(3); meet('p2');
+    const other = attackableRegions(g(), 'p1').find((id) => id !== MIDDLE && !g().regions[id].owner)!;
+    g().regions[other].owner = 'p2';
+    orders(attack(MIDDLE), attack(other), pass);
+    expect(tb.duels.filter((d) => d.sides!.p2)).not.toHaveLength(0);
+    const before = g().players[2].gold;
+    answer('p0', false); answer('p1', false); answer('p2', true, 5000);
+    const paid = c.scenes.filter((s) => s.kind === 'result').map((s) => s.duel!.result!.gold.p2);
+    expect(paid[0]).toBeGreaterThan(0);
+    expect(g().players[2].gold - before - incomeOf(g(), 'p2')).toBe(paid[0]);
+  });
+  it('soruyu başka bir insan da cevaplıyorsa kimse soruyu değiştiremez, joker harcanmaz', () => {
+    const [a, b] = [attackableRegions(g(), 'p0')[0], attackableRegions(g(), 'p1')[0]];
+    g().players[0].jokers.swap = 1;
+    orders(attack(a), attack(b));
+    expect(useJoker(tb, 'p0', 'swap', c)).toBe(false);
+    expect(g().players[0].jokers.swap).toBe(1);
+    answer('p1', false);
+    expect(useJoker(tb, 'p0', 'swap', c)).toBe(false);
   });
   it('gelir herkese aynı anda, tur sonunda gelir', () => {
     const gold = g().players.map((p) => p.gold);
@@ -326,8 +383,8 @@ describe('emirler birlikte açılır', () => {
     run(tb, c);
     expect(g().players[0].gold).toBe(1000 - CAPITAL_SIEGE.cost);
     expect(tb.duels[0].regionId).toBe(safe);
-    answer('p1', false); answer('p0', false);
-    expect(tb.duels[0].regionId).toBe('paris');
+    expect(duelOf(tb, 'p0')).toMatchObject({ regionId: 'paris', question: { id: tb.duels[0].question.id } });
+    expect(g().battles!.map((b) => b.regionId)).toEqual([safe, 'paris']); // aynı soruda en son başkent işlenir
   });
   it('başkenti düşen devletin bekleyen saldırısı iptal olur ve maç biter', () => {
     for (const id of REGION_MAP.paris.neighbors) g().regions[id].owner = 'p0';
@@ -377,7 +434,7 @@ it('yalnızca botların oynadığı 60 maç kurallara uygun biter', () => {
       expect(game.round).toBe(r);
       const ctx: Ctx = { lang: 'tr', scenes: [], quiet: true };
       run(t, ctx);
-      races += ctx.scenes.filter((s) => s.watch?.contest).length;
+      races += ctx.scenes.filter((s) => s.duel?.contest).length;
       expect(t.duels).toEqual([]);
       expect(game.battles).toBeUndefined();
       for (const p of game.players) {

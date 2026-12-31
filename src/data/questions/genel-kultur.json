@@ -82,7 +82,7 @@
   {
     "id": "general-m-004",
     "category": "general",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "lang": "tr",
     "question": "Bir üçgenin iç açıları toplamı kaç derecedir?",
     "options": [
@@ -2478,5 +2478,3913 @@
     "region": "dunya",
     "source": "Wikipedia: Parkinson's Law",
     "v": 4
+  },
+  {
+    "id": "general-h-043",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bir işe odaklanan kişinin önünden geçen gorili fark etmemesine ne ad verilir?",
+    "options": [
+      "Plasebo etkisi",
+      "Renk körlüğü",
+      "Dikkatsizlik körlüğü",
+      "Déjà vu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Christopher Chabris ve Daniel Simons'ın 'Görünmez Goril' deneyi insan dikkatinin ne kadar seçici olduğunu kanıtladı.",
+    "region": "dunya",
+    "source": "Paket: BS-P14-084",
+    "v": 5
+  },
+  {
+    "id": "general-h-044",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bilgisi az kişinin kendini aşırı yetkin sanmasına ne ad verilir?",
+    "options": [
+      "Keşke Etkisi",
+      "Dunning-Kruger Etkisi",
+      "Stokholm Sendromu",
+      "Pygmalion Etkisi"
+    ],
+    "correctIndex": 1,
+    "explanation": "1999'da David Dunning ve Justin Kruger tarafından tanımlanan bu etki, bilgi arttıkça kişinin bilmediği şeylerin farkına varmasını açıklar.",
+    "region": "dunya",
+    "source": "Paket: BS-P14-086",
+    "v": 5
+  },
+  {
+    "id": "general-h-045",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Su damlasının kızgın tavada kendi buharı üzerinde kaymasına ne ad verilir?",
+    "options": [
+      "Leidenfrost Etkisi",
+      "Mpemba Etkisi",
+      "Doppler Etkisi",
+      "Kelebek Etkisi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tavanın sıcaklığı Leidenfrost noktasını (yaklaşık 193 °C) geçtiğinde oluşan ince buhar tabakası ısı iletimini yavaşlatır.",
+    "region": "dunya",
+    "source": "Paket: BS-P14-089",
+    "v": 5
+  },
+  {
+    "id": "general-m-058",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yaklaşık 1,618 değerine eşit olan ünlü oran hangisidir?",
+    "options": [
+      "Euler Sabiti",
+      "Gümüş Oran",
+      "Altın Oran",
+      "Planck Sabiti"
+    ],
+    "correctIndex": 2,
+    "explanation": "Altın oran yaklaşık 1,618'dir; ardışık Fibonacci sayılarının oranı da bu sayıya yaklaşır.",
+    "region": "dunya",
+    "source": "Paket: BS-P14-090",
+    "v": 5
+  },
+  {
+    "id": "general-h-046",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "En az varsayım içeren açıklamayı seçmeyi öneren ilke hangisidir?",
+    "options": [
+      "Murphy Yasası",
+      "Ockham'ın Usturası",
+      "Parkinson Yasası",
+      "Pareto İlkesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bilimsel yöntemde gereksiz karmaşıklığı eleyen Ockham'ın Usturası, tıpta ve mühendislikte temel rehberdir.",
+    "region": "dunya",
+    "source": "Paket: BS-P14-093",
+    "v": 5
+  },
+  {
+    "id": "general-h-047",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "859'da Fas'ta kurulan ve en eski üniversite sayılan kurum hangisidir?",
+    "options": [
+      "El-Ezher Üniversitesi",
+      "Oxford Üniversitesi",
+      "Karaviyyin Üniversitesi",
+      "Bologna Üniversitesi"
+    ],
+    "correctIndex": 2,
+    "explanation": "859 yılında kurulan Karaviyyin, Bologna (1088) ve Oxford'dan (1096) iki yüzyıldan fazla daha eskidir.",
+    "region": "dunya",
+    "source": "Paket: BS-P14-099",
+    "v": 5
+  },
+  {
+    "id": "general-h-048",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Haritada komşu ülkeleri ayırmaya kaç rengin yettiğini söyleyen ünlü teorem hangisidir?",
+    "options": [
+      "Üç Renk Teoremi",
+      "Dört Renk Teoremi",
+      "Beş Renk Teoremi",
+      "Altı Renk Teoremi"
+    ],
+    "correctIndex": 1,
+    "explanation": "1976'da bilgisayar yardımıyla ispatlanan Dört Renk Teoremi, bilgisayar destekli ilk büyük matematik ispatıdır.",
+    "region": "dunya",
+    "source": "Paket: BS-P15-082",
+    "v": 5
+  },
+  {
+    "id": "general-h-049",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Euler'in Königsberg köprüleri problemiyle doğan matematik dalı hangisidir?",
+    "options": [
+      "Çizge Teorisi",
+      "Kümeler Teorisi",
+      "Olasılık Teorisi",
+      "Sayılar Teorisi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Euler'in 'Königsberg'in Yedi Köprüsü' çözümü, bugün Google Maps rota bulma ve internet ağlarının temel matematiğidir.",
+    "region": "dunya",
+    "source": "Paket: BS-P15-083",
+    "v": 5
+  },
+  {
+    "id": "general-h-050",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Zifiri karanlıkta gözümüzün gördüğü koyu griye ne ad verilir?",
+    "options": [
+      "Karanlık Mavi",
+      "Vantablack",
+      "Eigengrau",
+      "Obsidyen Grisi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Almanca 'kendi grisi' anlamına gelen Eigengrau, optik sinirin karanlıkta bile düşük düzeyde sinyal üretmesinden kaynaklanır.",
+    "region": "dunya",
+    "source": "Paket: BS-P15-085",
+    "v": 5
+  },
+  {
+    "id": "general-h-051",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Işığın neredeyse tamamını soğuran karbon nanotüp kaplama hangisidir?",
+    "options": [
+      "Teflon",
+      "Vantablack",
+      "Kevlar",
+      "Aerogel"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vantablack, teleskoplarda istenmeyen ışık yansımalarını engellemek için geliştirilmiştir.",
+    "region": "dunya",
+    "source": "Paket: BS-P15-086",
+    "v": 5
+  },
+  {
+    "id": "general-h-052",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İnsana çok benzeyen robotların ürperti uyandırmasına ne ad verilir?",
+    "options": [
+      "Turing Bariyeri",
+      "Ayna Sendromu",
+      "Sanal Şok",
+      "Tekinsiz Vadi"
+    ],
+    "correctIndex": 3,
+    "explanation": "1970'te Japon robotik profesörü Masahiro Mori tarafından ortaya atılan bu kavram, animasyon ve oyun karakteri tasarımında büyük önem taşır.",
+    "region": "dunya",
+    "source": "Paket: BS-P15-088",
+    "v": 5
+  },
+  {
+    "id": "general-h-053",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Almanya'da mağaralarda bulunan yaklaşık 40.000 yıllık çalgılar hangileridir?",
+    "options": [
+      "Kemik flütler",
+      "Ahşap arplar",
+      "Taş davullar",
+      "Bronz ziller"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hohle Fels mağarasında bulunan 40 bin yıllık flütler, müziğin insanlık kültürünün en eski parçalarından biri olduğunu kanıtlar.",
+    "region": "dunya",
+    "source": "Paket: BS-P15-090",
+    "v": 5
+  },
+  {
+    "id": "general-h-054",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Çalmayan telefonun cebimizde titrediğini sanmamıza ne ad verilir?",
+    "options": [
+      "Nomofobi",
+      "Dijital yorgunluk",
+      "FOMO",
+      "Hayalet titreşim"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nomofobi telefonsuz kalma korkusu, FOMO ise gündemi kaçırma korkusudur.",
+    "region": "dunya",
+    "source": "Paket: BS-P15-091",
+    "v": 5
+  },
+  {
+    "id": "general-h-055",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Müzik dinlerken renk görmek gibi duyuların karışmasına ne ad verilir?",
+    "options": [
+      "Disleksi",
+      "Sinestezi",
+      "Vertigo",
+      "Afantazi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ressam Wassily Kandinsky ve müzisyen Pharrell Williams gibi birçok sanatçının sinesteziye sahip olduğu bilinmektedir.",
+    "region": "dunya",
+    "source": "Paket: BS-P15-093",
+    "v": 5
+  },
+  {
+    "id": "general-h-056",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Zenon'un, hızlı koşucunun yavaş hayvanı geçemeyeceğini öne sürdüğü paradoks hangisidir?",
+    "options": [
+      "Theseus'un Gemisi Paradoksu",
+      "Yalancı Paradoksu",
+      "Aşil ve Kaplumbağa Paradoksu",
+      "Büyükbaba Paradoksu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sonsuz geometrik serilerin (1/2 + 1/4 + 1/8 + ... = 1) sonlu bir toplama yakınsadığının keşfiyle bu paradoks çözülmüştür.",
+    "region": "dunya",
+    "source": "Paket: BS-P15-094",
+    "v": 5
+  },
+  {
+    "id": "general-h-057",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Tüm tahtaları değişen geminin aynı gemi olup olmadığını sorgulayan paradoks hangisidir?",
+    "options": [
+      "Theseus'un Gemisi Paradoksu",
+      "Schrödinger'in Kedisi",
+      "Berber Paradoksu",
+      "Hilbert'in Oteli"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bu düşünce deneyi, kimlik ve süreklilik kavramlarını tartışan en ünlü felsefi sorulardan biridir.",
+    "region": "dunya",
+    "source": "Paket: BS-P15-095",
+    "v": 5
+  },
+  {
+    "id": "general-h-058",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Tüm odaları dolu olsa da yeni misafir alabilen otel düşünce deneyi hangisidir?",
+    "options": [
+      "Maxwell'in Cini",
+      "Laplace'ın Şeytanı",
+      "Pascal'ın Bahsi",
+      "Hilbert'in Oteli"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sonsuz odalı otel tamamen doluyken bile her müşteri n numaralı odadan n+1'e geçerek 1. odayı boşaltabilir!",
+    "region": "dunya",
+    "source": "Paket: BS-P15-100",
+    "v": 5
+  },
+  {
+    "id": "general-e-048",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yılın en kısa ayı hangisidir?",
+    "options": [
+      "Ocak",
+      "Haziran",
+      "Kasım",
+      "Şubat"
+    ],
+    "correctIndex": 3,
+    "explanation": "Şubat 28, artık yıllarda 29 gün çeker.",
+    "region": "dunya",
+    "source": "Özgün: genel-001",
+    "v": 5
+  },
+  {
+    "id": "general-e-049",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Artık yılda şubat ayı kaç gün çeker?",
+    "options": [
+      "29",
+      "28",
+      "30",
+      "31"
+    ],
+    "correctIndex": 0,
+    "explanation": "Artık yıl dört yılda bir gelir.",
+    "region": "dunya",
+    "source": "Özgün: genel-002",
+    "v": 5
+  },
+  {
+    "id": "general-e-050",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yılın ilk ayı hangisidir?",
+    "options": [
+      "Mart",
+      "Aralık",
+      "Ocak",
+      "Nisan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adı, ısınma yeri olan ocaktan gelir.",
+    "region": "dunya",
+    "source": "Özgün: genel-003",
+    "v": 5
+  },
+  {
+    "id": "general-e-051",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "19 Mayıs'ta hangi bayram kutlanır?",
+    "options": [
+      "Zafer Bayramı",
+      "Çocuk Bayramı",
+      "Gençlik ve Spor Bayramı",
+      "Cumhuriyet Bayramı"
+    ],
+    "correctIndex": 2,
+    "explanation": "Atatürk'ü Anma, Gençlik ve Spor Bayramı'dır.",
+    "region": "dunya",
+    "source": "Özgün: genel-004",
+    "v": 5
+  },
+  {
+    "id": "general-e-052",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Atatürk'ü andığımız 10 Kasım'da saat kaçta saygı duruşu yapılır?",
+    "options": [
+      "09.05",
+      "10.00",
+      "08.30",
+      "12.00"
+    ],
+    "correctIndex": 0,
+    "explanation": "Atatürk 1938'de bu saatte Dolmabahçe Sarayı'nda öldü.",
+    "region": "dunya",
+    "source": "Özgün: genel-005",
+    "v": 5
+  },
+  {
+    "id": "general-e-053",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Anıtkabir hangi şehirdedir?",
+    "options": [
+      "İstanbul",
+      "İzmir",
+      "Samsun",
+      "Ankara"
+    ],
+    "correctIndex": 3,
+    "explanation": "Anıtkabir 1953'te tamamlandı.",
+    "region": "dunya",
+    "source": "Özgün: genel-006",
+    "v": 5
+  },
+  {
+    "id": "general-e-054",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yayaların yoldan karşıya geçtiği çizgili yere ne denir?",
+    "options": [
+      "Kavşak",
+      "Yaya geçidi",
+      "Refüj",
+      "Viyadük"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sürücüler burada yayaya yol vermek zorundadır.",
+    "region": "dunya",
+    "source": "Özgün: genel-007",
+    "v": 5
+  },
+  {
+    "id": "general-e-055",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Sekiz köşeli kırmızı trafik levhası ne anlatır?",
+    "options": [
+      "Yavaşla",
+      "Dur",
+      "Park yasak",
+      "Okul var"
+    ],
+    "correctIndex": 1,
+    "explanation": "\"Dur\" levhası biçimiyle bile tanınır.",
+    "region": "dunya",
+    "source": "Özgün: genel-008",
+    "v": 5
+  },
+  {
+    "id": "general-e-056",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türk kahvesinin yanında geleneksel olarak ne ikram edilir?",
+    "options": [
+      "Ayran",
+      "Süt",
+      "Limonata",
+      "Su"
+    ],
+    "correctIndex": 3,
+    "explanation": "Su, ağzı temizleyip kahvenin tadını artırır.",
+    "region": "dunya",
+    "source": "Özgün: genel-009",
+    "v": 5
+  },
+  {
+    "id": "general-e-057",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Menemenin temel malzemeleri hangileridir?",
+    "options": [
+      "Yumurta, domates, biber",
+      "Et, patates, havuç",
+      "Pirinç, süt, şeker",
+      "Un, bal, ceviz"
+    ],
+    "correctIndex": 0,
+    "explanation": "Soğanlı olup olmayacağı hâlâ tartışılır.",
+    "region": "dunya",
+    "source": "Özgün: genel-010",
+    "v": 5
+  },
+  {
+    "id": "general-e-058",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Turşu yapmak için sebzeler neyin içinde bekletilir?",
+    "options": [
+      "Sütte",
+      "Balda",
+      "Tuzlu suda",
+      "Çikolatada"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tuzlu suda yararlı bakteriler çoğalır.",
+    "region": "dunya",
+    "source": "Özgün: genel-011",
+    "v": 5
+  },
+  {
+    "id": "general-e-059",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Pekmez en çok hangi meyveden yapılır?",
+    "options": [
+      "Elma",
+      "Kavun",
+      "Üzüm",
+      "Muz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dut ve keçiboynuzu pekmezi de vardır.",
+    "region": "dunya",
+    "source": "Özgün: genel-012",
+    "v": 5
+  },
+  {
+    "id": "general-e-060",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Cacığın içine hangi sebze konur?",
+    "options": [
+      "Salatalık",
+      "Patates",
+      "Pırasa",
+      "Havuç"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yoğurt, salatalık ve sarımsakla yapılır.",
+    "region": "dunya",
+    "source": "Özgün: genel-013",
+    "v": 5
+  },
+  {
+    "id": "general-m-059",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Aşure tatlısı hangi ayda pişirilip dağıtılır?",
+    "options": [
+      "Ramazan",
+      "Şaban",
+      "Recep",
+      "Muharrem"
+    ],
+    "correctIndex": 3,
+    "explanation": "Aşure, Hicri yılın ilk ayında pişirilir.",
+    "region": "dunya",
+    "source": "Özgün: genel-014",
+    "v": 5
+  },
+  {
+    "id": "general-m-060",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Oruç ayının bitiminde üç gün kutlanan dinî bayram hangisidir?",
+    "options": [
+      "Kurban Bayramı",
+      "Ramazan Bayramı",
+      "Nevruz",
+      "Hıdırellez"
+    ],
+    "correctIndex": 1,
+    "explanation": "Çocuklara şeker verildiği için Şeker Bayramı da denir.",
+    "region": "dunya",
+    "source": "Özgün: genel-015",
+    "v": 5
+  },
+  {
+    "id": "general-m-061",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "6 Mayıs'ta baharın kutlandığı gelenek hangisidir?",
+    "options": [
+      "Nevruz",
+      "Hıdırellez",
+      "Kandil",
+      "Şeb-i Arus"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hızır ile İlyas'ın buluştuğuna inanılır.",
+    "region": "dunya",
+    "source": "Özgün: genel-016",
+    "v": 5
+  },
+  {
+    "id": "general-m-062",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kışın en uzun gecesi hangi tarihe denk gelir?",
+    "options": [
+      "21 Haziran",
+      "1 Ocak",
+      "21 Mart",
+      "21 Aralık"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bu geceden sonra günler uzamaya başlar.",
+    "region": "dunya",
+    "source": "Özgün: genel-017",
+    "v": 5
+  },
+  {
+    "id": "general-m-063",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Ayağını yorganına göre uzat\" atasözü neyi öğütler?",
+    "options": [
+      "Tutumlu olmayı",
+      "Erken yatmayı",
+      "Çok çalışmayı",
+      "Dürüst olmayı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gelirine göre harcamak gerektiğini söyler.",
+    "region": "dunya",
+    "source": "Özgün: genel-018",
+    "v": 5
+  },
+  {
+    "id": "general-m-064",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Kulak misafiri olmak\" ne demektir?",
+    "options": [
+      "Davet edilmek",
+      "Sağır olmak",
+      "İstemeden duymak",
+      "Misafir ağırlamak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Başkalarının konuşmasını tesadüfen duymaktır.",
+    "region": "dunya",
+    "source": "Özgün: genel-019",
+    "v": 5
+  },
+  {
+    "id": "general-m-065",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Pabucu dama atılmak\" ne demektir?",
+    "options": [
+      "Zengin olmak",
+      "Yola çıkmak",
+      "Gözden düşmek",
+      "Kavga etmek"
+    ],
+    "correctIndex": 2,
+    "explanation": "Deyim Ahi esnafının kötü mal yapanı cezalandırmasına bağlanır.",
+    "region": "dunya",
+    "source": "Özgün: genel-020",
+    "v": 5
+  },
+  {
+    "id": "general-m-066",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Devede kulak\" deyimi ne anlatır?",
+    "options": [
+      "Çok küçük bir parçayı",
+      "Büyük bir hayvanı",
+      "İyi duymayı",
+      "Çölü"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bütünün yanında önemsiz kalan şey için kullanılır.",
+    "region": "dunya",
+    "source": "Özgün: genel-021",
+    "v": 5
+  },
+  {
+    "id": "general-m-067",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"İki ayağını bir pabuca sokmak\" ne demektir?",
+    "options": [
+      "Yardım etmek",
+      "Kandırmak",
+      "Sevindirmek",
+      "Acele ettirmek"
+    ],
+    "correctIndex": 3,
+    "explanation": "Birini telaşa düşürmek anlamına gelir.",
+    "region": "dunya",
+    "source": "Özgün: genel-022",
+    "v": 5
+  },
+  {
+    "id": "general-m-068",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir ülkenin başka ülkedeki en üst temsilcisine ne denir?",
+    "options": [
+      "Konsolos",
+      "Büyükelçi",
+      "Ataşe",
+      "Vali"
+    ],
+    "correctIndex": 1,
+    "explanation": "Büyükelçiler başkentte görev yapar.",
+    "region": "dunya",
+    "source": "Özgün: genel-023",
+    "v": 5
+  },
+  {
+    "id": "general-m-069",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Belgeleri resmen onaylayan görevliye ne ad verilir?",
+    "options": [
+      "Savcı",
+      "Noter",
+      "Muhtar",
+      "Vali"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vekâletname ve sözleşmeler noterde onaylanır.",
+    "region": "dunya",
+    "source": "Özgün: genel-024",
+    "v": 5
+  },
+  {
+    "id": "general-m-070",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'de zorunlu eğitim toplam kaç yıldır?",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "12"
+    ],
+    "correctIndex": 3,
+    "explanation": "2012'de 4+4+4 düzenine geçildi.",
+    "region": "dunya",
+    "source": "Özgün: genel-025",
+    "v": 5
+  },
+  {
+    "id": "general-m-071",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'de genel seçimde oy kullanma yaşı kaçtır?",
+    "options": [
+      "18",
+      "16",
+      "21",
+      "20"
+    ],
+    "correctIndex": 0,
+    "explanation": "Oy yaşı 1995'te 18'e indirildi.",
+    "region": "dunya",
+    "source": "Özgün: genel-026",
+    "v": 5
+  },
+  {
+    "id": "general-m-072",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "200 TL'nin arkasında kimin portresi vardır?",
+    "options": [
+      "Mevlâna",
+      "Itri",
+      "Yunus Emre",
+      "Mimar Sinan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Banknotta \"Sevelim, sevilelim\" dizesi de bulunur.",
+    "region": "dunya",
+    "source": "Özgün: genel-027",
+    "v": 5
+  },
+  {
+    "id": "general-m-073",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Japonya'da çiçekleri bahar şenliğiyle kutlanan ağaç hangisidir?",
+    "options": [
+      "Elma",
+      "Erik",
+      "Kiraz",
+      "Badem"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bu geleneğe hanami denir.",
+    "region": "dunya",
+    "source": "Özgün: genel-028",
+    "v": 5
+  },
+  {
+    "id": "general-m-074",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yaprağıyla ipek böceğini besleyen ağaç hangisidir?",
+    "options": [
+      "Dut",
+      "Meşe",
+      "Çam",
+      "Ceviz"
+    ],
+    "correctIndex": 0,
+    "explanation": "İpek böcekçiliği Bursa'da yaygındı.",
+    "region": "dunya",
+    "source": "Özgün: genel-029",
+    "v": 5
+  },
+  {
+    "id": "general-m-075",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kahvaltıda yenen Ezine ürünü hangisidir?",
+    "options": [
+      "Zeytin",
+      "Bal",
+      "Sucuk",
+      "Peynir"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ezine, Çanakkale'nin bir ilçesidir.",
+    "region": "dunya",
+    "source": "Özgün: genel-030",
+    "v": 5
+  },
+  {
+    "id": "general-m-076",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Künefenin içine ne konur?",
+    "options": [
+      "Kıyma",
+      "Tuzsuz peynir",
+      "Çikolata",
+      "Patates"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hatay künefesi en ünlüsüdür.",
+    "region": "dunya",
+    "source": "Özgün: genel-031",
+    "v": 5
+  },
+  {
+    "id": "general-m-077",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İnce hamur üzerine kıymalı harç sürülerek pişirilen yemek hangisidir?",
+    "options": [
+      "Mantı",
+      "Lahmacun",
+      "Börek",
+      "Gözleme"
+    ],
+    "correctIndex": 1,
+    "explanation": "Limon ve maydanozla yenir.",
+    "region": "dunya",
+    "source": "Özgün: genel-032",
+    "v": 5
+  },
+  {
+    "id": "general-m-078",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kayseri'nin küçücük kapatılmış hamurdan yapılan ünlü yemeği hangisidir?",
+    "options": [
+      "Lahmacun",
+      "Pide",
+      "Erişte",
+      "Mantı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bir kaşığa 40 mantı sığması ustalık sayılır.",
+    "region": "dunya",
+    "source": "Özgün: genel-033",
+    "v": 5
+  },
+  {
+    "id": "general-m-079",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Meksika mutfağında mısır ekmeğine sarılan yemek hangisidir?",
+    "options": [
+      "Taco",
+      "Suşi",
+      "Pizza",
+      "Falafel"
+    ],
+    "correctIndex": 0,
+    "explanation": "İçine et, fasulye ve acı sos konur.",
+    "region": "dunya",
+    "source": "Özgün: genel-034",
+    "v": 5
+  },
+  {
+    "id": "general-m-080",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hindistan mutfağının sarı renkli baharat karışımı hangisidir?",
+    "options": [
+      "Wasabi",
+      "Pesto",
+      "Köri",
+      "Salsa"
+    ],
+    "correctIndex": 2,
+    "explanation": "İçinde zerdeçal, kimyon ve kişniş bulunur.",
+    "region": "dunya",
+    "source": "Özgün: genel-035",
+    "v": 5
+  },
+  {
+    "id": "general-m-081",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Macaristan'ın et ve kırmızı biberli ünlü yemeği hangisidir?",
+    "options": [
+      "Borş",
+      "Paella",
+      "Gulaş",
+      "Raclette"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adı sığır çobanı anlamındaki sözcükten gelir.",
+    "region": "dunya",
+    "source": "Özgün: genel-036",
+    "v": 5
+  },
+  {
+    "id": "general-m-082",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ukrayna ve Rusya'da yapılan pancar çorbası hangisidir?",
+    "options": [
+      "Borş",
+      "Gulaş",
+      "Gazpaço",
+      "Miso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rengini pancardan alır, ekşi kremayla sunulur.",
+    "region": "dunya",
+    "source": "Özgün: genel-037",
+    "v": 5
+  },
+  {
+    "id": "general-h-059",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İspanya'nın soğuk içilen domates çorbası hangisidir?",
+    "options": [
+      "Borş",
+      "Miso",
+      "Minestrone",
+      "Gazpaço"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sıcak Endülüs yazlarında içilir.",
+    "region": "dunya",
+    "source": "Özgün: genel-038",
+    "v": 5
+  },
+  {
+    "id": "general-h-060",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Mayalanmış soyadan yapılan Japon çorbası hangisidir?",
+    "options": [
+      "Gazpaço",
+      "Miso",
+      "Borş",
+      "Tom yum"
+    ],
+    "correctIndex": 1,
+    "explanation": "Miso, soya fasulyesinin mayalanmasıyla yapılır.",
+    "region": "dunya",
+    "source": "Özgün: genel-039",
+    "v": 5
+  },
+  {
+    "id": "general-m-083",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İtalyancada makarnanın \"dişe gelir\" pişmesine ne denir?",
+    "options": [
+      "Al forno",
+      "Al dente",
+      "Espresso",
+      "Antipasto"
+    ],
+    "correctIndex": 1,
+    "explanation": "Makarna tam yumuşamadan ateşten alınır.",
+    "region": "dunya",
+    "source": "Özgün: genel-040",
+    "v": 5
+  },
+  {
+    "id": "general-m-084",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kahveli kedidili bisküvi ve kremayla yapılan İtalyan tatlısı hangisidir?",
+    "options": [
+      "Panna cotta",
+      "Baklava",
+      "Sufle",
+      "Tiramisu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adı \"beni neşelendir\" gibi bir anlama gelir.",
+    "region": "dunya",
+    "source": "Özgün: genel-041",
+    "v": 5
+  },
+  {
+    "id": "general-m-085",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyada en çok kişinin ana dili olan Hint-Avrupa dili hangisidir?",
+    "options": [
+      "İspanyolca",
+      "İngilizce",
+      "Rusça",
+      "Almanca"
+    ],
+    "correctIndex": 0,
+    "explanation": "İspanyolcayı 20'den fazla ülke konuşur.",
+    "region": "dunya",
+    "source": "Özgün: genel-042",
+    "v": 5
+  },
+  {
+    "id": "general-m-086",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Brezilya'da hangi dil konuşulur?",
+    "options": [
+      "İspanyolca",
+      "Fransızca",
+      "Portekizce",
+      "İtalyanca"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ülke uzun süre Portekiz sömürgesiydi.",
+    "region": "dunya",
+    "source": "Özgün: genel-043",
+    "v": 5
+  },
+  {
+    "id": "general-m-087",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Avusturya'nın resmî dili hangisidir?",
+    "options": [
+      "Fransızca",
+      "İtalyanca",
+      "Almanca",
+      "Macarca"
+    ],
+    "correctIndex": 2,
+    "explanation": "Almanca, İsviçre'de de resmî dillerdendir.",
+    "region": "dunya",
+    "source": "Özgün: genel-044",
+    "v": 5
+  },
+  {
+    "id": "general-m-088",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Hola\" hangi dilde \"merhaba\" demektir?",
+    "options": [
+      "İspanyolca",
+      "Almanca",
+      "Japonca",
+      "Rusça"
+    ],
+    "correctIndex": 0,
+    "explanation": "Başındaki \"h\" okunmaz.",
+    "region": "dunya",
+    "source": "Özgün: genel-045",
+    "v": 5
+  },
+  {
+    "id": "general-m-089",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Arigato\" hangi dilde \"teşekkür ederim\" demektir?",
+    "options": [
+      "Çince",
+      "Korece",
+      "Vietnamca",
+      "Japonca"
+    ],
+    "correctIndex": 3,
+    "explanation": "Daha kibar hâli \"arigato gozaimasu\"dur.",
+    "region": "dunya",
+    "source": "Özgün: genel-046",
+    "v": 5
+  },
+  {
+    "id": "general-m-090",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Danke\" hangi dilde \"teşekkürler\" demektir?",
+    "options": [
+      "Fransızca",
+      "Almanca",
+      "İtalyanca",
+      "İsveççe"
+    ],
+    "correctIndex": 1,
+    "explanation": "\"Bitte\" ise lütfen ya da rica ederim demektir.",
+    "region": "dunya",
+    "source": "Özgün: genel-047",
+    "v": 5
+  },
+  {
+    "id": "general-m-091",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Merci\" hangi dilde \"teşekkürler\" demektir?",
+    "options": [
+      "Almanca",
+      "Fransızca",
+      "İngilizce",
+      "Rusça"
+    ],
+    "correctIndex": 1,
+    "explanation": "Türkçeye \"mersi\" olarak geçmiştir.",
+    "region": "dunya",
+    "source": "Özgün: genel-048",
+    "v": 5
+  },
+  {
+    "id": "general-h-061",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Rusçada kullanılan alfabe hangisidir?",
+    "options": [
+      "Latin",
+      "Yunan",
+      "Arap",
+      "Kiril"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adını Aziz Kiril'den alır.",
+    "region": "dunya",
+    "source": "Özgün: genel-049",
+    "v": 5
+  },
+  {
+    "id": "general-h-062",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kore alfabesinin adı nedir?",
+    "options": [
+      "Hangul",
+      "Kanji",
+      "Hiragana",
+      "Kiril"
+    ],
+    "correctIndex": 0,
+    "explanation": "15. yüzyılda Kral Sejong döneminde hazırlandı.",
+    "region": "dunya",
+    "source": "Özgün: genel-050",
+    "v": 5
+  },
+  {
+    "id": "general-m-092",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Görme engellilerin parmakla okuduğu kabartma yazıda harfler neyle gösterilir?",
+    "options": [
+      "Renklerle",
+      "Çizgilerle",
+      "Noktalarla",
+      "Seslerle"
+    ],
+    "correctIndex": 2,
+    "explanation": "Her harf altı noktalı bir kalıpla yazılır.",
+    "region": "dunya",
+    "source": "Özgün: genel-051",
+    "v": 5
+  },
+  {
+    "id": "general-m-093",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İşitme engellilerin el hareketleriyle kullandığı dil hangisidir?",
+    "options": [
+      "Beden dili",
+      "Mors",
+      "İşaret dili",
+      "Esperanto"
+    ],
+    "correctIndex": 2,
+    "explanation": "Her ülkenin kendi işaret dili vardır.",
+    "region": "dunya",
+    "source": "Özgün: genel-052",
+    "v": 5
+  },
+  {
+    "id": "general-m-094",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kızılay'ın simgesi hangisidir?",
+    "options": [
+      "Kırmızı hilal",
+      "Kırmızı haç",
+      "Beyaz yıldız",
+      "Mavi küre"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kızılay 1868'de kuruldu.",
+    "region": "dunya",
+    "source": "Özgün: genel-053",
+    "v": 5
+  },
+  {
+    "id": "general-m-095",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Çevre dostu ürünlerdeki üç oklu üçgen ne anlatır?",
+    "options": [
+      "Tehlikeyi",
+      "Soğuk tutmayı",
+      "İndirimi",
+      "Geri dönüşümü"
+    ],
+    "correctIndex": 3,
+    "explanation": "Oklar toplama, işleme ve yeniden kullanmayı simgeler.",
+    "region": "dunya",
+    "source": "Özgün: genel-054",
+    "v": 5
+  },
+  {
+    "id": "general-m-096",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'de cam atıklar hangi renk kutuya atılır?",
+    "options": [
+      "Mavi",
+      "Yeşil",
+      "Sarı",
+      "Kırmızı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sıfır atık düzeninde kâğıt mavi, plastik sarı kutuya atılır.",
+    "region": "dunya",
+    "source": "Özgün: genel-055",
+    "v": 5
+  },
+  {
+    "id": "general-m-097",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Toprağı erozyondan korumak için kurulan ünlü Türk vakfı hangisidir?",
+    "options": [
+      "Darüşşafaka",
+      "TEMA",
+      "Kızılay",
+      "LÖSEV"
+    ],
+    "correctIndex": 1,
+    "explanation": "TEMA'yı 1992'de Hayrettin Karaca ve Nihat Gökyiğit kurdu.",
+    "region": "dunya",
+    "source": "Özgün: genel-056",
+    "v": 5
+  },
+  {
+    "id": "general-m-098",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Lösemili çocuklara yardım eden vakıf hangisidir?",
+    "options": [
+      "TEMA",
+      "AKUT",
+      "Yeşilay",
+      "LÖSEV"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vakıf 1998'de kuruldu.",
+    "region": "dunya",
+    "source": "Özgün: genel-057",
+    "v": 5
+  },
+  {
+    "id": "general-m-099",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Arama kurtarmada görev alan gönüllü dernek hangisidir?",
+    "options": [
+      "AKUT",
+      "TEMA",
+      "Yeşilay",
+      "LÖSEV"
+    ],
+    "correctIndex": 0,
+    "explanation": "1999 depreminde çok sayıda insan kurtardı.",
+    "region": "dunya",
+    "source": "Özgün: genel-058",
+    "v": 5
+  },
+  {
+    "id": "general-m-100",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Zararlı alışkanlıklarla mücadele eden kurum hangisidir?",
+    "options": [
+      "Kızılay",
+      "TEMA",
+      "Yeşilay",
+      "AKUT"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yeşilay 1920'de kuruldu.",
+    "region": "dunya",
+    "source": "Özgün: genel-059",
+    "v": 5
+  },
+  {
+    "id": "general-m-101",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Birleşmiş Milletler'in merkezi hangi şehirdedir?",
+    "options": [
+      "Cenevre",
+      "Londra",
+      "New York",
+      "Paris"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bina East River kıyısındadır.",
+    "region": "dunya",
+    "source": "Özgün: genel-060",
+    "v": 5
+  },
+  {
+    "id": "general-m-102",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünya Sağlık Örgütü'nün kısaltması hangisidir?",
+    "options": [
+      "WHO",
+      "WWF",
+      "IMF",
+      "FAO"
+    ],
+    "correctIndex": 0,
+    "explanation": "Merkezi Cenevre'dedir.",
+    "region": "dunya",
+    "source": "Özgün: genel-061",
+    "v": 5
+  },
+  {
+    "id": "general-m-103",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Simgesi panda olan doğa koruma kuruluşu hangisidir?",
+    "options": [
+      "WHO",
+      "NATO",
+      "FIFA",
+      "WWF"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vakıf 1961'de kuruldu.",
+    "region": "dunya",
+    "source": "Özgün: genel-062",
+    "v": 5
+  },
+  {
+    "id": "general-h-063",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Gıda ve tarımla ilgilenen BM örgütü hangisidir?",
+    "options": [
+      "WHO",
+      "FAO",
+      "ILO",
+      "IMF"
+    ],
+    "correctIndex": 1,
+    "explanation": "Merkezi Roma'dadır.",
+    "region": "dunya",
+    "source": "Özgün: genel-063",
+    "v": 5
+  },
+  {
+    "id": "general-h-064",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Çalışma hayatıyla ilgilenen BM örgütü hangisidir?",
+    "options": [
+      "FAO",
+      "ILO",
+      "WTO",
+      "UNHCR"
+    ],
+    "correctIndex": 1,
+    "explanation": "1919'da kuruldu.",
+    "region": "dunya",
+    "source": "Özgün: genel-064",
+    "v": 5
+  },
+  {
+    "id": "general-h-065",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Avrupa Birliği'nin temelini atan 1957 tarihli antlaşma hangisidir?",
+    "options": [
+      "Paris Şartı",
+      "Lizbon Antlaşması",
+      "Schengen",
+      "Roma Antlaşması"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avrupa Ekonomik Topluluğu bu antlaşmayla kuruldu.",
+    "region": "dunya",
+    "source": "Özgün: genel-065",
+    "v": 5
+  },
+  {
+    "id": "general-h-066",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Avrupa'da ülkeler arasında sınır denetimini kaldıran anlaşma hangisidir?",
+    "options": [
+      "Schengen",
+      "Kyoto",
+      "Lozan",
+      "Cenevre"
+    ],
+    "correctIndex": 0,
+    "explanation": "Adını Lüksemburg'daki bir köyden alır.",
+    "region": "dunya",
+    "source": "Özgün: genel-066",
+    "v": 5
+  },
+  {
+    "id": "general-h-067",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "2015'te kabul edilen iklim anlaşması hangi şehrin adını taşır?",
+    "options": [
+      "Kyoto",
+      "Montreal",
+      "Paris",
+      "Rio"
+    ],
+    "correctIndex": 2,
+    "explanation": "Isınmayı 2 derecenin altında tutmayı amaçlar.",
+    "region": "dunya",
+    "source": "Özgün: genel-067",
+    "v": 5
+  },
+  {
+    "id": "general-h-068",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Ozon tabakasını korumak için 1987'de imzalanan protokol hangisidir?",
+    "options": [
+      "Kyoto",
+      "Paris",
+      "Montreal",
+      "Cenevre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ozona zarar veren gazlar bu protokolle azaltıldı.",
+    "region": "dunya",
+    "source": "Özgün: genel-068",
+    "v": 5
+  },
+  {
+    "id": "general-m-104",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir ürünün fiyatından yapılan yüzde 20 indirim, 100 lirayı kaça düşürür?",
+    "options": [
+      "80",
+      "70",
+      "90",
+      "20"
+    ],
+    "correctIndex": 0,
+    "explanation": "100'ün yüzde 20'si 20 liradır.",
+    "region": "dunya",
+    "source": "Özgün: genel-069",
+    "v": 5
+  },
+  {
+    "id": "general-m-105",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Alışverişte ödenen KDV'nin açılımı nedir?",
+    "options": [
+      "Kamu Destek Vergisi",
+      "Kira Destek Vergisi",
+      "Kart Değer Vergisi",
+      "Katma Değer Vergisi"
+    ],
+    "correctIndex": 3,
+    "explanation": "KDV Türkiye'de 1985'te uygulanmaya başladı.",
+    "region": "dunya",
+    "source": "Özgün: genel-070",
+    "v": 5
+  },
+  {
+    "id": "general-m-106",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hisse senetlerinin alınıp satıldığı yere ne denir?",
+    "options": [
+      "Noter",
+      "Borsa",
+      "Gümrük",
+      "Darphane"
+    ],
+    "correctIndex": 1,
+    "explanation": "Türkiye'deki borsanın adı Borsa İstanbul'dur.",
+    "region": "dunya",
+    "source": "Özgün: genel-071",
+    "v": 5
+  },
+  {
+    "id": "general-m-107",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir ülkeye dışarıdan mal almaya ne ad verilir?",
+    "options": [
+      "İhracat",
+      "İthalat",
+      "Takas",
+      "İflas"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dışarıya mal satmaya ise ihracat denir.",
+    "region": "dunya",
+    "source": "Özgün: genel-072",
+    "v": 5
+  },
+  {
+    "id": "general-h-069",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Eşyayı ülke sınırında denetleyen kuruma ne denir?",
+    "options": [
+      "Borsa",
+      "Noter",
+      "Baro",
+      "Gümrük"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yurt dışından gelen mallar burada vergilendirilir.",
+    "region": "dunya",
+    "source": "Özgün: genel-073",
+    "v": 5
+  },
+  {
+    "id": "general-h-070",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Avukatların bağlı olduğu meslek kuruluşuna ne denir?",
+    "options": [
+      "Baro",
+      "Borsa",
+      "Lonca",
+      "Kulüp"
+    ],
+    "correctIndex": 0,
+    "explanation": "Her ilin kendi barosu olabilir.",
+    "region": "dunya",
+    "source": "Özgün: genel-074",
+    "v": 5
+  },
+  {
+    "id": "general-m-108",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Doktorların mezun olurken ettiği yeminin adı nedir?",
+    "options": [
+      "Arşimet",
+      "Sokrates",
+      "Hipokrat",
+      "Galen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hipokrat, tıbbın babası sayılır.",
+    "region": "dunya",
+    "source": "Özgün: genel-075",
+    "v": 5
+  },
+  {
+    "id": "general-m-109",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Eczanelerin simgesinde sıkça görülen hayvan hangisidir?",
+    "options": [
+      "Kartal",
+      "Aslan",
+      "Yılan",
+      "Balık"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yılan, eski çağlardan beri şifayı simgeler.",
+    "region": "dunya",
+    "source": "Özgün: genel-076",
+    "v": 5
+  },
+  {
+    "id": "general-m-110",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Olta, ağ ve tekneyle yapılan işe ne ad verilir?",
+    "options": [
+      "Balıkçılık",
+      "Arıcılık",
+      "Seracılık",
+      "Besicilik"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arı yetiştirmeye ise arıcılık denir.",
+    "region": "dunya",
+    "source": "Özgün: genel-077",
+    "v": 5
+  },
+  {
+    "id": "general-m-111",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tahta eşya ve mobilya yapan kişiye ne denir?",
+    "options": [
+      "Kalaycı",
+      "Nalbur",
+      "Terzi",
+      "Marangoz"
+    ],
+    "correctIndex": 3,
+    "explanation": "Rende ve testere en çok kullandığı aletlerdir.",
+    "region": "dunya",
+    "source": "Özgün: genel-078",
+    "v": 5
+  },
+  {
+    "id": "general-m-112",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atların ayağına nal çakan ustaya ne denir?",
+    "options": [
+      "Semerci",
+      "Nalbant",
+      "Kalaycı",
+      "Marangoz"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nal, atın toynağını aşınmaktan korur.",
+    "region": "dunya",
+    "source": "Özgün: genel-079",
+    "v": 5
+  },
+  {
+    "id": "general-m-113",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bakır kapları parlatıp kaplayan ustaya ne denir?",
+    "options": [
+      "Nalbant",
+      "Kalaycı",
+      "Marangoz",
+      "Terzi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kalay, bakırın yemeğe karışmasını önler.",
+    "region": "dunya",
+    "source": "Özgün: genel-080",
+    "v": 5
+  },
+  {
+    "id": "general-m-114",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Saat 15.00'te akrep ile yelkovan arasındaki açı kaç derecedir?",
+    "options": [
+      "60",
+      "45",
+      "180",
+      "90"
+    ],
+    "correctIndex": 3,
+    "explanation": "Akrep 3'ü, yelkovan 12'yi gösterir.",
+    "region": "dunya",
+    "source": "Özgün: genel-081",
+    "v": 5
+  },
+  {
+    "id": "general-m-115",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sudan daha hafif olduğu için suda yüzen madde hangisidir?",
+    "options": [
+      "Zeytinyağı",
+      "Demir",
+      "Bal",
+      "Taş"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yağın yoğunluğu sudan azdır.",
+    "region": "dunya",
+    "source": "Özgün: genel-082",
+    "v": 5
+  },
+  {
+    "id": "general-m-116",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uçakların kaza kayıtlarını saklayan cihaza ne ad verilir?",
+    "options": [
+      "Radar",
+      "Pilot kabini",
+      "Kara kutu",
+      "Kule"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adına rağmen kolay bulunsun diye turuncudur.",
+    "region": "dunya",
+    "source": "Özgün: genel-083",
+    "v": 5
+  },
+  {
+    "id": "general-m-117",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Gemilere yol gösteren ışıklı kuleye ne denir?",
+    "options": [
+      "Minare",
+      "Gözetleme kulesi",
+      "Deniz feneri",
+      "İskele"
+    ],
+    "correctIndex": 2,
+    "explanation": "En ünlüsü eski çağdaki İskenderiye Feneri'dir.",
+    "region": "dunya",
+    "source": "Özgün: genel-084",
+    "v": 5
+  },
+  {
+    "id": "general-m-118",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Geminin ön tarafına ne ad verilir?",
+    "options": [
+      "Pruva",
+      "Kıç",
+      "İskele",
+      "Sancak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arka tarafa ise kıç ya da pupa denir.",
+    "region": "dunya",
+    "source": "Özgün: genel-085",
+    "v": 5
+  },
+  {
+    "id": "general-m-119",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Gemide öne bakarken sol tarafa ne denir?",
+    "options": [
+      "Sancak",
+      "Pruva",
+      "Kıç",
+      "İskele"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sağ taraf ise sancaktır.",
+    "region": "dunya",
+    "source": "Özgün: genel-086",
+    "v": 5
+  },
+  {
+    "id": "general-h-071",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bir deniz mili yaklaşık kaç metredir?",
+    "options": [
+      "1000",
+      "1852",
+      "1609",
+      "2000"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kara mili ise yaklaşık 1609 metredir.",
+    "region": "dunya",
+    "source": "Özgün: genel-087",
+    "v": 5
+  },
+  {
+    "id": "general-h-072",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İngiliz uzunluk ölçüsü \"inç\" yaklaşık kaç santimetredir?",
+    "options": [
+      "1,5",
+      "2,54",
+      "3,6",
+      "10"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ekran boyutları inçle ölçülür.",
+    "region": "dunya",
+    "source": "Özgün: genel-088",
+    "v": 5
+  },
+  {
+    "id": "general-m-120",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'de depremleri izleyen İstanbul'daki ünlü rasathane hangisidir?",
+    "options": [
+      "Greenwich",
+      "Bakırlıtepe",
+      "Galata",
+      "Kandilli"
+    ],
+    "correctIndex": 3,
+    "explanation": "Boğaziçi Üniversitesi'ne bağlıdır.",
+    "region": "dunya",
+    "source": "Özgün: genel-089",
+    "v": 5
+  },
+  {
+    "id": "general-m-121",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Deprem sırasında ilk yapılması gereken hangisidir?",
+    "options": [
+      "Çök, kapan, tutun",
+      "Asansöre bin",
+      "Balkona çık",
+      "Merdivenlere koş"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sarsıntı bitene kadar başını koruyup beklemek gerekir.",
+    "region": "dunya",
+    "source": "Özgün: genel-090",
+    "v": 5
+  },
+  {
+    "id": "general-m-122",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Burnu kanayan kişinin başı nasıl tutulmalıdır?",
+    "options": [
+      "Geriye yatık",
+      "Yana dönük",
+      "Öne eğik",
+      "Aşağı sarkık"
+    ],
+    "correctIndex": 2,
+    "explanation": "Geriye yatırmak kanın boğaza kaçmasına yol açar.",
+    "region": "dunya",
+    "source": "Özgün: genel-091",
+    "v": 5
+  },
+  {
+    "id": "general-m-123",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yanık yerine ilk olarak ne uygulanmalıdır?",
+    "options": [
+      "Diş macunu",
+      "Yoğurt",
+      "Serin su",
+      "Salça"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yanığı en az 10-20 dakika serin suyla soğutmak gerekir.",
+    "region": "dunya",
+    "source": "Özgün: genel-092",
+    "v": 5
+  },
+  {
+    "id": "general-h-073",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Sokrates'in yargılanıp içtiği zehir hangi bitkiden yapılmıştı?",
+    "options": [
+      "Baldıran",
+      "Zakkum",
+      "Haşhaş",
+      "Isırgan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sokrates MÖ 399'da ölüme mahkûm edildi.",
+    "region": "dunya",
+    "source": "Özgün: genel-093",
+    "v": 5
+  },
+  {
+    "id": "general-h-074",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Fıçıda yaşadığı ve gündüz fenerle dolaştığı anlatılan filozof kimdir?",
+    "options": [
+      "Sokrates",
+      "Epikür",
+      "Zenon",
+      "Diyojen"
+    ],
+    "correctIndex": 3,
+    "explanation": "İskender'e \"Gölge etme, başka ihsan istemem\" dediği anlatılır.",
+    "region": "dunya",
+    "source": "Özgün: genel-094",
+    "v": 5
+  },
+  {
+    "id": "general-h-075",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Bilgi güçtür\" sözüyle anılan İngiliz filozof kimdir?",
+    "options": [
+      "John Locke",
+      "Francis Bacon",
+      "David Hume",
+      "Bertrand Russell"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deneye dayalı bilim yöntemini savundu.",
+    "region": "dunya",
+    "source": "Özgün: genel-095",
+    "v": 5
+  },
+  {
+    "id": "general-h-076",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dünyada en çok üretilen iki kahve türü hangileridir?",
+    "options": [
+      "Mocha ve Latte",
+      "Arabica ve Robusta",
+      "Espresso ve Filtre",
+      "Ceylon ve Assam"
+    ],
+    "correctIndex": 1,
+    "explanation": "Türk kahvesinde genellikle Arabica kullanılır.",
+    "region": "dunya",
+    "source": "Özgün: genel-096",
+    "v": 5
+  },
+  {
+    "id": "general-m-124",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kitapların düzenlenip okura ödünç verildiği yere ne denir?",
+    "options": [
+      "Matbaa",
+      "Arşiv",
+      "Kırtasiye",
+      "Kütüphane"
+    ],
+    "correctIndex": 3,
+    "explanation": "Türkiye'de her ilde halk kütüphanesi vardır.",
+    "region": "dunya",
+    "source": "Özgün: genel-097",
+    "v": 5
+  },
+  {
+    "id": "general-m-125",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Gazete ve kitapların basıldığı yere ne ad verilir?",
+    "options": [
+      "Matbaa",
+      "Kütüphane",
+      "Sahaf",
+      "Arşiv"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eski kitap satan dükkâna ise sahaf denir.",
+    "region": "dunya",
+    "source": "Özgün: genel-098",
+    "v": 5
+  },
+  {
+    "id": "general-m-126",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Eski para ve madalya toplayan kişiye ne ad verilir?",
+    "options": [
+      "Filatelist",
+      "Sahaf",
+      "Nümismat",
+      "Arkeolog"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pul koleksiyoncusuna ise filatelist denir.",
+    "region": "dunya",
+    "source": "Özgün: genel-099",
+    "v": 5
+  },
+  {
+    "id": "general-e-061",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kahvede bulunan uyarıcı madde hangisidir?",
+    "options": [
+      "Nişasta",
+      "Gluten",
+      "Laktoz",
+      "Kafein"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-100",
+    "v": 6
+  },
+  {
+    "id": "general-e-062",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Ketçapın ana malzemesi hangisidir?",
+    "options": [
+      "Domates",
+      "Havuç",
+      "Kırmızı pancar",
+      "Nar"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-101",
+    "v": 6
+  },
+  {
+    "id": "general-e-063",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Leblebi ve tarçınla içilen, darıdan mayalanan kış içeceği hangisidir?",
+    "options": [
+      "Salep",
+      "Boza",
+      "Şalgam",
+      "Limonata"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Özgün: karma-102",
+    "v": 6
+  },
+  {
+    "id": "general-e-064",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Pastırma ve sucuğuyla ünlü ilimiz hangisidir?",
+    "options": [
+      "Rize",
+      "Muğla",
+      "Kayseri",
+      "Giresun"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Özgün: karma-103",
+    "v": 6
+  },
+  {
+    "id": "general-e-065",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Adana kebabının acısız olanı genellikle hangi adla anılır?",
+    "options": [
+      "İskender",
+      "Cağ kebabı",
+      "Tandır",
+      "Urfa kebabı"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Özgün: karma-104",
+    "v": 6
+  },
+  {
+    "id": "general-e-066",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "New York'ta borsasıyla ünlü sokak hangisidir?",
+    "options": [
+      "Wall Street",
+      "Broadway",
+      "Beşinci Cadde",
+      "Abbey Road"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-105",
+    "v": 6
+  },
+  {
+    "id": "general-e-067",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'de hisse senetlerinin işlem gördüğü kurum hangisidir?",
+    "options": [
+      "Sayıştay",
+      "Borsa İstanbul",
+      "Darphane",
+      "Merkez Bankası"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Özgün: karma-106",
+    "v": 6
+  },
+  {
+    "id": "general-e-068",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bankaya yatırılan paranın karşılığında alınan ek gelire ne denir?",
+    "options": [
+      "Vergi",
+      "Kira",
+      "Faiz",
+      "Bahşiş"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-107",
+    "v": 6
+  },
+  {
+    "id": "general-e-069",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türk alfabesinde kaç ünlü harf vardır?",
+    "options": [
+      "5",
+      "6",
+      "10",
+      "8"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Özgün: karma-108",
+    "v": 6
+  },
+  {
+    "id": "general-e-070",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Yoğurt\" sözcüğü dünya dillerine hangi dilden yayılmıştır?",
+    "options": [
+      "Türkçe",
+      "Yunanca",
+      "Arapça",
+      "İtalyanca"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-109",
+    "v": 6
+  },
+  {
+    "id": "general-e-071",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Ciao\" hangi dilde selamlaşma sözüdür?",
+    "options": [
+      "Almanca",
+      "İtalyanca",
+      "Rusça",
+      "Japonca"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-110",
+    "v": 6
+  },
+  {
+    "id": "general-e-072",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İran'ın resmî dili hangisidir?",
+    "options": [
+      "Arapça",
+      "Urduca",
+      "Farsça",
+      "İbranice"
+    ],
+    "correctIndex": 2,
+    "region": "ortadogu",
+    "source": "Özgün: karma-111",
+    "v": 6
+  },
+  {
+    "id": "general-e-073",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İbresi sürekli kuzeyi gösteren alet hangisidir?",
+    "options": [
+      "Barometre",
+      "Termometre",
+      "Metronom",
+      "Pusula"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-112",
+    "v": 6
+  },
+  {
+    "id": "general-e-074",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Otomobilde çarpışma anında şişerek yolcuyu koruyan donanım hangisidir?",
+    "options": [
+      "Hava yastığı",
+      "Egzoz",
+      "Amortisör",
+      "Debriyaj"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-113",
+    "v": 6
+  },
+  {
+    "id": "general-e-075",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kırmızı şapkalı, bıyıklı tesisatçı oyun kahramanı kimdir?",
+    "options": [
+      "Sonic",
+      "Super Mario",
+      "Pac-Man",
+      "Link"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-114",
+    "v": 6
+  },
+  {
+    "id": "general-e-076",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Minecraft oyununda dünya nelerden oluşur?",
+    "options": [
+      "Balonlardan",
+      "Harflerden",
+      "Bloklardan",
+      "Kartlardan"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-115",
+    "v": 6
+  },
+  {
+    "id": "general-e-077",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Cadılar Bayramı'nda oyulup içine ışık konan sebze hangisidir?",
+    "options": [
+      "Patlıcan",
+      "Karnabahar",
+      "Turp",
+      "Bal kabağı"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-116",
+    "v": 6
+  },
+  {
+    "id": "general-e-078",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Rio de Janeiro en çok hangi şenliğiyle ünlüdür?",
+    "options": [
+      "Karnavalıyla",
+      "Film festivaliyle",
+      "Kitap fuarıyla",
+      "Kar festivaliyle"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-117",
+    "v": 6
+  },
+  {
+    "id": "general-e-079",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Japonların geleneksel, geniş kollu giysisi hangisidir?",
+    "options": [
+      "Sari",
+      "Kimono",
+      "Kilt",
+      "Panço"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-118",
+    "v": 6
+  },
+  {
+    "id": "general-e-080",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Evliliğin 25. yılına hangi yıl dönümü denir?",
+    "options": [
+      "Altın",
+      "Elmas",
+      "Gümüş",
+      "Bakır"
+    ],
+    "correctIndex": 2,
+    "explanation": "50. yıl ise altındır.",
+    "region": "dunya",
+    "source": "Özgün: karma-119",
+    "v": 6
+  },
+  {
+    "id": "general-e-081",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bir ton kaç kilogramdır?",
+    "options": [
+      "100",
+      "500",
+      "10.000",
+      "1000"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-120",
+    "v": 6
+  },
+  {
+    "id": "general-e-082",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Gazetenin ilk sayfasındaki en büyük başlığa ne ad verilir?",
+    "options": [
+      "Manşet",
+      "Künye",
+      "Dipnot",
+      "Fıkra"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-121",
+    "v": 6
+  },
+  {
+    "id": "general-e-083",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kişinin telefonuyla kendi fotoğrafını çekmesine ne denir?",
+    "options": [
+      "Portre",
+      "Özçekim",
+      "Kolaj",
+      "Negatif"
+    ],
+    "correctIndex": 1,
+    "explanation": "İngilizcesi \"selfie\"dir.",
+    "region": "dunya",
+    "source": "Özgün: karma-122",
+    "v": 6
+  },
+  {
+    "id": "general-e-084",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "T.C. kimlik numarası kaç hanelidir?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "13"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Özgün: karma-123",
+    "v": 6
+  },
+  {
+    "id": "general-e-085",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Ferrari hangi ülkenin otomobil markasıdır?",
+    "options": [
+      "Almanya",
+      "Fransa",
+      "Japonya",
+      "İtalya"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Özgün: karma-124",
+    "v": 6
+  },
+  {
+    "id": "general-e-086",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "e-Devlet şifresi ilk kez hangi kurumdan zarfla alınabilir?",
+    "options": [
+      "PTT",
+      "Belediye",
+      "Noter",
+      "Muhtarlık"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Özgün: karma-125",
+    "v": 6
+  },
+  {
+    "id": "general-m-127",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İtalyan makarnası geleneksel olarak hangi buğdaydan yapılır?",
+    "options": [
+      "Siyez buğdayı",
+      "Durum buğdayı",
+      "Karabuğday",
+      "Çavdar"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-126",
+    "v": 6
+  },
+  {
+    "id": "general-m-128",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Adını bir İngiliz kontundan aldığı anlatılan yiyecek hangisidir?",
+    "options": [
+      "Kruvasan",
+      "Pizza",
+      "Sandviç",
+      "Omlet"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sandwich Kontu'nun kâğıt oynarken yediği anlatılır.",
+    "region": "dunya",
+    "source": "Özgün: karma-127",
+    "v": 6
+  },
+  {
+    "id": "general-m-129",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mayonezin temel iki malzemesi hangisidir?",
+    "options": [
+      "Süt ve un",
+      "Yoğurt ve nane",
+      "Peynir ve şeker",
+      "Yumurta sarısı ve yağ"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-128",
+    "v": 6
+  },
+  {
+    "id": "general-m-130",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mutfakta çok pahalı olan trüf nedir?",
+    "options": [
+      "Toprak altında yetişen mantar",
+      "Kurutulmuş çiçek",
+      "Deniz yosunu",
+      "Ağaç kabuğu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eğitimli köpeklerle aranır.",
+    "region": "dunya",
+    "source": "Özgün: karma-129",
+    "v": 6
+  },
+  {
+    "id": "general-m-131",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Siyah havyar hangi balığın yumurtasıdır?",
+    "options": [
+      "Hamsi",
+      "Mersin balığı",
+      "Levrek",
+      "Uskumru"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-130",
+    "v": 6
+  },
+  {
+    "id": "general-m-132",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kızartılmış köfte görünümündeki falafel neyden yapılır?",
+    "options": [
+      "Kuzu kıyması",
+      "Balık",
+      "Nohut",
+      "Peynir"
+    ],
+    "correctIndex": 2,
+    "region": "ortadogu",
+    "source": "Özgün: karma-131",
+    "v": 6
+  },
+  {
+    "id": "general-m-133",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyada sudan sonra en çok tüketilen içecek hangisidir?",
+    "options": [
+      "Kola",
+      "Portakal suyu",
+      "Süt",
+      "Çay"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-132",
+    "v": 6
+  },
+  {
+    "id": "general-m-134",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Lokuma kıvamını veren ana malzeme hangisidir?",
+    "options": [
+      "Nişasta",
+      "Yumurta akı",
+      "Tereyağı",
+      "İrmik"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Özgün: karma-133",
+    "v": 6
+  },
+  {
+    "id": "general-m-135",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Salep hangi bitkinin yumrusundan elde edilir?",
+    "options": [
+      "Lale",
+      "Orkide",
+      "Zencefil",
+      "Yer elması"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Özgün: karma-134",
+    "v": 6
+  },
+  {
+    "id": "general-m-136",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Restoranlara yıldız veren Michelin şirketinin asıl işi nedir?",
+    "options": [
+      "Peynir üretimi",
+      "Otelcilik",
+      "Lastik üretimi",
+      "Mutfak eşyası"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rehber, sürücüler gezsin diye çıkarıldı.",
+    "region": "avrupa",
+    "source": "Özgün: karma-135",
+    "v": 6
+  },
+  {
+    "id": "general-m-137",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Şirketin kârından ortaklarına dağıttığı paya ne denir?",
+    "options": [
+      "Kapora",
+      "Ciro",
+      "Amortisman",
+      "Temettü"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-136",
+    "v": 6
+  },
+  {
+    "id": "general-m-138",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir şirketin hisselerini ilk kez borsada satışa sunmasına ne denir?",
+    "options": [
+      "Halka arz",
+      "Konkordato",
+      "İhale",
+      "Devalüasyon"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-137",
+    "v": 6
+  },
+  {
+    "id": "general-m-139",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fiyatların genel düzeyinin sürekli düşmesine ne ad verilir?",
+    "options": [
+      "Enflasyon",
+      "Deflasyon",
+      "Devalüasyon",
+      "Resesyon"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-138",
+    "v": 6
+  },
+  {
+    "id": "general-m-140",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Rakip firmaların fiyatı birlikte belirlemek için kurduğu anlaşmaya ne denir?",
+    "options": [
+      "Kooperatif",
+      "Franchise",
+      "Kartel",
+      "Vakıf"
+    ],
+    "correctIndex": 2,
+    "explanation": "Çoğu ülkede yasaktır.",
+    "region": "dunya",
+    "source": "Özgün: karma-139",
+    "v": 6
+  },
+  {
+    "id": "general-m-141",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ev kredisinde borca karşılık evin güvence gösterilmesine ne denir?",
+    "options": [
+      "Temlik",
+      "Ciro",
+      "Kapora",
+      "İpotek"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-140",
+    "v": 6
+  },
+  {
+    "id": "general-m-142",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "ABD'nin merkez bankası hangi kısa adla anılır?",
+    "options": [
+      "Fed",
+      "ECB",
+      "IMF",
+      "FBI"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-141",
+    "v": 6
+  },
+  {
+    "id": "general-m-143",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Kabak\" ve \"kütük\" gibi tersten de aynı okunan sözcüklere ne denir?",
+    "options": [
+      "Anagram",
+      "Palindrom",
+      "Akrostiş",
+      "Eş sesli"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-142",
+    "v": 6
+  },
+  {
+    "id": "general-m-144",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkçeye Fransızcadan geçen sözcük hangisidir?",
+    "options": [
+      "Kalem",
+      "Pencere",
+      "Asansör",
+      "Kitap"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-143",
+    "v": 6
+  },
+  {
+    "id": "general-m-145",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dev dalga anlamındaki \"tsunami\" sözcüğü hangi dilden gelir?",
+    "options": [
+      "İspanyolca",
+      "Hintçe",
+      "Korece",
+      "Japonca"
+    ],
+    "correctIndex": 3,
+    "explanation": "\"Liman dalgası\" demektir.",
+    "region": "dunya",
+    "source": "Özgün: karma-144",
+    "v": 6
+  },
+  {
+    "id": "general-m-146",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İsviçre'nin kaç ulusal dili vardır?",
+    "options": [
+      "4",
+      "1",
+      "2",
+      "6"
+    ],
+    "correctIndex": 0,
+    "explanation": "Almanca, Fransızca, İtalyanca ve Romanşça.",
+    "region": "avrupa",
+    "source": "Özgün: karma-145",
+    "v": 6
+  },
+  {
+    "id": "general-m-147",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Nyet\" hangi dilde \"hayır\" demektir?",
+    "options": [
+      "Lehçe",
+      "Rusça",
+      "Fince",
+      "Macarca"
+    ],
+    "correctIndex": 1,
+    "region": "kuzey",
+    "source": "Özgün: karma-146",
+    "v": 6
+  },
+  {
+    "id": "general-m-148",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İsrail'in resmî dili hangisidir?",
+    "options": [
+      "Arapça",
+      "Farsça",
+      "İbranice",
+      "Aramice"
+    ],
+    "correctIndex": 2,
+    "region": "ortadogu",
+    "source": "Özgün: karma-147",
+    "v": 6
+  },
+  {
+    "id": "general-m-149",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Telsizde harfleri kodlayan NATO alfabesinde \"A\" harfi nasıl okunur?",
+    "options": [
+      "Ankara",
+      "Apollo",
+      "Adam",
+      "Alfa"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ardından Bravo, Charlie ve Delta gelir.",
+    "region": "dunya",
+    "source": "Özgün: karma-148",
+    "v": 6
+  },
+  {
+    "id": "general-m-150",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Japonya'nın ünlü hızlı treninin adı nedir?",
+    "options": [
+      "Shinkansen",
+      "Eurostar",
+      "TGV",
+      "Maglev"
+    ],
+    "correctIndex": 0,
+    "explanation": "İlk hat 1964'te açıldı.",
+    "region": "dunya",
+    "source": "Özgün: karma-149",
+    "v": 6
+  },
+  {
+    "id": "general-m-151",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uçaklara kuleden iniş ve kalkış izni veren görevli kimdir?",
+    "options": [
+      "Kabin amiri",
+      "Hava trafik kontrolörü",
+      "Uçuş mühendisi",
+      "Yer hostesi"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-150",
+    "v": 6
+  },
+  {
+    "id": "general-m-152",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mobilya markası IKEA hangi ülkede kurulmuştur?",
+    "options": [
+      "Finlandiya",
+      "İsviçre",
+      "İsveç",
+      "Belçika"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Özgün: karma-151",
+    "v": 6
+  },
+  {
+    "id": "general-m-153",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Samsung hangi ülkenin şirketidir?",
+    "options": [
+      "Japonya",
+      "Çin",
+      "Tayvan",
+      "Güney Kore"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-152",
+    "v": 6
+  },
+  {
+    "id": "general-m-154",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir dönem cep telefonuyla dünyayı saran Nokia hangi ülkenin şirketidir?",
+    "options": [
+      "Finlandiya",
+      "İsveç",
+      "Norveç",
+      "Hollanda"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Özgün: karma-153",
+    "v": 6
+  },
+  {
+    "id": "general-m-155",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Harf taşlarıyla tahtada sözcük türetilen oyun hangisidir?",
+    "options": [
+      "Monopoly",
+      "Scrabble",
+      "Dama",
+      "Risk"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-154",
+    "v": 6
+  },
+  {
+    "id": "general-m-156",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tahta bloklardan kulenin devrilmeden çekildiği oyun hangisidir?",
+    "options": [
+      "Tabu",
+      "Domino",
+      "Jenga",
+      "Mikado"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-155",
+    "v": 6
+  },
+  {
+    "id": "general-m-157",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İki zar atıldığında gelme olasılığı en yüksek toplam kaçtır?",
+    "options": [
+      "6",
+      "8",
+      "12",
+      "7"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-156",
+    "v": 6
+  },
+  {
+    "id": "general-m-158",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Standart bir domino takımında kaç taş vardır?",
+    "options": [
+      "28",
+      "24",
+      "36",
+      "52"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-157",
+    "v": 6
+  },
+  {
+    "id": "general-m-159",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Şükran Günü kasım ayında hangi ülkede kutlanır?",
+    "options": [
+      "İspanya",
+      "ABD",
+      "Avustralya",
+      "Japonya"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-158",
+    "v": 6
+  },
+  {
+    "id": "general-m-160",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyanın en büyük halk şenliklerinden Oktoberfest hangi şehirde yapılır?",
+    "options": [
+      "Viyana",
+      "Prag",
+      "Münih",
+      "Hamburg"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Özgün: karma-159",
+    "v": 6
+  },
+  {
+    "id": "general-m-161",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hindistan'da insanların birbirine renkli tozlar attığı bayram hangisidir?",
+    "options": [
+      "Diwali",
+      "Songkran",
+      "Nevruz",
+      "Holi"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-160",
+    "v": 6
+  },
+  {
+    "id": "general-m-162",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Süslü kurukafalarla kutlanan \"Ölüler Günü\" hangi ülkenin geleneğidir?",
+    "options": [
+      "Meksika",
+      "Portekiz",
+      "Hindistan",
+      "Çin"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-161",
+    "v": 6
+  },
+  {
+    "id": "general-m-163",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İskoçların geleneksel ekose eteğine ne denir?",
+    "options": [
+      "Sari",
+      "Kilt",
+      "Kaftan",
+      "Pareo"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Özgün: karma-162",
+    "v": 6
+  },
+  {
+    "id": "general-m-164",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hint kadınlarının vücuda sararak giydiği uzun kumaş hangisidir?",
+    "options": [
+      "Kimono",
+      "Panço",
+      "Sari",
+      "Şalvar"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-163",
+    "v": 6
+  },
+  {
+    "id": "general-m-165",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yeni Zelanda'nın yerli halkı hangisidir?",
+    "options": [
+      "Aborjinler",
+      "İnuitler",
+      "Mayalar",
+      "Maoriler"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-164",
+    "v": 6
+  },
+  {
+    "id": "general-m-166",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kuzey Kutup bölgesinin yerlilerinin kar bloklarından yaptığı barınak hangisidir?",
+    "options": [
+      "İglu",
+      "Yurt",
+      "Tipi",
+      "Çardak"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-165",
+    "v": 6
+  },
+  {
+    "id": "general-m-167",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yükseklik korkusuna ne ad verilir?",
+    "options": [
+      "Klostrofobi",
+      "Akrofobi",
+      "Araknofobi",
+      "Hidrofobi"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-166",
+    "v": 6
+  },
+  {
+    "id": "general-m-168",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kapalı ve dar yerlerden korkmaya ne ad verilir?",
+    "options": [
+      "Akrofobi",
+      "Agorafobi",
+      "Klostrofobi",
+      "Zoofobi"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-167",
+    "v": 6
+  },
+  {
+    "id": "general-m-169",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Psikanalizin kurucusu olan Avusturyalı hekim kimdir?",
+    "options": [
+      "Carl Jung",
+      "Alfred Adler",
+      "Viktor Frankl",
+      "Sigmund Freud"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Özgün: karma-168",
+    "v": 6
+  },
+  {
+    "id": "general-m-170",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "TBMM'de kaç milletvekili bulunur?",
+    "options": [
+      "600",
+      "450",
+      "500",
+      "750"
+    ],
+    "correctIndex": 0,
+    "explanation": "2017'deki değişiklikle 550'den 600'e çıktı.",
+    "region": "anadolu",
+    "source": "Özgün: karma-169",
+    "v": 6
+  },
+  {
+    "id": "general-m-171",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'de Cumhurbaşkanı kaç yıl için seçilir?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Özgün: karma-170",
+    "v": 6
+  },
+  {
+    "id": "general-m-172",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'de B sınıfı otomobil ehliyeti en erken kaç yaşında alınır?",
+    "options": [
+      "16",
+      "17",
+      "18",
+      "21"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Özgün: karma-171",
+    "v": 6
+  },
+  {
+    "id": "general-m-173",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye saati Greenwich'ten kaç saat ileridedir?",
+    "options": [
+      "1",
+      "4",
+      "5",
+      "3"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Özgün: karma-172",
+    "v": 6
+  },
+  {
+    "id": "general-m-174",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Acil çıkış levhaları genellikle hangi renktedir?",
+    "options": [
+      "Yeşil",
+      "Sarı",
+      "Mor",
+      "Mavi"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-173",
+    "v": 6
+  },
+  {
+    "id": "general-m-175",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mutfakta alev alan kızgın yağa ne dökmek çok tehlikelidir?",
+    "options": [
+      "Kum",
+      "Su",
+      "Karbonat",
+      "Yangın söndürücü köpüğü"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-174",
+    "v": 6
+  },
+  {
+    "id": "general-m-176",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir günde kaç dakika vardır?",
+    "options": [
+      "1200",
+      "2400",
+      "1440",
+      "3600"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-175",
+    "v": 6
+  },
+  {
+    "id": "general-m-177",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir hektar kaç metrekaredir?",
+    "options": [
+      "100",
+      "1000",
+      "100.000",
+      "10.000"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-176",
+    "v": 6
+  },
+  {
+    "id": "general-m-178",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Romen rakamlarında \"L\" hangi sayıyı gösterir?",
+    "options": [
+      "50",
+      "5",
+      "500",
+      "1000"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-177",
+    "v": 6
+  },
+  {
+    "id": "general-h-077",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Fransız mutfağında \"escargot\" adıyla sunulan yemek nedir?",
+    "options": [
+      "Kurbağa bacağı",
+      "Salyangoz",
+      "Kaz ciğeri",
+      "İstiridye"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Özgün: karma-178",
+    "v": 6
+  },
+  {
+    "id": "general-h-078",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Pirinç eriştesi ve et suyuyla yapılan Vietnam çorbası hangisidir?",
+    "options": [
+      "Miso",
+      "Borş",
+      "Pho",
+      "Ramen"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-179",
+    "v": 6
+  },
+  {
+    "id": "general-h-079",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Pilavın üzerine sebze, et ve yumurta dizilen Kore yemeği hangisidir?",
+    "options": [
+      "Paella",
+      "Sashimi",
+      "Biryani",
+      "Bibimbap"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-180",
+    "v": 6
+  },
+  {
+    "id": "general-h-080",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Çiğ balığın limon suyunda bekletilmesiyle yapılan Peru yemeği hangisidir?",
+    "options": [
+      "Ceviche",
+      "Taco",
+      "Empanada",
+      "Feijoada"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-181",
+    "v": 6
+  },
+  {
+    "id": "general-h-081",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Robot\" sözcüğü dünyaya hangi dilden yayıldı?",
+    "options": [
+      "İngilizce",
+      "Çekçe",
+      "Rusça",
+      "Japonca"
+    ],
+    "correctIndex": 1,
+    "explanation": "Karel Čapek'in 1920 tarihli oyunundan gelir.",
+    "region": "dunya",
+    "source": "Özgün: karma-182",
+    "v": 6
+  },
+  {
+    "id": "general-h-082",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Londra metrosunun yaygın takma adı hangisidir?",
+    "options": [
+      "The Loop",
+      "The Rail",
+      "The Tube",
+      "The Line"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Özgün: karma-183",
+    "v": 6
+  },
+  {
+    "id": "general-h-083",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bir okey takımında kaç taş bulunur?",
+    "options": [
+      "96",
+      "104",
+      "120",
+      "106"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Özgün: karma-184",
+    "v": 6
+  },
+  {
+    "id": "general-h-084",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Tetris oyununu 1984'te geliştiren yazılımcı kimdir?",
+    "options": [
+      "Aleksey Pajitnov",
+      "Shigeru Miyamoto",
+      "Hideo Kojima",
+      "Markus Persson"
+    ],
+    "correctIndex": 0,
+    "region": "kuzey",
+    "source": "Özgün: karma-185",
+    "v": 6
+  },
+  {
+    "id": "general-h-085",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İspanya'nın domates savaşıyla ünlü şenliği hangisidir?",
+    "options": [
+      "San Fermín",
+      "La Tomatina",
+      "Las Fallas",
+      "Feria de Abril"
+    ],
+    "correctIndex": 1,
+    "explanation": "Her ağustosta Buñol kasabasında yapılır.",
+    "region": "avrupa",
+    "source": "Özgün: karma-186",
+    "v": 6
+  },
+  {
+    "id": "general-h-086",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Rehinenin kendisini kaçırana yakınlık duymasına ne ad verilir?",
+    "options": [
+      "Kudüs sendromu",
+      "Paris sendromu",
+      "Stockholm sendromu",
+      "Münchhausen sendromu"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-187",
+    "v": 6
+  },
+  {
+    "id": "general-h-087",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Birleşmiş Milletler'in kaç üye ülkesi vardır?",
+    "options": [
+      "150",
+      "175",
+      "210",
+      "193"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-188",
+    "v": 6
+  },
+  {
+    "id": "general-h-088",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Temel yaşam desteğinde kalp masajı ile suni solunumun oranı kaçtır?",
+    "options": [
+      "30'a 2",
+      "10'a 1",
+      "15'e 5",
+      "50'ye 10"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-189",
+    "v": 6
+  },
+  {
+    "id": "general-h-089",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Su kaç Fahrenhayt derecede donar?",
+    "options": [
+      "0",
+      "32",
+      "-10",
+      "100"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-190",
+    "v": 6
+  },
+  {
+    "id": "general-h-090",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Elmasın ağırlığını ölçmede kullanılan 1 karat kaç gramdır?",
+    "options": [
+      "1",
+      "2",
+      "0,2",
+      "5"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-191",
+    "v": 6
+  },
+  {
+    "id": "general-h-091",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "ABD'nin ünlü Pulitzer Ödülü en çok hangi alanla anılır?",
+    "options": [
+      "Mimarlık",
+      "Matematik",
+      "Sinema",
+      "Gazetecilik"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-192",
+    "v": 6
+  },
+  {
+    "id": "general-h-092",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Örümcek korkusuna ne ad verilir?",
+    "options": [
+      "Araknofobi",
+      "Akrofobi",
+      "Agorafobi",
+      "Hidrofobi"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-193",
+    "v": 6
+  },
+  {
+    "id": "general-e-087",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bütün dünyada barışın simgesi sayılan kuş hangisidir?",
+    "options": [
+      "Güvercin",
+      "Kartal",
+      "Karga",
+      "Papağan"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-225",
+    "v": 6
+  },
+  {
+    "id": "general-e-088",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dört yapraklısını bulmanın uğur getirdiğine inanılan bitki hangisidir?",
+    "options": [
+      "Papatya",
+      "Yonca",
+      "Isırgan",
+      "Nane"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-226",
+    "v": 6
+  },
+  {
+    "id": "general-e-089",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bisiklette pedalın gücünü arka tekerleğe ileten parça hangisidir?",
+    "options": [
+      "Gidon",
+      "Sele",
+      "Zincir",
+      "Fren"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-227",
+    "v": 6
+  },
+  {
+    "id": "general-e-090",
+    "category": "general",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kırmızı ile beyaz boya karışınca hangi renk oluşur?",
+    "options": [
+      "Turuncu",
+      "Mor",
+      "Kahverengi",
+      "Pembe"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-228",
+    "v": 6
+  },
+  {
+    "id": "general-m-179",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Gıda paketlerindeki \"TETT\" kısaltması neyi anlatır?",
+    "options": [
+      "Tavsiye edilen tüketim tarihini",
+      "Ürünün ağırlığını",
+      "Üretim yerini",
+      "Vergi numarasını"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"Son tüketim tarihi\" ise bozulabilir gıdalarda yazılır.",
+    "region": "dunya",
+    "source": "Özgün: karma-229",
+    "v": 6
+  },
+  {
+    "id": "general-m-180",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Adidas ve Puma'yı kuran iki Alman birbirinin nesiydi?",
+    "options": [
+      "Babası",
+      "Kardeşi",
+      "Kuzeni",
+      "Damadı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Adi ve Rudolf Dassler, aynı kasabada iki ayrı şirket kurdu.",
+    "region": "avrupa",
+    "source": "Özgün: karma-230",
+    "v": 6
+  },
+  {
+    "id": "general-m-181",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ekranlarda bütün renkler hangi üç ışığın karışımından elde edilir?",
+    "options": [
+      "Sarı, mor, turuncu",
+      "Siyah, beyaz, gri",
+      "Kırmızı, yeşil, mavi",
+      "Mavi, sarı, siyah"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kısaltması RGB'dir.",
+    "region": "dunya",
+    "source": "Özgün: karma-231",
+    "v": 6
+  },
+  {
+    "id": "general-m-182",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kırmızı kenarlı üçgen trafik levhaları neyi bildirir?",
+    "options": [
+      "Park yerini",
+      "Hastaneyi",
+      "Yolun bittiğini",
+      "Tehlikeyi"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-232",
+    "v": 6
+  },
+  {
+    "id": "general-m-183",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ürünün belli bir yöreye ait olduğunu belgeleyen tescile ne denir?",
+    "options": [
+      "Coğrafi işaret",
+      "Barkod",
+      "Kapora",
+      "Garanti belgesi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Antep baklavası bu tescili taşır.",
+    "region": "anadolu",
+    "source": "Özgün: karma-233",
+    "v": 6
+  },
+  {
+    "id": "general-m-184",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir haftada kaç saat vardır?",
+    "options": [
+      "144",
+      "168",
+      "172",
+      "240"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-234",
+    "v": 6
+  },
+  {
+    "id": "general-m-185",
+    "category": "general",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyanın ilk yapışkanlı posta pulu 1840'ta hangi ülkede çıktı?",
+    "options": [
+      "ABD",
+      "Fransa",
+      "Birleşik Krallık",
+      "Rusya"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adı Penny Black'tir.",
+    "region": "avrupa",
+    "source": "Özgün: karma-235",
+    "v": 6
+  },
+  {
+    "id": "general-h-093",
+    "category": "general",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Enerji içeceği markası Red Bull hangi ülkenin şirketidir?",
+    "options": [
+      "ABD",
+      "İsviçre",
+      "Hollanda",
+      "Avusturya"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Özgün: karma-236",
+    "v": 6
   }
 ]

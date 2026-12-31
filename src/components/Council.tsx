@@ -13,7 +13,7 @@ import { CHEST_PER_MATCH, EXTRA_TIME_PERK, FORTRESS_DISCOUNT, JOKERS, JOKER_EVER
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
 import { CATEGORY_NAMES, t } from '../utils/i18n';
-import type { Banner, Exam, Lang } from '../types';
+import type { Banner, Kind, Lang } from '../types';
 import { BannerBadge } from './Banner';
 import { JOKER_ICONS } from './jokerIcons';
 
@@ -26,7 +26,7 @@ export function perkText(lang: Lang, r: Realm): string {
 }
 
 /** Devletin uzmanlığı ve üstünlüğü, satır satır; `joins`: kaç fethe komşu bölge de katılır. */
-export function statePerks(lang: Lang, { perk }: Banner, joins: number, exam?: Exam): string[] {
+export function statePerks(lang: Lang, { perk }: Banner, joins: number, exam?: Kind): string[] {
   const out = [t(lang, 'perkCategory', { c: CATEGORY_NAMES[expertCategory(perk, exam)][lang], n: Math.round(perk.categoryBonus * 100) })];
   if (perk.joker) out.push(t(lang, 'perkStart', { j: t(lang, `joker_${perk.joker}`), n: perk.jokerEvery! }));
   if (joins) out.push(t(lang, 'perkVassals', { n: joins }));

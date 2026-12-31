@@ -509,7 +509,7 @@
   {
     "id": "art-e-010",
     "category": "art",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "lang": "tr",
     "question": "\"Hamlet\" oyununda olaylar hangi ülkede geçer?",
     "options": [
@@ -968,7 +968,7 @@
   {
     "id": "art-e-023",
     "category": "art",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "lang": "tr",
     "question": "Tango dansı hangi bölgede doğmuştur?",
     "options": [
@@ -2005,7 +2005,7 @@
   {
     "id": "art-h-025",
     "category": "art",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "lang": "tr",
     "question": "Türk mitolojisindeki Ergenekon anlatısında topluluğa yol gösteren hayvan hangisidir?",
     "options": [
@@ -3401,5 +3401,2381 @@
     "region": "avrupa",
     "source": "Wikipedia: Guggenheim Museum Bilbao",
     "v": 4
+  },
+  {
+    "id": "art-m-075",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "456 borçlu yarışmacının çocuk oyunlarıyla yarıştığı Güney Kore dizisi hangisidir?",
+    "options": [
+      "Alice in Borderland",
+      "Kingdom",
+      "All of Us Are Dead",
+      "Squid Game"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hwang Dong-hyuk'un yarattığı Squid Game, 'Kırmızı Işık, Yeşil Işık' sahnesiyle hafızalara kazındı.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-048",
+    "v": 5
+  },
+  {
+    "id": "art-m-076",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Matrix (1999) filminde Morpheus'un Neo'ya gerçek dünyayı görmek için seçmesini teklif ettiği hap hangi renktedir?",
+    "options": [
+      "Sarı hap",
+      "Yeşil hap",
+      "Kırmızı hap",
+      "Mavi hap"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mavi hap simülasyonda kalmayı, kırmızı hap ise acı gerçeğe uyanmayı temsil eder.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-050",
+    "v": 5
+  },
+  {
+    "id": "art-m-077",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "'La Casa de Papel' dizisinde soyguncuların kod adları nelerden seçilmiştir?",
+    "options": [
+      "Gezegen adları",
+      "Renk adları",
+      "Dünya şehirleri",
+      "Tarihi kralların adları"
+    ],
+    "correctIndex": 2,
+    "explanation": "Profesör liderliğindeki ekipte Tokyo, Berlin, Rio, Nairobi, Denver ve Moskova gibi şehir isimleri kullanılır.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-065",
+    "v": 5
+  },
+  {
+    "id": "art-m-078",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "The Truman Show (1998) filminde Jim Carrey'nin canlandırdığı Truman Burbank'ın tüm hayatı aslında nedir?",
+    "options": [
+      "Bir televizyon şovudur",
+      "Sanal gerçeklik oyunu",
+      "Kendi yazdığı bir roman",
+      "Bir uzay istasyonu deneyi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Truman, yaşadığı Seahaven kasabasının dev bir stüdyo kubbesi olduğunu ve herkesin oyuncu olduğunu sonradan keşfeder.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-069",
+    "v": 5
+  },
+  {
+    "id": "art-m-079",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Oppenheimer filmi hangi projenin liderini anlatır?",
+    "options": [
+      "Apollo Uzay Programı",
+      "Manhattan Projesi",
+      "CERN Çarpıştırıcısı",
+      "Enigma Şifre Kırma Projesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Christopher Nolan'ın yönettiği Oppenheimer, 2024 Oscar töreninde En İyi Film dahil 7 Oscar kazandı.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-072",
+    "v": 5
+  },
+  {
+    "id": "art-m-080",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Game of Thrones'ta yedi krallığın hükümdarının oturduğu tahtın adı nedir?",
+    "options": [
+      "Demir Taht",
+      "Altın Taht",
+      "Kuzey Tahtı",
+      "Ejderha Tahtı"
+    ],
+    "correctIndex": 0,
+    "explanation": "George R. R. Martin'in 'Buz ve Ateşin Şarkısı' serisinden uyarlanan dizi HBO tarihinin en çok izlenen yapımı oldu.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-079",
+    "v": 5
+  },
+  {
+    "id": "art-m-081",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Breaking Bad'de kimya öğretmeni Walter White'ın takma adı nedir?",
+    "options": [
+      "Heisenberg",
+      "Tesla",
+      "Einstein",
+      "Schrödinger"
+    ],
+    "correctIndex": 0,
+    "explanation": "Walter White, takma adını belirsizlik ilkesiyle ünlü Alman fizikçi Werner Heisenberg'den almıştır.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-080",
+    "v": 5
+  },
+  {
+    "id": "art-h-050",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1914 yılında Fuat Uzkınay tarafından çekilen ve Türk sinema tarihinin ilk filmi kabul edilen kısa belgesel hangisidir?",
+    "options": [
+      "Susuz Yaz",
+      "Ayastefanos'taki Rus Abidesinin Yıkılışı",
+      "Pençe",
+      "Muhsin Bey"
+    ],
+    "correctIndex": 1,
+    "explanation": "14 Kasım 1914 tarihi, bu çekim nedeniyle Türk Sineması'nın doğum günü kabul edilir.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-086",
+    "v": 5
+  },
+  {
+    "id": "art-h-051",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1927'de gösterime giren ilk uzun metrajlı sesli film hangisidir?",
+    "options": [
+      "Şehir Işıkları",
+      "Caz Şarkıcısı",
+      "Yurttaş Kane",
+      "Rüzgar Gibi Geçti"
+    ],
+    "correctIndex": 1,
+    "explanation": "Al Jolson'ın 'Wait a minute, you ain't heard nothin' yet!' repliği sessiz sinema döneminin sonunu ilan etti.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-088",
+    "v": 5
+  },
+  {
+    "id": "art-h-052",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "'2001: Bir Uzay Destanı'ndaki asi bilgisayarın adı nedir?",
+    "options": [
+      "JARVIS",
+      "T-800",
+      "HAL 9000",
+      "Skynet"
+    ],
+    "correctIndex": 2,
+    "explanation": "'Üzgünüm Dave, korkarım bunu yapamam' repliğiyle bilinen HAL 9000, yapay zeka korkusunun sinemadaki ilk büyük simgesidir.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-090",
+    "v": 5
+  },
+  {
+    "id": "art-h-053",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kamera uzaklaşırken yakınlaştırma yapılan ve 'Vertigo' ile ünlenen teknik hangisidir?",
+    "options": [
+      "Dolly Zoom",
+      "Slow Motion",
+      "Time-Lapse",
+      "Jump Cut"
+    ],
+    "correctIndex": 0,
+    "explanation": "Alfred Hitchcock'un 1958 tarihli Vertigo filminde yükseklik korkusunu hissettirmek için kullandığı bu teknik Jaws'ta da meşhur oldu.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-092",
+    "v": 5
+  },
+  {
+    "id": "art-h-054",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Stephen King uyarlaması olan ve IMDb listesinin zirvesinde yer almasıyla ünlenen 1994 yapımı film hangisidir?",
+    "options": [
+      "Yeşil Yol",
+      "Esaretin Bedeli",
+      "Kara Şövalye",
+      "Baba (The Godfather)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Frank Darabont'un yönettiği filmde Tim Robbins ve Morgan Freeman unutulmaz bir umut hikayesi sunar.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-093",
+    "v": 5
+  },
+  {
+    "id": "art-h-055",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Filmlerdeki sesleri çeşitli nesnelerle stüdyoda üreten sanatçıya ne ad verilir?",
+    "options": [
+      "Gaffer",
+      "Dublör",
+      "Foley sanatçısı",
+      "Colorist"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adını bu tekniğin öncüsü Jack Foley'den alan sanatçılar, filmlere fiziksel ses gerçekliği katarlar.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-096",
+    "v": 5
+  },
+  {
+    "id": "art-h-056",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Emmy, Grammy, Oscar ve Tony ödüllerinin dördünü kazananlar için kullanılan kısaltma hangisidir?",
+    "options": [
+      "MVP",
+      "BAFTA",
+      "EGOT",
+      "GOAT"
+    ],
+    "correctIndex": 2,
+    "explanation": "Audrey Hepburn, John Legend ve Elton John gibi çok az sayıda sanatçı EGOT statüsüne ulaşabilmiştir.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-099",
+    "v": 5
+  },
+  {
+    "id": "art-h-057",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Yüzüklerin Efendisi'nde Gollum'u canlandıran İngiliz oyuncu kimdir?",
+    "options": [
+      "Elijah Wood",
+      "Viggo Mortensen",
+      "Ian McKellen",
+      "Andy Serkis"
+    ],
+    "correctIndex": 3,
+    "explanation": "Andy Serkis, dijital karakterlere insan duygusu ve mimikleri kazandırmada modern sinemanın öncüsüdür.",
+    "region": "dunya",
+    "source": "Paket: BS-P11-100",
+    "v": 5
+  },
+  {
+    "id": "art-m-082",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kitapların itfaiyecilerce yakıldığı bir geleceği anlatan Ray Bradbury romanı hangisidir?",
+    "options": [
+      "Damızlık Kızın Öyküsü",
+      "1984",
+      "Biz",
+      "Fahrenheit 451"
+    ],
+    "correctIndex": 3,
+    "explanation": "451 Fahrenheit (yaklaşık 233 °C), romanın alt başlığında kağıdın tutuşma sıcaklığı olarak geçer.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-047",
+    "v": 5
+  },
+  {
+    "id": "art-m-083",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İşçi George ile Lennie'nin çiftlik hayalini anlatan John Steinbeck romanı hangisidir?",
+    "options": [
+      "Gazap Üzümleri",
+      "İnci",
+      "Fareler ve İnsanlar",
+      "Cennetin Doğusu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dostluk ve umut temalı Fareler ve İnsanlar, dünya genelinde liselerde en çok okutulan romanlardandır.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-052",
+    "v": 5
+  },
+  {
+    "id": "art-m-084",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "'Harika Çocuklar Yasası' ile yurt dışında eğitim gören ünlü kadın piyanistimiz kimdir?",
+    "options": [
+      "Suna Kan",
+      "Leyla Gencer",
+      "İdil Biret",
+      "Yıldız Kenter"
+    ],
+    "correctIndex": 2,
+    "explanation": "İdil Biret ve keman virtüözü Suna Kan, Harika Çocuklar Yasası'yla Türkiye'yi tüm dünyada temsil etmiştir.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-062",
+    "v": 5
+  },
+  {
+    "id": "art-m-085",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Rodin'in çenesini eline dayamış adamı gösteren heykeli hangisidir?",
+    "options": [
+      "Düşünen Adam",
+      "Pieta",
+      "Disk Atan Adam",
+      "Venüs de Milo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Düşünen Adam heykeli, aslında Dante'nin İlahi Komedya'sından esinlenen 'Cehennem Kapıları' projesinin bir parçası olarak tasarlanmıştı.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-066",
+    "v": 5
+  },
+  {
+    "id": "art-m-086",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Çorba konservesi ve Marilyn Monroe baskılarıyla tanınan Pop Art sanatçısı kimdir?",
+    "options": [
+      "Roy Lichtenstein",
+      "Mark Rothko",
+      "Jackson Pollock",
+      "Andy Warhol"
+    ],
+    "correctIndex": 3,
+    "explanation": "'Bir gün herkes 15 dakikalığına ünlü olacak' sözü Andy Warhol'a atfedilir.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-077",
+    "v": 5
+  },
+  {
+    "id": "art-h-058",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Botticelli'nin deniz kabuğu üzerindeki tanrıçayı gösteren tablosu hangisidir?",
+    "options": [
+      "Son Akşam Yemeği",
+      "Venüs'ün Doğuşu",
+      "Bahar (Primavera)",
+      "Atina Okulu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Floransa'daki Uffizi Galerisi'nde sergilenen tablo, mitolojik temalı en ünlü Rönesans eserlerinden biridir.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-081",
+    "v": 5
+  },
+  {
+    "id": "art-h-059",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dante'nin Cehennem, Araf ve Cennet yolculuğunu anlattığı eseri hangisidir?",
+    "options": [
+      "Dekameron",
+      "Kayıp Cennet",
+      "İlahi Komedya",
+      "Faust"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dante'ye Cehennem ve Araf boyunca Romalı şair Vergilius, Cennet'te ise Beatrice rehberlik eder.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-084",
+    "v": 5
+  },
+  {
+    "id": "art-h-060",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "'Mimarlığın Nobel'i' sayılan ve 2004'te Zaha Hadid'e verilen ödül hangisidir?",
+    "options": [
+      "Pritzker Ödülü",
+      "Pulitzer Ödülü",
+      "Fields Madalyası",
+      "Booker Ödülü"
+    ],
+    "correctIndex": 0,
+    "explanation": "Irak doğumlu İngiliz mimar Zaha Hadid, Bakü'deki Haydar Aliyev Merkezi gibi akışkan tasarımlarıyla ünlüdür.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-085",
+    "v": 5
+  },
+  {
+    "id": "art-h-061",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Cremona'da yaptığı kemanlar bugün milyonlarca dolara satılan usta kimdir?",
+    "options": [
+      "Domenico Scarlatti",
+      "Antonio Stradivari",
+      "Arcangelo Corelli",
+      "Niccolò Paganini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stradivarius kemanlarının benzersiz akustik sırrı, kullanılan ahşap yoğunluğu ve özel vernik üzerinde hala bilimsel olarak araştırılmaktadır.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-087",
+    "v": 5
+  },
+  {
+    "id": "art-h-062",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İnsanların 'soma' ile kontrol edildiği Aldous Huxley romanı hangisidir?",
+    "options": [
+      "Mülksüzler",
+      "Cesur Yeni Dünya",
+      "Otomatik Portakal",
+      "Körlük"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cesur Yeni Dünya, 1984 ile birlikte 20. yüzyılın en etkili iki distopyasından biri sayılır.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-088",
+    "v": 5
+  },
+  {
+    "id": "art-h-063",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Tek bir nota çalınmayan '4'33\"' eserinin bestecisi kimdir?",
+    "options": [
+      "Karlheinz Stockhausen",
+      "John Cage",
+      "Philip Glass",
+      "Erik Satie"
+    ],
+    "correctIndex": 1,
+    "explanation": "1952 tarihli bu kavramsal eser, 'mutlak sessizlik yoktur' fikrini sanat tarihine kazıdı.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-090",
+    "v": 5
+  },
+  {
+    "id": "art-h-064",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Rembrandt'ın Amsterdam'daki en ünlü dev tablosu hangisidir?",
+    "options": [
+      "Dünyevi Zevkler Bahçesi",
+      "Sütçü Kız",
+      "Gece Devriyesi",
+      "Babil Kulesi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tablo aslında gündüz vakti bir milis bölüğünün çıkışını resmeder; ancak zamanla kararan vernik nedeniyle 'Gece Devriyesi' adıyla anılmıştır.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-091",
+    "v": 5
+  },
+  {
+    "id": "art-h-065",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Antik tiyatroda oyunun, sahneye inen bir tanrıyla çözülmesine ne ad verilir?",
+    "options": [
+      "In medias res",
+      "Deus ex machina",
+      "Carpe diem",
+      "Catharsis"
+    ],
+    "correctIndex": 1,
+    "explanation": "'Makineden çıkan tanrı' anlamına gelen bu terim, günümüzde filmlerde ve kitaplarda zorlama, beklenmedik kurtuluş çözümlerini eleştirmek için kullanılır.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-092",
+    "v": 5
+  },
+  {
+    "id": "art-h-066",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Tuvale boya damlatma ve sıçratma tekniğiyle tanınan Amerikalı ressam kimdir?",
+    "options": [
+      "Jackson Pollock",
+      "Grant Wood",
+      "Edward Hopper",
+      "Willem de Kooning"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yere serdiği dev tuvallerin etrafında yürüyerek boya damlatan Pollock, modern sanatta geleneksel şövaleyi terk etti.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-095",
+    "v": 5
+  },
+  {
+    "id": "art-h-067",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "11. yüzyılda Murasaki Shikibu'nun yazdığı, ilk roman sayılan eser hangisidir?",
+    "options": [
+      "Batıya Yolculuk",
+      "Genji'nin Hikayesi",
+      "Üç Krallığın Hikayesi",
+      "Yastık Kitabı"
+    ],
+    "correctIndex": 1,
+    "explanation": "1008 civarında tamamlanan Genji'nin Hikayesi, psikolojik derinliği ve 54 bölümüyle dünyanın ilk modern kurgusal romanı sayılır.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-096",
+    "v": 5
+  },
+  {
+    "id": "art-h-068",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dokunmadan, elleri antenlerin çevresinde gezdirerek çalınan çalgı hangisidir?",
+    "options": [
+      "Hang Drum",
+      "Ondes Martenot",
+      "Synthesizer",
+      "Teremin"
+    ],
+    "correctIndex": 3,
+    "explanation": "1920'de Rus fizikçi Léon Theremin'in icat ettiği enstrüman, klasik bilim kurgu filmlerinin gizemli uzay seslerinin kaynağıdır.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-098",
+    "v": 5
+  },
+  {
+    "id": "art-h-069",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Saramago'nun bir şehirde herkesin aniden görmez olduğunu anlattığı romanı hangisidir?",
+    "options": [
+      "Dava",
+      "Veba",
+      "Körlük",
+      "Yabancı"
+    ],
+    "correctIndex": 2,
+    "explanation": "Saramago, romanlarında geleneksel noktalama ve konuşma çizgilerini terk ederek kendine özgü akıcı bir üslup yaratmıştır.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-099",
+    "v": 5
+  },
+  {
+    "id": "art-h-070",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "'Nessun Dorma' aryasının yer aldığı Puccini operası hangisidir?",
+    "options": [
+      "Turandot",
+      "La Traviata",
+      "Sihirli Flüt",
+      "Carmen"
+    ],
+    "correctIndex": 0,
+    "explanation": "Luciano Pavarotti'nin 1990 Dünya Kupası'nda seslendirmesiyle 'Nessun Dorma' opera tarihinin en popüler aryası haline geldi.",
+    "region": "dunya",
+    "source": "Paket: BS-P13-100",
+    "v": 5
+  },
+  {
+    "id": "art-e-076",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Sanatçının boyaları karıştırdığı tahtaya ne denir?",
+    "options": [
+      "Tuval",
+      "Şövale",
+      "Fırça",
+      "Palet"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ressam paleti çoğu zaman bir elinde tutar.",
+    "region": "dunya",
+    "source": "Özgün: sanat-001",
+    "v": 5
+  },
+  {
+    "id": "art-e-077",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Ressamın üzerine resim yaptığı gergin beze ne denir?",
+    "options": [
+      "Palet",
+      "Tuval",
+      "Şövale",
+      "Çerçeve"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tuval genellikle keten ya da pamuktan yapılır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-002",
+    "v": 5
+  },
+  {
+    "id": "art-m-087",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tuvali tutan ayaklı sehpaya ne ad verilir?",
+    "options": [
+      "Palet",
+      "Şövale",
+      "Kaide",
+      "Çerçeve"
+    ],
+    "correctIndex": 1,
+    "explanation": "Şövale ressamın rahat çalışmasını sağlar.",
+    "region": "dunya",
+    "source": "Özgün: sanat-003",
+    "v": 5
+  },
+  {
+    "id": "art-m-088",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Meyve, vazo gibi cansız nesneleri gösteren resme ne denir?",
+    "options": [
+      "Portre",
+      "Manzara",
+      "Fresk",
+      "Natürmort"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sözcük Fransızca \"ölü doğa\"dan gelir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-004",
+    "v": 5
+  },
+  {
+    "id": "art-m-089",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yaş sıva üzerine yapılan duvar resmine ne ad verilir?",
+    "options": [
+      "Fresk",
+      "Mozaik",
+      "Ebru",
+      "Gravür"
+    ],
+    "correctIndex": 0,
+    "explanation": "Boya sıvayla birlikte kuruduğu için kalıcı olur.",
+    "region": "dunya",
+    "source": "Özgün: sanat-005",
+    "v": 5
+  },
+  {
+    "id": "art-m-090",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Küçük renkli taşların yan yana dizilmesiyle yapılan sanat hangisidir?",
+    "options": [
+      "Fresk",
+      "Vitray",
+      "Mozaik",
+      "Hat"
+    ],
+    "correctIndex": 2,
+    "explanation": "Antakya ve Zeugma mozaikleri dünyaca ünlüdür.",
+    "region": "dunya",
+    "source": "Özgün: sanat-006",
+    "v": 5
+  },
+  {
+    "id": "art-m-091",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Renkli camların kurşunla birleştirilmesiyle yapılan pencere süsü hangisidir?",
+    "options": [
+      "Mozaik",
+      "Fresk",
+      "Vitray",
+      "Çini"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kilise ve camilerde sık görülür.",
+    "region": "dunya",
+    "source": "Özgün: sanat-007",
+    "v": 5
+  },
+  {
+    "id": "art-m-092",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kitapları altın ve boyayla süsleme sanatı hangisidir?",
+    "options": [
+      "Tezhip",
+      "Hat",
+      "Ebru",
+      "Minyatür"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tezhip yapan sanatçıya müzehhip denir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-008",
+    "v": 5
+  },
+  {
+    "id": "art-m-093",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İçi oyulan ahşaba sedef yerleştirme sanatı hangisidir?",
+    "options": [
+      "Tezhip",
+      "Telkâri",
+      "Ebru",
+      "Sedef kakma"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sandık, kutu ve kapılarda kullanılır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-009",
+    "v": 5
+  },
+  {
+    "id": "art-m-094",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İnce gümüş tellerle yapılan süsleme sanatı hangisidir?",
+    "options": [
+      "Sedef kakma",
+      "Telkâri",
+      "Çini",
+      "Tezhip"
+    ],
+    "correctIndex": 1,
+    "explanation": "Midyat telkârisiyle ünlüdür.",
+    "region": "dunya",
+    "source": "Özgün: sanat-010",
+    "v": 5
+  },
+  {
+    "id": "art-h-071",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Kaplumbağa Terbiyecisi\" tablosu bugün hangi müzededir?",
+    "options": [
+      "İstanbul Modern",
+      "Pera Müzesi",
+      "Topkapı Sarayı",
+      "Rahmi Koç Müzesi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tablo 2004'te bu müzenin koleksiyonuna girdi.",
+    "region": "dunya",
+    "source": "Özgün: sanat-011",
+    "v": 5
+  },
+  {
+    "id": "art-h-072",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Mutluluğun Resmi\" ile bilinen, Nâzım'ın şiirinde adı geçen ressam kimdir?",
+    "options": [
+      "Bedri Rahmi",
+      "İbrahim Çallı",
+      "Fikret Mualla",
+      "Abidin Dino"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nâzım Hikmet ona \"Mutluluğun resmini yapabilir misin?\" diye sorar.",
+    "region": "dunya",
+    "source": "Özgün: sanat-012",
+    "v": 5
+  },
+  {
+    "id": "art-m-095",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Karadut\" şiirinin yazarı olan ressam ve şair kimdir?",
+    "options": [
+      "Bedri Rahmi Eyüboğlu",
+      "Abidin Dino",
+      "Orhan Veli",
+      "Cahit Külebi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Halk sanatından motifleri resimlerine taşıdı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-013",
+    "v": 5
+  },
+  {
+    "id": "art-h-073",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Türk resminde \"Çallı Kuşağı\"na adını veren ressam kimdir?",
+    "options": [
+      "Hoca Ali Rıza",
+      "Şeker Ahmed Paşa",
+      "İbrahim Çallı",
+      "Nuri İyem"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bu ressamlar izlenimciliği Türkiye'ye getirdi.",
+    "region": "dunya",
+    "source": "Özgün: sanat-014",
+    "v": 5
+  },
+  {
+    "id": "art-e-078",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dört telli, çeneyle omuz arasına konan yaylı çalgı hangisidir?",
+    "options": [
+      "Gitar",
+      "Flüt",
+      "Keman",
+      "Davul"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kemanın büyük kardeşleri viyola, çello ve kontrbastır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-015",
+    "v": 5
+  },
+  {
+    "id": "art-e-079",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tuşlu ve pedallı büyük çalgı hangisidir?",
+    "options": [
+      "Piyano",
+      "Keman",
+      "Flüt",
+      "Zurna"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tuşa basınca küçük çekiçler tellere vurur.",
+    "region": "dunya",
+    "source": "Özgün: sanat-016",
+    "v": 5
+  },
+  {
+    "id": "art-e-080",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Davulla birlikte düğünlerin vazgeçilmez üflemeli çalgısı hangisidir?",
+    "options": [
+      "Kanun",
+      "Ut",
+      "Kemençe",
+      "Zurna"
+    ],
+    "correctIndex": 3,
+    "explanation": "Zurnanın sesi çok gürdür, açık havada çalınır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-017",
+    "v": 5
+  },
+  {
+    "id": "art-e-081",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Karadeniz yöresinin yaylı çalgısı hangisidir?",
+    "options": [
+      "Ut",
+      "Kemençe",
+      "Kanun",
+      "Tambur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kemençe eşliğinde horon oynanır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-018",
+    "v": 5
+  },
+  {
+    "id": "art-m-096",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dizde yatay çalınan, 70'ten fazla telli Türk müziği çalgısı hangisidir?",
+    "options": [
+      "Ut",
+      "Kanun",
+      "Tambur",
+      "Rebap"
+    ],
+    "correctIndex": 1,
+    "explanation": "Parmaklara takılan mızrapla çalınır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-019",
+    "v": 5
+  },
+  {
+    "id": "art-m-097",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Karnı şişkin, perdesiz sapı olan mızraplı çalgı hangisidir?",
+    "options": [
+      "Kanun",
+      "Ney",
+      "Kemençe",
+      "Ut"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avrupa'daki lavtanın atası sayılır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-020",
+    "v": 5
+  },
+  {
+    "id": "art-m-098",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İskoçya'nın ünlü çalgısı hangisidir?",
+    "options": [
+      "Gayda",
+      "Akordeon",
+      "Arp",
+      "Banjo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tulum da benzer biçimde torbalı bir çalgıdır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-021",
+    "v": 5
+  },
+  {
+    "id": "art-m-099",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "En ince kadın sesine müzikte ne ad verilir?",
+    "options": [
+      "Alto",
+      "Bas",
+      "Soprano",
+      "Tenor"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kalın kadın sesine ise alto denir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-022",
+    "v": 5
+  },
+  {
+    "id": "art-m-100",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "En kalın erkek sesine ne ad verilir?",
+    "options": [
+      "Tenor",
+      "Bariton",
+      "Bas",
+      "Soprano"
+    ],
+    "correctIndex": 2,
+    "explanation": "İnce erkek sesi ise tenordur.",
+    "region": "dunya",
+    "source": "Özgün: sanat-023",
+    "v": 5
+  },
+  {
+    "id": "art-m-101",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Müzikte sesin kuvvetli çalınacağını gösteren terim hangisidir?",
+    "options": [
+      "Forte",
+      "Piano",
+      "Adagio",
+      "Solo"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"Piano\" ise hafif anlamına gelir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-024",
+    "v": 5
+  },
+  {
+    "id": "art-h-074",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Müzikte yavaş tempo belirten terim hangisidir?",
+    "options": [
+      "Allegro",
+      "Presto",
+      "Forte",
+      "Adagio"
+    ],
+    "correctIndex": 3,
+    "explanation": "Allegro ise canlı ve hızlı demektir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-025",
+    "v": 5
+  },
+  {
+    "id": "art-h-075",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Yaratılış\" oratoryosunu besteleyen, \"senfoninin babası\" lakaplı besteci kimdir?",
+    "options": [
+      "Franz Schubert",
+      "Joseph Haydn",
+      "Frédéric Chopin",
+      "Franz Liszt"
+    ],
+    "correctIndex": 1,
+    "explanation": "Haydn yüzden fazla senfoni yazdı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-026",
+    "v": 5
+  },
+  {
+    "id": "art-m-102",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Piyano için noktürn ve mazurkalarıyla ünlü Polonyalı besteci kimdir?",
+    "options": [
+      "Franz Liszt",
+      "Frédéric Chopin",
+      "Robert Schumann",
+      "Joseph Haydn"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kalbi Varşova'daki bir kilisede saklanır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-027",
+    "v": 5
+  },
+  {
+    "id": "art-h-076",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Mavi Tuna\" valsinin bestecisi kimdir?",
+    "options": [
+      "Franz Schubert",
+      "Johannes Brahms",
+      "Franz Liszt",
+      "Johann Strauss II"
+    ],
+    "correctIndex": 3,
+    "explanation": "Viyana'da \"Vals Kralı\" olarak anılırdı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-028",
+    "v": 5
+  },
+  {
+    "id": "art-h-077",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Mesih\" (Messiah) oratoryosunun bestecisi kimdir?",
+    "options": [
+      "Georg Friedrich Händel",
+      "Joseph Haydn",
+      "Johannes Brahms",
+      "Felix Mendelssohn"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"Hallelujah\" korosu bu eserdedir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-029",
+    "v": 5
+  },
+  {
+    "id": "art-m-103",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Onuncu Yıl Marşı\"nın bestecisi kimdir?",
+    "options": [
+      "Adnan Saygun",
+      "Ulvi Cemal Erkin",
+      "Cemal Reşit Rey",
+      "Muammer Sun"
+    ],
+    "correctIndex": 2,
+    "explanation": "Marş Cumhuriyet'in 10. yılı için 1933'te yazıldı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-030",
+    "v": 5
+  },
+  {
+    "id": "art-h-078",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Köçekçe\" adlı orkestra eserinin bestecisi kimdir?",
+    "options": [
+      "Cemal Reşit Rey",
+      "Necil Kâzım Akses",
+      "Ulvi Cemal Erkin",
+      "Hasan Ferit Alnar"
+    ],
+    "correctIndex": 2,
+    "explanation": "Eser halk ezgilerinden esinlenir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-031",
+    "v": 5
+  },
+  {
+    "id": "art-m-104",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Sanat Güneşi\" lakabıyla anılan sanatçı kimdir?",
+    "options": [
+      "Zeki Müren",
+      "Müzeyyen Senar",
+      "Tanju Okan",
+      "Münir Nurettin Selçuk"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zeki Müren'in evi Bodrum'da müze oldu.",
+    "region": "dunya",
+    "source": "Özgün: sanat-032",
+    "v": 5
+  },
+  {
+    "id": "art-m-105",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Uzun İnce Bir Yoldayım\" türküsü kime aittir?",
+    "options": [
+      "Neşet Ertaş",
+      "Karacaoğlan",
+      "Âşık Mahzuni",
+      "Âşık Veysel"
+    ],
+    "correctIndex": 3,
+    "explanation": "Veysel küçük yaşta çiçek hastalığından görme yetisini kaybetti.",
+    "region": "dunya",
+    "source": "Özgün: sanat-033",
+    "v": 5
+  },
+  {
+    "id": "art-m-106",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Süperstar\" lakaplı Türk pop sanatçısı kimdir?",
+    "options": [
+      "Sezen Aksu",
+      "Ajda Pekkan",
+      "Nilüfer",
+      "Tarkan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ajda Pekkan 1980'de Eurovision'da Türkiye'yi temsil etti.",
+    "region": "dunya",
+    "source": "Özgün: sanat-034",
+    "v": 5
+  },
+  {
+    "id": "art-m-107",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Minik Serçe\" lakaplı şarkıcı ve söz yazarı kimdir?",
+    "options": [
+      "Ajda Pekkan",
+      "Sezen Aksu",
+      "Nilüfer",
+      "Sertab Erener"
+    ],
+    "correctIndex": 1,
+    "explanation": "Birçok ünlü şarkıcının yetişmesine katkı verdi.",
+    "region": "dunya",
+    "source": "Özgün: sanat-035",
+    "v": 5
+  },
+  {
+    "id": "art-m-108",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Şımarık\" şarkısıyla dünyada tanınan Türk sanatçı kimdir?",
+    "options": [
+      "Mustafa Sandal",
+      "Kenan Doğulu",
+      "Cem Karaca",
+      "Tarkan"
+    ],
+    "correctIndex": 3,
+    "explanation": "Şarkı birçok dilde yeniden söylendi.",
+    "region": "dunya",
+    "source": "Özgün: sanat-036",
+    "v": 5
+  },
+  {
+    "id": "art-m-109",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Tamirci Çırağı\" şarkısıyla bilinen Anadolu rock sanatçısı kimdir?",
+    "options": [
+      "Cem Karaca",
+      "Erkin Koray",
+      "Fikret Kızılok",
+      "Edip Akbayram"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cem Karaca, Apaşlar ve Moğollar'la da çaldı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-037",
+    "v": 5
+  },
+  {
+    "id": "art-h-079",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Fesupanallah\" şarkısıyla tanınan \"Erkin Baba\" lakaplı rockçı kimdir?",
+    "options": [
+      "Cem Karaca",
+      "Barış Manço",
+      "Erkin Koray",
+      "Haluk Levent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Elektro bağlamanın öncülerindendir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-038",
+    "v": 5
+  },
+  {
+    "id": "art-m-110",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Rock'n Roll'un Kralı\" denen ABD'li şarkıcı kimdir?",
+    "options": [
+      "Chuck Berry",
+      "Bob Dylan",
+      "Elvis Presley",
+      "Frank Sinatra"
+    ],
+    "correctIndex": 2,
+    "explanation": "Evi Graceland bugün müzedir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-039",
+    "v": 5
+  },
+  {
+    "id": "art-m-111",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"No Woman No Cry\" şarkısıyla bilinen reggae sanatçısı kimdir?",
+    "options": [
+      "Bob Marley",
+      "Jimi Hendrix",
+      "Bob Dylan",
+      "Stevie Wonder"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bob Marley Jamaikalıdır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-040",
+    "v": 5
+  },
+  {
+    "id": "art-h-080",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "2016'da Nobel Edebiyat Ödülü alan şarkıcı kimdir?",
+    "options": [
+      "Leonard Cohen",
+      "Bob Marley",
+      "John Lennon",
+      "Bob Dylan"
+    ],
+    "correctIndex": 3,
+    "explanation": "Şarkı sözlerindeki şiirsel anlatım nedeniyle ödül aldı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-041",
+    "v": 5
+  },
+  {
+    "id": "art-m-112",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Thunderstruck\" ve \"Back in Black\"i çalan Avustralyalı grup hangisidir?",
+    "options": [
+      "Metallica",
+      "AC/DC",
+      "Scorpions",
+      "Deep Purple"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gitaristi okul üniforması giymesiyle ünlüdür.",
+    "region": "dunya",
+    "source": "Özgün: sanat-042",
+    "v": 5
+  },
+  {
+    "id": "art-m-113",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Dancing Queen\" şarkısını söyleyen İsveçli grup hangisidir?",
+    "options": [
+      "Roxette",
+      "ABBA",
+      "A-ha",
+      "Boney M."
+    ],
+    "correctIndex": 1,
+    "explanation": "Grup 1974'te Eurovision'u kazandı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-043",
+    "v": 5
+  },
+  {
+    "id": "art-e-082",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Küçük Prens\"te Prens'in gezegeninde tek olan çiçek hangisidir?",
+    "options": [
+      "Lale",
+      "Papatya",
+      "Zambak",
+      "Gül"
+    ],
+    "correctIndex": 3,
+    "explanation": "Prens gülünü sevdiği için onun eşsiz olduğunu anlar.",
+    "region": "dunya",
+    "source": "Özgün: sanat-044",
+    "v": 5
+  },
+  {
+    "id": "art-e-083",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yedi cücelerle yaşayan masal kahramanı kimdir?",
+    "options": [
+      "Pamuk Prenses",
+      "Külkedisi",
+      "Rapunzel",
+      "Uyuyan Güzel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kötü kraliçe ona zehirli elma verir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-045",
+    "v": 5
+  },
+  {
+    "id": "art-e-084",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Uzun saçlarını kuleden sarkıtan masal kahramanı kimdir?",
+    "options": [
+      "Külkedisi",
+      "Pamuk Prenses",
+      "Rapunzel",
+      "Heidi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Masalı Grimm Kardeşler derledi.",
+    "region": "dunya",
+    "source": "Özgün: sanat-046",
+    "v": 5
+  },
+  {
+    "id": "art-m-114",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Her olayda sevinecek bir yan bulan roman kahramanı kız kimdir?",
+    "options": [
+      "Heidi",
+      "Matilda",
+      "Pollyanna",
+      "Alice"
+    ],
+    "correctIndex": 2,
+    "explanation": "\"Pollyannacılık\" sözü ondan gelir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-047",
+    "v": 5
+  },
+  {
+    "id": "art-m-115",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Süper güçlü, iki örgülü saçlı \"Pippi Uzunçorap\"ın yazarı kimdir?",
+    "options": [
+      "Astrid Lindgren",
+      "Johanna Spyri",
+      "Roald Dahl",
+      "Enid Blyton"
+    ],
+    "correctIndex": 0,
+    "explanation": "İsveçli yazar kitabı kızı için uydurduğu öykülerden yazdı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-048",
+    "v": 5
+  },
+  {
+    "id": "art-m-116",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Peter Pan\"ın yaşadığı, çocukların büyümediği yer neresidir?",
+    "options": [
+      "Narnia",
+      "Oz",
+      "Harikalar Diyarı",
+      "Varolmayan Ülke"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yazarı J. M. Barrie'dir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-049",
+    "v": 5
+  },
+  {
+    "id": "art-m-117",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Narnia Günlükleri\"nin yazarı kimdir?",
+    "options": [
+      "J. R. R. Tolkien",
+      "C. S. Lewis",
+      "Roald Dahl",
+      "Philip Pullman"
+    ],
+    "correctIndex": 1,
+    "explanation": "Çocuklar Narnia'ya bir dolaptan geçer.",
+    "region": "dunya",
+    "source": "Özgün: sanat-050",
+    "v": 5
+  },
+  {
+    "id": "art-m-118",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Yüzüklerin Efendisi\"nin yazarı kimdir?",
+    "options": [
+      "C. S. Lewis",
+      "J. R. R. Tolkien",
+      "George R. R. Martin",
+      "Terry Pratchett"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tolkien, Oxford'da dil profesörüydü.",
+    "region": "dunya",
+    "source": "Özgün: sanat-051",
+    "v": 5
+  },
+  {
+    "id": "art-m-119",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dorothy'nin sarı tuğlalı yoldan aradığı büyücü nerededir?",
+    "options": [
+      "Narnia",
+      "Hogwarts",
+      "Camelot",
+      "Oz"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yolda korkuluk, teneke adam ve aslanla tanışır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-052",
+    "v": 5
+  },
+  {
+    "id": "art-m-120",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Tom Sawyer'ın Maceraları\"nın yazarı kimdir?",
+    "options": [
+      "Mark Twain",
+      "Jack London",
+      "Charles Dickens",
+      "Herman Melville"
+    ],
+    "correctIndex": 0,
+    "explanation": "Asıl adı Samuel Clemens'tir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-053",
+    "v": 5
+  },
+  {
+    "id": "art-m-121",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Define Adası\" romanının yazarı kimdir?",
+    "options": [
+      "Daniel Defoe",
+      "Jules Verne",
+      "Robert Louis Stevenson",
+      "Mark Twain"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tek bacaklı korsan Long John Silver bu kitaptadır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-054",
+    "v": 5
+  },
+  {
+    "id": "art-m-122",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Devler ve cüceler ülkesine giden Gulliver'in yazarı kimdir?",
+    "options": [
+      "Daniel Defoe",
+      "Lewis Carroll",
+      "Jonathan Swift",
+      "Mark Twain"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kitap döneminin siyasetiyle de alay eder.",
+    "region": "dunya",
+    "source": "Özgün: sanat-055",
+    "v": 5
+  },
+  {
+    "id": "art-h-081",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Uğultulu Tepeler\" romanının yazarı kimdir?",
+    "options": [
+      "Emily Brontë",
+      "Charlotte Brontë",
+      "Jane Austen",
+      "Virginia Woolf"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yazarın tek romanıdır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-056",
+    "v": 5
+  },
+  {
+    "id": "art-h-082",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Jane Eyre\" romanının yazarı kimdir?",
+    "options": [
+      "Emily Brontë",
+      "Jane Austen",
+      "George Eliot",
+      "Charlotte Brontë"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yazar kitabı Currer Bell adıyla yayımladı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-057",
+    "v": 5
+  },
+  {
+    "id": "art-h-083",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Dorian Gray'in Portresi\"nin yazarı kimdir?",
+    "options": [
+      "Bram Stoker",
+      "Oscar Wilde",
+      "H. G. Wells",
+      "Henry James"
+    ],
+    "correctIndex": 1,
+    "explanation": "Romanda kahraman yerine portresi yaşlanır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-058",
+    "v": 5
+  },
+  {
+    "id": "art-h-084",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Drakula\" romanının yazarı kimdir?",
+    "options": [
+      "Oscar Wilde",
+      "Bram Stoker",
+      "Edgar Allan Poe",
+      "H. P. Lovecraft"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roman 1897'de yayımlandı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-059",
+    "v": 5
+  },
+  {
+    "id": "art-m-123",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Zaman Makinesi\" ve \"Dünyalar Savaşı\"nın yazarı kimdir?",
+    "options": [
+      "Jules Verne",
+      "Isaac Asimov",
+      "Bram Stoker",
+      "H. G. Wells"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bilimkurgunun öncülerindendir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-060",
+    "v": 5
+  },
+  {
+    "id": "art-h-085",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Üç Robot Yasası\"nı yazan bilimkurgu ustası kimdir?",
+    "options": [
+      "Isaac Asimov",
+      "H. G. Wells",
+      "Arthur C. Clarke",
+      "Frank Herbert"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yasalar robotların insana zarar vermesini yasaklar.",
+    "region": "dunya",
+    "source": "Özgün: sanat-061",
+    "v": 5
+  },
+  {
+    "id": "art-m-124",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dedektif Hercule Poirot'yu yaratan yazar kimdir?",
+    "options": [
+      "Raymond Chandler",
+      "Georges Simenon",
+      "Agatha Christie",
+      "Edgar Allan Poe"
+    ],
+    "correctIndex": 2,
+    "explanation": "Christie'nin İstanbul'da Pera Palas'ta kaldığı bilinir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-062",
+    "v": 5
+  },
+  {
+    "id": "art-h-086",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Kuzgun\" şiirinin yazarı olan korku öyküleri ustası kimdir?",
+    "options": [
+      "Bram Stoker",
+      "Walt Whitman",
+      "Edgar Allan Poe",
+      "Mary Shelley"
+    ],
+    "correctIndex": 2,
+    "explanation": "Modern polisiyenin de öncüsü sayılır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-063",
+    "v": 5
+  },
+  {
+    "id": "art-h-087",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Siddhartha\" ve \"Bozkırkurdu\"nun yazarı kimdir?",
+    "options": [
+      "Hermann Hesse",
+      "Thomas Mann",
+      "Franz Kafka",
+      "Stefan Zweig"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hesse 1946'da Nobel Edebiyat Ödülü aldı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-064",
+    "v": 5
+  },
+  {
+    "id": "art-m-125",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Dava\" ve \"Şato\" romanlarının yazarı kimdir?",
+    "options": [
+      "Stefan Zweig",
+      "Hermann Hesse",
+      "Albert Camus",
+      "Franz Kafka"
+    ],
+    "correctIndex": 3,
+    "explanation": "Eserlerinin çoğu ölümünden sonra yayımlandı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-065",
+    "v": 5
+  },
+  {
+    "id": "art-h-088",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Babalar ve Oğullar\"ın yazarı kimdir?",
+    "options": [
+      "Gogol",
+      "Turgenyev",
+      "Gorki",
+      "Puşkin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roman kuşak çatışmasını ve nihilizmi işler.",
+    "region": "dunya",
+    "source": "Özgün: sanat-066",
+    "v": 5
+  },
+  {
+    "id": "art-h-089",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Ana\" romanının yazarı kimdir?",
+    "options": [
+      "Turgenyev",
+      "Maksim Gorki",
+      "Puşkin",
+      "Gogol"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gorki takma adı \"acı\" anlamına gelir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-067",
+    "v": 5
+  },
+  {
+    "id": "art-m-126",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"İstanbul'u Dinliyorum\" şiirinin şairi kimdir?",
+    "options": [
+      "Yahya Kemal",
+      "Attilâ İlhan",
+      "Oktay Rifat",
+      "Orhan Veli Kanık"
+    ],
+    "correctIndex": 3,
+    "explanation": "Garip akımının kurucularındandır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-068",
+    "v": 5
+  },
+  {
+    "id": "art-m-127",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Kaldırımlar\" şiirinin şairi kimdir?",
+    "options": [
+      "Necip Fazıl Kısakürek",
+      "Cahit Sıtkı Tarancı",
+      "Ahmet Haşim",
+      "Yahya Kemal"
+    ],
+    "correctIndex": 0,
+    "explanation": "Şiir ona \"Kaldırımlar Şairi\" lakabını kazandırdı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-069",
+    "v": 5
+  },
+  {
+    "id": "art-m-128",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Sessiz Gemi\" şiirinin şairi kimdir?",
+    "options": [
+      "Orhan Veli",
+      "Tevfik Fikret",
+      "Yahya Kemal Beyatlı",
+      "Ahmet Haşim"
+    ],
+    "correctIndex": 2,
+    "explanation": "Şiir ölümü, dönmeyen bir gemi yolculuğuyla anlatır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-070",
+    "v": 5
+  },
+  {
+    "id": "art-h-090",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Sis\" şiiriyle bilinen Servet-i Fünun şairi kimdir?",
+    "options": [
+      "Cenap Şahabettin",
+      "Yahya Kemal",
+      "Tevfik Fikret",
+      "Ziya Gökalp"
+    ],
+    "correctIndex": 2,
+    "explanation": "Evi Aşiyan bugün müzedir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-071",
+    "v": 5
+  },
+  {
+    "id": "art-m-129",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Sefiller\"deki eski kürek mahkûmu kahraman kimdir?",
+    "options": [
+      "Jean Valjean",
+      "Javert",
+      "Marius",
+      "Cosette"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bir somun ekmek çaldığı için hapse girmiştir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-072",
+    "v": 5
+  },
+  {
+    "id": "art-m-130",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Şeker Portakalı\"nın geçtiği ülke hangisidir?",
+    "options": [
+      "Portekiz",
+      "Arjantin",
+      "İspanya",
+      "Brezilya"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kitabın yazarı José Mauro de Vasconcelos'tur.",
+    "region": "dunya",
+    "source": "Özgün: sanat-073",
+    "v": 5
+  },
+  {
+    "id": "art-m-131",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Dede Korkut\" anlatılarında tek gözlü devin adı nedir?",
+    "options": [
+      "Deli Dumrul",
+      "Tepegöz",
+      "Bamsı Beyrek",
+      "Basat"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tepegöz'ü Basat yener.",
+    "region": "dunya",
+    "source": "Özgün: sanat-074",
+    "v": 5
+  },
+  {
+    "id": "art-m-132",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Aslı'ya kavuşamayan halk hikâyesi kahramanı kimdir?",
+    "options": [
+      "Ferhat",
+      "Kerem",
+      "Tahir",
+      "Mecnun"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kerem, bir âhla tutuşup kül olur.",
+    "region": "dunya",
+    "source": "Özgün: sanat-075",
+    "v": 5
+  },
+  {
+    "id": "art-m-133",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Şirin için dağları delen kahraman kimdir?",
+    "options": [
+      "Kerem",
+      "Mecnun",
+      "Tahir",
+      "Ferhat"
+    ],
+    "correctIndex": 3,
+    "explanation": "Efsane Amasya'daki su kanallarıyla anlatılır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-076",
+    "v": 5
+  },
+  {
+    "id": "art-m-134",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türk gölge oyununda perdeyi oynatan kişiye ne denir?",
+    "options": [
+      "Hayalî",
+      "Meddah",
+      "Pişekâr",
+      "Kavuklu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tasvirler deve ya da dana derisinden yapılır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-077",
+    "v": 5
+  },
+  {
+    "id": "art-m-135",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Edirne'deki Selimiye'yi \"ustalık eserim\" diye anan mimarın çıraklık eseri hangisidir?",
+    "options": [
+      "Süleymaniye Camii",
+      "Mihrimah Camii",
+      "Şehzade Camii",
+      "Rüstem Paşa Camii"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kalfalık eseri olarak Süleymaniye'yi gösterir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-078",
+    "v": 5
+  },
+  {
+    "id": "art-m-136",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Louvre'un önündeki cam yapı hangi biçimdedir?",
+    "options": [
+      "Küre",
+      "Küp",
+      "Piramit",
+      "Koni"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yapıyı mimar I. M. Pei tasarladı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-079",
+    "v": 5
+  },
+  {
+    "id": "art-h-091",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Rusya'nın St. Petersburg'daki ünlü müzesi hangisidir?",
+    "options": [
+      "Hermitage",
+      "Prado",
+      "Uffizi",
+      "Rijksmuseum"
+    ],
+    "correctIndex": 0,
+    "explanation": "Müzenin bir bölümü eski Kışlık Saray'dadır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-080",
+    "v": 5
+  },
+  {
+    "id": "art-h-092",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Las Meninas\" tablosunun sergilendiği müze hangisidir?",
+    "options": [
+      "Louvre",
+      "Uffizi",
+      "Hermitage",
+      "Prado"
+    ],
+    "correctIndex": 3,
+    "explanation": "Prado Madrid'dedir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-081",
+    "v": 5
+  },
+  {
+    "id": "art-h-093",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Üzerinde ağ gibi kesişen kırmızı, mavi, sarı kareleriyle bilinen ressam kimdir?",
+    "options": [
+      "Kandinsky",
+      "Piet Mondrian",
+      "Paul Klee",
+      "Joan Miró"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hollandalı sanatçı De Stijl akımındandır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-082",
+    "v": 5
+  },
+  {
+    "id": "art-h-094",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Soyut resmin öncüsü sayılan Rus ressam kimdir?",
+    "options": [
+      "Marc Chagall",
+      "Vasili Kandinsky",
+      "Piet Mondrian",
+      "İlya Repin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Renklerle müzik arasında bağ kurardı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-083",
+    "v": 5
+  },
+  {
+    "id": "art-h-095",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Tahiti'de yaptığı resimlerle bilinen Fransız ressam kimdir?",
+    "options": [
+      "Paul Cézanne",
+      "Edgar Degas",
+      "Henri Matisse",
+      "Paul Gauguin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bir süre van Gogh ile aynı evde yaşadı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-084",
+    "v": 5
+  },
+  {
+    "id": "art-h-096",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Balerin resimleriyle ünlü Fransız ressam kimdir?",
+    "options": [
+      "Edgar Degas",
+      "Paul Cézanne",
+      "Paul Gauguin",
+      "Édouard Manet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dansçıları heykel olarak da çalıştı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-085",
+    "v": 5
+  },
+  {
+    "id": "art-m-137",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Davut\" heykelini yontan sanatçının Vatikan'daki tavan resimleri nerededir?",
+    "options": [
+      "Notre-Dame",
+      "Pantheon",
+      "Sistina Şapeli",
+      "San Marco"
+    ],
+    "correctIndex": 2,
+    "explanation": "Resimler yaklaşık dört yılda tamamlandı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-086",
+    "v": 5
+  },
+  {
+    "id": "art-m-138",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Klasik balede parmak ucunda dans için giyilen ayakkabı hangisidir?",
+    "options": [
+      "Babet",
+      "Sandalet",
+      "Puant",
+      "Çarık"
+    ],
+    "correctIndex": 2,
+    "explanation": "Burnunda sert bir kutu bulunur.",
+    "region": "dunya",
+    "source": "Özgün: sanat-087",
+    "v": 5
+  },
+  {
+    "id": "art-m-139",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İspanya'nın gitar ve topuk sesleriyle yapılan dansı hangisidir?",
+    "options": [
+      "Flamenko",
+      "Tango",
+      "Samba",
+      "Vals"
+    ],
+    "correctIndex": 0,
+    "explanation": "Endülüs bölgesinde doğmuştur.",
+    "region": "dunya",
+    "source": "Özgün: sanat-088",
+    "v": 5
+  },
+  {
+    "id": "art-e-085",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tango hangi ülkeyle özdeşleşmiştir?",
+    "options": [
+      "Meksika",
+      "Küba",
+      "Şili",
+      "Arjantin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dans Buenos Aires'in liman mahallelerinde doğdu.",
+    "region": "dunya",
+    "source": "Özgün: sanat-089",
+    "v": 5
+  },
+  {
+    "id": "art-e-086",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Erzurum yöresinin sıralı halk oyunu hangisidir?",
+    "options": [
+      "Zeybek",
+      "Bar",
+      "Horon",
+      "Halay"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ege'de zeybek, Karadeniz'de horon oynanır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-090",
+    "v": 5
+  },
+  {
+    "id": "art-e-087",
+    "category": "art",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Ege yöresinde efelerin ağır adımlarla oynadığı oyun hangisidir?",
+    "options": [
+      "Horon",
+      "Zeybek",
+      "Bar",
+      "Kaşık oyunu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Harmandalı en bilinen zeybeklerdendir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-091",
+    "v": 5
+  },
+  {
+    "id": "art-m-140",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Yılkı Atı\" romanının yazarı kimdir?",
+    "options": [
+      "Talip Apaydın",
+      "Fakir Baykurt",
+      "Orhan Kemal",
+      "Abbas Sayar"
+    ],
+    "correctIndex": 3,
+    "explanation": "\"Yılkı Atı\" yaşlanınca doğaya bırakılan bir atı anlatır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-092",
+    "v": 5
+  },
+  {
+    "id": "art-h-097",
+    "category": "art",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Mrs. Dalloway\" ve \"Deniz Feneri\"nin yazarı olan İngiliz yazar kimdir?",
+    "options": [
+      "Virginia Woolf",
+      "Emily Brontë",
+      "Agatha Christie",
+      "George Eliot"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bilinç akışı tekniğinin ustalarındandır.",
+    "region": "dunya",
+    "source": "Özgün: sanat-093",
+    "v": 5
+  },
+  {
+    "id": "art-m-141",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Van Gogh'un Saint-Rémy'de kalırken gökyüzünü girdaplar hâlinde resmettiği tablosu hangisidir?",
+    "options": [
+      "Ayçiçekleri",
+      "Patates Yiyenler",
+      "Yıldızlı Gece",
+      "İrisler"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sanatçı resmi 1889'da Saint-Rémy'de yaptı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-094",
+    "v": 5
+  },
+  {
+    "id": "art-m-142",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dalí'nin eriyen saatleri gösterdiği ünlü tablosu hangisidir?",
+    "options": [
+      "Guernica",
+      "Öpücük",
+      "Belleğin Azmi",
+      "Çığlık"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tablo 1931'de yapıldı ve New York'ta sergilenir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-095",
+    "v": 5
+  },
+  {
+    "id": "art-m-143",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Picasso'nun bombalanan bir kasabayı anlattığı tablosu hangisidir?",
+    "options": [
+      "Guernica",
+      "Belleğin Azmi",
+      "Çığlık",
+      "Avignonlu Kızlar"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kasaba 1937'de İspanya İç Savaşı'nda bombalandı.",
+    "region": "dunya",
+    "source": "Özgün: sanat-096",
+    "v": 5
+  },
+  {
+    "id": "art-m-144",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyaca ünlü kukla gösterisi \"İbiş\" hangi ülkenin geleneğidir?",
+    "options": [
+      "İtalya",
+      "Hindistan",
+      "Japonya",
+      "Türkiye"
+    ],
+    "correctIndex": 3,
+    "explanation": "İbiş, Türk kukla tiyatrosunun kurnaz uşak tipidir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-097",
+    "v": 5
+  },
+  {
+    "id": "art-m-145",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tiyatroda oyuncuya unuttuğu sözü fısıldayan kişiye ne denir?",
+    "options": [
+      "Dekoratör",
+      "Suflör",
+      "Koreograf",
+      "Yönetmen"
+    ],
+    "correctIndex": 1,
+    "explanation": "Suflör sahnenin görünmeyen bir yerinde durur.",
+    "region": "dunya",
+    "source": "Özgün: sanat-098",
+    "v": 5
+  },
+  {
+    "id": "art-m-146",
+    "category": "art",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dans gösterilerinin hareketlerini tasarlayan kişiye ne denir?",
+    "options": [
+      "Suflör",
+      "Koreograf",
+      "Besteci",
+      "Dekoratör"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hazırladığı dans düzenine koreografi denir.",
+    "region": "dunya",
+    "source": "Özgün: sanat-099",
+    "v": 5
   }
 ]

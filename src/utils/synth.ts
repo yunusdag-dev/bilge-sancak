@@ -106,11 +106,21 @@ function voice(c: AudioContext, name: SynthName, n: number): AudioBuffer {
   return b;
 }
 
+const eachVoice = (c: AudioContext) => (Object.keys(RECIPES) as SynthName[]).flatMap((name) => Array.from({ length: VOICES }, (_, n) => () => voice(c, name, n)));
+
 /** İlk patlamada takılma olmasın diye sesler boş anlarda tek tek hazırlanır. */
 export function warmSynth(c: AudioContext) {
-  const jobs = (Object.keys(RECIPES) as SynthName[]).flatMap((name) => Array.from({ length: VOICES }, (_, n) => () => voice(c, name, n)));
+  const jobs = eachVoice(c);
   const next = () => { jobs.shift()?.(); if (jobs.length) setTimeout(next, 120); };
   setTimeout(next, 1500);
+}
+
+/** Yükleniyor ekranında kalan seslerin hepsi bitirilir: hazırlık maçın ilk saniyelerine sarkıp haritayı takmasın. */
+export async function finishSynth(c: AudioContext) {
+  for (const job of eachVoice(c)) {
+    job();
+    await new Promise((r) => setTimeout(r, 0));
+  }
 }
 
 export function playSynth(c: AudioContext, out: AudioNode, name: SynthName, delay: number, vol: number) {

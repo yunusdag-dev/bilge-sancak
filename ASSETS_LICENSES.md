@@ -51,7 +51,13 @@ Arayüz dokuları (`public/ui/`: ahşap, parşömen, pirinç çerçeve, kâğıt
 
 Logo (taçlı baykuş; `public/logo.webp`, uygulama simgeleri, açılış filminin sonu ve `magaza/logo/`) 30 Aralık 2026'da Yunus DAĞ'ın ElevenLabs hesabında (Starter plan) GPT Image 2.5 ile, projenin kendi baykuş logosundan yola çıkılarak üretildi. ElevenLabs'in ücretli planı ticari kullanıma izin verir; OpenAI koşullarına göre çıktının sahibi kullanıcıdır. Boyları `magaza/logo/boyut.html` ile bu projede hazırlandı.
 
-Düello sahnesinin askerleri ve meydanı (`public/duel/*.webp`) 29-30 Aralık 2026'da Yunus DAĞ'ın ElevenLabs hesabında (Starter plan) GPT Image 2.5 ile üretildi; `guard-*` dosyaları aynı Habsburg askerinin grileştirilmiş halidir. Hareketler, kılıç izi ve kıvılcımlar oyunun kendi kodudur (`src/components/DuelScene.tsx`).
+Düello sahnesinin askerleri ve meydanı (`public/duel/*.webp`) 29-30 Aralık 2026'da Yunus DAĞ'ın ElevenLabs hesabında (Starter plan) GPT Image 2.5 ile üretildi. Hareketler, kılıç izi ve kıvılcımlar oyunun kendi kodudur (`src/components/DuelScene.tsx`).
+
+Haritanın boyalı zemini (`public/map/arazi.webp`, `public/map/deniz.webp`) 30 Aralık 2026'da Yunus DAĞ'ın ElevenLabs hesabında (Starter plan) GPT Image 2.5 ile, oyunun kendi kıyı çizgisinden çıkarılan kılavuz üzerine üretildi; kara ve deniz `scripts/harita-zemini/kur.mjs` ile ayrıldı. Kıyı, sınır, nehir, dalga ve sefer efektleri oyunun kendi kodudur.
+
+Haritadaki saraylar, kaleler, askerler, köyler, şehirler, ağaçlar, dağlar ve gemiler (`public/map/resimler.webp`) 29-30 Aralık 2026'da aynı hesapta GPT Image 2.5 ile üretildi; `scripts/harita-resimleri/kur.mjs` hepsini tek dosyada toplar. Dikilen sancaklar ile düello, menü ve maç sonundaki kumaş sancaklar (`public/duel/bez-*`, `public/duel/gonder-*`, `public/flags/*-bez.webp`) projenin kendi bayrak çizimlerinden `scripts/sancaklar` ile üretilir; dış varlık yoktur. Çizim, hareket ve gölge oyunun kendi kodudur (`src/map3d/Cards.tsx`, `Pawn.tsx`). `models/harita.glb` ve `models/piyonlar.glb` yalnızca bu resim açılamazsa kullanılan yedektir.
+
+Çevrimiçi maçtaki baykuş ifadeleri (`public/sozler/baykus.webp`) 30 Aralık 2026'da aynı hesapta GPT Image 2.5 ile üretildi.
 
 ## İstisnalar
 

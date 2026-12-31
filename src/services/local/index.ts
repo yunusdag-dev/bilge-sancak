@@ -153,6 +153,9 @@ export function localBackend(
         return s?.last[roomId] === undefined ? null
           : { points: s.last[roomId], week: s.points, rank: 1 + Object.values(table).filter((o) => o.points > s.points).length };
       },
+      // Günlük hak yalnız gerçek sunucuda sayılır
+      rights: async () => ({ enabled: false, left: 0, extra: 0, resetsIn: 0 }),
+      extra: async () => ({ enabled: false, left: 0, extra: 0, resetsIn: 0 }),
       async connect(room): Promise<RoomLink> {
         const seat = room.players.find((p) => p.me)!.seat;
         const ch = channel(`bilge-sancak:${room.id}`);

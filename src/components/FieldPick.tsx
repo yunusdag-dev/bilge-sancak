@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Atom, BookOpen, Brain, Coins, Dna, Feather, FlaskConical, Globe2, Landmark, Lightbulb, Newspaper, Palette, Scale, ScrollText, Trophy, type LucideIcon } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Atom, Calculator, SpellCheck, BookOpen, Brain, Coins, Dna, Feather, FlaskConical, Globe2, Landmark, Lightbulb, Newspaper, Palette, Scale, ScrollText, Trophy, type LucideIcon } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
 import { getBanner } from '../data/banners';
 import { SUBJECT_CATEGORY } from '../data/questions/exam';
 import { expertCategory } from '../utils/engine';
 import { FIELD_NAMES, t } from '../utils/i18n';
+import { startedAt } from '../utils/clock';
 import { haptic } from '../utils/native';
 import { sfx } from '../utils/sound';
 import type { DuelState, Field, GameState, Lang, Subject } from '../types';
@@ -12,7 +13,7 @@ import { Countdown } from './Countdown';
 
 const ICONS: Record<Field, LucideIcon> = {
   history: ScrollText, geography: Globe2, general: Lightbulb, science: Atom, sports: Trophy, art: Palette,
-  tarih: ScrollText, cografya: Globe2, vatandaslik: Scale, guncel: Newspaper, felsefe: Brain, din: BookOpen, edebiyat: Feather, fizik: Atom, kimya: FlaskConical, biyoloji: Dna,
+  tarih: ScrollText, cografya: Globe2, vatandaslik: Scale, guncel: Newspaper, felsefe: Brain, din: BookOpen, edebiyat: Feather, fizik: Atom, kimya: FlaskConical, biyoloji: Dna, turkce: SpellCheck, matematik: Calculator,
 };
 /** Önceki düğmeye iki kez dokunan, yerine gelen düğmeye farkında olmadan basmasın. */
 export const TAP_GUARD_MS = 350;
@@ -22,11 +23,12 @@ const RETRY_MS = 1500;
 export const pickerName = (game: GameState, id: string, lang: Lang) => getBanner(game.players.find((p) => p.id === id)!.bannerId).name[lang];
 
 /** Sorudan önce: alanı seçecek olan düğmeleri ve süresini görür, öteki kimin seçtiğini. */
-export function FieldPick({ duel, game, myId, lang, head }: { head: ReactNode; duel: DuelState; game: GameState; myId: string; lang: Lang }) {
+export function FieldPick({ duel, game, myId, lang, head, clock }: { head: ReactNode; clock: string; duel: DuelState; game: GameState; myId: string; lang: Lang }) {
   const { pickField } = useBoard();
   const { by, options } = duel.pick!;
   const mine = by === myId;
-  const start = useRef(performance.now());
+  const shown = useRef(performance.now());
+  const start = useMemo(() => startedAt(clock), [clock]);
   const [late, setLate] = useState(false);
   const { perk } = getBanner(game.players.find((p) => p.id === myId)!.bannerId);
   const expert = expertCategory(perk, game.exam);
@@ -39,7 +41,7 @@ export function FieldPick({ duel, game, myId, lang, head }: { head: ReactNode; d
   }, [late]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const choose = (f: Field) => {
-    if (!mine || performance.now() - start.current < TAP_GUARD_MS) return;
+    if (!mine || performance.now() - shown.current < TAP_GUARD_MS) return;
     if (pickField(f)) { sfx.click(); haptic('pick'); }
   };
 

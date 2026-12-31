@@ -48,9 +48,15 @@ html, body, #root {
 .march { animation: march 2.5s steps(20) infinite; }
 @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
 
-/* Giriş ekranı: komutanların masası (756 × 1344). --w resmin eni, --y tepesi: sancaklar adın altında, kaideler düğmelerin üstünde kalır.
+/* Giriş ve yükleniyor ekranında armanın boyu; ad ve söz altında durur */
+:root { --arma: 4.75rem; }
+@media (max-height: 700px) { :root { --arma: 3.75rem; } }
+.crest { height: var(--arma); aspect-ratio: 464 / 560; }
+
+/* Giriş ekranı: komutanların masası (756 × 1344). --w resmin eni, --y tepesi: kaideler düğmelerin üstünde kalır. --ad: arma, ad ve sözün alt kenarı;
+   resimde sancakların ve baykuşun kulaklarının başladığı yer (enin 0,61'i) hiçbir telefonda onun üstüne çıkmaz.
    Ekran resimden genişse iki yanı salon-yan.webp doldurur. Tuval bilerek ekranın tamamını kaplamaz */
-.table-bg { position: absolute; inset: 0; overflow: hidden; background: #0b0706; --x: 50%; --w: 100vw; --y: clamp(165px - var(--w) * 0.5813, 100dvh - 292px - env(safe-area-inset-bottom) - var(--w) * 1.289, 0px); }
+.table-bg { position: absolute; inset: 0; overflow: hidden; background: #0b0706; --x: 50%; --w: 100vw; --ad: calc(max(env(safe-area-inset-top), 0.75rem) + 2.5rem + var(--arma) + 4.3rem); --y: clamp(var(--ad) + 6px - var(--w) * 0.61, 100dvh - 292px - env(safe-area-inset-bottom) - var(--w) * 1.289, 0px); }
 .hall { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 756 / 1344; transform: translateX(-50%); background: url('/menu/salon.webp') center / 100% 100%; }
 .hall canvas { position: absolute; left: 0; top: 0; width: 100%; height: 92%; opacity: 0; transition: opacity 0.6s; }
 .hall canvas.on { opacity: 1; }
@@ -91,6 +97,25 @@ html, body, #root {
 }
 .gilt-rivets::before { left: 9px; }
 .gilt-rivets::after { right: 9px; }
+/* Giriş ekranının düğmeleri: koyu ceviz, dövme altın çerçeve. Renk yalnızca simgenin mühründedir (--s) */
+.forge {
+  --s: #7a2a1e;
+  position: relative; border: 3px solid transparent; border-radius: 0.7rem; color: #ffe9bd; text-shadow: 0 1px 2px #000;
+  background: linear-gradient(#ffdf9c14, #0000 30%, #0008) padding-box, url('/ui/ahsap.webp') 50% 0 / 220px padding-box,
+    linear-gradient(115deg, #7d5419, #f3d183 9%, #a87224 17%, #e9bf66 31%, #76480f 44%, #dcae55 58%, #8d5c1b 70%, #f6d88f 84%, #7a4c12) border-box;
+  box-shadow: inset 0 0 0 1px #140a04, inset 0 0 0 2px #e8c47c2e, inset 0 -10px 18px #0007, 0 3px 0 #1d1006, 0 8px 14px #000b;
+  transition: transform 0.08s;
+}
+.forge:active:not(:disabled) { transform: translateY(2px); filter: brightness(1.2); }
+.forge-main { color: #ffe3a1; box-shadow: inset 0 0 0 1px #140a04, inset 0 0 0 2px #ffd98a55, inset 0 0 26px #d8902a3d, 0 3px 0 #1d1006, 0 8px 14px #000b, 0 0 16px #ffb03c40; }
+.forge:disabled { color: #d9c096; }
+.forge:disabled .stamp { --s: #4a3018; }
+/* Simgenin mum mührü */
+.stamp { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; border-radius: 99px; color: #ffedc6;
+  background: radial-gradient(circle at 34% 26%, #fff5, #0000 42%), radial-gradient(circle, var(--s) 58%, #0007) , var(--s);
+  box-shadow: 0 0 0 1.5px #d9a84e, 0 0 0 2.5px #2a1607, inset 0 -3px 5px #0007, 0 2px 4px #000a; }
+/* Üst köşelerdeki küçük düğmeler aynı takımdan */
+.menu-pills button.rounded-full { border: 1px solid #c9943f8c; background-color: #1b0f07d9; }
 .gilt-title { background: linear-gradient(#fff6cf 8%, #ffd873 38%, #c98a22 62%, #ffe08a 80%, #a86a12); background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #3a1f05) drop-shadow(0 5px 10px #000b); }
 
 
@@ -132,3 +157,8 @@ html, body, #root {
 .chosen { border: 2px solid #b8801f; border-radius: 0.7rem; background: linear-gradient(#ffe9a0cc, #e8b84c99); box-shadow: 0 0 0 1px #5d380a66, 0 2px 6px #3a1c0866; }
 .inkwell { border: 1.5px solid #8a5c22; border-radius: 0.45rem; background: #fff8e4; color: #2b1a0c; box-shadow: inset 0 1px 4px #6b3d1566; }
 .framed-lit { box-shadow: 0 0 0 2px #ffcf5c, 0 0 18px #ffb03c80; }
+
+/* Hazır söz balonu: sancak kartının altından sarkan parşömen */
+.speech { background: linear-gradient(#fbeccb, #e9cf9c); color: #2a170a; border: 1.5px solid #8a5a22; border-radius: 14px; box-shadow: 0 6px 16px rgb(0 0 0 / .45); }
+.speech::before { content: ''; position: absolute; top: -7px; left: 16px; width: 11px; height: 11px; rotate: 45deg; background: #fbeccb; border: 1.5px solid #8a5a22; border-right: 0; border-bottom: 0; }
+.speech-r::before { left: auto; right: 16px; }

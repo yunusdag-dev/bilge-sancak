@@ -13,7 +13,6 @@ import { RIM } from './paint';
 import { MOTION } from './timing';
 
 const FILE = `${import.meta.env.BASE_URL}models/piyonlar.glb`;
-useGLTF.preload(FILE, false, false);
 
 export type Pose = 'yuru' | 'dur' | 'vur' | 'sevin';
 const POSES: Pose[] = ['yuru', 'dur', 'vur', 'sevin'];

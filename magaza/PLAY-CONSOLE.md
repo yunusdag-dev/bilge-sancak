@@ -102,3 +102,27 @@ Bilge Sancak'ın ilk sürümü!
 ## Sürüm notu (0.9.21)
 
 • Açılış filminin bitişi yenilendi: görüntü yavaşça kararıyor
+
+## Sürüm notu (0.9.32)
+
+• Doğru cevap artık aynı harfte en fazla iki kez üst üste gelir
+• Şıkları anlaşılmayan bir soru düzeltildi
+• Teke tek maçta fethettiğin yerin komşusu artık kendiliğinden katılmıyor
+• Teke tek maçta devletlerin başlangıç toprakları yeniden dengelendi
+Arkadaşınla oynamak için ikiniz de bu sürüme geçin.
+
+## Sürüm notu (0.9.31)
+
+• Fetih Yolculuğu'nda bölüm dışındaki yerlerin adları da görünüyor
+• Zorlanan telefonlarda harita kendini biraz sadeleştirip daha akıcı kalıyor
+
+## Sürüm notu (0.9.30)
+
+• Harita yenilendi: göz yormayan renkler, net sınırlar, kolay ayırt edilen devletler
+• Arkadaş maçında bağlantı kopunca oyun kilitlenmiyor, kendini toparlıyor
+• Ortak soru herkese aynı anda gelir
+• Gerçek kumaş gibi dalgalanan sancaklar, yeni sefer görüntüleri
+• Genç Bilge modu ve yüzlerce yeni soru
+• Arkadaş maçında hazır sözler ve baykuş ifadeleri
+• Yükleme ekranında 32 farklı tüyo
+Arkadaşınla oynamak için ikiniz de bu sürüme geçin.

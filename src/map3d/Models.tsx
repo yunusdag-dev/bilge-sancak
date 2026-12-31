@@ -1,4 +1,4 @@
-/** Kaleler, şehirler, köyler, ağaçlar ve dağlar: public/models/harita.glb (scripts/modeller.mjs üretir). */
+/** Yedek görünüm: boyalı resimler (Cards.tsx) açılamazsa kaleler, köyler, ağaçlar ve dağlar public/models/harita.glb'den çizilir. */
 import { Component, memo, Suspense, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
@@ -13,7 +13,6 @@ import { SimpleBuildings, SimpleNature } from './Simple';
 
 export { SELECT_LIFT };
 const FILE = `${import.meta.env.BASE_URL}models/harita.glb`;
-useGLTF.preload(FILE, false, false);
 
 /** Bu uzaklıktan sonra binaların az üçgenli hali çizilir. */
 const FAR = 820;

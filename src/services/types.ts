@@ -2,7 +2,7 @@
  * Arka ucun oyundan göründüğü yüz. Oyunun geri kalanı yalnızca bunu bilir; Supabase'ten kendi
  * sunucumuza geçerken yeni bir adaptör yazıp index.ts'te seçmek yeterlidir.
  */
-import type { Exam, GameLength } from '../types';
+import type { GameLength, Kind } from '../types';
 import type { Entry, Move } from '../multiplayer/match';
 
 export interface RoomMember { seat: number; name: string; banner: string; host: boolean; me: boolean }
@@ -22,11 +22,14 @@ export interface RoomView {
 
 export type Packet =
   | ['m', n: number, ...move: Move] // n: bu koltuğun kaçıncı hamlesi
+  | ['h', question: string] // bu soru ekranımda açılmaya hazır (herkes hazır olunca birlikte açılır)
   | ['r'] // bana hamle listesini yolla
-  | ['l', Entry[]] // hamle listesi
+  | ['l', Entry[], fresh?: 0 | 1] // hamle listesi; 1: yeni döndüm, çelişirsek seninki geçerli
   | ['u'] // oda listesi değişti
   | ['g'] // maç başladı
-  | ['k', Exam | null] // lobide: ev sahibinin seçtiği soru türü (null: genel)
+  | ['k', Kind | null] // lobide: ev sahibinin seçtiği soru türü (null: genel)
+  | ['s', word: number] // hazır söz ya da baykuş ifadesi (multiplayer/words.ts)
+  | ['z', 0 | 1] // 1: uygulamadan çıktım, 0: döndüm
   | ['i', n?: number, sum?: number]; // yaşam sinyali; maçta hamle sayısı ve maçın özeti
 
 export interface RoomLink {
@@ -34,10 +37,14 @@ export interface RoomLink {
   /** seat: gönderen koltuk. Sunucu kuralı bir oyuncunun başkasının koltuğuna yazmasını engeller. */
   onPacket(fn: (seat: number, packet: Packet) => void): void;
   onStatus(fn: (s: 'open' | 'lost') => void): void;
+  /** Maç başladı: yalnızca bu kadar koltuğun kanalı gerekir. */
+  seats?(n: number): void;
+  /** Uygulamaya dönüldü: soket gerçekten yaşıyor mu? Ölüyse hat yenilenir. */
+  probe?(): void;
   close(): void;
 }
 
-export type RoomFailure = 'notFound' | 'full' | 'started' | 'version' | 'serverFull' | 'rateLimited' | 'offline' | 'signIn'
+export type RoomFailure = 'notFound' | 'full' | 'started' | 'version' | 'serverFull' | 'rateLimited' | 'offline' | 'signIn' | 'noRights'
   | 'taken' | 'badHandle' | 'noUser' | 'self' | 'friendLimit'; // kullanıcı adı ve arkadaşlık
 export class RoomError extends Error {
   reason: RoomFailure;
@@ -64,9 +71,14 @@ export interface RoomService {
   finish(roomId: string, winnerSeat: number): Promise<void>;
   /** Maçın puanı; diğer oyuncuların onayı gelmediyse null. */
   points(roomId: string): Promise<MatchPoints | null>;
+  rights(): Promise<MatchRights>;
+  /** Bir ek maç açar; üst sınırı sunucu sayar. */
+  extra(): Promise<MatchRights>;
   connect(room: RoomView): Promise<RoomLink>;
 }
 
+/** Günlük çevrimiçi maç hakkı. left: bugün kalan, extra: isteyenin açabileceği ek maç, resetsIn: gün dönümüne kalan saniye */
+export interface MatchRights { enabled: boolean; left: number; extra: number; resetsIn: number }
 export interface MatchPoints { points: number; week: number; rank: number | null }
 
 export type Medals = [gold: number, silver: number, bronze: number];

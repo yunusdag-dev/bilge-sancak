@@ -6,8 +6,9 @@ import { sfx } from '../utils/sound';
 /**
  * Geri sayım. Çubuğu her karede React yerine doğrudan boyar: yalnızca GPU'nun taşıdığı bir
  * ölçekleme değişir, soru ekranı saniyede 60 kez yeniden kurulmaz (telefonda ısınma ve ses kesilmesi yapıyordu).
+ * start duvar saatiyledir: uygulama arkadayken de işler, dönünce süresi geçmişse hemen dolar.
  */
-export function Countdown({ start, seconds, stopped, onTimeUp }: { start: React.RefObject<number>; seconds: number; stopped: boolean; onTimeUp: () => void }) {
+export function Countdown({ start, seconds, stopped, onTimeUp }: { start: number; seconds: number; stopped: boolean; onTimeUp: () => void }) {
   const bar = useRef<HTMLDivElement>(null);
   const [left, setLeft] = useState(seconds);
   const timeUp = useRef(onTimeUp);
@@ -18,7 +19,7 @@ export function Countdown({ start, seconds, stopped, onTimeUp }: { start: React.
     let raf = 0;
     let last = -1;
     const loop = () => {
-      const remain = Math.max(0, seconds - (performance.now() - start.current) / 1000);
+      const remain = Math.max(0, seconds - (Date.now() - start) / 1000);
       const pct = remain / seconds;
       if (bar.current) {
         bar.current.style.transform = `scaleX(${pct})`;

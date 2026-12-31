@@ -1,6 +1,7 @@
 /** 3D harita ekranı. Düz haritayla (MapCanvas) aynı özellikleri alır; hangisinin açılacağına GameMap karar verir. */
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { flushSync } from 'react-dom';
+import { Canvas, useThree } from '@react-three/fiber';
 import { Bloom, EffectComposer, SMAA, Vignette } from '@react-three/postprocessing';
 import { Crown, LocateFixed, Minus, Plus } from 'lucide-react';
 import { REGIONS } from '../data/regions';
@@ -13,7 +14,8 @@ import type { GameState, Lang } from '../types';
 import { afterLoss } from '../map3d/settings';
 import { mapTheme } from '../themes/mapThemes';
 import { useGame } from '../store/useGame';
-import { Battle, Rehearsal, Route } from '../map3d/Battle';
+import { Arrow } from '../map3d/Arrow';
+import { Battle, Rehearsal } from '../map3d/Battle';
 import { regionAt } from '../map3d/geometry';
 import { FOV, Rig, type MapApi } from '../map3d/Rig';
 import { releaseWith } from '../map3d/release';
@@ -22,6 +24,7 @@ import { Tide, Veil } from '../map3d/Water';
 import { standing } from '../map3d/mood';
 import { Weather } from '../map3d/Weather';
 import { lowerMap, mapStep, SHARPNESS } from '../map3d/quality';
+import { walks } from '../map3d/timing';
 import { sameMap } from '../map3d/steady';
 
 /** Alt panel bu kadar büyüse de tuval küçülmez, panelin altında kalır: her boy değişimi bütün görüntü katmanının belleğini yeniden ayırıp takılma yapıyordu. */
@@ -39,24 +42,56 @@ function useSteadyHeight(ref: React.RefObject<HTMLElement | null>): number | und
       setHeight(nh);
     };
     fit();
-    const watch = new ResizeObserver(fit);
+    const watch = new ResizeObserver(() => flushSync(fit)); // aynı karede uygulanır: bir kare bile geç kalsa altta boş şerit görünür
     watch.observe(el);
     return () => watch.disconnect();
   }, [ref]);
   return height;
 }
 
-/** Mürekkep yazının altındaki açık kâğıt: ağaçların üstünde de okunur. */
-const INK_HALO = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => `${x}px ${y}px 1px #ecd8ab`).join(', ') + ', 0 0 4px #ecd8ab, 0 0 7px #e4cc98';
+/**
+ * Tuval büyüyünce içi silinir; çizim bir sonraki kareye kalırsa haritanın altında boş bir şerit yanıp söner. Yeni boyda hemen çizilir.
+ * O ana dek eski görüntü yeni boya gerilir (aşağıdaki !size-full).
+ */
+function Redraw() {
+  const [size, advance] = [useThree((s) => s.size), useThree((s) => s.advance)];
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    advance(performance.now());
+  }, [size.width, size.height, advance]);
+  return null;
+}
+
+const around = (r: number, color: string) => Array.from({ length: 8 }, (_, i) => `${(Math.cos((i * Math.PI) / 4) * r).toFixed(1)}px ${(Math.sin((i * Math.PI) / 4) * r).toFixed(1)}px 0 ${color}`).join(', ');
+/** Krem yazının çevresindeki koyu çizgi: karda, çölde, ormanda ve denizde aynı netlikte okunur. */
+const EDGE = `${around(1.4, '#1d0f06')}, 0 2px 3px rgba(20,10,4,.85)`;
+/** "İstanbul & Edirne" → "İstanbul": yer darsa yalnızca ilk ad yazar. */
+const shortOf = (name: string) => name.split(' & ')[0];
 
 /** Harita çizilene kadar görünen zemin: mum ışığındaki boş kâğıt. */
 const PAPER_WAIT = 'radial-gradient(120% 90% at 40% 45%, #b89f76 0%, #8d744f 48%, #3b2717 100%)';
 
-const Marks = memo(function Marks({ ink, game, lang, selectedId, highlight, labels, shown }: {
-  shown: boolean; ink: boolean;
+let pen: CanvasRenderingContext2D | null = null;
+const widths = new Map<string, number>();
+/** Yazının gerçek eni (px); harf sayısından tahmin edilince adlar gereksiz yere gizleniyordu. */
+function widthOf(name: string, crown: boolean): number {
+  const known = widths.get(name);
+  if (known) return known + (crown ? 15 : 0);
+  pen ??= document.createElement('canvas').getContext('2d');
+  if (!pen) return name.length * 8.4;
+  pen.font = '800 12.5px Cinzel, serif';
+  const w = Math.ceil(pen.measureText(name).width) + 4;
+  if (document.fonts?.check?.(pen.font) !== false) widths.set(name, w);
+  return w + (crown ? 15 : 0);
+}
+
+const Marks = memo(function Marks({ game, lang, selectedId, highlight, labels, shown }: {
+  shown: boolean;
   game: GameState; lang: Lang; selectedId: string | null; highlight: string[]; labels: React.RefObject<(HTMLDivElement | null)[]>;
 }) {
   const hl = new Set(highlight);
+  // Her yazı kendi katmanındadır: harita kayarken yalnız yeri değişir, yazılar baştan çizilmez
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-700" style={{ opacity: shown ? 1 : 0 }}>
       {REGIONS.map((r, i) => {
@@ -65,14 +100,15 @@ const Marks = memo(function Marks({ ink, game, lang, selectedId, highlight, labe
         const b = owner ? getBanner(owner.bannerId) : null;
         const badge = s.shields > 1;
         const name = r.name[lang];
+        const away = !inPlay(game, r.id); // fetih bölümünün dışı: adı sönük yazılır, seçilemez
         return (
           <div key={r.id} ref={(el) => { labels.current[i] = el; }} data-rid={r.id} data-hl={hl.has(r.id) ? 1 : undefined}
-            data-w={name.length * (ink ? 8.4 : 6.6) + 8} data-h={badge || s.breach ? 36 : 17}
-            className="absolute left-0 top-0 h-0 w-0" style={{ visibility: 'hidden' }}>
+            data-w={widthOf(name, s.isCapital)} data-s={widthOf(shortOf(name), s.isCapital)} data-h={badge || s.breach ? 34 : 15}
+            className={`group absolute left-0 top-0 h-0 w-0 will-change-transform ${away ? 'opacity-60' : ''}`} style={{ visibility: 'hidden' }}>
             <div className="absolute left-0 top-0 flex w-max -translate-x-1/2 flex-col items-center gap-0.5">
-              <span className={`flex items-center gap-0.5 font-bold leading-none ${ink ? 'font-display text-[12px] font-extrabold' : 'text-[11px]'}`}
-                style={ink ? { color: selectedId === r.id ? '#7a1010' : '#1c0f07', textShadow: INK_HALO } : { color: selectedId === r.id ? '#ffe27a' : '#fff8e7', textShadow: '0 0 3px #160f09, 0 0 2px #160f09, 0 1px 2px #160f09' }}>
-                {s.isCapital && <Crown size={12} fill={b?.accent ?? '#ffd24a'} color="#160f09" />}{name}
+              <span className="flex items-center gap-0.5 whitespace-nowrap font-display text-[12.5px] font-extrabold leading-none" style={{ color: selectedId === r.id ? '#ffd84d' : '#fff6dc', textShadow: EDGE }}>
+                {s.isCapital && <Crown size={13} fill={b?.accent ?? '#ffd24a'} color="#160f09" />}
+                <span className="group-data-[form=s]:hidden">{name}</span><span className="hidden group-data-[form=s]:inline">{shortOf(name)}</span>
               </span>
               {(badge || s.breach) && (
                 <span className="flex gap-1">
@@ -114,7 +150,7 @@ export default memo(function Map3DCanvas({ game: live, lang, selectedId, highlig
   const target = fx?.kind === 'march' ? fx.regionId : null; // rakibin hedefinin adı her zaman okunsun
   const priority = useCallback((id: string) => {
     const s = game.regions[id];
-    if (!inPlay(game, id)) return Infinity; // yazısı hiç gösterilmez
+    if (!inPlay(game, id)) return 5; // bölüm dışı: yer kalırsa yazılır
     return id === selectedId || id === target ? 0 : s.isCapital ? 1 : s.breach || s.hasFortress ? 2 : GREAT_CITIES.has(id) ? 3 : 4;
   }, [game, selectedId, target, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -125,6 +161,7 @@ export default memo(function Map3DCanvas({ game: live, lang, selectedId, highlig
   // En keskin hâlden başlar; telefon yetişemezse basamak basamak sadeleşir
   const [step, setStep] = useState(mapStep);
   const dpr = perf ? 1 : Math.min(window.devicePixelRatio || 1, SHARPNESS[step]);
+  const plain = step === SHARPNESS.length - 1;
   // Harita açılırken bulutlar aralanır; şehir adları onların üstünde değil, ardından belirir
   const [veiled] = useState(() => !perf && !!theme.clouds && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const [shown, setShown] = useState(!veiled);
@@ -171,36 +208,41 @@ export default memo(function Map3DCanvas({ game: live, lang, selectedId, highlig
     if (!e.isPrimary || !p.fingers) return;
     p.fingers = 0;
     if (p.moved) return;
-    const at = api.current?.pick(e.clientX, e.clientY, box.current!.getBoundingClientRect());
-    onSelect(at ? regionAt(at.x, at.y) : null);
+    const frame = box.current!.getBoundingClientRect();
+    const at = api.current?.pick(e.clientX, e.clientY, frame);
+    const ground = at ? regionAt(at.x, at.y) : null;
+    const seat = api.current?.seat(e.clientX, e.clientY, frame) ?? null;
+    // Önce parmağın altındaki kale; ama kale arkadaki hedefi örtüyorsa hedef seçilir
+    onSelect(seat && inPlay(game, seat) && !(ground && highlight.includes(ground) && !highlight.includes(seat)) ? seat : ground);
   };
 
   const gl = useMemo(() => ({ alpha: false, antialias: perf, stencil: false, powerPreference: 'high-performance' as const }), [perf]);
 
   return (
     <div ref={stage} className="relative h-full w-full overflow-hidden" style={{ background: theme.paper ? PAPER_WAIT : theme.sea }}>
-      <div ref={box} className="absolute inset-x-0 top-0 h-full touch-none" style={{ height: tall }} onPointerDown={down} onPointerMove={movePointer} onPointerUp={up} onPointerCancel={() => { press.current.fingers = 0; }}>
+      <div ref={box} className="absolute inset-x-0 top-0 h-full touch-none [&_canvas]:!size-full" style={{ height: tall }} onPointerDown={down} onPointerMove={movePointer} onPointerUp={up} onPointerCancel={() => { press.current.fingers = 0; }}>
         {!rescue.down && <Canvas resize={{ debounce: 0 }} key={`${perf ? 'p' : 'k'}${rescue.round}`} flat frameloop="demand" dpr={dpr} onCreated={(s) => { releaseWith(s.gl); s.gl.debug.checkShaderErrors = import.meta.env.DEV; }} shadows={perf ? false : 'percentage'} gl={gl}
           camera={{ fov: FOV, near: 20, far: 9000, position: [0, 900, 600] }}>
           <Scene game={game} selectedId={selectedId} highlight={highlight} dimmed={dimmed} shadows={!perf} thin={step >= 2} theme={theme} />
-          {routes.map((r) => <Route key={`${r.fromId}>${r.toId}`} {...r} />)}
+          {routes.map((r) => !(fx && walks(fx) && fx.fromId === r.fromId && fx.regionId === r.toId) && <Arrow key={`${r.fromId}>${r.toId}`} {...r} />)}
           <Rehearsal />
           {fx && <Battle key={fx.id} fx={fx} perf={perf} paused={!!paused} />}
           <Rig focusId={focusId} fx={followed} rival={rival} rest={!!myTurn} theme={theme} api={api} labels={labels} priority={priority} />
-          {!perf && <Tide paused={!!paused} busy={!!fx} lowest={step === SHARPNESS.length - 1 || dpr <= SHARPNESS[SHARPNESS.length - 1]} onSlow={(by) => setStep(lowerMap(by))} />}
+          {!perf && <Tide paused={!!paused} busy={!!fx} lowest={plain} onSlow={(by) => setStep(lowerMap(by))} />}
           {veiled && !perf && rescue.round === 0 && <Veil theme={theme} onOpen={() => setShown(true)} />}
           {!perf && (
-            <EffectComposer multisampling={0}>
-              <Bloom mipmapBlur intensity={theme.bloom.power} luminanceThreshold={theme.bloom.threshold} />
+            <EffectComposer key={plain ? 'plain' : 'full'} multisampling={0}>
+              {plain ? <></> : <Bloom mipmapBlur intensity={theme.bloom.power} luminanceThreshold={theme.bloom.threshold} />}
               <Weather mood={mood} theme={theme} />
               <Vignette offset={theme.vignette.offset} darkness={theme.vignette.darkness} />
               <SMAA />
             </EffectComposer>
           )}
+          <Redraw />
         </Canvas>}
       </div>
       {rescue.down && <div role="status" className="absolute inset-0 flex items-center justify-center bg-black/40 text-sm font-bold text-amber-100">{t(lang, 'map3dRescue')}</div>}
-      <Marks ink={theme.paper} shown={shown} game={game} lang={lang} selectedId={selectedId} highlight={highlight} labels={labels} />
+      <Marks shown={shown} game={game} lang={lang} selectedId={selectedId} highlight={highlight} labels={labels} />
       <div className="absolute bottom-3 right-3 flex flex-col gap-2">
         {[
           { icon: <Plus size={18} />, f: () => api.current?.zoom(1.4), l: '+' },

@@ -69,21 +69,29 @@ async function present(events: string[], show: () => Promise<unknown>, onEvent?:
 }
 
 /** Oyuncunun isteğiyle: reklam sonuna kadar izlenirse true. */
-export async function watchRewarded(): Promise<boolean> {
-  if (useAds.getState().busy || !(await initAds())) return false;
+export const watchRewarded = async () => (await showRewarded()) === 'earned';
+
+/** closed: oyuncu yarıda kapattı. none: gösterilecek reklam yoktu. */
+export async function showRewarded(): Promise<'earned' | 'closed' | 'none'> {
+  if (useAds.getState().busy || !(await initAds())) return 'none';
   useAds.setState({ busy: true });
   let earned = false;
+  let shown = false;
   let handle: { remove: () => Promise<void> } | null = null;
   try {
     await AdMob.prepareRewardVideoAd({ adId: REWARDED, isTesting: TESTING, npa: npa() });
     handle = await AdMob.addListener(RewardAdPluginEvents.Rewarded, () => { earned = true; });
-    await present([RewardAdPluginEvents.Dismissed, RewardAdPluginEvents.FailedToShow], () => AdMob.showRewardVideoAd());
-    if (earned) remember({ lastAdAt: Date.now() });
+    await present([RewardAdPluginEvents.Dismissed, RewardAdPluginEvents.FailedToShow], () => AdMob.showRewardVideoAd(),
+      (e) => { shown = e === RewardAdPluginEvents.Dismissed; });
+    if (earned) {
+      remember({ lastAdAt: Date.now() });
+      loaded = null; // maç sonunda kendi isteğiyle izledi: hazırlanan geçiş reklamı gösterilmez
+    }
   } catch { /* reklam yok */ } finally {
     void handle?.remove();
     useAds.setState({ busy: false });
   }
-  return earned;
+  return earned ? 'earned' : shown ? 'closed' : 'none';
 }
 
 /** Menüye basıldığında beklemesin diye geçiş reklamı maç biter bitmez yüklenir. */

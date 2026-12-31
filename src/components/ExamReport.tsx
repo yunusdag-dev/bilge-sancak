@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
 import { useBoard } from '../multiplayer/board';
 import type { Exam, GameState, Subject } from '../types';
-import { EXAM_NAMES, SUBJECT_NAMES, t } from '../utils/i18n';
+import { KIND_NAMES, SUBJECT_NAMES, t } from '../utils/i18n';
 
 /** Maç sonu ders karnesi: hangi derste kaç soruda kaç doğru. Eksik dersi görmek kolay olsun diye en zayıf ders üsttedir. */
 export function ExamReport({ exam, report }: { exam: Exam; report: NonNullable<GameState['report']> }) {
@@ -12,7 +12,7 @@ export function ExamReport({ exam, report }: { exam: Exam; report: NonNullable<G
   const right = rows.reduce((n, [, r]) => n + r[1], 0);
   return (
     <section className="sheet framed framed-s w-full max-w-sm p-3 text-left">
-      <h2 className="flex items-center gap-2 font-extrabold"><GraduationCap size={18} /> {t(lang, 'report', { e: EXAM_NAMES[exam] })}</h2>
+      <h2 className="flex items-center gap-2 font-extrabold"><GraduationCap size={18} /> {t(lang, 'report', { e: KIND_NAMES[exam][lang] })}</h2>
       <p className="text-xs font-semibold">{asked ? t(lang, 'reportSum', { n: asked, d: right }) : t(lang, 'reportNone')}</p>
       <ul className="mt-2 space-y-1.5">
         {rows.map(([s, [n, d]]) => (

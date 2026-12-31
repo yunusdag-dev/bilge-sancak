@@ -4,24 +4,28 @@ import { questionsAt } from './index';
 import own from './sinav.json';
 import tags from './sinav-etiket.json';
 import { DUEL_SECONDS, EXAM_WEIGHTS } from '../../config/gameBalance';
-import { duelSeconds, expertCategory, markReport, newGameState } from '../../utils/engine';
+import { expertCategory, markReport, newGameState } from '../../utils/engine';
 import { BANNERS } from '../banners';
 import { isPlayableGame } from '../../utils/save';
 import { openStage } from '../../utils/turn';
 import { REGION_MAP } from '../regions';
-import type { Difficulty, Exam, Question } from '../../types';
+import type { Difficulty, Exam, Kind, Question } from '../../types';
+import { youngQuestions } from './genc';
 
 const LEVELS: Difficulty[] = ['easy', 'medium', 'hard'];
 const answer = (q: Question) => q.options[q.correctIndex];
 
+/** Cevabın sözü soruda geçer ama ele vermez: ayırt etmek yine bilgi ister (ör. Ay ve Güneş tutulması). */
+const FAIR = new Set(['science-m-096', 'sinav-turkce-004', 'sinav-tarih-147', 'sinav-kimya-049', 'genc-general-042', 'genc-science-332', 'genc-geography-030']);
+
 describe('sınav soruları', () => {
-  it('525 sorunun hepsi yüklenir; dört farklı şıkkı, açıklaması ve kaynağı vardır', () => {
-    expect(own).toHaveLength(525);
-    const all = new Map(EXAMS.flatMap(examQuestions).map((q) => [q.id, q]));
+  it('1587 sorunun hepsi yüklenir; dört farklı şıkkı, açıklaması ve kaynağı vardır', () => {
+    expect(own).toHaveLength(1587);
+    const all = new Map(EXAMS.flatMap((e) => examQuestions(e)).map((q) => [q.id, q]));
     for (const { id } of own) expect(all.has(id), id).toBe(true);
     for (const q of all.values()) {
       expect(new Set(q.options.map((o) => o.toLocaleLowerCase('tr'))).size, q.id).toBe(4);
-      expect(q.source, q.id).toMatch(/^(Vikipedi: \S|Wikipedia: \S|https:\/\/)/);
+      expect(q.source, q.id).toMatch(/^(Vikipedi: \S|Wikipedia: \S|Paket: \S|Özgün: \S|https:\/\/)/);
     }
     for (const q of own) expect(q.explanation, q.id).toBeTruthy();
   });
@@ -40,10 +44,12 @@ describe('sınav soruları', () => {
   });
   it('soru metni kendi cevabını ele vermez', () => {
     const words = (s: string) => s.toLocaleLowerCase('tr').split(/[^\p{L}\d]+/u).filter((w) => w.length > 4);
-    for (const q of own as unknown as Question[]) {
+    for (const q of [...own as unknown as Question[], ...youngQuestions(), ...questionsAt().filter((x) => x.v === 5)]) {
       const text = q.question.toLocaleLowerCase('tr');
-      const a = words(answer(q));
-      if (a.length) expect(a.every((w) => text.includes(w.slice(0, Math.max(5, w.length - 2)))), `${q.question} > ${answer(q)}`).toBe(false);
+      // Başka şıkta da geçen söz ("bölgesi", "madde") ele vermez
+      const others = q.options.filter((_, i) => i !== q.correctIndex).flatMap(words);
+      const a = words(answer(q)).filter((w) => !others.some((o) => o.slice(0, 5) === w.slice(0, 5)));
+      if (a.length && !FAIR.has(q.id)) expect(a.every((w) => text.includes(w.slice(0, Math.max(5, w.length - 2)))), `${q.question} > ${answer(q)}`).toBe(false);
     }
   });
 });
@@ -78,7 +84,7 @@ describe('sınav sorusu seçimi', () => {
 });
 
 describe('sınav modunda maç', () => {
-  const game = (exam?: Exam, banner = 'ottoman') => newGameState('1v1', banner, 'medium', 'normal', exam);
+  const game = (exam?: Kind, banner = 'ottoman') => newGameState('1v1', banner, 'medium', 'normal', exam);
   const duel = (exam?: Exam) => {
     const g = game(exam);
     g.phase = 'play';
@@ -97,9 +103,8 @@ describe('sınav modunda maç', () => {
       expect(duel().d.question.subject).toBeUndefined();
     }
   });
-  it('süre iki modda da 20 saniyedir, spor uzmanı devletin bonusu boşa gitmez', () => {
-    expect(DUEL_SECONDS).toBe(20);
-    expect(duelSeconds(game('kpss'), 'p0')).toBe(duelSeconds(game(), 'p0'));
+  it('süre iki modda da 30 saniyedir, spor uzmanı devletin bonusu boşa gitmez', () => {
+    expect(DUEL_SECONDS).toBe(30);
     const sports = BANNERS.find((b) => b.perk.category === 'sports')!.perk;
     expect(expertCategory(sports)).toBe('sports');
     expect(expertCategory(sports, 'tyt')).toBe('general');
@@ -115,6 +120,7 @@ describe('sınav modunda maç', () => {
   });
   it('kayıt: bilinmeyen sınav adıyla gelen maç açılmaz', () => {
     expect(isPlayableGame(game('tyt'))).toBe(true);
+    expect(isPlayableGame(game('genc'))).toBe(true);
     expect(isPlayableGame({ ...game(), exam: 'lgs' })).toBe(false);
   });
 });

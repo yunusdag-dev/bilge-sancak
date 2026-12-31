@@ -16,14 +16,14 @@ export function fortTest(n: number, level: Difficulty) {
     const g: GameState = { ...newGameState('1v1', 'france', level, 'normal'), simulated: true };
     for (const p of g.players) Object.assign(p, { isBot: true, botLevel: level, bannerId: p.id === 'p0' ? 'france' : 'mamluk' });
     setCapital(g, 'p0', 'istanbul', 'tr');
-    Object.assign(g.regions.aegean, { owner: 'p1', hasFortress: fort });
+    Object.assign(g.regions.bursa, { owner: 'p1', hasFortress: fort });
     g.phase = 'play';
-    let base = startAttack(g, 'p0', 'aegean', false)!;
+    let base = startAttack(g, 'p0', 'bursa', false)!;
     for (let go = true; go; base = { ...base, stage: base.stage + 1 }) {
       const d = openStage(g, base);
       go = applyResult(g, d, computeResult(g, d, botReply(g, g.players[0], d.question, d.phase), botReply(g, g.players[1], d.question)), 'tr').continues;
     }
-    if (g.regions.aegean.owner === 'p0') out[fort ? 'kaleli' : 'kalesiz']++;
+    if (g.regions.bursa.owner === 'p0') out[fort ? 'kaleli' : 'kalesiz']++;
   });
   return out;
 }

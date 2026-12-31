@@ -3,13 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '../types';
 import { t } from '../utils/i18n';
 import { loadGame } from './load';
+import { nextTip, TIPS } from './tips';
 import loop from './yukleniyor.mp4';
 import './studio.css';
 
 const SHOW_MS = 2200; // hızlı telefonda da ekran göz kırpar gibi geçmesin
 const FULL_MS = 350; // %100 bir an görünsün
 const FADE_MS = 700;
-const TIPS = ['loadTip1', 'loadTip2', 'loadTip3', 'loadTip4', 'loadTip5'] as const;
 
 /**
  * Hazır çizilmiş döngü (scripts/yukleniyor). Yerleşimi menünün salonuyla aynıdır (.table-bg):
@@ -43,10 +43,12 @@ function View({ go }: { go: boolean }) {
 export function LoadingScreen({ go, lang, onDone }: { go: boolean; lang: Lang; onDone: () => void }) {
   const [part, setPart] = useState(0);
   const [phase, setPhase] = useState<'on' | 'out' | 'gone'>('on');
-  const [tip] = useState(() => TIPS[Math.floor(Math.random() * TIPS.length)]);
+  const [tip, setTip] = useState(-1);
   const done = useRef(onDone);
   done.current = onDone;
 
+  // Tüyo ekran açılınca seçilir: çizim sırasında seçilse React'in denemeleri sıradakileri görünmeden harcardı
+  useEffect(() => setTip(nextTip()), []);
   useEffect(() => {
     if (!go) return;
     let real = 0;
@@ -75,18 +77,18 @@ export function LoadingScreen({ go, lang, onDone }: { go: boolean; lang: Lang; o
     <div className="studio loading" data-studio={phase}>
       <View go={go} />
       {/* Arma ve ad ana ekrandakiyle aynı yerde: geçişte yerinden oynamaz */}
-      <div className={`loading-name wide-safe flex flex-col items-center px-5 pt-[calc(max(env(safe-area-inset-top),0.75rem)+2.1rem)] text-center wide:flex-row wide:items-start wide:justify-center wide:gap-[clamp(1.25rem,4vw,2.5rem)] wide:pt-12 ${go ? 'on' : ''}`}>
+      <div className={`loading-name wide-safe flex flex-col items-center px-5 pt-[calc(max(env(safe-area-inset-top),0.75rem)+2.5rem)] text-center wide:flex-row wide:items-start wide:justify-center wide:gap-[clamp(1.25rem,4vw,2.5rem)] wide:pt-12 ${go ? 'on' : ''}`}>
         <div className="flex flex-col items-center wide:min-w-0 wide:flex-1 wide:flex-row wide:justify-center wide:gap-3 wide:text-left">
-          <span className="loading-arms h-[6.5rem] shrink-0 wide:h-14 [@media(max-height:700px)]:h-20 wide:[@media(max-height:700px)]:h-14" />
+          <span className="loading-arms crest shrink-0 wide:h-14" />
           <div>
-            <b className="gilt-title font-display mt-1 block text-[2.6rem] font-extrabold leading-tight tracking-wide wide:mt-0 wide:text-[1.7rem]">{t(lang, 'title')}</b>
+            <b className="gilt-title font-display mt-1 block text-[2.15rem] font-extrabold leading-tight tracking-wide wide:mt-0 wide:text-[1.7rem]">{t(lang, 'title')}</b>
             <p className="text-[13px] font-semibold text-amber-50 [text-shadow:0_1px_5px_#000,0_0_12px_#000]">{t(lang, 'tagline')}</p>
           </div>
         </div>
         <i className="hidden wide:block wide:w-[43vw] wide:max-w-sm wide:shrink-0" />
       </div>
       <div className="loading-foot">
-        <p>{t(lang, tip)}</p>
+        <p>{TIPS[tip]?.[lang]}</p>
         <div className="loading-bar" role="progressbar" aria-label={t(lang, 'loadTitle')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><i style={{ transform: `translateX(${(part - 1) * 100}%)` }} /></div>
         <div className="loading-row"><span>{t(lang, 'loadTitle')}</span><b>%{percent}</b></div>
       </div>

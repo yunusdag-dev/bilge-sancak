@@ -59,7 +59,7 @@ flowchart LR
 
 ## 4. Veritabanı
 
-İlk şema: [sema.sql](sema.sql); üstüne sırayla [0002-oda-ve-siralama.sql](0002-oda-ve-siralama.sql) (bölüm 10), [0003-arkadaslar.sql](0003-arkadaslar.sql) (bölüm 11) ve [0004-saglamlastirma.sql](0004-saglamlastirma.sql) (bölüm 12), [0005-kilit-sirasi.sql](0005-kilit-sirasi.sql) (kilit sırası) uygulanır. Tablolar: `profiles`, `match_rooms`, `room_players`, `match_results`, `cloud_saves`, `rate_limits`. E-posta yalnızca Supabase'in kendi `auth.users` tablosundadır.
+İlk şema: [sema.sql](sema.sql); üstüne sırayla [0002-oda-ve-siralama.sql](0002-oda-ve-siralama.sql) (bölüm 10), [0003-arkadaslar.sql](0003-arkadaslar.sql) (bölüm 11) ve [0004-saglamlastirma.sql](0004-saglamlastirma.sql) (bölüm 12), [0005-kilit-sirasi.sql](0005-kilit-sirasi.sql) (kilit sırası) uygulanır. [0007-gunluk-hak.sql](0007-gunluk-hak.sql) (günlük çevrimiçi maç hakkı) hazırdır, **uygulanmadı**; uygulansa da kapalı gelir. Tablolar: `profiles`, `match_rooms`, `room_players`, `match_results`, `cloud_saves`, `rate_limits`. E-posta yalnızca Supabase'in kendi `auth.users` tablosundadır.
 
 - Telefon tablolara doğrudan yazamaz; yalnızca izinli işlevleri çağırır.
 - Sonuç, odadaki herkes aynı kazananı bildirince yazılır. Yarım kalan maç istatistiğe işlenmez.

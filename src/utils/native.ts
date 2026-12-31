@@ -30,13 +30,23 @@ export function useBack(active: boolean, onBack: () => void) {
   }, [active]);
 }
 
-/** Açık pencere yok: buradan geri tuşu oyundan çıkarır. */
-export const atRoot = () => isNative && handlers.length === 0;
+let atRoot: (() => void) | null = null;
+/** Açık pencere ve alt ekran yokken geri tuşunun işi. */
+export function useRootBack(onBack: () => void) {
+  const latest = useRef(onBack);
+  latest.current = onBack;
+  useEffect(() => {
+    atRoot = () => latest.current();
+    return () => { atRoot = null; };
+  }, []);
+}
+/** Oyun gerçekten kapanır; bir sonraki açılış baştandır. */
+export const exitGame = () => { if (isNative) void App.exitApp(); };
 
 export function initNative() {
   if (isNative) {
-    // Ana menüde geri: uygulama kapanmaz, arka plana iner.
-    void App.addListener('backButton', () => { if (!goBack()) void App.minimizeApp(); });
+    // Ana menüde geri: çıkmak isteyip istemediği sorulur
+    void App.addListener('backButton', () => { if (goBack()) return; if (atRoot) atRoot(); else void App.minimizeApp(); });
   } else {
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') goBack(); });
   }

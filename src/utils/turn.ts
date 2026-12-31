@@ -1,13 +1,13 @@
 /** Bir saldırının soru aşamaları. Turun akışı round.ts içindedir. */
-import type { Category, Contest, Difficulty, DuelOutcome, DuelState, Field, FxEvent, GameState, Lang, Question, Tactic, WatchStep, Subject } from '../types';
-import { EXAM_WEIGHTS, JOURNEY_LEVELS } from '../config/gameBalance';
-import { CATEGORIES, difficultyOf, levelIn, oldest, pickQuestion } from '../data/questions';
-import { levelOf, pickChapterQuestion } from '../data/questions/journey';
-import { pickExamQuestion } from '../data/questions/exam';
-import { CHAPTER_MAP } from '../data/journey';
+import type { Category, Difficulty, DuelState, Field, GameState, Question, Tactic, WatchStep, Subject } from '../types';
+import { DUEL_SECONDS, EXAM_WEIGHTS } from '../config/gameBalance';
+import { CATEGORIES, pickQuestion } from '../data/questions';
+import { pickChapterQuestion } from '../data/questions/journey';
+import { examOf, pickExamQuestion } from '../data/questions/exam';
+import { pickYoungQuestion } from '../data/questions/genc';
 import { botReply } from './botAI';
-import { shuffle } from './rng';
-import { applyResult, attackCost, canAttack, computeResult, duelSeconds, fireCatapult, nearestOwnedNeighbor, pickDifficulty, siegePhase } from './engine';
+import { hash32, shuffle } from './rng';
+import { attackCost, canAttack, fireCatapult, nearestOwnedNeighbor, pickDifficulty, siegePhase } from './engine';
 
 export interface AttackBase { attackerId: string; regionId: string; fromId: string; stage: number; siege: boolean; tactic?: Tactic }
 
@@ -34,25 +34,43 @@ function shuffleOptions(q: Question): Question {
   return { ...q, options: order.map((i) => q.options[i]) as Question['options'], correctIndex: order.indexOf(q.correctIndex) };
 }
 
-/** Bu maçta seçilebilecek alanlar: sınavın dersleri, bölümün açık kategorileri ya da bütün kategoriler. */
-export const fieldsOf = (g: GameState): Field[] =>
-  g.exam ? Object.keys(EXAM_WEIGHTS[g.exam]) as Subject[] : g.chapter ? [...JOURNEY_LEVELS[g.chapter].categories] : CATEGORIES;
-
-/** Maçın türüne uygun yeni soru. field: oyuncunun seçtiği alan. Yalnızca botların gördüğü soru havuzu tüketmez (keep: false). */
-function drawQuestion(g: GameState, level: Difficulty, keep: boolean, qv?: number, field?: Field | null): Question {
-  const subject = g.exam && field ? field as Subject : undefined;
-  const category = !g.exam && field ? field as Category : undefined;
-  const chapter = CHAPTER_MAP[g.chapter ?? ''];
-  const exam = g.exam ? pickExamQuestion(g.exam, level, g.usedQuestionIds, qv, subject) : null;
-  const { question: picked, resetPool } = exam ? { question: exam.question, resetPool: false } : chapter ? pickChapterQuestion(chapter, level, g.usedQuestionIds, category) : pickQuestion(level, g.usedQuestionIds, qv, category);
-  const question = shuffleOptions(picked);
-  // Bir zorluk bitince en eski sorulan yarısı yeniden karışıma girer
-  if (keep) {
-    const back = exam ? exam.back : resetPool ? oldest(g.usedQuestionIds, question.difficulty, levelIn(category, chapter ? levelOf : difficultyOf)) : null;
-    const kept = back ? g.usedQuestionIds.filter((id) => !back.has(id)) : g.usedQuestionIds;
-    g.usedQuestionIds = [...kept, question.id];
+/**
+ * Doğru cevap aynı harfte üçüncü kez üst üste gelmesin: yansız karıştırmada da uzun seriler çıkar, oyuncu "hep A" sanır.
+ * Yeni yer sorunun kimliğinden hesaplanır: maçın şans zarı fazladan atılmaz.
+ */
+function breakRun(g: GameState, q: Question): Question {
+  const [a, b] = g.slots ?? [];
+  let at = q.correctIndex;
+  if (a === at && b === at) {
+    at = (at + 1 + (hash32(q.id) % 3)) % 4;
+    const options = [...q.options];
+    [options[at], options[q.correctIndex]] = [options[q.correctIndex], options[at]];
+    q = { ...q, options, correctIndex: at };
   }
-  return question;
+  g.slots = [...(g.slots ?? []), at].slice(-2);
+  return q;
+}
+
+/** Bu maçta seçilebilecek alanlar: sınavın dersleri ya da bütün kategoriler. */
+export function fieldsOf(g: GameState): Field[] {
+  const exam = examOf(g.exam);
+  return exam ? Object.keys(EXAM_WEIGHTS[exam]) as Subject[] : CATEGORIES;
+}
+
+/**
+ * Maçın türüne uygun yeni soru. field: oyuncunun seçtiği alan. Yalnızca botların gördüğü soru da sorulmuş sayılır:
+ * oyuncu onu izlerken görür, sonra kendisine gelirse "bu soru yine çıktı" der.
+ */
+export function drawQuestion(g: GameState, level: Difficulty, qv?: number, field?: Field | null, answered = true): Question {
+  const exam = examOf(g.exam);
+  const [used, category] = [g.usedQuestionIds, (field ?? undefined) as Category | undefined];
+  const { question, back } = exam ? pickExamQuestion(exam, level, used, qv, (field ?? undefined) as Subject | undefined)
+    : g.exam ? pickYoungQuestion(level, used, category)
+      : g.chapter ? pickChapterQuestion(level, used, category) : pickQuestion(level, used, qv, category);
+  g.usedQuestionIds = [...(back ? used.filter((id) => !back.has(id)) : used), question.id];
+  const mixedUp = shuffleOptions(question);
+  // Yalnız botların cevapladığı soru oyuncunun serisine sayılmaz
+  return answered ? breakRun(g, mixedUp) : mixedUp;
 }
 
 /** Yeni bir soru çeker ve düello aşamasını kurar (botun cevabı dahil). */
@@ -61,43 +79,15 @@ export function openStage(g: GameState, base: AttackBase, qv?: number, field?: F
   const att = g.players.find((p) => p.id === base.attackerId)!;
   const def = g.players.find((p) => p.id === g.regions[base.regionId].owner) ?? null;
   const human = [att, def].find((p) => p && !p.isBot) ?? null;
-  const question = drawQuestion(g, pickDifficulty(g, base.attackerId, base.regionId, phase, base.tactic), !!human, qv, field);
+  const question = drawQuestion(g, pickDifficulty(g, base.attackerId, base.regionId, phase, base.tactic), qv, field, !!human);
   const bot = [att, def].find((p) => p?.isBot) ?? null;
   return {
     attackerId: base.attackerId, regionId: base.regionId, fromId: base.fromId, stage: base.stage, siege: base.siege,
     phase, tactic: base.tactic,
     question, defenderId: def?.id ?? null,
-    seconds: duelSeconds(g, (human ?? att).id), removed: [], used: [],
+    seconds: DUEL_SECONDS, removed: [], used: [],
     botId: human ? bot?.id ?? null : null,
     botResult: human && bot ? botReply(g, bot, question, bot === att ? phase : null) : null,
     result: null,
   };
-}
-
-/** Yarışın bir sorusu: yarışan herkese aynı soru; botlar cevabını hemen verir. */
-export function openContest(g: GameState, base: Omit<AttackBase, 'siege' | 'tactic'>, contest: Omit<Contest, 'bots'>, qv?: number, field?: Field | null): DuelState {
-  const racers = contest.ids.map((id) => g.players.find((p) => p.id === id)!);
-  const human = racers.find((p) => !p.isBot);
-  const question = drawQuestion(g, pickDifficulty(g, base.attackerId, base.regionId, 'contest'), !!human, qv, field);
-  return {
-    ...base, siege: false, phase: 'contest', question, defenderId: g.regions[base.regionId].owner,
-    seconds: duelSeconds(g, (human ?? racers[0]).id), removed: [], used: [], botId: null, botResult: null, result: null,
-    contest: { ...contest, bots: Object.fromEntries(racers.filter((p) => p.isBot).map((p) => [p.id, botReply(g, p, question, 'contest')])) },
-  };
-}
-
-/** Yalnızca botlar: kuşatmanın kalan aşamaları tek seferde çözülür. */
-export function resolveBotAttack(g: GameState, base: AttackBase, lang: Lang, qv?: number, field?: Field | null): { fx: FxEvent; gained: string | null; steps: WatchStep[]; outcome: DuelOutcome } {
-  const steps: WatchStep[] = [];
-  const att = g.players.find((p) => p.id === base.attackerId)!;
-  const owner = g.players.find((p) => p.id === g.regions[base.regionId].owner);
-  for (let stage = base.stage; ; stage++) {
-    const duel = openStage(g, { ...base, stage }, qv, stage === base.stage ? field : null);
-    const a = botReply(g, att, duel.question, duel.phase);
-    const d = owner ? botReply(g, owner, duel.question) : null;
-    const res = computeResult(g, duel, a, d);
-    const { fx, continues, gained } = applyResult(g, duel, res, lang);
-    steps.push(watchStep(duel, a.timeMs, a.passed ? 'retreat' : !a.correct ? 'wrong' : res.attackerWins ? 'right' : 'late'));
-    if (!continues) return { fx, gained, steps, outcome: res.outcome };
-  }
 }

@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Shield } from 'lucide-react';
 import { getBanner } from '../data/banners';
 import { DUEL_SCENE } from '../config/gameBalance';
 import { haptic } from '../utils/native';
 import { sfx } from '../utils/sound';
-import { BannerBadge, flagSrc } from './Banner';
+import { BannerBadge } from './Banner';
 import './duelScene.css';
 
 /**
@@ -13,20 +12,20 @@ import './duelScene.css';
  * Resimlerin tuvali ortaktır: 1024×1088, ayak çizgisi 1010, ayakta duran asker 1000 piksel.
  */
 export interface Act { key: string; kind: 'clash' | 'final' | 'leave'; win: boolean; text?: string; instant?: boolean }
-export interface Side { bannerId: string | null; name: string; role: string }
+export interface Side { bannerId: string; name: string; role: string }
 
 type Pose = 'stand' | 'strike' | 'kneel';
 const POSES: Pose[] = ['stand', 'strike', 'kneel'];
-/** Sahipsiz bölgeyi gri zırhlı muhafız savunur. */
-const art = (id: string | null, pose: Pose) => `/duel/${id ?? 'guard'}-${pose}.webp`;
+const art = (id: string, pose: Pose) => `/duel/${id}-${pose}.webp`;
+const cloth = (id: string, flip: boolean) => `/duel/bez-${id}${flip ? '-ters' : ''}.webp`;
 const HIDDEN = 0.001; // sıfır olursa resim ilk göründüğü karede çözülür ve sahne takılır
 
 export const calm = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || typeof document.body.animate !== 'function';
 export const sideways = () => !!window.matchMedia?.('(orientation: landscape) and (max-height: 560px) and (min-width: 560px)').matches;
 
-/** Resimler ilk düellodan önce belleğe alınır. */
+/** Resimler ilk düellodan önce belleğe alınır. İlk sıradaki bu telefonun oyuncusudur: solda durur. */
 export function preloadDuel(ids: string[]) {
-  for (const src of ['/duel/yard.webp', ...[...ids, null].flatMap((id) => POSES.map((p) => art(id, p)))]) new Image().src = src;
+  for (const src of ['/duel/yard.webp', ...ids.flatMap((id, i) => [...POSES.map((p) => art(id, p)), cloth(id, i > 0), `/duel/gonder-${id}.webp`])]) new Image().src = src;
 }
 
 interface Box { w: number; h: number; wide: boolean }
@@ -39,18 +38,17 @@ function layout({ w, h, wide }: Box, top: number) {
   return { floor, tall, x: wide ? Math.max(w * 0.095, tall * 0.24) : w / 2 - Math.min(w * 0.3, tall * 0.85) };
 }
 
-function Flag({ id, w, still }: { id: string | null; w: number; still: boolean }) {
-  const h = (w * 2) / 3;
-  const n = still ? 1 : 9;
+/**
+ * Kumaş sancak: üç boyutlu bezin 48 karesi tek resimdedir (scripts/sancaklar), oynatması duelScene.css'te.
+ * Ölçüler bezin boyuna göredir: gönderin ucu 0,34 yukarıda, bir göz 1,1 × 0,99. `flip`: sahne aynaladığı için deseni ters çizilmiş hâli, yazısı düz okunur.
+ */
+function Flag({ id, w, flip, still }: { id: string; w: number; flip: boolean; still: boolean }) {
   return (
     <>
-      <i className="duel-pole" />
-      <span className="absolute left-[4px] top-[5px]" style={{ width: w, height: h }}>
-        {Array.from({ length: n }, (_, i) => (
-          <i key={i} className={still ? 'duel-cloth' : 'duel-cloth duel-wave'}
-            style={{ left: (i * w) / n, width: w / n + 0.6, height: h, background: id ? `url(${flagSrc(id)}) ${(-i * w) / n}px 0 / ${w}px ${h}px` : '#6d655b', animationDelay: `${i * 0.13 - 3}s`, ['--w' as string]: `${(i / n) * h * 0.09}px` }} />
-        ))}
+      <span className="duel-cloth" style={{ left: 2.5 - w * 0.02, top: w * 0.27, width: w * 1.1, height: w * 0.99 }}>
+        <img src={cloth(id, flip)} alt="" draggable={false} className={still ? '' : 'duel-wave'} />
       </span>
+      <span className="duel-pole" style={{ left: 2.5 - w * 0.05, width: w * 0.1 }}><img src={`/duel/gonder-${id}.webp`} alt="" draggable={false} /></span>
     </>
   );
 }
@@ -143,11 +141,11 @@ export function DuelScene({ me, rival, others, place, act, skip, low, onTap }: {
   const poleX = wide ? w * 0.2 : x + tall * 0.15;
   const flagW = wide ? tall * 0.4 : Math.min(tall * 0.29, w / 2 - poleX - 9); // iki bayrak birbirini örtmesin
 
-  const man = (side: 0 | 1, id: string | null) => (
+  const man = (side: 0 | 1, id: string) => (
     <div data-side={side} className="contents">
       <div className="absolute" style={{ left: side ? w - poleX : poleX, top: floor - tall * 0.15 - poleH, height: poleH, width: 5 }}>
         <div data-part="flag" className="h-full w-full origin-bottom">
-          <div className={`relative h-full w-full ${side ? '-scale-x-100' : ''}`}><Flag id={id} w={flagW} still={still} /></div>
+          <div className={`relative h-full w-full ${side ? '-scale-x-100' : ''}`}><Flag id={id} w={flagW} flip={side === 1} still={still} /></div>
         </div>
       </div>
       <div className={`duel-man ${side ? 'duel-from-right' : 'duel-from-left'}`} style={{ left: side ? w - x : x, top: floor, width: tall * 1.024, height: tall * 1.088, marginLeft: -tall * 0.512, marginTop: -tall * 1.01 }}>
@@ -166,11 +164,11 @@ export function DuelScene({ me, rival, others, place, act, skip, low, onTap }: {
   );
 
   const plate = (s: Side, right: boolean) => {
-    const b = s.bannerId ? getBanner(s.bannerId) : null;
+    const b = getBanner(s.bannerId);
     return (
       <div className={`plate flex min-w-0 max-w-[38%] items-center gap-1.5 px-1.5 py-1 text-[#fff4da] [text-shadow:0_1px_2px_#000,0_0_3px_#000] ${right ? 'flex-row-reverse text-right' : ''}`}
-        style={{ ['--c' as string]: b ? `color-mix(in srgb, ${b.color} 82%, #000)` : '#6d655b', ['--d' as string]: b?.dark ?? '#2f2a25' }}>
-        {b ? <BannerBadge bannerId={b.id} size={26} /> : <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-stone-500"><Shield size={15} /></span>}
+        style={{ ['--c' as string]: `color-mix(in srgb, ${b.color} 82%, #000)`, ['--d' as string]: b.dark }}>
+        <BannerBadge bannerId={b.id} size={26} />
         <span className="min-w-0 leading-tight"><b className="block truncate text-xs">{s.name}</b><small className="block truncate text-[10px] font-semibold">{s.role}</small></span>
       </div>
     );

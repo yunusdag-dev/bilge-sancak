@@ -94,8 +94,8 @@ describe('yeni oyunların ilk soruları', () => {
     Object.assign(saved.state, { seenExam: ['sinav-1'], journey: { ...saved.state.journey, seen: ['yol-1', asked[0]] } });
     memory.set('bilge-sancak-save', JSON.stringify(saved));
     await useGame.persist.rehydrate();
-    expect(new Set(S().seenQuestions)).toEqual(new Set(['yol-1', 'sinav-1', ...asked]));
-    expect(S().seenQuestions).toHaveLength(asked.length + 2);
+    expect(S().seenQuestions).toEqual(expect.arrayContaining(['yol-1', 'sinav-1', ...asked])); // botların izlenen soruları da listededir
+    expect(new Set(S().seenQuestions).size).toBe(S().seenQuestions.length);
     expect(S()).not.toHaveProperty('seenExam');
   });
   it('havuz tamamen sorulunca en eskiler yeniden karışır, az önce sorulan gelmez', () => {
@@ -118,5 +118,31 @@ describe('yeni oyunların ilk soruları', () => {
     for (let i = 0; i < 40; i++) { fresh['düello'](); S().settleOthers(); for (const q of play(10)) n[q.correctIndex]++; }
     if (REPORT) console.log(`\nDoğru şık (400 soru): A ${n[0]}, B ${n[1]}, C ${n[2]}, D ${n[3]}`);
     for (const x of n) expect(x).toBeGreaterThan(60);
+  });
+});
+
+describe('ödüllü teklifler', () => {
+  const start = () => S().startGame({ mode: '1v1', bannerId: 'ottoman', botLevel: 'easy', length: 'short' });
+  const sum = () => { const j = S().game!.players[0].jokers; return j.fifty + j.time + j.swap + j.double; };
+  it('hediye joker yalnız sonraki maça işler ve bir kez kullanılır', () => {
+    start();
+    const plain = sum();
+    Object.assign(S().game!.players[0].jokers, { fifty: 3, time: 0, swap: 2, double: 2 });
+    S().earnGift();
+    expect(S().gift).toBe('time');
+    S().earnGift(); // ikinci kez birikmez
+    start();
+    expect(sum()).toBe(plain + 1);
+    expect(S().gift).toBeNull();
+    expect(S().game!.adJokers ?? 0).toBe(0); // yeni maçın kendi joker hakkı eksilmez
+    start();
+    expect(sum()).toBe(plain);
+  });
+  it('yardımla yeniden deneme üç ek joker verir, yıldız vermez', () => {
+    S().startChapter('ortadogu');
+    const plain = sum();
+    S().startChapter('ortadogu', true);
+    expect(sum()).toBe(plain + 3);
+    expect(S().journey.stars).toEqual({});
   });
 });

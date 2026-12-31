@@ -2,19 +2,20 @@
  * Arkadaş maçı: ağdan ve ekrandan bağımsız. İki telefon aynı ayarla (seed) kurar, aynı hamleleri
  * uygular ve birebir aynı haritaya ulaşır. Sunucu haritayı hiç görmez.
  */
-import type { DuelJoker, Exam, Field, GameLength, GameState, JokerKind, Lang, Scene, Tactic } from '../types';
+import type { DuelJoker, Field, GameLength, GameState, JokerKind, Kind, Lang, Scene, Tactic } from '../types';
 import { chooseBotCapital, settleRest } from '../utils/botAI';
 import { canSettle, markReport, mkFx, newMatchState, setCapital } from '../utils/engine';
 import { BANNERS } from '../data/banners';
 import { REGIONS } from '../data/regions';
-import { EXAMS, SUBJECT_CATEGORY } from '../data/questions/exam';
+import { KINDS, SUBJECT_CATEGORY } from '../data/questions/exam';
 import { CATEGORIES } from '../data/questions';
+import { bankOf, unmask } from '../utils/seen';
 import { JOKERS, ORDER_SECONDS, PICK_SECONDS, RESULT_SECONDS, TAKEOVER } from '../config/gameBalance';
-import { hash32, withRng, type Rng } from '../utils/rng';
+import { hash32, shuffle, withRng, type Rng } from '../utils/rng';
 import { botTakesOver, buy, canOrder, decide, duelOf, giveAnswer, giveOrder, giveUp, pickField, run, useJoker, type Ctx, type Table } from '../utils/round';
 
 /** Kurallar değişince artırılır; farklı sürümler aynı odaya giremez. */
-export const PROTO = 13;
+export const PROTO = 20;
 
 export interface MatchConfig {
   seed: number;
@@ -26,7 +27,8 @@ export interface MatchConfig {
 }
 
 export type Move =
-  | ['e', Exam] // ev sahibi: sınav modu. Yalnızca başkent seçilirken; hangi başkent hamlesinden önce geldiği sonucu değiştirmez.
+  | ['w', Kind | '', string] // başkentimden hemen önce: bu türde daha önce gördüğüm sorular (utils/seen.ts: seenMask)
+  | ['e', Kind] // ev sahibi: soru türü (sınav ya da Genç Bilge). Yalnızca başkent seçilirken; hangi başkent hamlesinden önce geldiği sonucu değiştirmez.
   | ['c', string] // başkent
   | ['a', string, 0 | 1] // emir: saldır (1: mancınıkla)
   | ['b', string] // emir: kale
@@ -44,7 +46,7 @@ export type Entry = [seat: number, ...move: Move];
 const oneOf = (xs: readonly unknown[]) => (x: unknown) => xs.includes(x);
 const region = oneOf(REGIONS.map((r) => r.id));
 const ARGS: Record<Move[0], ((x: unknown) => boolean)[]> = {
-  e: [oneOf(EXAMS)], c: [region], a: [region, oneOf([0, 1])], b: [region], p: [], s: [oneOf(JOKERS)],
+  w: [oneOf(['', ...KINDS]), (x) => typeof x === 'string' && /^[\w-]{0,600}$/.test(x)], e: [oneOf(KINDS)], c: [region], a: [region, oneOf([0, 1])], b: [region], p: [], s: [oneOf(JOKERS)],
   f: [oneOf(['', ...CATEGORIES, ...Object.keys(SUBJECT_CATEGORY)])],
   x: [oneOf(['assault', 'elite', 'raid'])], j: [oneOf(['fifty', 'time', 'swap', 'double'])], q: [oneOf([0, 1]), Number.isFinite], r: [], t: [], u: [],
 };
@@ -62,6 +64,7 @@ export interface Match extends Table {
   cfg: MatchConfig;
   rng: Rng;
   log: Entry[];
+  known: Record<number, [kind: Kind | '', mask: string]>; // koltuk -> bildirdiği görülmüş sorular
   reports: Record<number, GameState['report']>; // koltuk -> sınav karnesi. Haritaya yazılmaz: herkes yalnız kendininkini görür
 }
 
@@ -80,7 +83,7 @@ export function createMatch(cfg: MatchConfig): Match {
   const banners = uniqueBanners(cfg.banners);
   const bots = Math.max(0, Math.min(cfg.bots, BANNERS.length - banners.length));
   const game = withRng(rng, () => newMatchState(banners, bots, 'medium', cfg.length));
-  return { cfg: { ...cfg, banners, bots }, game, duels: [], rng, log: [], reports: {} };
+  return { cfg: { ...cfg, banners, bots }, game, duels: [], rng, log: [], known: {}, reports: {} };
 }
 
 function move(m: Match, seat: number, mv: Move, c: Ctx): boolean {
@@ -92,6 +95,7 @@ function move(m: Match, seat: number, mv: Move, c: Ctx): boolean {
   if (mv[0] === 't' || mv[0] === 'u') {
     if (p.isBot === (mv[0] === 't')) return false;
     if (mv[0] === 'u' && takeovers(m, seat) >= TAKEOVER.max) return false;
+    if (mv[0] === 't' && !g.players.some((x) => x !== p && x.alive && !x.isBot)) return false; // son insan da bota geçerse maç bir anda kendi kendine biter
     p.isBot = mv[0] === 't';
     p.botLevel = p.isBot ? 'medium' : undefined;
     if (!p.isBot) return true;
@@ -107,8 +111,12 @@ function move(m: Match, seat: number, mv: Move, c: Ctx): boolean {
   switch (mv[0]) {
     case 'e':
       // Ev sahibi başkentini seçmeden oyun başlayamaz; bu yüzden seçim ilk sorudan önce herkese ulaşmış olur
-      if (seat !== (m.cfg.host ?? 0) || g.phase !== 'pickCapital' || g.exam || !EXAMS.includes(mv[1])) return false;
+      if (seat !== (m.cfg.host ?? 0) || g.phase !== 'pickCapital' || g.exam || !KINDS.includes(mv[1])) return false;
       g.exam = mv[1];
+      return true;
+    case 'w':
+      if (g.phase !== 'pickCapital' || p.capitalId || m.known[seat]) return false;
+      m.known = { ...m.known, [seat]: [mv[1], mv[2]] };
       return true;
     case 'c': {
       if (g.currentPlayer !== seat || g.phase !== 'pickCapital' || !canSettle(g, id, mv[1])) return false;
@@ -136,6 +144,10 @@ function move(m: Match, seat: number, mv: Move, c: Ctx): boolean {
     }
   }
 }
+
+/** Şu an sorulan ortak soru; yoksa null. */
+export const askedKey = (m: Match | null): string | null =>
+  m?.duels.some((d) => !d.result && !d.pick) ? `${m.game.round}-${m.game.volley?.n ?? 0}` : null;
 
 /** Bu koltuğa kaç kez bot geçti? */
 export const takeovers = (m: Match, seat: number) => m.log.filter((e) => e[0] === seat && e[1] === 't').length;
@@ -166,6 +178,26 @@ function nextCapital(m: Match, lang: Lang) {
     return;
   }
   settleRest(g, lang);
+  g.usedQuestionIds = seenBefore(m);
+}
+
+/** Tek oyuncunun bildirimi havuzun en çok bu kadarını kapatır: "hepsini gördüm" diyen, soruları bildiği birkaçına indiremesin. */
+const KNOWN_MAX = 0.5;
+/**
+ * Bu maçta sona bırakılacak sorular: oyuncuların önceki maçlarında gördükleri, az kişinin gördüğü önce. Seçim bunları sorulmuş sayar;
+ * soru kalmazsa baştakilerden yeniden karıştırır. Herkes başkentini seçtikten sonra bir kez hesaplanır: bildirimlerin geliş sırası sonucu değiştirmez.
+ */
+function seenBefore(m: Match): string[] {
+  const bank = bankOf(m.game.exam, m.cfg.qv);
+  const times = new Map<string, number>();
+  for (const seat of m.cfg.banners.keys()) {
+    const [kind, mask] = m.known[seat] ?? [];
+    if (mask === undefined || kind !== (m.game.exam ?? '')) continue;
+    const ids = unmask(mask, bank);
+    const max = Math.floor(bank.length * KNOWN_MAX);
+    for (const id of ids.length > max ? shuffle(ids).slice(0, max) : ids) times.set(id, (times.get(id) ?? 0) + 1);
+  }
+  return bank.filter((q) => times.has(q.id)).sort((a, b) => times.get(a.id)! - times.get(b.id)! || (a.id < b.id ? -1 : 1)).map((q) => q.id);
 }
 
 /**
@@ -192,8 +224,8 @@ export function replay(cfg: MatchConfig, log: Entry[], lang: Lang): Match | null
   return m;
 }
 
-/** gone: bu koltuğun sustuğunu ya da oyaladığını kendim gördüm. told: her koltuğun kendi hattından bildirdiği kendi hamleleri. */
-export interface Trust { gone(seat: number): boolean; told: Record<number, Entry[]> }
+/** clash: geçmişlerimiz çelişirse kiminki geçerli (kopup dönen, kopmayana uyar). authored: bu hamleyi gerçekten ben yaptım. gone: bu koltuğun sustuğunu ya da oyaladığını kendim gördüm. told: her koltuğun kendi hattından bildirdiği kendi hamleleri. */
+export interface Trust { gone(seat: number): boolean; told: Record<number, Entry[]>; clash?: 'mine' | 'theirs'; authored?(e: Entry): boolean }
 
 const of = (l: Entry[], s: number) => l.filter((e) => e[0] === s);
 const same = (a: Entry | undefined, b: Entry) => !!a && JSON.stringify(a) === JSON.stringify(b);
@@ -224,6 +256,26 @@ export function trusted(m: Match, seat: number, from: number, log: Entry[], { go
   return log.length;
 }
 
+/** Aynı koltuğun aynı sıradaki hamlesi iki listede farklı mı? Aynı anda yapılmış hamleler çelişki değildir. */
+export const clashes = (m: Match, log: Entry[]) => m.cfg.banners.some((_, s) => {
+  const theirs = of(log, s);
+  return of(m.log, s).some((e, k) => k < theirs.length && !same(theirs[k], e));
+});
+
+/** Kendiliğinden birleşmeyecek kadar ayrı mıyız? Biten maçta kabul etmediğim hamle de öyledir: artık haklılığını görecek vaktim yok. */
+export const apart = (m: Match, seat: number, from: number, log: Entry[], trust: Trust) =>
+  clashes(m, log) || (m.game.phase === 'ended' && trusted(m, seat, from, log, trust) < log.length);
+
+/** Listenin maçı. Bendekiyle aynı başlıyorsa yalnız fazlası oynatılır: uzun maçta baştan kurmak telefonu saniyelerce dondurur. */
+function rebuild(m: Match, log: Entry[], lang: Lang): Match | null {
+  const parted = log.findIndex((e, i) => !same(m.log[i], e));
+  if (parted < 0) return { ...m }; // bende hepsi var
+  if (parted < m.log.length) return replay(m.cfg, log, lang);
+  const next = { ...m };
+  for (const [seat, ...mv] of log.slice(parted)) if (!applyMove(next, seat, mv as Move, lang)) return null;
+  return next;
+}
+
 /**
  * İki telefonun hamle listesini birleştirir. Herkes aynı anda hamle yaptığı için hamleler yolda kesişebilir:
  * uzun liste (eşitse küçük koltuğunki) esas alınır, ötekinde olup onda olmayan hamleler eklenir, hiçbiri kaybolmaz.
@@ -231,9 +283,12 @@ export function trusted(m: Match, seat: number, from: number, log: Entry[], { go
  */
 export function mergeLogs(m: Match, seat: number, from: number, log: Entry[], lang: Lang, trust: Trust): Match | null {
   const safe = trusted(m, seat, from, log, trust);
-  const theirs = replay(m.cfg, log.slice(0, safe), lang);
+  const theirs = rebuild(m, log.slice(0, safe), lang);
   if (!theirs) return null;
-  const useTheirs = safe > m.log.length || (safe === log.length && safe === m.log.length && from < seat);
+  const forged = () => log.some((e) => e[0] === seat && e[1] !== 't' && !trust.authored?.(e)); // benim adıma, hiç yapmadığım bir hamle
+  const settle = trust.clash && apart(m, seat, from, log, trust) && !(trust.clash === 'theirs' && forged()) ? trust.clash : null;
+  if (settle === 'theirs' && safe < log.length) return replay(m.cfg, log, lang); // iki taraf ayrı ayrı oynamış: tek maçta buluşmanın başka yolu yok
+  const useTheirs = settle ? settle === 'theirs' : safe > m.log.length || (safe === log.length && safe === m.log.length && from < seat);
   const [base, other]: [Match, Entry[]] = useTheirs ? [theirs, m.log] : [{ ...m }, log.slice(0, safe)];
   const missing = m.cfg.banners.map((_, s) => {
     const a = of(base.log, s);
@@ -258,8 +313,9 @@ export function digest(m: Match): number {
     m.rng.s, g.exam ?? 0, g.round, g.currentPlayer, g.phase, g.usedQuestionIds, g.winnerId,
     Object.keys(g.orders).sort().map((id) => [id, g.orders[id]]),
     Object.keys(g.regions).map((id) => { const r = g.regions[id]; return [r.owner, r.shields, r.hasFortress, r.isCapital, r.breach ?? null]; }),
-    g.battles && at(g.battles).map((b) => [b.regionId, b.attackers.map((a) => a.id), b.rng.s]),
-    at(m.duels).map((d) => [d.regionId, d.stage, d.question.id, !!d.result, d.battle!.rng.s, d.contest?.score ?? 0, d.pick?.by ?? 0, d.battle!.fields ?? 0,
+    g.volley ?? 0,
+    g.battles && at(g.battles).map((b) => [b.regionId, b.attackers.map((a) => a.id), b.stage, b.tactic ?? 0, b.score ?? 0]),
+    at(m.duels).map((d) => [d.regionId, d.stage, d.question.id, !!d.result, d.pick?.by ?? 0,
       Object.keys(d.sides!).sort().map((id) => [id, d.sides![id].answer, d.sides![id].removed, [...d.sides![id].used]])]),
     g.players.map((p) => [p.gold, p.alive, p.isBot, p.streak, JOKERS.map((k) => p.jokers[k]), p.retreats, p.conquests, p.restUntil ?? 0]),
   ]));

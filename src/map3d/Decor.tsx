@@ -4,7 +4,6 @@ import {
   AdditiveBlending, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DataTexture, DoubleSide, IcosahedronGeometry, InstancedMesh, LinearFilter,
   LinearMipmapLinearFilter, MeshBasicMaterial, MeshLambertMaterial, Object3D, PlaneGeometry, RepeatWrapping, RGBAFormat, ShaderMaterial, SphereGeometry, SRGBColorSpace, TorusGeometry,
 } from 'three';
-import { useFrame } from '@react-three/fiber';
 import type { GameState } from '../types';
 import type { MapTheme } from '../themes/mapThemes';
 import { GREAT_CITIES } from '../data/realms';
@@ -12,7 +11,6 @@ import { MAP_BACKDROP, MAP_HEIGHT, MAP_WIDTH, REGION_MAP } from '../data/regions
 import { inPlay } from '../utils/engine';
 import { BOUNDS, insideRing, LANDS, parsePath, regionAt, ribbon, toX, toZ, type Pt } from './geometry';
 import { join, modelMaterial, paint } from './paint';
-import { shipShape } from './shapes';
 import { tide } from './Water';
 
 /** Masa üstündeki haritanın yarım eni ve boyu. */
@@ -204,38 +202,19 @@ function cloud(): BufferGeometry {
     .map(([x, y, z, s]) => paint(new IcosahedronGeometry(s, 2).scale(1, 0.62, 1).translate(x, y, z), '#ffffff')));
 }
 const Lively = memo(function Lively({ level, shadows }: { level: number; shadows: boolean }) {
-  const { waves, sails, puffs, wave, puff } = useMemo(() => {
+  const { waves, puffs, wave, puff } = useMemo(() => {
     const curl: Pt[] = Array.from({ length: 9 }, (_, i) => [MAP_WIDTH / 2 - 8 + i * 2, MAP_HEIGHT / 2 + Math.sin((i / 8) * Math.PI * 2) * 1.6]);
-    return { waves: seaSpots(150, 16, 3, 26), sails: seaSpots(9, 46, 9, 190), puffs: seaSpots(9, 74, 31, 210), wave: ribbon([curl], 0.45, 0.45, { closed: false }), puff: cloud() };
+    return { waves: seaSpots(150, 16, 3, 26), puffs: seaSpots(9, 74, 31, 210), wave: ribbon([curl], 0.45, 0.45, { closed: false }), puff: cloud() };
   }, []);
-  const refs = { w: useRef<InstancedMesh>(null), s: useRef<InstancedMesh>(null), c: useRef<InstancedMesh>(null) };
+  const refs = { w: useRef<InstancedMesh>(null), c: useRef<InstancedMesh>(null) };
   useLayoutEffect(() => {
     put(refs.w.current, waves, level + 0.4, (i) => 0.8 + ((i * 7) % 5) * 0.13, () => 0);
-    put(refs.s.current, sails, level + 1, (i) => 1.15 + (i % 3) * 0.15, (i) => i * 2.1);
-    const s = refs.s.current!;
-    sails.forEach((_, i) => s.setColorAt(i, new Color(['#f7f0de', '#e8d3a2', '#d9e4ea'][i % 3])));
-    if (s.instanceColor) s.instanceColor.needsUpdate = true;
     put(refs.c.current, puffs, 62, (i) => 24 + ((i * 5) % 4) * 6, (i) => i * 1.3);
   }); // eslint-disable-line react-hooks/exhaustive-deps
-  // Yelkenliler dalgada sallanır ve olduğu yerde küçük bir halka çizer
-  useFrame(() => {
-    const m = refs.s.current;
-    if (!shadows || !m) return;
-    sails.forEach(([x, z], i) => {
-      const t = tide.value * 0.5 + i * 11;
-      temp.position.set(toX(x) + Math.cos(t * 0.21) * 9, level + 1 + Math.sin(t * 1.9) * 0.5, toZ(z) + Math.sin(t * 0.21) * 9);
-      temp.rotation.set(Math.sin(t * 1.3) * 0.07, -t * 0.21, Math.sin(t * 1.7) * 0.1);
-      temp.scale.setScalar(1.15 + (i % 3) * 0.15);
-      temp.updateMatrix();
-      m.setMatrixAt(i, temp.matrix);
-    });
-    m.instanceMatrix.needsUpdate = true;
-  });
   const mats = useMemo(() => ({ wave: new MeshBasicMaterial({ color: '#9fdcdc', transparent: true, opacity: 0.55, side: DoubleSide, depthWrite: false }), cloud: new MeshLambertMaterial({ color: '#ffffff', emissive: '#8fa3ad', emissiveIntensity: 0.35, transparent: true, opacity: 0.9 }) }), []);
   return (
     <>
       {!shadows && <instancedMesh ref={refs.w} args={[wave, mats.wave, waves.length]} />}
-      <instancedMesh ref={refs.s} args={[shipShape(), modelMaterial, sails.length]} castShadow={shadows} />
       {!shadows && <instancedMesh ref={refs.c} args={[puff, mats.cloud, puffs.length]} />}
     </>
   );

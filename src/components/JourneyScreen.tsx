@@ -3,15 +3,13 @@ import { ArrowLeft, Lock, Play, RotateCcw, Star, Swords } from 'lucide-react';
 import { keptGame, useGamePick } from '../store/useGame';
 import { BANNERS, getBanner } from '../data/banners';
 import { CHAPTERS } from '../data/journey';
-import { EXAMS } from '../data/questions/exam';
 import { JOURNEY_LEVELS } from '../config/gameBalance';
-import type { Exam } from '../types';
 import { isUnlocked } from '../utils/journey';
-import { CATEGORY_NAMES, DIFFICULTY_NAMES, EXAM_NAMES, t } from '../utils/i18n';
+import { DIFFICULTY_NAMES, KIND_NAMES, t } from '../utils/i18n';
 import { sfx } from '../utils/sound';
 import { useBack } from '../utils/native';
 import { BannerFlag } from './Banner';
-import { Seg } from './Seg';
+import { KindPicker } from './KindPicker';
 
 export function Stars({ n, size = 16, label }: { n: number; size?: number; label: string }) {
   return (
@@ -45,9 +43,7 @@ export function JourneyScreen() {
       {/* Listeyle kaymaz: hangi soruların geleceği bölüme girmeden hep görünür */}
       <div className="px-4 pb-3 wide:w-72 wide:shrink-0 wide:px-0">
         <div className="sheet framed framed-s mx-auto max-w-md px-3 pb-2.5 pt-2">
-          <Seg label={t(lang, 'questionKind')} value={journey.exam ?? 'general'} onChange={(v) => setJourneyExam(v === 'general' ? null : v as Exam)}
-            items={[['general', t(lang, 'kindGeneral')], ...EXAMS.map((e) => [e, EXAM_NAMES[e]])]} />
-          <p role="status" className="mt-1.5 text-xs font-semibold opacity-80">{journey.exam ? <>{t(lang, `exam_${journey.exam}`)}. {t(lang, 'examNote')}</> : t(lang, 'journeyGeneral')}</p>
+          <KindPicker value={journey.exam} onChange={setJourneyExam} general={t(lang, 'journeyGeneral')} />
         </div>
       </div>
 
@@ -70,7 +66,6 @@ export function JourneyScreen() {
               const stars = journey.stars[c.id] ?? 0;
               const level = JOURNEY_LEVELS[c.id];
               const paused = kept?.chapter === c.id ? kept : null;
-              const fresh = level.categories.filter((k) => i > 0 && !JOURNEY_LEVELS[CHAPTERS[i - 1].id].categories.includes(k));
               return (
                 <li key={c.id} ref={c.id === current ? here : undefined} aria-current={c.id === current ? 'step' : undefined}
                   className={`${open ? `sheet framed framed-s p-2.5 ${c.id === current ? 'framed-lit' : ''}` : 'plate p-3 text-[#e9d3a8] [--c:#3a2214] [--d:#1d1009]'}`}>
@@ -83,7 +78,6 @@ export function JourneyScreen() {
                       <p className="mt-0.5 text-sm">{c.story[lang]}</p>
                       <p className="mt-1.5 text-xs font-semibold opacity-80">
                         {t(lang, 'chapterInfo', { n: level.bots, d: DIFFICULTY_NAMES[level.botLevel][lang], r: level.rounds })}
-                        {!journey.exam && fresh.length > 0 && ` · ${t(lang, 'chapterNew', { c: fresh.map((k) => CATEGORY_NAMES[k][lang]).join(', ') })}`}
                       </p>
                       <div className="mt-2.5 flex gap-2">
                         {paused && (
@@ -97,7 +91,7 @@ export function JourneyScreen() {
                         </button>
                       </div>
                       {paused && (paused.exam ?? null) !== journey.exam && (
-                        <p className="mt-1.5 text-xs opacity-80">{t(lang, 'pausedKind', { k: paused.exam ? EXAM_NAMES[paused.exam] : t(lang, 'kindGeneral') })}</p>
+                        <p className="mt-1.5 text-xs opacity-80">{t(lang, 'pausedKind', { k: paused.exam ? KIND_NAMES[paused.exam][lang] : t(lang, 'kindGeneral') })}</p>
                       )}
                       {paused && paused.players[0].bannerId !== journey.bannerId && (
                         <p className="mt-1.5 text-xs opacity-80">{t(lang, 'pausedAs', { a: getBanner(paused.players[0].bannerId).name[lang] })}</p>

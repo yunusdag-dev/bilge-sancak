@@ -132,6 +132,7 @@ it('kopan oyuncu geri dönünce rakibi soruyu değiştirse de düello sonuçlan�
   const near = attackableRegions(m.game, 'p0')[0];
   m.game.regions[near].owner = 'p1';
   applyMove(m, 1, ['t'], 'tr'); // koptu, yerine bot geçti
+  Object.assign(m.game.players[1], { gold: 0, restUntil: m.game.round }); // bot sefere çıkmasın, yerini korusun
   expect(applyMove(m, 0, ['a', near, 0], 'tr')).not.toBeNull();
   const now = () => duelOf(m, 'p0')!;
   if (!now().contest) {

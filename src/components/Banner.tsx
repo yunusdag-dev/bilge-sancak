@@ -14,9 +14,12 @@ export function BannerBadge({ bannerId, size = 28 }: { bannerId: string; size?: 
   );
 }
 
-/** Direğe çekilmiş sancak (menü, oda ve maç sonu için). */
+/** Direğe çekilmiş sancak (menü, oda ve maç sonu için). Büyükse kumaşı ve kıvrımıyla, küçükse seçilsin diye düz çizilir. */
 export function BannerFlag({ bannerId, className = '', width = 64 }: { bannerId: string; className?: string; width?: number }) {
   const b = getBanner(bannerId);
+  if (width >= 50) return (
+    <img src={`/flags/${b.id}-bez.webp`} alt="" draggable={false} className={`shrink-0 object-cover object-top drop-shadow-lg ${className}`} style={{ width, height: width }} />
+  );
   const pole = Math.max(2, width * 0.05);
   const h = ((width - pole) * 2) / 3;
   return (

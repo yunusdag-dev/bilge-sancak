@@ -18,7 +18,7 @@
   {
     "id": "geography-e-002",
     "category": "geography",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "lang": "tr",
     "question": "Avrupa'nın en uzun nehri hangisidir?",
     "options": [
@@ -132,7 +132,7 @@
   {
     "id": "geography-e-004",
     "category": "geography",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "lang": "tr",
     "question": "Avustralya'nın başkenti neresidir?",
     "options": [
@@ -2838,5 +2838,2701 @@
     "region": "dunya",
     "source": "Vikipedi: K2",
     "v": 4
+  },
+  {
+    "id": "geography-h-043",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Güney Afrika Cumhuriyeti'nin tamamen kendi sınırları içinde kalan (anklav) dağlık krallık ülkesi hangisidir?",
+    "options": [
+      "Esvatini",
+      "Namibya",
+      "Lesotho",
+      "Botsvana"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tüm toprakları deniz seviyesinden 1.400 metrenin üzerinde olan Lesotho, 'Gökyüzündeki Krallık' olarak anılır.",
+    "region": "dunya",
+    "source": "Paket: BS-P09-089",
+    "v": 5
+  },
+  {
+    "id": "geography-h-044",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Afrika'yı milyonlarca yılda ikiye ayırması beklenen dev çöküntü hattı hangisidir?",
+    "options": [
+      "Büyük Kanyon",
+      "San Andreas Fayı",
+      "Doğu Afrika Rift Vadisi",
+      "Mariana Çukuru"
+    ],
+    "correctIndex": 2,
+    "explanation": "Doğu Afrika Rift Sistemi, levhaların birbirinden uzaklaşmasıyla (ıraksak sınır) aktif olarak genişlemektedir.",
+    "region": "dunya",
+    "source": "Paket: BS-P09-091",
+    "v": 5
+  },
+  {
+    "id": "geography-h-045",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Okyanusun karaya en uzak yeri olan ve ömrü biten uzay araçlarının düşürüldüğü bölge hangisidir?",
+    "options": [
+      "Bikini Atolü",
+      "Ümit Burnu",
+      "Nemo Noktası",
+      "Horn Burnu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adını Jules Verne'in Kaptan Nemo karakterinden alan bu noktaya en yakın insanlar çoğu zaman tepesinden geçen ISS astronotlarıdır.",
+    "region": "dunya",
+    "source": "Paket: BS-P09-092",
+    "v": 5
+  },
+  {
+    "id": "geography-h-046",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dört yarımkürenin tamamında toprağı bulunan Pasifik ada ülkesi hangisidir?",
+    "options": [
+      "Tonga",
+      "Fiji",
+      "Kiribati",
+      "Samoa"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hem Ekvator hem de 180° meridyeni Kiribati'nin adaları arasından geçtiği için dört yarımkürede birden toprağı vardır.",
+    "region": "dunya",
+    "source": "Paket: BS-P09-095",
+    "v": 5
+  },
+  {
+    "id": "geography-e-063",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çayıyla ünlü Doğu Karadeniz ilimiz hangisidir?",
+    "options": [
+      "Samsun",
+      "Rize",
+      "Sinop",
+      "Amasya"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bol yağış ve ılıman hava çay yetiştirmeye çok uygundur.",
+    "region": "dunya",
+    "source": "Özgün: cografya-001",
+    "v": 5
+  },
+  {
+    "id": "geography-e-064",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Baklavası ve fıstığıyla ünlü ilimiz hangisidir?",
+    "options": [
+      "Trabzon",
+      "Gaziantep",
+      "Bolu",
+      "Edirne"
+    ],
+    "correctIndex": 1,
+    "explanation": "Antep baklavası AB'de coğrafi işaret alan ilk Türk ürünüdür.",
+    "region": "dunya",
+    "source": "Özgün: cografya-002",
+    "v": 5
+  },
+  {
+    "id": "geography-e-065",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Leblebisiyle ünlü ilimiz hangisidir?",
+    "options": [
+      "Rize",
+      "Hatay",
+      "Muğla",
+      "Çorum"
+    ],
+    "correctIndex": 3,
+    "explanation": "Çorum, Hitit başkenti Hattuşa'ya da ev sahipliği yapar.",
+    "region": "dunya",
+    "source": "Özgün: cografya-003",
+    "v": 5
+  },
+  {
+    "id": "geography-e-066",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Pişmaniyesiyle ünlü ilimiz hangisidir?",
+    "options": [
+      "Kocaeli",
+      "Konya",
+      "Adana",
+      "Van"
+    ],
+    "correctIndex": 0,
+    "explanation": "İzmit pişmaniyesi en bilinen yerel tatlılardandır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-004",
+    "v": 5
+  },
+  {
+    "id": "geography-e-067",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çinileri ve porseleniyle ünlü ilimiz hangisidir?",
+    "options": [
+      "Ordu",
+      "Mardin",
+      "Kütahya",
+      "Hakkâri"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kütahya, İznik'le birlikte çini sanatının merkezidir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-005",
+    "v": 5
+  },
+  {
+    "id": "geography-e-068",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Elmasıyla ve kral mezarlarıyla ünlü Karadeniz ilimiz hangisidir?",
+    "options": [
+      "Zonguldak",
+      "Bartın",
+      "Amasya",
+      "Rize"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kral kaya mezarları Pontus krallarına aittir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-006",
+    "v": 5
+  },
+  {
+    "id": "geography-e-069",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Taş evleriyle ünlü, Mezopotamya'ya bakan ilimiz hangisidir?",
+    "options": [
+      "Mardin",
+      "Bolu",
+      "Sakarya",
+      "Tekirdağ"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mardin'in evleri sarı kalker taşından yapılmıştır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-007",
+    "v": 5
+  },
+  {
+    "id": "geography-m-063",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osmanlı evleriyle ünlü Safranbolu'nun bağlı olduğu bölge hangisidir?",
+    "options": [
+      "Marmara",
+      "Ege",
+      "İç Anadolu",
+      "Karadeniz"
+    ],
+    "correctIndex": 3,
+    "explanation": "Safranbolu Karabük'e bağlıdır ve UNESCO listesindedir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-008",
+    "v": 5
+  },
+  {
+    "id": "geography-m-064",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ani Harabeleri hangi komşu ülkenin sınırındadır?",
+    "options": [
+      "Gürcistan",
+      "Ermenistan",
+      "İran",
+      "Irak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arpaçay, ören yeri ile Ermenistan'ı birbirinden ayırır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-009",
+    "v": 5
+  },
+  {
+    "id": "geography-m-065",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sümela Manastırı hangi vadinin yamacındadır?",
+    "options": [
+      "Ihlara",
+      "Altındere",
+      "Göksu",
+      "Munzur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Manastır Trabzon'un Maçka ilçesindedir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-010",
+    "v": 5
+  },
+  {
+    "id": "geography-m-066",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ihlara Vadisi hangi ilimizdedir?",
+    "options": [
+      "Artvin",
+      "Burdur",
+      "Manisa",
+      "Aksaray"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vadiden Melendiz Çayı geçer ve kaya kiliseleri bulunur.",
+    "region": "dunya",
+    "source": "Özgün: cografya-011",
+    "v": 5
+  },
+  {
+    "id": "geography-m-067",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Köprülü Kanyon hangi ilimizdedir?",
+    "options": [
+      "Antalya",
+      "Kastamonu",
+      "Uşak",
+      "Tunceli"
+    ],
+    "correctIndex": 0,
+    "explanation": "Köprüçay üzerindeki kanyon rafting sporuyla ünlüdür.",
+    "region": "dunya",
+    "source": "Özgün: cografya-012",
+    "v": 5
+  },
+  {
+    "id": "geography-m-068",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Truva Antik Kenti hangi ilimizdedir?",
+    "options": [
+      "Balıkesir",
+      "İzmir",
+      "Çanakkale",
+      "Bursa"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kent, Hisarlık Tepesi'nde kazılmıştır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-013",
+    "v": 5
+  },
+  {
+    "id": "geography-m-069",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Zeugma mozaikleri hangi ilimizdeki müzede sergilenir?",
+    "options": [
+      "Hatay",
+      "Adana",
+      "Gaziantep",
+      "Diyarbakır"
+    ],
+    "correctIndex": 2,
+    "explanation": "\"Çingene Kızı\" mozaiği müzenin en ünlü eseridir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-014",
+    "v": 5
+  },
+  {
+    "id": "geography-m-070",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Akdamar Kilisesi hangi gölümüzdeki adadadır?",
+    "options": [
+      "Van Gölü",
+      "Eğirdir Gölü",
+      "Sapanca Gölü",
+      "İznik Gölü"
+    ],
+    "correctIndex": 0,
+    "explanation": "10. yüzyıldan kalan kilise taş kabartmalarıyla ünlüdür.",
+    "region": "dunya",
+    "source": "Özgün: cografya-015",
+    "v": 5
+  },
+  {
+    "id": "geography-m-071",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Selçuklu mezar taşlarıyla ünlü Ahlat hangi ilimize bağlıdır?",
+    "options": [
+      "Muş",
+      "Van",
+      "Siirt",
+      "Bitlis"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ahlat, Van Gölü'nün kuzeybatı kıyısındadır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-016",
+    "v": 5
+  },
+  {
+    "id": "geography-m-072",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Erciyes Dağı'nın yükseldiği bölge hangisidir?",
+    "options": [
+      "Doğu Anadolu",
+      "İç Anadolu",
+      "Akdeniz",
+      "Karadeniz"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sönmüş bir yanardağ olan Erciyes 3.900 metreyi aşar.",
+    "region": "dunya",
+    "source": "Özgün: cografya-017",
+    "v": 5
+  },
+  {
+    "id": "geography-m-073",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'nin en batıdaki noktası hangi adadadır?",
+    "options": [
+      "Bozcaada",
+      "Gökçeada",
+      "Cunda",
+      "Avşa"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ülkenin en batı ucu adadaki İncirburnu'dur.",
+    "region": "dunya",
+    "source": "Özgün: cografya-018",
+    "v": 5
+  },
+  {
+    "id": "geography-m-074",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Marmara'yı Ege'ye bağlayan boğazı aşan 2022 yapımı köprü hangisidir?",
+    "options": [
+      "Osmangazi Köprüsü",
+      "Yavuz Sultan Selim Köprüsü",
+      "15 Temmuz Köprüsü",
+      "1915 Çanakkale Köprüsü"
+    ],
+    "correctIndex": 3,
+    "explanation": "2023 metrelik orta açıklığıyla dünyada ilk sıraya yerleşti.",
+    "region": "dunya",
+    "source": "Özgün: cografya-019",
+    "v": 5
+  },
+  {
+    "id": "geography-m-075",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İstanbul Boğazı'nın altından geçen raylı ulaşım hattı hangisidir?",
+    "options": [
+      "Marmaray",
+      "Metrobüs",
+      "Tünel",
+      "Füniküler"
+    ],
+    "correctIndex": 0,
+    "explanation": "Marmaray 2013'te açıldı.",
+    "region": "dunya",
+    "source": "Özgün: cografya-020",
+    "v": 5
+  },
+  {
+    "id": "geography-m-076",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atatürk Barajı hangi nehrin üzerindedir?",
+    "options": [
+      "Dicle",
+      "Sakarya",
+      "Fırat",
+      "Gediz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Atatürk Barajı, GAP'ın en büyük barajıdır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-021",
+    "v": 5
+  },
+  {
+    "id": "geography-m-077",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "GAP hangi bölgemizin kalkınma projesidir?",
+    "options": [
+      "Ege",
+      "Marmara",
+      "Güneydoğu Anadolu",
+      "Karadeniz"
+    ],
+    "correctIndex": 2,
+    "explanation": "Proje sulama ve elektrik üretimi için barajlar içerir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-022",
+    "v": 5
+  },
+  {
+    "id": "geography-h-047",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Türkiye'nin en derin vadilerinden Valla Kanyonu hangi ilimizdedir?",
+    "options": [
+      "Kastamonu",
+      "Mersin",
+      "Bolu",
+      "Giresun"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kanyon, Küre Dağları'nın içindedir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-023",
+    "v": 5
+  },
+  {
+    "id": "geography-h-048",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Munzur Vadisi Milli Parkı hangi ilimizdedir?",
+    "options": [
+      "Bingöl",
+      "Muş",
+      "Sivas",
+      "Tunceli"
+    ],
+    "correctIndex": 3,
+    "explanation": "Munzur, zengin bitki örtüsüyle tanınır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-024",
+    "v": 5
+  },
+  {
+    "id": "geography-h-049",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Gediz Nehri hangi denize dökülür?",
+    "options": [
+      "Akdeniz",
+      "Ege Denizi",
+      "Karadeniz",
+      "Marmara Denizi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gediz İzmir'in kuzeyinde denize ulaşır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-025",
+    "v": 5
+  },
+  {
+    "id": "geography-h-050",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Yeşilırmak hangi ilimizde denize dökülür?",
+    "options": [
+      "Ordu",
+      "Samsun",
+      "Sinop",
+      "Rize"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nehir, Çarşamba Ovası'nda delta oluşturur.",
+    "region": "dunya",
+    "source": "Özgün: cografya-026",
+    "v": 5
+  },
+  {
+    "id": "geography-h-051",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Asi Nehri denize hangi ilimizde dökülür?",
+    "options": [
+      "Adana",
+      "Mersin",
+      "Antalya",
+      "Hatay"
+    ],
+    "correctIndex": 3,
+    "explanation": "Asi, Lübnan'dan doğup Suriye'den geçer.",
+    "region": "dunya",
+    "source": "Özgün: cografya-027",
+    "v": 5
+  },
+  {
+    "id": "geography-h-052",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Türkiye'nin en uzun kara sınırı hangi ülkeyledir?",
+    "options": [
+      "Suriye",
+      "İran",
+      "Irak",
+      "Yunanistan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Suriye sınırı yaklaşık 900 kilometredir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-028",
+    "v": 5
+  },
+  {
+    "id": "geography-h-053",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kapıkule Sınır Kapısı bizi hangi ülkeye bağlar?",
+    "options": [
+      "Yunanistan",
+      "Gürcistan",
+      "Bulgaristan",
+      "İran"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kapıkule Edirne'dedir ve Avrupa'nın en işlek kara kapılarındandır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-029",
+    "v": 5
+  },
+  {
+    "id": "geography-h-054",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Sarp Sınır Kapısı hangi ülkeye açılır?",
+    "options": [
+      "Ermenistan",
+      "İran",
+      "Gürcistan",
+      "Bulgaristan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kapı Artvin'in Hopa-Kemalpaşa kıyısındadır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-030",
+    "v": 5
+  },
+  {
+    "id": "geography-h-055",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Habur Sınır Kapısı hangi ülkeye açılır?",
+    "options": [
+      "Irak",
+      "İran",
+      "Suriye",
+      "Ermenistan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Habur, Şırnak'ın Silopi ilçesindedir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-031",
+    "v": 5
+  },
+  {
+    "id": "geography-e-070",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Hollanda hangi çiçeğiyle ünlüdür?",
+    "options": [
+      "Papatya",
+      "Orkide",
+      "Zambak",
+      "Lale"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lale Avrupa'ya Osmanlı topraklarından gitmiştir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-032",
+    "v": 5
+  },
+  {
+    "id": "geography-e-071",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kangurusuyla ünlü ülke hangisidir?",
+    "options": [
+      "Hindistan",
+      "Avustralya",
+      "Kanada",
+      "Mısır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kanguru ülkenin armasında da yer alır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-033",
+    "v": 5
+  },
+  {
+    "id": "geography-m-078",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bayrağında ejderha bulunan Himalaya ülkesi hangisidir?",
+    "options": [
+      "Nepal",
+      "Bhutan",
+      "Tayland",
+      "Vietnam"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bhutan halkı ülkesine \"Gök Gürültüsü Ejderhası Ülkesi\" der.",
+    "region": "dunya",
+    "source": "Özgün: cografya-034",
+    "v": 5
+  },
+  {
+    "id": "geography-m-079",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bayrağında kendi haritası bulunan Akdeniz ada ülkesi hangisidir?",
+    "options": [
+      "Malta",
+      "İzlanda",
+      "Bahreyn",
+      "Kıbrıs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Haritanın altında iki zeytin dalı yer alır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-035",
+    "v": 5
+  },
+  {
+    "id": "geography-e-072",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Big Ben saat kulesi hangi şehirdedir?",
+    "options": [
+      "Londra",
+      "Dublin",
+      "New York",
+      "Brüksel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Big Ben aslında kuledeki büyük çanın adıdır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-036",
+    "v": 5
+  },
+  {
+    "id": "geography-e-073",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kurtarıcı İsa heykeli hangi şehirdedir?",
+    "options": [
+      "Lizbon",
+      "Buenos Aires",
+      "Rio de Janeiro",
+      "Lima"
+    ],
+    "correctIndex": 2,
+    "explanation": "Heykel Corcovado Dağı'nın tepesindedir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-037",
+    "v": 5
+  },
+  {
+    "id": "geography-e-074",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Sidney Opera Binası hangi kıtadadır?",
+    "options": [
+      "Avrupa",
+      "Asya",
+      "Avustralya",
+      "Afrika"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yapının çatısı yelkenlere benzetilir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-038",
+    "v": 5
+  },
+  {
+    "id": "geography-m-080",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kremlin ve Kızıl Meydan hangi ülkededir?",
+    "options": [
+      "Rusya",
+      "Ukrayna",
+      "Polonya",
+      "Bulgaristan"
+    ],
+    "correctIndex": 0,
+    "explanation": "İkisi de Moskova'nın merkezindedir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-039",
+    "v": 5
+  },
+  {
+    "id": "geography-m-081",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Alhambra (Elhamra) Sarayı hangi ülkededir?",
+    "options": [
+      "Fas",
+      "Portekiz",
+      "İtalya",
+      "İspanya"
+    ],
+    "correctIndex": 3,
+    "explanation": "Saray, Endülüs'ün son döneminden kalmadır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-040",
+    "v": 5
+  },
+  {
+    "id": "geography-m-082",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyanın en yüksek binası Burj Khalifa hangi ülkededir?",
+    "options": [
+      "Katar",
+      "Birleşik Arap Emirlikleri",
+      "Suudi Arabistan",
+      "Malezya"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bina 828 metre yüksekliğindedir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-041",
+    "v": 5
+  },
+  {
+    "id": "geography-m-083",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Petronas İkiz Kuleleri hangi şehirdedir?",
+    "options": [
+      "Singapur",
+      "Kuala Lumpur",
+      "Bangkok",
+      "Cakarta"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kuleler Malezya'nın simgesidir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-042",
+    "v": 5
+  },
+  {
+    "id": "geography-m-084",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Vezüv Yanardağı hangi şehrin yakınındadır?",
+    "options": [
+      "Roma",
+      "Milano",
+      "Torino",
+      "Napoli"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vezüv MS 79'daki patlamasıyla Pompeii'yi gömdü.",
+    "region": "dunya",
+    "source": "Özgün: cografya-043",
+    "v": 5
+  },
+  {
+    "id": "geography-m-085",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Etna Yanardağı hangi ülkededir?",
+    "options": [
+      "İtalya",
+      "Yunanistan",
+      "İzlanda",
+      "Japonya"
+    ],
+    "correctIndex": 0,
+    "explanation": "Etna, Avrupa'nın en etkin yanardağlarındandır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-044",
+    "v": 5
+  },
+  {
+    "id": "geography-m-086",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Matterhorn Dağı hangi sıradağlardadır?",
+    "options": [
+      "Karpatlar",
+      "Toroslar",
+      "Alpler",
+      "Kafkaslar"
+    ],
+    "correctIndex": 2,
+    "explanation": "Piramide benzeyen zirve İsviçre-İtalya sınırındadır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-045",
+    "v": 5
+  },
+  {
+    "id": "geography-m-087",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Alplerin en yüksek zirvesi hangisidir?",
+    "options": [
+      "Matterhorn",
+      "Eiger",
+      "Mont Blanc",
+      "Zugspitze"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mont Blanc yaklaşık 4.800 metredir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-046",
+    "v": 5
+  },
+  {
+    "id": "geography-m-088",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kuzey Amerika'nın en yüksek dağı hangisidir?",
+    "options": [
+      "Denali",
+      "Rainier",
+      "Logan",
+      "Whitney"
+    ],
+    "correctIndex": 0,
+    "explanation": "Denali Alaska'dadır ve 6.190 metredir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-047",
+    "v": 5
+  },
+  {
+    "id": "geography-h-056",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Antarktika'nın en yüksek dağı hangisidir?",
+    "options": [
+      "Erebus",
+      "Denali",
+      "Elbrus",
+      "Vinson"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vinson Masifi 4.892 metredir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-048",
+    "v": 5
+  },
+  {
+    "id": "geography-m-089",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Büyük Kanyon hangi ABD eyaletindedir?",
+    "options": [
+      "Teksas",
+      "Arizona",
+      "Florida",
+      "Ohio"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kanyonu Colorado Nehri oymuştur.",
+    "region": "dunya",
+    "source": "Özgün: cografya-049",
+    "v": 5
+  },
+  {
+    "id": "geography-m-090",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yellowstone Milli Parkı en çok neyiyle tanınır?",
+    "options": [
+      "Çölleriyle",
+      "Gayzerleriyle",
+      "Buzullarıyla",
+      "Mercanlarıyla"
+    ],
+    "correctIndex": 1,
+    "explanation": "1872'de kurulan park, dünyanın ilk milli parkı sayılır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-050",
+    "v": 5
+  },
+  {
+    "id": "geography-m-091",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hollywood hangi ABD eyaletindedir?",
+    "options": [
+      "New York",
+      "Nevada",
+      "Teksas",
+      "Kaliforniya"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hollywood, Los Angeles'ın bir semtidir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-051",
+    "v": 5
+  },
+  {
+    "id": "geography-m-092",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Las Vegas hangi ABD eyaletindedir?",
+    "options": [
+      "Nevada",
+      "Utah",
+      "Kaliforniya",
+      "Colorado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kent Mojave Çölü'nde kuruludur.",
+    "region": "dunya",
+    "source": "Özgün: cografya-052",
+    "v": 5
+  },
+  {
+    "id": "geography-m-093",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yüzölçümü en küçük kıta hangisidir?",
+    "options": [
+      "Avrupa",
+      "Antarktika",
+      "Avustralya",
+      "Güney Amerika"
+    ],
+    "correctIndex": 2,
+    "explanation": "Avustralya yaklaşık 7,7 milyon kilometrekaredir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-053",
+    "v": 5
+  },
+  {
+    "id": "geography-m-094",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Nüfusu en kalabalık kıta hangisidir?",
+    "options": [
+      "Afrika",
+      "Avrupa",
+      "Asya",
+      "Kuzey Amerika"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dünya nüfusunun yaklaşık yüzde 60'ı Asya'da yaşar.",
+    "region": "dunya",
+    "source": "Özgün: cografya-054",
+    "v": 5
+  },
+  {
+    "id": "geography-e-075",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Hindistan'ın kutsal sayılan büyük nehri hangisidir?",
+    "options": [
+      "Ganj",
+      "Mekong",
+      "İndus",
+      "Sarı Irmak"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ganj Himalayalar'dan doğar, Bengal Körfezi'ne dökülür.",
+    "region": "dunya",
+    "source": "Özgün: cografya-055",
+    "v": 5
+  },
+  {
+    "id": "geography-m-095",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Vietnam'dan denize dökülen Güneydoğu Asya nehri hangisidir?",
+    "options": [
+      "Ganj",
+      "Yangtze",
+      "Amur",
+      "Mekong"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mekong altı ülkeden geçer.",
+    "region": "dunya",
+    "source": "Özgün: cografya-056",
+    "v": 5
+  },
+  {
+    "id": "geography-m-096",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mississippi Nehri hangi körfeze dökülür?",
+    "options": [
+      "Hudson Körfezi",
+      "Meksika Körfezi",
+      "Basra Körfezi",
+      "Kaliforniya Körfezi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nehir New Orleans yakınında denize ulaşır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-057",
+    "v": 5
+  },
+  {
+    "id": "geography-m-097",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ren Nehri hangi denize dökülür?",
+    "options": [
+      "Baltık Denizi",
+      "Kuzey Denizi",
+      "Akdeniz",
+      "Karadeniz"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ren Alplerden doğar, Hollanda'da denize ulaşır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-058",
+    "v": 5
+  },
+  {
+    "id": "geography-m-098",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Victoria Şelalesi hangi iki ülkenin sınırındadır?",
+    "options": [
+      "Kenya ve Uganda",
+      "Brezilya ve Arjantin",
+      "Mısır ve Sudan",
+      "Zambiya ve Zimbabve"
+    ],
+    "correctIndex": 3,
+    "explanation": "Şelalenin yerel adı \"gürleyen duman\" anlamına gelir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-059",
+    "v": 5
+  },
+  {
+    "id": "geography-m-099",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Iguazu Şelaleleri hangi iki ülkenin sınırındadır?",
+    "options": [
+      "Arjantin ve Brezilya",
+      "Peru ve Şili",
+      "Kolombiya ve Ekvador",
+      "Bolivya ve Peru"
+    ],
+    "correctIndex": 0,
+    "explanation": "Şelale 275 kadar ayrı akıştan oluşur.",
+    "region": "dunya",
+    "source": "Özgün: cografya-060",
+    "v": 5
+  },
+  {
+    "id": "geography-h-057",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Afrika'nın yüzölçümü en büyük gölü hangisidir?",
+    "options": [
+      "Tanganika Gölü",
+      "Malavi Gölü",
+      "Victoria Gölü",
+      "Çad Gölü"
+    ],
+    "correctIndex": 2,
+    "explanation": "Göl Uganda, Kenya ve Tanzanya arasında paylaşılır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-061",
+    "v": 5
+  },
+  {
+    "id": "geography-h-058",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Yüzölçümü bakımından Afrika'nın en büyük ülkesi hangisidir?",
+    "options": [
+      "Sudan",
+      "Libya",
+      "Cezayir",
+      "Nijerya"
+    ],
+    "correctIndex": 2,
+    "explanation": "2011'de Sudan bölününce ilk sıraya Cezayir geçti.",
+    "region": "dunya",
+    "source": "Özgün: cografya-062",
+    "v": 5
+  },
+  {
+    "id": "geography-h-059",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "BM üyesi ülkelerin en genci (2011) hangisidir?",
+    "options": [
+      "Güney Sudan",
+      "Kosova",
+      "Karadağ",
+      "Doğu Timor"
+    ],
+    "correctIndex": 0,
+    "explanation": "Başkenti Juba'dır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-063",
+    "v": 5
+  },
+  {
+    "id": "geography-m-100",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Moğolistan ile Çin arasındaki büyük çöl hangisidir?",
+    "options": [
+      "Kalahari",
+      "Thar",
+      "Namib",
+      "Gobi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Gobi'de çok sayıda dinozor fosili bulunmuştur.",
+    "region": "dunya",
+    "source": "Özgün: cografya-064",
+    "v": 5
+  },
+  {
+    "id": "geography-m-101",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sırbistan'ın başkenti neresidir?",
+    "options": [
+      "Niş",
+      "Belgrad",
+      "Novi Sad",
+      "Üsküp"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kent, Tuna ile Sava'nın birleştiği yerdedir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-065",
+    "v": 5
+  },
+  {
+    "id": "geography-m-102",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kuzey Makedonya'nın başkenti neresidir?",
+    "options": [
+      "Priştine",
+      "Üsküp",
+      "Tiran",
+      "Manastır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ünlü Taş Köprü, Vardar Nehri üzerindedir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-066",
+    "v": 5
+  },
+  {
+    "id": "geography-m-103",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Arnavutluk'un başkenti neresidir?",
+    "options": [
+      "Priştine",
+      "Podgorica",
+      "Durres",
+      "Tiran"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kent, Adriyatik kıyısına yaklaşık 30 kilometre uzaktadır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-067",
+    "v": 5
+  },
+  {
+    "id": "geography-m-104",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Filipinler'in başkenti neresidir?",
+    "options": [
+      "Manila",
+      "Cebu",
+      "Cakarta",
+      "Hanoi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Filipinler 7 binden fazla adadan oluşur.",
+    "region": "dunya",
+    "source": "Özgün: cografya-068",
+    "v": 5
+  },
+  {
+    "id": "geography-h-060",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kosova'nın başkenti neresidir?",
+    "options": [
+      "Prizren",
+      "Üsküp",
+      "Priştine",
+      "Tiran"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kosova 2008'de bağımsızlığını ilan etti.",
+    "region": "dunya",
+    "source": "Özgün: cografya-069",
+    "v": 5
+  },
+  {
+    "id": "geography-h-061",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Uruguay'ın başkenti neresidir?",
+    "options": [
+      "Asunción",
+      "La Paz",
+      "Montevideo",
+      "Santiago"
+    ],
+    "correctIndex": 2,
+    "explanation": "İlk Dünya Kupası 1930'da bu kentte yapıldı.",
+    "region": "dunya",
+    "source": "Özgün: cografya-070",
+    "v": 5
+  },
+  {
+    "id": "geography-h-062",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Senegal'in başkenti neresidir?",
+    "options": [
+      "Dakar",
+      "Bamako",
+      "Abuja",
+      "Accra"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dakar, Afrika anakarasının en batı ucundadır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-071",
+    "v": 5
+  },
+  {
+    "id": "geography-h-063",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Malta'nın başkenti neresidir?",
+    "options": [
+      "Mdina",
+      "Sliema",
+      "Palermo",
+      "Valletta"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kent adını şövalyelerin önderi La Valette'ten alır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-072",
+    "v": 5
+  },
+  {
+    "id": "geography-m-105",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hırvatistan'ın surlarıyla ünlü sahil kenti hangisidir?",
+    "options": [
+      "Split",
+      "Dubrovnik",
+      "Kotor",
+      "Budva"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dubrovnik'e \"Adriyatik'in İncisi\" denir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-073",
+    "v": 5
+  },
+  {
+    "id": "geography-m-106",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mostar Köprüsü hangi ülkededir?",
+    "options": [
+      "Sırbistan",
+      "Bosna-Hersek",
+      "Hırvatistan",
+      "Karadağ"
+    ],
+    "correctIndex": 1,
+    "explanation": "Köprüyü Mimar Hayreddin yaptı; 1993'te yıkıldı, 2004'te yeniden açıldı.",
+    "region": "dunya",
+    "source": "Özgün: cografya-074",
+    "v": 5
+  },
+  {
+    "id": "geography-h-064",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Adını \"zengin kıyı\"dan alan Orta Amerika ülkesi hangisidir?",
+    "options": [
+      "Panama",
+      "Honduras",
+      "Nikaragua",
+      "Kosta Rika"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kosta Rika 1948'de ordusunu kaldırdı.",
+    "region": "dunya",
+    "source": "Özgün: cografya-075",
+    "v": 5
+  },
+  {
+    "id": "geography-e-076",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Güneş hangi yönden doğar?",
+    "options": [
+      "Doğu",
+      "Batı",
+      "Kuzey",
+      "Güney"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dünya batıdan doğuya döndüğü için Güneş doğudan doğar.",
+    "region": "dunya",
+    "source": "Özgün: cografya-076",
+    "v": 5
+  },
+  {
+    "id": "geography-e-077",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dört yanı suyla çevrili kara parçasına ne denir?",
+    "options": [
+      "Yarımada",
+      "Burun",
+      "Ada",
+      "Körfez"
+    ],
+    "correctIndex": 2,
+    "explanation": "Üç yanı suyla çevriliyse yarımada denir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-077",
+    "v": 5
+  },
+  {
+    "id": "geography-e-078",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Üç yanı suyla çevrili kara parçasına ne ad verilir?",
+    "options": [
+      "Ada",
+      "Koy",
+      "Yarımada",
+      "Plato"
+    ],
+    "correctIndex": 2,
+    "explanation": "Anadolu da büyük bir yarımadadır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-078",
+    "v": 5
+  },
+  {
+    "id": "geography-m-107",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Deniz suyunun günde iki kez yükselip alçalmasına ne ad verilir?",
+    "options": [
+      "Gelgit",
+      "Tsunami",
+      "Akıntı",
+      "Dalga"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gelgitin en önemli nedeni Ay'ın çekimidir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-079",
+    "v": 5
+  },
+  {
+    "id": "geography-m-108",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Deniz tabanındaki depremin yol açtığı dev dalgalara ne denir?",
+    "options": [
+      "Gelgit",
+      "Hortum",
+      "Muson",
+      "Tsunami"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sözcük Japoncada \"liman dalgası\" anlamına gelir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-080",
+    "v": 5
+  },
+  {
+    "id": "geography-h-065",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Rüzgârın hızını sınıflandıran ölçek hangisidir?",
+    "options": [
+      "Richter",
+      "Beaufort",
+      "Mercalli",
+      "Kelvin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ölçek 0'dan 12'ye kadar gider.",
+    "region": "dunya",
+    "source": "Özgün: cografya-081",
+    "v": 5
+  },
+  {
+    "id": "geography-e-079",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Keşkeği ve yaprak sarmasıyla bilinen, Tokat'la komşu Yeşilırmak kenti hangisidir?",
+    "options": [
+      "Burdur",
+      "Amasya",
+      "Kilis",
+      "Muş"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yeşilırmak kentin ortasından geçer.",
+    "region": "dunya",
+    "source": "Özgün: cografya-082",
+    "v": 5
+  },
+  {
+    "id": "geography-e-080",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Pamukkale'nin beyaz basamaklarına ne ad verilir?",
+    "options": [
+      "Lav",
+      "Mercan",
+      "Buzul",
+      "Traverten"
+    ],
+    "correctIndex": 3,
+    "explanation": "Travertenler kireçli sıcak suyun çökelmesiyle oluşur.",
+    "region": "dunya",
+    "source": "Özgün: cografya-083",
+    "v": 5
+  },
+  {
+    "id": "geography-e-081",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kapadokya'daki ilginç kaya şekillerine ne ad verilir?",
+    "options": [
+      "Peribacası",
+      "Traverten",
+      "Obruk",
+      "Falez"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yumuşak tüfün yağmur ve rüzgârla aşınmasıyla oluşurlar.",
+    "region": "dunya",
+    "source": "Özgün: cografya-084",
+    "v": 5
+  },
+  {
+    "id": "geography-m-109",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kapadokya'daki ünlü yer altı şehri hangisidir?",
+    "options": [
+      "Çatalhöyük",
+      "Safranbolu",
+      "Derinkuyu",
+      "Hasankeyf"
+    ],
+    "correctIndex": 2,
+    "explanation": "Derinkuyu yaklaşık 85 metre derinliğe iner.",
+    "region": "dunya",
+    "source": "Özgün: cografya-085",
+    "v": 5
+  },
+  {
+    "id": "geography-m-110",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ilısu Barajı'nın suları altında kalan tarihî ilçe hangisidir?",
+    "options": [
+      "Halfeti",
+      "Midyat",
+      "Hasankeyf",
+      "Mudurnu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Batman'daki ilçenin bazı eserleri yeni yerine taşındı.",
+    "region": "dunya",
+    "source": "Özgün: cografya-086",
+    "v": 5
+  },
+  {
+    "id": "geography-m-111",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fırtına Vadisi ve Ayder Yaylası hangi ilimizdedir?",
+    "options": [
+      "Rize",
+      "Trabzon",
+      "Giresun",
+      "Ordu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ayder, Çamlıhemşin ilçesindedir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-087",
+    "v": 5
+  },
+  {
+    "id": "geography-m-112",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uzungöl hangi ilimizdedir?",
+    "options": [
+      "Rize",
+      "Bolu",
+      "Artvin",
+      "Trabzon"
+    ],
+    "correctIndex": 3,
+    "explanation": "Göl Çaykara ilçesindedir.",
+    "region": "dunya",
+    "source": "Özgün: cografya-088",
+    "v": 5
+  },
+  {
+    "id": "geography-m-113",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yedigöller Milli Parkı hangi ilimizdedir?",
+    "options": [
+      "Düzce",
+      "Bolu",
+      "Sakarya",
+      "Kütahya"
+    ],
+    "correctIndex": 1,
+    "explanation": "Parkta heyelanla oluşmuş yedi küçük göl vardır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-089",
+    "v": 5
+  },
+  {
+    "id": "geography-m-114",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kelebekler Vadisi hangi ilçemizdedir?",
+    "options": [
+      "Bodrum",
+      "Fethiye",
+      "Alanya",
+      "Kaş"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vadi Muğla'da, denize açılan dik yamaçlar arasındadır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-090",
+    "v": 5
+  },
+  {
+    "id": "geography-m-115",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kaz Dağları'nın mitolojideki adı nedir?",
+    "options": [
+      "Olimpos",
+      "Parnassos",
+      "Tmolos",
+      "İda"
+    ],
+    "correctIndex": 3,
+    "explanation": "Efsanedeki güzellik yarışması burada geçer.",
+    "region": "dunya",
+    "source": "Özgün: cografya-091",
+    "v": 5
+  },
+  {
+    "id": "geography-h-066",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Türkiye'nin kuş göçünü izlemek için ünlü Kars gölü hangisidir?",
+    "options": [
+      "Kuyucuk Gölü",
+      "Abant Gölü",
+      "Bafa Gölü",
+      "Sapanca Gölü"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kuyucuk Gölü Doğu Anadolu'nun önemli kuş alanlarındandır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-092",
+    "v": 5
+  },
+  {
+    "id": "geography-m-116",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Büyük Okyanus'taki Hawaii Adaları hangi ülkeye bağlıdır?",
+    "options": [
+      "Japonya",
+      "Avustralya",
+      "ABD",
+      "Fransa"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hawaii 1959'da ABD'nin 50. eyaleti oldu.",
+    "region": "dunya",
+    "source": "Özgün: cografya-093",
+    "v": 5
+  },
+  {
+    "id": "geography-m-117",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Girit Adası hangi ülkeye aittir?",
+    "options": [
+      "İtalya",
+      "Kıbrıs",
+      "Yunanistan",
+      "Malta"
+    ],
+    "correctIndex": 2,
+    "explanation": "Girit, Minos uygarlığının merkeziydi.",
+    "region": "dunya",
+    "source": "Özgün: cografya-094",
+    "v": 5
+  },
+  {
+    "id": "geography-m-118",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Korsika Adası hangi ülkeye bağlıdır?",
+    "options": [
+      "Fransa",
+      "İtalya",
+      "İspanya",
+      "Yunanistan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Napolyon bu adada doğdu.",
+    "region": "dunya",
+    "source": "Özgün: cografya-095",
+    "v": 5
+  },
+  {
+    "id": "geography-h-067",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kanarya Adaları hangi ülkeye bağlıdır?",
+    "options": [
+      "Portekiz",
+      "Fas",
+      "Fransa",
+      "İspanya"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adalar Afrika'nın kuzeybatı açıklarındadır.",
+    "region": "dunya",
+    "source": "Özgün: cografya-096",
+    "v": 5
+  },
+  {
+    "id": "geography-m-119",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Adaları ve temizliğiyle ünlü, adı \"aslan şehri\" anlamına gelen ülke hangisidir?",
+    "options": [
+      "Malezya",
+      "Singapur",
+      "Sri Lanka",
+      "Filipinler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Simgesi, yarı aslan yarı balık olan Merlion'dur.",
+    "region": "dunya",
+    "source": "Özgün: cografya-097",
+    "v": 5
+  },
+  {
+    "id": "geography-e-082",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Özgürlük Heykeli hangi şehirdedir?",
+    "options": [
+      "Chicago",
+      "Washington",
+      "Boston",
+      "New York"
+    ],
+    "correctIndex": 3,
+    "explanation": "Heykel, Fransa'nın armağanıdır.",
+    "region": "dunya",
+    "source": "Özgün: karma-060",
+    "v": 6
+  },
+  {
+    "id": "geography-e-083",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "2023'te Çin'i geçerek dünyanın en kalabalık ülkesi olan ülke hangisidir?",
+    "options": [
+      "Hindistan",
+      "ABD",
+      "Endonezya",
+      "Brezilya"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-061",
+    "v": 6
+  },
+  {
+    "id": "geography-e-084",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "\"Doğan Güneşin Ülkesi\" diye anılan ülke hangisidir?",
+    "options": [
+      "Mısır",
+      "Japonya",
+      "Avustralya",
+      "Hindistan"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-062",
+    "v": 6
+  },
+  {
+    "id": "geography-e-085",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Beyaz evleri ve mavi kubbeleriyle ünlü Santorini hangi ülkeye aittir?",
+    "options": [
+      "İtalya",
+      "İspanya",
+      "Yunanistan",
+      "Hırvatistan"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Özgün: karma-063",
+    "v": 6
+  },
+  {
+    "id": "geography-e-086",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Haritalarda derin denizler genellikle hangi renkle gösterilir?",
+    "options": [
+      "Açık yeşil",
+      "Kahverengi",
+      "Sarı",
+      "Koyu mavi"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-064",
+    "v": 6
+  },
+  {
+    "id": "geography-e-087",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Akdeniz ikliminde yazlar nasıl geçer?",
+    "options": [
+      "Sıcak ve kurak",
+      "Serin ve yağışlı",
+      "Soğuk ve karlı",
+      "Ilık ve sisli"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-065",
+    "v": 6
+  },
+  {
+    "id": "geography-e-088",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünyada en çok fındık üreten ülke hangisidir?",
+    "options": [
+      "İtalya",
+      "Türkiye",
+      "İspanya",
+      "Şili"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Özgün: karma-066",
+    "v": 6
+  },
+  {
+    "id": "geography-e-089",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Toprakları iki kıtaya yayılan dünyaca ünlü şehir hangisidir?",
+    "options": [
+      "Roma",
+      "Atina",
+      "İstanbul",
+      "Londra"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Özgün: karma-067",
+    "v": 6
+  },
+  {
+    "id": "geography-e-090",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Silikon Vadisi en çok neyiyle ünlüdür?",
+    "options": [
+      "Altın madenleriyle",
+      "Kayak merkezleriyle",
+      "Üzüm bağlarıyla",
+      "Teknoloji şirketleriyle"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-068",
+    "v": 6
+  },
+  {
+    "id": "geography-e-091",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kayısısıyla ünlü ilimiz hangisidir?",
+    "options": [
+      "Malatya",
+      "Trabzon",
+      "Edirne",
+      "Sinop"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Özgün: karma-069",
+    "v": 6
+  },
+  {
+    "id": "geography-e-092",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Gülü ve gül yağıyla ünlü ilimiz hangisidir?",
+    "options": [
+      "Erzurum",
+      "Isparta",
+      "Zonguldak",
+      "Kars"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Özgün: karma-070",
+    "v": 6
+  },
+  {
+    "id": "geography-e-093",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dev karpuzuyla ünlü ilimiz hangisidir?",
+    "options": [
+      "Rize",
+      "Çanakkale",
+      "Diyarbakır",
+      "Bolu"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Özgün: karma-071",
+    "v": 6
+  },
+  {
+    "id": "geography-e-094",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Geniş buğday tarlalarıyla \"tahıl ambarı\" diye anılan ilimiz hangisidir?",
+    "options": [
+      "Artvin",
+      "Yalova",
+      "Giresun",
+      "Konya"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Özgün: karma-072",
+    "v": 6
+  },
+  {
+    "id": "geography-m-120",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İskoçya'nın başkenti neresidir?",
+    "options": [
+      "Edinburgh",
+      "Glasgow",
+      "Aberdeen",
+      "Cardiff"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Özgün: karma-073",
+    "v": 6
+  },
+  {
+    "id": "geography-m-121",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyanın iki ülke arasındaki en uzun kara sınırı hangileri arasındadır?",
+    "options": [
+      "Rusya ve Çin",
+      "ABD ve Kanada",
+      "Hindistan ve Çin",
+      "Şili ve Arjantin"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-074",
+    "v": 6
+  },
+  {
+    "id": "geography-m-122",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Büyük Okyanus'u çevreleyen deprem ve yanardağ kuşağına ne ad verilir?",
+    "options": [
+      "Kutup Dairesi",
+      "Altın Hilal",
+      "Ateş Çemberi",
+      "İpek Yolu"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-075",
+    "v": 6
+  },
+  {
+    "id": "geography-m-123",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyada en çok kahve üreten ülke hangisidir?",
+    "options": [
+      "İtalya",
+      "Türkiye",
+      "Etiyopya",
+      "Brezilya"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-076",
+    "v": 6
+  },
+  {
+    "id": "geography-m-124",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yazın denizden esip Güney Asya'ya bol yağış getiren rüzgâr hangisidir?",
+    "options": [
+      "Muson",
+      "Poyraz",
+      "Lodos",
+      "Fön"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-077",
+    "v": 6
+  },
+  {
+    "id": "geography-m-125",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Haritada aynı yükseklikteki noktaları birleştiren eğriye ne denir?",
+    "options": [
+      "Meridyen",
+      "İzohips",
+      "Paralel",
+      "İzobar"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-078",
+    "v": 6
+  },
+  {
+    "id": "geography-m-126",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Maki hangi iklimin doğal bitki örtüsüdür?",
+    "options": [
+      "Kutup iklimi",
+      "Çöl iklimi",
+      "Akdeniz iklimi",
+      "Ekvatoral iklim"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Özgün: karma-079",
+    "v": 6
+  },
+  {
+    "id": "geography-m-127",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kutup ışıkları en iyi hangi ülkeden izlenir?",
+    "options": [
+      "Mısır",
+      "Brezilya",
+      "Endonezya",
+      "Norveç"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-080",
+    "v": 6
+  },
+  {
+    "id": "geography-m-128",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kanada'nın Fransızca konuşulan en büyük eyaleti hangisidir?",
+    "options": [
+      "Québec",
+      "Ontario",
+      "Alberta",
+      "Manitoba"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-081",
+    "v": 6
+  },
+  {
+    "id": "geography-m-129",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "\"Bollywood\" sinemasının merkezi hangi şehirdir?",
+    "options": [
+      "Yeni Delhi",
+      "Mumbai",
+      "Kalküta",
+      "Bangkok"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-082",
+    "v": 6
+  },
+  {
+    "id": "geography-m-130",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Adını bağımsızlık önderi Simón Bolívar'dan alan ülke hangisidir?",
+    "options": [
+      "Peru",
+      "Ekvador",
+      "Bolivya",
+      "Paraguay"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-083",
+    "v": 6
+  },
+  {
+    "id": "geography-m-131",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Toskana bölgesinin merkezi olan sanat şehri hangisidir?",
+    "options": [
+      "Napoli",
+      "Venedik",
+      "Cenova",
+      "Floransa"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Özgün: karma-084",
+    "v": 6
+  },
+  {
+    "id": "geography-m-132",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İngiltere ile Fransa'yı deniz altından bağlayan demir yolu hangisidir?",
+    "options": [
+      "Manş Tüneli",
+      "Gotthard Tüneli",
+      "Avrasya Tüneli",
+      "Brenner Tüneli"
+    ],
+    "correctIndex": 0,
+    "region": "avrupa",
+    "source": "Özgün: karma-085",
+    "v": 6
+  },
+  {
+    "id": "geography-m-133",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'nin kara sınırı olan kaç komşusu vardır?",
+    "options": [
+      "5",
+      "8",
+      "6",
+      "10"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan, İran, Irak ve Suriye.",
+    "region": "anadolu",
+    "source": "Özgün: karma-086",
+    "v": 6
+  },
+  {
+    "id": "geography-m-134",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'nin yüzölçümü en büyük ikinci gölü hangisidir?",
+    "options": [
+      "Beyşehir Gölü",
+      "İznik Gölü",
+      "Tuz Gölü",
+      "Eğirdir Gölü"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Özgün: karma-087",
+    "v": 6
+  },
+  {
+    "id": "geography-m-135",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkiye'nin en çok yağış alan ili hangisidir?",
+    "options": [
+      "Konya",
+      "Şanlıurfa",
+      "Ankara",
+      "Rize"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Özgün: karma-088",
+    "v": 6
+  },
+  {
+    "id": "geography-m-136",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sarımsağıyla ünlü Taşköprü hangi ilimize bağlıdır?",
+    "options": [
+      "Kastamonu",
+      "Aydın",
+      "Kırşehir",
+      "Tekirdağ"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Özgün: karma-089",
+    "v": 6
+  },
+  {
+    "id": "geography-m-137",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Lületaşı ve Porsuk Çayı ile tanınan ilimiz hangisidir?",
+    "options": [
+      "Samsun",
+      "Eskişehir",
+      "Manisa",
+      "Van"
+    ],
+    "correctIndex": 1,
+    "region": "anadolu",
+    "source": "Özgün: karma-090",
+    "v": 6
+  },
+  {
+    "id": "geography-m-138",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Anzer balıyla ünlü Anzer Yaylası hangi ilimizdedir?",
+    "options": [
+      "Antalya",
+      "Bursa",
+      "Rize",
+      "Erzincan"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Özgün: karma-091",
+    "v": 6
+  },
+  {
+    "id": "geography-h-068",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Deniz seviyesinin altında bulunan başkent hangisidir?",
+    "options": [
+      "Amman",
+      "Kahire",
+      "Lima",
+      "Bakü"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bakü yaklaşık 28 metre aşağıdadır.",
+    "region": "dunya",
+    "source": "Özgün: karma-092",
+    "v": 6
+  },
+  {
+    "id": "geography-h-069",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Denizden yaklaşık 3.600 metre yüksekteki hükûmet merkezi hangisidir?",
+    "options": [
+      "La Paz",
+      "Nairobi",
+      "Bern",
+      "Santiago"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bolivya'nın anayasal başkenti ise Sucre'dir.",
+    "region": "dunya",
+    "source": "Özgün: karma-093",
+    "v": 6
+  },
+  {
+    "id": "geography-h-070",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Yasama, yürütme ve yargı için üç ayrı başkenti olan ülke hangisidir?",
+    "options": [
+      "Nijerya",
+      "Güney Afrika",
+      "Kanada",
+      "Hindistan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cape Town, Pretoria ve Bloemfontein.",
+    "region": "dunya",
+    "source": "Özgün: karma-094",
+    "v": 6
+  },
+  {
+    "id": "geography-h-071",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Sürekli akan hiçbir nehri bulunmayan ülke hangisidir?",
+    "options": [
+      "İran",
+      "Mısır",
+      "Suudi Arabistan",
+      "Pakistan"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-095",
+    "v": 6
+  },
+  {
+    "id": "geography-h-072",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dünyada en çok kakao üreten ülke hangisidir?",
+    "options": [
+      "İsviçre",
+      "Belçika",
+      "Meksika",
+      "Fildişi Sahili"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-096",
+    "v": 6
+  },
+  {
+    "id": "geography-h-073",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dev bir yanardağ çukurundaki Toba Gölü hangi ülkededir?",
+    "options": [
+      "Endonezya",
+      "Japonya",
+      "Filipinler",
+      "İzlanda"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-097",
+    "v": 6
+  },
+  {
+    "id": "geography-h-074",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Galler'in başkenti neresidir?",
+    "options": [
+      "Belfast",
+      "Cardiff",
+      "Swansea",
+      "Liverpool"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Özgün: karma-098",
+    "v": 6
+  },
+  {
+    "id": "geography-h-075",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Şili ile Arjantin'in paylaştığı güney uçtaki takımada hangisidir?",
+    "options": [
+      "Galápagos",
+      "Kanarya Adaları",
+      "Ateş Toprakları",
+      "Bahamalar"
+    ],
+    "correctIndex": 2,
+    "explanation": "İspanyolcası Tierra del Fuego'dur.",
+    "region": "dunya",
+    "source": "Özgün: karma-099",
+    "v": 6
+  },
+  {
+    "id": "geography-e-095",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dünyanın en soğuk kıtası hangisidir?",
+    "options": [
+      "Avrupa",
+      "Antarktika",
+      "Asya",
+      "Kuzey Amerika"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-214",
+    "v": 6
+  },
+  {
+    "id": "geography-e-096",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çölde su ve bitki bulunan yeşil alana ne ad verilir?",
+    "options": [
+      "Delta",
+      "Lagün",
+      "Vaha",
+      "Yayla"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-215",
+    "v": 6
+  },
+  {
+    "id": "geography-e-097",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Buzullardan kopup denizde yüzen dev buz kütlesine ne denir?",
+    "options": [
+      "Sarkıt",
+      "Mercan",
+      "Fiyort",
+      "Buz dağı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Büyük bölümü suyun altında kalır.",
+    "region": "dunya",
+    "source": "Özgün: karma-216",
+    "v": 6
+  },
+  {
+    "id": "geography-e-098",
+    "category": "geography",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Falezleri ve Düden Şelalesi'yle ünlü ilimiz hangisidir?",
+    "options": [
+      "Antalya",
+      "Samsun",
+      "Tekirdağ",
+      "Bartın"
+    ],
+    "correctIndex": 0,
+    "region": "anadolu",
+    "source": "Özgün: karma-217",
+    "v": 6
+  },
+  {
+    "id": "geography-m-139",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Akarsuyun taşıdığı toprağın denize döküldüğü yerde oluşturduğu ovaya ne denir?",
+    "options": [
+      "Plato",
+      "Delta",
+      "Vadi",
+      "Krater"
+    ],
+    "correctIndex": 1,
+    "explanation": "Çukurova bunun ülkemizdeki en büyük örneğidir.",
+    "region": "dunya",
+    "source": "Özgün: karma-218",
+    "v": 6
+  },
+  {
+    "id": "geography-m-140",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Palandöken Kayak Merkezi hangi ilimizdedir?",
+    "options": [
+      "Bursa",
+      "Isparta",
+      "Erzurum",
+      "Bolu"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Özgün: karma-219",
+    "v": 6
+  },
+  {
+    "id": "geography-m-141",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dev taş başlarıyla ünlü Paskalya Adası hangi ülkeye bağlıdır?",
+    "options": [
+      "Peru",
+      "Avustralya",
+      "Meksika",
+      "Şili"
+    ],
+    "correctIndex": 3,
+    "explanation": "Heykellere \"moai\" denir.",
+    "region": "dunya",
+    "source": "Özgün: karma-220",
+    "v": 6
+  },
+  {
+    "id": "geography-m-142",
+    "category": "geography",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyada her yıl en çok yabancı turist ağırlayan ülke hangisidir?",
+    "options": [
+      "Fransa",
+      "Mısır",
+      "Brezilya",
+      "Avustralya"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-221",
+    "v": 6
+  },
+  {
+    "id": "geography-h-076",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bayrağında bir tüfek resmi bulunan Afrika ülkesi hangisidir?",
+    "options": [
+      "Kenya",
+      "Mozambik",
+      "Gana",
+      "Tunus"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kitap ve çapayla birlikte yer alır.",
+    "region": "dunya",
+    "source": "Özgün: karma-222",
+    "v": 6
+  },
+  {
+    "id": "geography-h-077",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kilometrekareye düşen insan sayısı en yüksek bağımsız ülke hangisidir?",
+    "options": [
+      "Belçika",
+      "Hollanda",
+      "Monako",
+      "Lüksemburg"
+    ],
+    "correctIndex": 2,
+    "region": "avrupa",
+    "source": "Özgün: karma-223",
+    "v": 6
+  },
+  {
+    "id": "geography-h-078",
+    "category": "geography",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Sayımlara göre en çok adası bulunan ülke hangisidir?",
+    "options": [
+      "Yunanistan",
+      "Endonezya",
+      "Filipinler",
+      "İsveç"
+    ],
+    "correctIndex": 3,
+    "explanation": "Çoğu ıssız 260.000'den fazla ada sayılmıştır.",
+    "region": "avrupa",
+    "source": "Özgün: karma-224",
+    "v": 6
   }
 ]

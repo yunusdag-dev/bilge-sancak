@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Bot, Check, ChevronRight, Copy, Crown, DoorOpen, Globe, GraduationCap, Hourglass, Lock, Plus, Send, Shuffle, Swords, Wrench } from 'lucide-react';
+import { ArrowLeft, Bot, Check, ChevronRight, Clapperboard, Copy, Crown, DoorOpen, Globe, GraduationCap, Hourglass, Lock, Plus, Send, Shuffle, Swords, Wrench } from 'lucide-react';
 import { useGame, useGamePick } from '../store/useGame';
 import { savedMatch, useNet } from '../multiplayer/net';
+import { openExtra, readRights, useQuota } from '../multiplayer/quota';
 import { readMe, saveMe, sendInvite, useInvite } from '../multiplayer/invite';
 import { backend } from '../services';
 import { BANNERS } from '../data/banners';
@@ -11,7 +12,7 @@ import { sfx } from '../utils/sound';
 import { haptic, useBack } from '../utils/native';
 import { useNeedsSignIn } from '../utils/auth';
 import { SignInScreen } from './Account';
-import { EXAM_NAMES, t } from '../utils/i18n';
+import { KIND_NAMES, t } from '../utils/i18n';
 import { ROUNDS } from '../config/gameBalance';
 import { BannerFlag } from './Banner';
 import { CallFriends } from './Friends';
@@ -39,10 +40,35 @@ export function Lobby() {
   return useNeedsSignIn() && !inRoom ? <SignInScreen title={t(lang, 'multiplayer')} /> : <Rooms />;
 }
 
+/** Bugünkü çevrimiçi maç hakkı. Kota kapalıyken hiç görünmez. */
+function Rights() {
+  const lang = useGame((s) => s.lang);
+  const { rights, busy, failed } = useQuota();
+  const refused = useNet((s) => s.error === 'noRights');
+  useEffect(() => { void readRights(); }, [refused]);
+  if (!rights) return null;
+  const { left, extra, resetsIn } = rights;
+  if (left > 0) return <p className="text-center text-xs font-bold">{t(lang, 'rightsLeft', { n: left })}</p>;
+  return (
+    <div className="space-y-2 rounded-lg bg-amber-900/10 p-2.5 text-center text-xs font-semibold">
+      <p className="text-sm font-extrabold">{t(lang, 'rightsOut')}</p>
+      {extra > 0 && (
+        <button onClick={() => { sfx.click(); void openExtra(); }} disabled={busy} className="gilt gilt-violet flex w-full items-center justify-center gap-2 px-3 py-2 text-sm font-bold">
+          {busy ? <Hourglass size={16} className="animate-spin" /> : <Clapperboard size={16} />} {t(lang, 'rightsMore', { n: extra })}
+        </button>
+      )}
+      {failed && <p role="alert" className="font-bold text-red-800">{t(lang, 'mpErr_offline')}</p>}
+      <p>{t(lang, 'rightsWait', { h: Math.floor(resetsIn / 3600), m: Math.floor((resetsIn % 3600) / 60) })}</p>
+      <p>{t(lang, 'rightsFree')}</p>
+    </div>
+  );
+}
+
 function Rooms() {
   const { lang, goMenu } = useGamePick('lang', 'goMenu');
   const { room, busy, error, setup, hostExam, startsAt, create, quick, join, setBanner, setExam, start, resume, leave, suspend } = useNet();
   const invited = useInvite((s) => s.code);
+  const spent = useQuota((s) => s.rights?.left === 0); // yeni oda açılmaz; davete katılmak serbest
   const [name, setName] = useState(() => readMe()?.name ?? '');
   const [code, setCode] = useState('');
   const [bannerId, setBannerId] = useState(() => readMe()?.banner ?? BANNERS[0].id);
@@ -114,11 +140,12 @@ function Rooms() {
                 className="mt-1 w-full select-text inkwell px-3 py-2 text-base font-semibold outline-none focus:border-amber-900" />
             </label>
 
+            <Rights />
             {making ? (
               <>
                 <Seg label={t(lang, 'mpWho')} value={open} onChange={setOpen} items={[['invite', t(lang, 'mpWhoInvited')], ['all', t(lang, 'mpWhoAll')]]} />
                 {open === 'all' && <p className="text-xs">{t(lang, 'mpWhoAllInfo')}</p>}
-                <button onClick={() => { sfx.conquer(); void create(profile(), open === 'all'); }} disabled={busy}
+                <button onClick={() => { sfx.conquer(); void create(profile(), open === 'all'); }} disabled={busy || spent}
                   className="gilt gilt-red flex w-full items-center justify-center gap-2 py-3 font-extrabold">
                   {busy ? <Hourglass size={18} className="animate-spin" /> : <Plus size={18} />} {t(lang, 'mpCreate')}
                 </button>
@@ -128,7 +155,7 @@ function Rooms() {
                 <div className="space-y-3 wide:grid wide:grid-cols-2 wide:gap-3 wide:space-y-0">
                 {([['mpRandom', Shuffle, 'gilt-red', () => { sfx.conquer(); void quick(profile()); }],
                   ['mpCreate', Plus, 'gilt-green', () => { sfx.click(); setMaking(true); }]] as const).map(([key, Icon, style, go]) => (
-                  <button key={key} onClick={go} disabled={busy} className={`flex w-full items-center gap-3 gilt px-3 py-2.5 text-left ${style}`}>
+                  <button key={key} onClick={go} disabled={busy || spent} className={`flex w-full items-center gap-3 gilt px-3 py-2.5 text-left ${style}`}>
                     {busy && key === 'mpRandom' ? <Hourglass size={24} className="shrink-0 animate-spin" /> : <Icon size={24} className="shrink-0" />}
                     <span className="min-w-0 flex-1">
                       <span className="block font-extrabold leading-tight">{t(lang, key)}</span>
@@ -224,7 +251,7 @@ function Rooms() {
             ) : (
               <>
                 <p role="status" className="flex items-center justify-center gap-2 rounded-lg bg-amber-900/15 px-2 py-2 text-center text-sm font-bold">
-                  <GraduationCap size={16} className="shrink-0" /> {t(lang, 'mpKind', { k: hostExam ? `${t(lang, 'kindExam')} · ${EXAM_NAMES[hostExam]}` : t(lang, 'kindGeneral') })}
+                  <GraduationCap size={16} className="shrink-0" /> {t(lang, 'mpKind', { k: hostExam ? KIND_NAMES[hostExam][lang] : t(lang, 'kindGeneral') })}
                 </p>
                 {left === null && <p className="py-2 text-center text-sm font-bold">{t(lang, 'mpForHost')}</p>}
               </>

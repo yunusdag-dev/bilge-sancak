@@ -19,6 +19,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { initNative } from './utils/native';
 import { initDirection } from './utils/direction';
 import { watchErrors } from './utils/errors';
+import { wasRestored } from './studio/returning';
 
 watchErrors();
 initNative();
@@ -33,9 +34,9 @@ const SKINS = ['ahsap', 'parsomen', 'cerceve', 'inci', 'halka', 'muhur', 'pusula
 });
 Object.assign(window, { __skins: SKINS }); // başvuru kalsın ki bellekten atılmasınlar
 
-createRoot(document.getElementById('root')!).render(
+void wasRestored().then((restored) => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {/* App'in kendisi bozulursa da boş ekran kalmasın; içerideki koruma yalnız oyun ekranlarını kapsar */}
-    <ErrorBoundary><App /></ErrorBoundary>
+    <ErrorBoundary><App restored={restored} /></ErrorBoundary>
   </StrictMode>,
-);
+));

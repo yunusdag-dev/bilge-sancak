@@ -1,30 +1,16 @@
-/** Masaya serili parşömen harita: ceviz masa, yırtık kâğıdın üstündeki şamdanlar ve oynanmayan toprakların kâğıdı. */
+/** Masaya serili parşömen harita: ceviz masa ve yırtık kâğıdın üstündeki şamdanlar. */
 import { memo, useLayoutEffect, useMemo, useRef } from 'react';
 import {
-  BufferGeometry, CylinderGeometry, DoubleSide, Float32BufferAttribute, InstancedMesh, LatheGeometry, MeshBasicMaterial, MeshLambertMaterial,
-  Object3D, SphereGeometry, TorusGeometry, Vector2, type Texture,
+  BufferGeometry, CylinderGeometry, DoubleSide, Float32BufferAttribute, InstancedMesh, LatheGeometry, MeshBasicMaterial,
+  Object3D, SphereGeometry, TorusGeometry, Vector2,
 } from 'three';
-import type { MapTheme } from '../themes/mapThemes';
-import { BOARD, CANDLES, compass, disc, flame, glow, seaSpots, tableTrinkets, wood } from './Decor';
+import { CANDLES, compass, disc, flame, glow, seaSpots, tableTrinkets, wood } from './Decor';
 import { toX, toZ, type Pt } from './geometry';
 import { join, modelMaterial, paint } from './paint';
 
 /** Kâğıdın üstündeki mumlar: hiçbir bölgeye değmeyen açık yerler (Parchment.test.ts denetler); dokunmayı ve yazıları engellemez. */
 export const PAPER_CANDLES: Pt[] = [[756, 1084], [616, 664], [1218, 790], [322, 846], [798, 356], [462, 1252]];
 const tallOf = (i: number) => 30 + ((i * 13) % 22);
-
-/** Oynanmayan kara: aynı kâğıt, bordürün içinde biter. */
-export function sheetLand(t: MapTheme, map: Texture) {
-  const m = new MeshLambertMaterial({ color: t.outside, map });
-  m.onBeforeCompile = (s) => {
-    s.vertexShader = `varying vec3 vOut;\n${s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvOut = (modelMatrix * vec4(transformed, 1.)).xyz;')}`;
-    s.fragmentShader = `varying vec3 vOut;\n${s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-      vec2 inside = vec2(${BOARD[0].toFixed(1)}, ${BOARD[1].toFixed(1)}) - abs(vOut.xz);
-      if (min(inside.x, inside.y) < 74.) discard;`)}`;
-  };
-  m.customProgramCacheKey = () => 'bos-kara';
-  return m;
-}
 
 /** Masa mumu: pirinç tabak, sap ve erimiş mum. */
 function candlestick(tall: number): BufferGeometry {

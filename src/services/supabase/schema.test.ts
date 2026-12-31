@@ -1,4 +1,4 @@
-/** Sunucu kurallarını gerçek PostgreSQL'de (PGlite) sınar: önce ilk şema, sonra 0002–0006 yükseltmeleri. auth, realtime ve cron taklittir. */
+/** Sunucu kurallarını gerçek PostgreSQL'de (PGlite) sınar: önce ilk şema, sonra 0002–0007 yükseltmeleri. auth, realtime ve cron taklittir. */
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { beforeAll, beforeEach, expect, it } from 'vitest';
@@ -22,6 +22,7 @@ beforeAll(async () => {
   await db.exec(sql('0004-saglamlastirma.sql'));
   await db.exec(sql('0005-kilit-sirasi.sql'));
   await db.exec(sql('0006-uyelik.sql'));
+  await db.exec(sql('0007-gunluk-hak.sql')); // kapalı gelir: buradaki kuralların hiçbiri değişmemeli
 }, 60_000);
 
 beforeEach(async () => {

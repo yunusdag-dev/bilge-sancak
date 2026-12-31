@@ -21,6 +21,9 @@ it('yavaş telefonda bir, çok yavaşta iki basamak iner', () => {
   expect(run(() => 28)).toEqual(['down', 1]);
   expect(run(() => 60)).toEqual(['down', 2]);
 });
+it('iki saniyelik geçici yavaşlama netliği düşürmez', () => {
+  expect(run((i) => (i < 70 ? 28 : 16.7), false, 8)).toEqual(['ok', 0]);
+});
 it('en alt basamakta ancak gerçekten takılıyorsa durur', () => {
   expect(run(() => 40, true)).toEqual(['ok', 0]);
   expect(run(() => 120, true)).toEqual(['stuck', 0]);

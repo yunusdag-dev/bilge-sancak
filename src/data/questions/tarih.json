@@ -3776,5 +3776,1913 @@
     "region": "dunya",
     "source": "Wikipedia: Tokugawa shogunate",
     "v": 4
+  },
+  {
+    "id": "history-m-090",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1498 yılında Afrika'nın güneyindeki Ümit Burnu'nu dolaşarak deniz yoluyla Hindistan'a ulaşan ilk Avrupalı kaşif kimdir?",
+    "options": [
+      "Francis Drake",
+      "Vasco da Gama",
+      "Henry Hudson",
+      "Kristof Kolomb"
+    ],
+    "correctIndex": 1,
+    "explanation": "Portekizli denizci Vasco da Gama'nın açtığı deniz rotası, Baharat Yolu ticaretinin yönünü Akdeniz'den Atlantik'e kaydırdı.",
+    "region": "dunya",
+    "source": "Paket: BS-P10-058",
+    "v": 5
+  },
+  {
+    "id": "history-h-060",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Antik bir batıktan çıkarılan, dişli çarklı en eski astronomi hesaplayıcısı hangisidir?",
+    "options": [
+      "Arşimet Vidası",
+      "Antikitera Düzeneği",
+      "Babil Küresi",
+      "İskenderiye Usturlabı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Antikitera Düzeneği, Güneş ve Ay tutulmalarını ve Olimpiyat döngülerini hassas dişli oranlarıyla hesaplayabiliyordu.",
+    "region": "dunya",
+    "source": "Paket: BS-P10-083",
+    "v": 5
+  },
+  {
+    "id": "history-h-061",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Roma'nın Britanya'daki kuzey sınırını korumak için MS 122'de yaptırdığı duvar hangisidir?",
+    "options": [
+      "Antoninus Duvarı",
+      "Hadrian Duvarı",
+      "Aurelianus Suru",
+      "Theodosius Surları"
+    ],
+    "correctIndex": 1,
+    "explanation": "İngiltere'nin kuzeyinde yer alan Hadrian Duvarı, George R. R. Martin'in Game of Thrones'taki 'Duvar'ına da ilham vermiştir.",
+    "region": "dunya",
+    "source": "Paket: BS-P10-086",
+    "v": 5
+  },
+  {
+    "id": "history-h-062",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1577'de İstanbul'da Osmanlı'nın ilk rasathanesini kuran gök bilimci kimdir?",
+    "options": [
+      "Katip Çelebi",
+      "Matrakçı Nasuh",
+      "Takiyüddin Mehmet",
+      "Ali Kuşçu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Takiyüddin'in İstanbul Rasathanesi'ndeki gözlem araçları çağdaşı Danimarkalı astronom Tycho Brahe'ninkilerle yarışacak düzeydeydi.",
+    "region": "dunya",
+    "source": "Paket: BS-P10-091",
+    "v": 5
+  },
+  {
+    "id": "history-h-063",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1869 yılında Mısır'da Süveyş Kanalı'nın açılışını yöneten Fransız diplomat ve girişimci kimdir?",
+    "options": [
+      "Ferdinand de Lesseps",
+      "Gustave Eiffel",
+      "Napolyon Bonapart",
+      "Jean-François Champollion"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lesseps, Süveyş Kanalı'ndaki başarısının ardından Panama Kanalı'nın da ilk kazı girişimini başlatmıştır.",
+    "region": "dunya",
+    "source": "Paket: BS-P10-095",
+    "v": 5
+  },
+  {
+    "id": "history-h-064",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1960'ta 'Trieste' ile Mariana Çukuru'nun dibine inen iki kişi kimlerdir?",
+    "options": [
+      "Neil Armstrong ve Buzz Aldrin",
+      "Robert Ballard ve Victor Vescovo",
+      "Jacques-Yves Cousteau ve James Cameron",
+      "Jacques Piccard ve Don Walsh"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trieste batiskafı 23 Ocak 1960'ta yaklaşık 10.900 metreye inerek bu derinliğe insan taşıyan ilk araç oldu.",
+    "region": "dunya",
+    "source": "Paket: BS-P10-096",
+    "v": 5
+  },
+  {
+    "id": "history-h-065",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kanuni'nin seferlerini 'Beyan-ı Menazil'de minyatürlerle belgeleyen sanatçı kimdir?",
+    "options": [
+      "Matrakçı Nasuh",
+      "Nakkaş Osman",
+      "Levni",
+      "Piri Reis"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kendi icadı olan 'matrak' adlı kılıç-sopa talim oyunundan lakabını alan Matrakçı Nasuh, dönemin çok yönlü bir dahisiydi.",
+    "region": "dunya",
+    "source": "Paket: BS-P10-098",
+    "v": 5
+  },
+  {
+    "id": "history-e-075",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı donanmasının başkomutanına ne ad verilirdi?",
+    "options": [
+      "Kazasker",
+      "Subaşı",
+      "Kaptan-ı Derya",
+      "Kadı"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kaptan-ı Derya, Osmanlı donanmasının en yüksek komutanıydı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-001",
+    "v": 5
+  },
+  {
+    "id": "history-e-076",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı'da padişahtan sonra gelen en yetkili devlet adamı kimdi?",
+    "options": [
+      "Sadrazam",
+      "Kadı",
+      "Subaşı",
+      "Lala"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sadrazam padişahın mührünü taşır ve devlet işlerini onun adına yürütürdü.",
+    "region": "dunya",
+    "source": "Özgün: tarih-002",
+    "v": 5
+  },
+  {
+    "id": "history-e-077",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı'da davalara bakan görevliye ne ad verilirdi?",
+    "options": [
+      "Subaşı",
+      "Kâhya",
+      "Çavuş",
+      "Kadı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kadılar hem yargıçlık yapar hem de bulundukları yerin yönetiminde rol alırdı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-003",
+    "v": 5
+  },
+  {
+    "id": "history-e-078",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı'da padişahın kendine özgü süslü imzasına ne ad verilir?",
+    "options": [
+      "Ferman",
+      "Tuğra",
+      "Berat",
+      "Sancak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tuğrada padişahın ve babasının adı yer alırdı; paralara ve belgelere işlenirdi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-004",
+    "v": 5
+  },
+  {
+    "id": "history-e-079",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı padişahının yazılı emrine ne ad verilirdi?",
+    "options": [
+      "Tuğra",
+      "Ferman",
+      "Divan",
+      "Mehter"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fermanların üstünde padişahın tuğrası bulunurdu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-005",
+    "v": 5
+  },
+  {
+    "id": "history-e-080",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı ordusunun savaşlarda çalan askerî müzik topluluğu hangisidir?",
+    "options": [
+      "Akıncı",
+      "Lonca",
+      "Divan",
+      "Mehter"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mehter, askeri coşturur ve düşmana gözdağı verirdi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-006",
+    "v": 5
+  },
+  {
+    "id": "history-e-081",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Piramitleriyle ünlü eski uygarlık hangi nehrin çevresinde kurulmuştur?",
+    "options": [
+      "Nil",
+      "Fırat",
+      "Tuna",
+      "Volga"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nil'in taşkınları toprağı verimli kılıyor, eski Mısır'ın tarımını besliyordu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-007",
+    "v": 5
+  },
+  {
+    "id": "history-e-082",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Roma'da arenalarda dövüşen savaşçılara ne ad verilirdi?",
+    "options": [
+      "Şövalye",
+      "Samuray",
+      "Gladyatör",
+      "Lejyoner"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gladyatörlerin çoğu köle ya da savaş esiriydi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-008",
+    "v": 5
+  },
+  {
+    "id": "history-e-083",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Orta Çağ Avrupa'sında zırhlı atlı savaşçılara ne ad verilirdi?",
+    "options": [
+      "Gladyatör",
+      "Ninja",
+      "Şövalye",
+      "Hoplit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Şövalyeler genellikle bir beye bağlılık yemini ederdi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-009",
+    "v": 5
+  },
+  {
+    "id": "history-e-084",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türklerin İslamiyet'ten önce taşlara yazdığı ünlü yazıtlar hangisidir?",
+    "options": [
+      "Orhun Yazıtları",
+      "Behistun Yazıtı",
+      "Kadeş Tableti",
+      "On Emir Levhaları"
+    ],
+    "correctIndex": 0,
+    "explanation": "Orhun Yazıtları, Türk adının geçtiği en önemli eski Türkçe metinlerdendir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-010",
+    "v": 5
+  },
+  {
+    "id": "history-e-085",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "1934'te herkese aile adı alma zorunluluğu getiren kanun hangisidir?",
+    "options": [
+      "Medeni Kanun",
+      "Şapka Kanunu",
+      "Kabotaj Kanunu",
+      "Soyadı Kanunu"
+    ],
+    "correctIndex": 3,
+    "explanation": "1934'te çıkan Soyadı Kanunu ile her aile bir soyadı aldı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-011",
+    "v": 5
+  },
+  {
+    "id": "history-e-086",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Mustafa Kemal'in Çanakkale'de \"Size ölmeyi emrediyorum\" dediği alay hangisidir?",
+    "options": [
+      "1. Alay",
+      "57. Alay",
+      "19. Alay",
+      "101. Alay"
+    ],
+    "correctIndex": 1,
+    "explanation": "57. Alay, 25 Nisan 1915'te Arıburnu çıkarmasına karşı koydu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-012",
+    "v": 5
+  },
+  {
+    "id": "history-e-087",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çanakkale'de 215 kiloluk mermiyi sırtladığı anlatılan kahraman kimdir?",
+    "options": [
+      "Yahya Çavuş",
+      "Seyit Onbaşı",
+      "Sütçü İmam",
+      "Hasan Tahsin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Seyit Ali Çabuk, Rumeli Mecidiye Tabyası'nda görevliydi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-013",
+    "v": 5
+  },
+  {
+    "id": "history-e-088",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çanakkale'ye mayın döşeyerek deniz savaşının kaderini etkileyen gemi hangisidir?",
+    "options": [
+      "Bandırma",
+      "Hamidiye",
+      "Yavuz",
+      "Nusret"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nusret mayın gemisinin döşediği mayınlar 18 Mart 1915'te zırhlıları batırdı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-014",
+    "v": 5
+  },
+  {
+    "id": "history-e-089",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İzmir'in işgalinde düşmana ilk kurşunu atan gazeteci kimdir?",
+    "options": [
+      "Hasan Tahsin",
+      "Sütçü İmam",
+      "Ali Suavi",
+      "Yahya Çavuş"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hasan Tahsin 15 Mayıs 1919'da Konak'ta şehit düştü.",
+    "region": "dunya",
+    "source": "Özgün: tarih-015",
+    "v": 5
+  },
+  {
+    "id": "history-m-091",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Maraş savunmasının simgesi olan kahraman kimdir?",
+    "options": [
+      "Hasan Tahsin",
+      "Şahin Bey",
+      "Sütçü İmam",
+      "Yörük Ali Efe"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sütçü İmam, kadınlara sataşan işgal askerlerine ilk karşı koyan kişidir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-016",
+    "v": 5
+  },
+  {
+    "id": "history-m-092",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Antep savunmasında Kilis yolunu tutarken şehit düşen kahraman kimdir?",
+    "options": [
+      "Sütçü İmam",
+      "Hasan Tahsin",
+      "Şahin Bey",
+      "Topal Osman"
+    ],
+    "correctIndex": 2,
+    "explanation": "Asıl adı Mehmed Said olan Şahin Bey 1920'de Elmalı Köprüsü'nde şehit oldu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-017",
+    "v": 5
+  },
+  {
+    "id": "history-m-093",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kara Fatma lakabıyla tanınan Kurtuluş Savaşı kahramanı kimdir?",
+    "options": [
+      "Fatma Seher Erden",
+      "Halime Çavuş",
+      "Nezahat Onbaşı",
+      "Tayyar Rahmiye"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fatma Seher Erden cephede kendi müfrezesine komuta etti.",
+    "region": "dunya",
+    "source": "Özgün: tarih-018",
+    "v": 5
+  },
+  {
+    "id": "history-m-094",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "93 Harbi'nde Aziziye Tabyası savunmasıyla anılan Erzurumlu kahraman kimdir?",
+    "options": [
+      "Halime Çavuş",
+      "Kara Fatma",
+      "Tomris Hatun",
+      "Nene Hatun"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nene Hatun 1877'de Rus baskınına karşı halkla birlikte savaştı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-019",
+    "v": 5
+  },
+  {
+    "id": "history-m-095",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Pers kralı Büyük Kiros'u yendiği anlatılan Saka (İskit) kraliçesi kimdir?",
+    "options": [
+      "Zenobya",
+      "Tomris",
+      "Nefertiti",
+      "Boudicca"
+    ],
+    "correctIndex": 1,
+    "explanation": "Herodot, Massagetlerin kraliçesi Tomris'in Kiros'u yendiğini anlatır.",
+    "region": "dunya",
+    "source": "Özgün: tarih-020",
+    "v": 5
+  },
+  {
+    "id": "history-m-096",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Romalılara karşı İngiltere'de ayaklanan Kelt kraliçesi kimdir?",
+    "options": [
+      "Tomris",
+      "Boudicca",
+      "Zenobya",
+      "Guinevere"
+    ],
+    "correctIndex": 1,
+    "explanation": "Iceni kabilesinin kraliçesi Boudicca MS 60-61'de isyan etti.",
+    "region": "dunya",
+    "source": "Özgün: tarih-021",
+    "v": 5
+  },
+  {
+    "id": "history-m-097",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Roma'ya baş kaldıran Palmira kraliçesi kimdir?",
+    "options": [
+      "Tomris",
+      "Boudicca",
+      "Saba Melikesi",
+      "Zenobya"
+    ],
+    "correctIndex": 3,
+    "explanation": "Zenobya 3. yüzyılda Mısır'a kadar uzanan bir devlet kurdu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-022",
+    "v": 5
+  },
+  {
+    "id": "history-m-098",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Roma'da büyük köle isyanına önderlik eden gladyatör kimdir?",
+    "options": [
+      "Spartaküs",
+      "Brutus",
+      "Nero",
+      "Crassus"
+    ],
+    "correctIndex": 0,
+    "explanation": "İsyan MÖ 73-71 arasında sürdü ve Crassus tarafından bastırıldı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-023",
+    "v": 5
+  },
+  {
+    "id": "history-m-099",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "MS 64'teki büyük Roma yangını hangi imparator döneminde çıktı?",
+    "options": [
+      "Trajan",
+      "Caligula",
+      "Nero",
+      "Titus"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nero yangından Hristiyanları sorumlu tuttu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-024",
+    "v": 5
+  },
+  {
+    "id": "history-h-066",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Roma İmparatorluğu hangi imparator döneminde en geniş sınırlarına ulaştı?",
+    "options": [
+      "Nero",
+      "Hadrian",
+      "Trajan",
+      "Tiberius"
+    ],
+    "correctIndex": 2,
+    "explanation": "İmparatorluk, 117 yılında Trajan'ın ölümü sırasında en geniş hâlindeydi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-025",
+    "v": 5
+  },
+  {
+    "id": "history-h-067",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "476'da tahttan indirilen son Batı Roma imparatoru kimdir?",
+    "options": [
+      "Romulus Augustulus",
+      "Honorius",
+      "Valens",
+      "Diocletianus"
+    ],
+    "correctIndex": 0,
+    "explanation": "Onu tahttan indiren Germen komutan Odoaker'dir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-026",
+    "v": 5
+  },
+  {
+    "id": "history-h-068",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Eski İran'da Pers İmparatorluğu'nu kuran hükümdar kimdir?",
+    "options": [
+      "I. Kserkses",
+      "III. Darius",
+      "Ardeşir",
+      "Büyük Kiros"
+    ],
+    "correctIndex": 3,
+    "explanation": "II. Kiros, MÖ 6. yüzyılda Medleri ve Lidya'yı yenerek imparatorluğu kurdu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-027",
+    "v": 5
+  },
+  {
+    "id": "history-m-100",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "MÖ 490'da Atinalıların Persleri yendiği, koşusuyla ünlü savaş hangisidir?",
+    "options": [
+      "Salamis",
+      "Maraton",
+      "Plataia",
+      "Issos"
+    ],
+    "correctIndex": 1,
+    "explanation": "Efsaneye göre bir haberci zaferi bildirmek için Atina'ya kadar koştu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-028",
+    "v": 5
+  },
+  {
+    "id": "history-h-069",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Atina ile Sparta arasındaki uzun savaşın adı nedir?",
+    "options": [
+      "Korint Savaşı",
+      "Peloponnesos Savaşı",
+      "Truva Savaşı",
+      "Pers Savaşları"
+    ],
+    "correctIndex": 1,
+    "explanation": "MÖ 431-404 arasında süren savaşı Sparta kazandı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-029",
+    "v": 5
+  },
+  {
+    "id": "history-m-101",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atina'da en parlak dönemi yaşatan ve Parthenon'u yaptıran devlet adamı kimdir?",
+    "options": [
+      "Solon",
+      "Drakon",
+      "Kleon",
+      "Perikles"
+    ],
+    "correctIndex": 3,
+    "explanation": "MÖ 5. yüzyıldaki bu parlak döneme Perikles Çağı da denir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-030",
+    "v": 5
+  },
+  {
+    "id": "history-h-070",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Çok ağır yasalarıyla dillere deyim olan Atinalı yasa koyucu kimdir?",
+    "options": [
+      "Drakon",
+      "Solon",
+      "Perikles",
+      "Kleisthenes"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"Drakonyen\" sözü bugün de aşırı sert kuralları anlatır.",
+    "region": "dunya",
+    "source": "Özgün: tarih-031",
+    "v": 5
+  },
+  {
+    "id": "history-m-102",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kadeş Savaşı'nda Mısır ordusunun başındaki firavun kimdir?",
+    "options": [
+      "Keops",
+      "Akhenaton",
+      "II. Ramses",
+      "Tutankamon"
+    ],
+    "correctIndex": 2,
+    "explanation": "II. Ramses, Hitit kralı II. Muvatalli ile savaştı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-032",
+    "v": 5
+  },
+  {
+    "id": "history-h-071",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Mısır'da tek tanrılı Aton inancını yerleştirmeye çalışan firavun kimdir?",
+    "options": [
+      "II. Ramses",
+      "Kefren",
+      "Akhenaton",
+      "Djoser"
+    ],
+    "correctIndex": 2,
+    "explanation": "Akhenaton'un eşi, büstüyle ünlü Nefertiti'dir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-033",
+    "v": 5
+  },
+  {
+    "id": "history-h-072",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Eski Mısır'ı uzun süre yöneten kadın firavun kimdir?",
+    "options": [
+      "Hatşepsut",
+      "İsis",
+      "Nefertari",
+      "Zenobya"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hatşepsut yaklaşık yirmi yıl hüküm sürdü ve büyük bir tapınak yaptırdı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-034",
+    "v": 5
+  },
+  {
+    "id": "history-m-103",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Van Gölü çevresinde kurulan ve merkezi Tuşpa olan eski devlet hangisidir?",
+    "options": [
+      "Lidyalılar",
+      "Frigyalılar",
+      "İyonlar",
+      "Urartular"
+    ],
+    "correctIndex": 3,
+    "explanation": "Urartular kaleleri, su kanalları ve maden işçiliğiyle tanınır.",
+    "region": "dunya",
+    "source": "Özgün: tarih-035",
+    "v": 5
+  },
+  {
+    "id": "history-h-073",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Zenginliği dillere destan olan son Lidya kralı kimdir?",
+    "options": [
+      "Midas",
+      "Krezüs",
+      "Gyges",
+      "Alyattes"
+    ],
+    "correctIndex": 1,
+    "explanation": "\"Karun kadar zengin\" sözü çoğu zaman Krezüs'ün hazinesiyle ilişkilendirilir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-036",
+    "v": 5
+  },
+  {
+    "id": "history-h-074",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Lidya'nın başkenti neresidir?",
+    "options": [
+      "Efes",
+      "Sardes",
+      "Gordion",
+      "Milet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sardes'in kalıntıları Manisa'nın Salihli ilçesindedir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-037",
+    "v": 5
+  },
+  {
+    "id": "history-h-075",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İstanbul'un ünlü kara surları hangi Bizans imparatoru döneminde yapıldı?",
+    "options": [
+      "I. Justinianus",
+      "Herakleios",
+      "IV. Romanos",
+      "II. Theodosius"
+    ],
+    "correctIndex": 3,
+    "explanation": "5. yüzyılda yapılan surlar kenti yaklaşık bin yıl korudu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-038",
+    "v": 5
+  },
+  {
+    "id": "history-m-104",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Malazgirt'te Bizans ordusunun başında hangi imparator vardı?",
+    "options": [
+      "IV. Romen Diyojen",
+      "I. Aleksios",
+      "Herakleios",
+      "XI. Konstantin"
+    ],
+    "correctIndex": 0,
+    "explanation": "Romen Diyojen savaşta esir düştü ve sonra serbest bırakıldı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-039",
+    "v": 5
+  },
+  {
+    "id": "history-m-105",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fatih İstanbul'u alırken savunan son Bizans imparatoru kimdir?",
+    "options": [
+      "II. Manuil",
+      "VIII. Mihail",
+      "XI. Konstantin",
+      "I. Aleksios"
+    ],
+    "correctIndex": 2,
+    "explanation": "XI. Konstantin Palaiologos, 29 Mayıs 1453'te surlarda öldü.",
+    "region": "dunya",
+    "source": "Özgün: tarih-040",
+    "v": 5
+  },
+  {
+    "id": "history-m-106",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İstanbul kuşatması için dev Şahi toplarını döken usta kimdir?",
+    "options": [
+      "Giustiniani",
+      "Mimar Hayreddin",
+      "Urban",
+      "Zağanos"
+    ],
+    "correctIndex": 2,
+    "explanation": "Macar kökenli top ustası Urban, önce Bizans'a hizmet önermişti.",
+    "region": "dunya",
+    "source": "Özgün: tarih-041",
+    "v": 5
+  },
+  {
+    "id": "history-m-107",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fatih'in İstanbul kuşatması için Boğaz'da yaptırdığı hisar hangisidir?",
+    "options": [
+      "Rumeli Hisarı",
+      "Anadolu Hisarı",
+      "Yedikule",
+      "Kilitbahir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rumeli Hisarı 1452'de yaklaşık dört ayda bitirildi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-042",
+    "v": 5
+  },
+  {
+    "id": "history-m-108",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Boğaz'daki Anadolu Hisarı'nı hangi padişah yaptırmıştır?",
+    "options": [
+      "Orhan Gazi",
+      "II. Murad",
+      "Fatih Sultan Mehmed",
+      "Yıldırım Bayezid"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hisar 14. yüzyıl sonunda, İstanbul'u denetlemek için yapıldı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-043",
+    "v": 5
+  },
+  {
+    "id": "history-m-109",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fatih Sultan Mehmed'in hocası olan ünlü âlim kimdir?",
+    "options": [
+      "Ebussuud Efendi",
+      "Akşemseddin",
+      "Şeyh Edebali",
+      "Molla Kabız"
+    ],
+    "correctIndex": 1,
+    "explanation": "Akşemseddin, Fatih'i İstanbul'un fethi için yüreklendirdi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-044",
+    "v": 5
+  },
+  {
+    "id": "history-e-090",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osman Gazi'nin kayınpederi olduğu anlatılan ve ona öğüt veren kişi kimdir?",
+    "options": [
+      "Akşemseddin",
+      "Şeyh Edebali",
+      "Hacı Bayram",
+      "Yunus Emre"
+    ],
+    "correctIndex": 1,
+    "explanation": "\"İnsanı yaşat ki devlet yaşasın\" sözü Edebali'ye atfedilir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-045",
+    "v": 5
+  },
+  {
+    "id": "history-m-110",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osman Gazi'nin babası kimdir?",
+    "options": [
+      "Süleyman Şah",
+      "Dündar Bey",
+      "Gündüz Alp",
+      "Ertuğrul Gazi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ertuğrul Gazi'nin türbesi Söğüt'tedir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-046",
+    "v": 5
+  },
+  {
+    "id": "history-h-076",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Osmanlı'nın Bizans'la yaptığı ilk büyük savaş (1302) hangisidir?",
+    "options": [
+      "Koyunhisar",
+      "Palekanon",
+      "Sırpsındığı",
+      "Çirmen"
+    ],
+    "correctIndex": 0,
+    "explanation": "Koyunhisar (Bafeus) Savaşı'nı Osman Bey kazandı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-047",
+    "v": 5
+  },
+  {
+    "id": "history-m-111",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tahtı genç oğlu Mehmed'e bırakıp sonra Varna Savaşı için dönen padişah kimdir?",
+    "options": [
+      "I. Mehmed",
+      "II. Bayezid",
+      "II. Murad",
+      "I. Murad"
+    ],
+    "correctIndex": 2,
+    "explanation": "II. Murad 1444'te Varna'da Haçlı ordusunu yendi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-048",
+    "v": 5
+  },
+  {
+    "id": "history-m-112",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fatih'in tahta geçme kavgasında II. Bayezid'e yenilen oğlu kimdir?",
+    "options": [
+      "Şehzade Korkut",
+      "Şehzade Mustafa",
+      "Cem Sultan",
+      "Musa Çelebi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cem Sultan, Avrupa'da rehin tutuldu ve 1495'te Napoli'de öldü.",
+    "region": "dunya",
+    "source": "Özgün: tarih-049",
+    "v": 5
+  },
+  {
+    "id": "history-m-113",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kanuni'nin eşi olan ve sarayda çok etkili olan sultan kimdir?",
+    "options": [
+      "Hürrem Sultan",
+      "Kösem Sultan",
+      "Mihrimah Sultan",
+      "Turhan Sultan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hürrem Sultan, Kanuni'yle evlenen eski bir cariyeydi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-050",
+    "v": 5
+  },
+  {
+    "id": "history-h-077",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "IV. Murad'ın annesi olan ve naiplik yapan valide sultan kimdir?",
+    "options": [
+      "Hürrem Sultan",
+      "Nurbanu Sultan",
+      "Safiye Sultan",
+      "Kösem Sultan"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kösem Sultan, 17. yüzyılda devlet yönetiminde uzun süre söz sahibi oldu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-051",
+    "v": 5
+  },
+  {
+    "id": "history-h-078",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Yeniçerilerin 1622'de öldürdüğü genç padişah kimdir?",
+    "options": [
+      "IV. Mustafa",
+      "II. Osman",
+      "I. İbrahim",
+      "III. Mehmed"
+    ],
+    "correctIndex": 1,
+    "explanation": "Genç Osman, Yeniçeri Ocağı'nı değiştirmek istediği için hedef oldu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-052",
+    "v": 5
+  },
+  {
+    "id": "history-h-079",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1601'de Kanije Kalesi'ni kalabalık orduya karşı savunan komutan kimdir?",
+    "options": [
+      "Özdemiroğlu Osman",
+      "Tiryaki Hasan Paşa",
+      "Lala Mustafa Paşa",
+      "Kuyucu Murad Paşa"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tiryaki Hasan Paşa savunmada aldatma taktikleri kullandı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-053",
+    "v": 5
+  },
+  {
+    "id": "history-h-080",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1770'te Rus donanmasının Osmanlı gemilerini yaktığı olay hangisidir?",
+    "options": [
+      "Navarin Olayı",
+      "Sinop Baskını",
+      "İnebahtı",
+      "Çeşme Baskını"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ruslar Baltık Denizi'nden dolaşarak Ege'ye gelmişti.",
+    "region": "dunya",
+    "source": "Özgün: tarih-054",
+    "v": 5
+  },
+  {
+    "id": "history-h-081",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1827'de Osmanlı donanmasının üç devletçe yakıldığı olay hangisidir?",
+    "options": [
+      "Navarin",
+      "Çeşme",
+      "Sinop",
+      "Preveze"
+    ],
+    "correctIndex": 0,
+    "explanation": "İngiltere, Fransa ve Rusya donanmaları Yunan isyanı sırasında saldırdı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-055",
+    "v": 5
+  },
+  {
+    "id": "history-m-114",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uçan balonla ilk insanlı yolculuk hangi ülkede yapıldı?",
+    "options": [
+      "İngiltere",
+      "ABD",
+      "Fransa",
+      "Almanya"
+    ],
+    "correctIndex": 2,
+    "explanation": "1783'te Paris'te havalanan balonu Montgolfier kardeşler yapmıştı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-056",
+    "v": 5
+  },
+  {
+    "id": "history-e-091",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "ABD'nin bağımsızlığını kutladığı gün hangisidir?",
+    "options": [
+      "14 Temmuz",
+      "1 Mayıs",
+      "4 Temmuz",
+      "25 Aralık"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bağımsızlık Bildirgesi 4 Temmuz 1776'da kabul edildi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-057",
+    "v": 5
+  },
+  {
+    "id": "history-e-092",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Fransa'da halkın 14 Temmuz 1789'da bastığı yapı ne olarak kullanılıyordu?",
+    "options": [
+      "Hapishane",
+      "Kilise",
+      "Saray",
+      "Tiyatro"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bastille Hapishanesi'nin basılması Fransız Devrimi'nin simgesi oldu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-058",
+    "v": 5
+  },
+  {
+    "id": "history-h-082",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Fransız Devrimi'nde idam edilen kral hangisidir?",
+    "options": [
+      "XIV. Louis",
+      "I. Charles",
+      "IX. Charles",
+      "XVI. Louis"
+    ],
+    "correctIndex": 3,
+    "explanation": "XVI. Louis ve eşi Marie Antoinette 1793'te idam edildi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-059",
+    "v": 5
+  },
+  {
+    "id": "history-m-115",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Napolyon'un ordusunun kış ve açlık yüzünden eridiği sefer hangisidir?",
+    "options": [
+      "İtalya Seferi",
+      "Rusya Seferi",
+      "Mısır Seferi",
+      "İspanya Seferi"
+    ],
+    "correctIndex": 1,
+    "explanation": "1812'de Moskova'ya giren ordu dönüş yolunda büyük kayıp verdi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-060",
+    "v": 5
+  },
+  {
+    "id": "history-h-083",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Napolyon'un ömrünün sonunda sürgün edildiği ada hangisidir?",
+    "options": [
+      "Elba",
+      "Saint Helena",
+      "Korsika",
+      "Sicilya"
+    ],
+    "correctIndex": 1,
+    "explanation": "Napolyon 1821'de Atlas Okyanusu'ndaki bu adada öldü.",
+    "region": "dunya",
+    "source": "Özgün: tarih-061",
+    "v": 5
+  },
+  {
+    "id": "history-h-084",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İngiliz donanmasını Trafalgar'da zafere taşıyan amiral kimdir?",
+    "options": [
+      "Francis Drake",
+      "James Cook",
+      "Wellington",
+      "Horatio Nelson"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nelson 1805'teki savaşta zaferi göremeden öldü.",
+    "region": "dunya",
+    "source": "Özgün: tarih-062",
+    "v": 5
+  },
+  {
+    "id": "history-h-085",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Almanya'nın birliğini sağlayan \"Demir Şansölye\" kimdir?",
+    "options": [
+      "Otto von Bismarck",
+      "II. Wilhelm",
+      "Metternich",
+      "Hindenburg"
+    ],
+    "correctIndex": 0,
+    "explanation": "Alman İmparatorluğu 1871'de Bismarck'ın öncülüğünde kuruldu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-063",
+    "v": 5
+  },
+  {
+    "id": "history-h-086",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İtalya'nın birleşmesinde \"Kırmızı Gömlekliler\"e önderlik eden kimdir?",
+    "options": [
+      "Camillo Cavour",
+      "Mussolini",
+      "Giuseppe Garibaldi",
+      "Machiavelli"
+    ],
+    "correctIndex": 2,
+    "explanation": "Garibaldi 1860'ta gönüllüleriyle Sicilya'yı ve Napoli'yi aldı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-064",
+    "v": 5
+  },
+  {
+    "id": "history-m-116",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Güney Amerika'da birçok ülkenin kurtarıcısı sayılan önder kimdir?",
+    "options": [
+      "Che Guevara",
+      "Fidel Castro",
+      "Simón Bolívar",
+      "Pancho Villa"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bolivya adını Simón Bolívar'dan almıştır.",
+    "region": "dunya",
+    "source": "Özgün: tarih-065",
+    "v": 5
+  },
+  {
+    "id": "history-m-117",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Rusya'nın 1867'de ABD'ye sattığı topraklar hangisidir?",
+    "options": [
+      "Alaska",
+      "Hawaii",
+      "Teksas",
+      "Florida"
+    ],
+    "correctIndex": 0,
+    "explanation": "ABD Alaska için 7,2 milyon dolar ödedi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-066",
+    "v": 5
+  },
+  {
+    "id": "history-h-087",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "I. Dünya Savaşı'nda ABD'nin savaşa girmesini hızlandıran telgraf hangisidir?",
+    "options": [
+      "Ems",
+      "Balfour",
+      "Wilson",
+      "Zimmermann"
+    ],
+    "correctIndex": 3,
+    "explanation": "Almanya, Meksika'ya ABD'ye karşı ittifak öneriyordu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-067",
+    "v": 5
+  },
+  {
+    "id": "history-h-088",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "II. Dünya Savaşı'nda Almanların şifre makinesinin adı neydi?",
+    "options": [
+      "Colossus",
+      "Enigma",
+      "Lorelei",
+      "Sputnik"
+    ],
+    "correctIndex": 1,
+    "explanation": "Alan Turing ve ekibi Enigma şifrelerinin çözülmesinde büyük rol oynadı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-068",
+    "v": 5
+  },
+  {
+    "id": "history-m-118",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hiroşima'dan sonra atom bombası atılan ikinci Japon şehri hangisidir?",
+    "options": [
+      "Tokyo",
+      "Nagazaki",
+      "Osaka",
+      "Kyoto"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nagazaki 9 Ağustos 1945'te bombalandı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-069",
+    "v": 5
+  },
+  {
+    "id": "history-m-119",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Günlüğüyle Nazi zulmünü dünyaya anlatan genç kız kimdir?",
+    "options": [
+      "Sophie Scholl",
+      "Helen Keller",
+      "Rosa Parks",
+      "Anne Frank"
+    ],
+    "correctIndex": 3,
+    "explanation": "Anne Frank ailesiyle Amsterdam'da gizli bir bölmede saklandı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-070",
+    "v": 5
+  },
+  {
+    "id": "history-m-120",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "ABD'de otobüste yerini vermeyerek direnişin simgesi olan kadın kimdir?",
+    "options": [
+      "Rosa Parks",
+      "Helen Keller",
+      "Anne Frank",
+      "Harriet Tubman"
+    ],
+    "correctIndex": 0,
+    "explanation": "1955'teki olay Montgomery otobüs boykotunu başlattı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-071",
+    "v": 5
+  },
+  {
+    "id": "history-m-121",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "ABD ile SSCB arasında onlarca yıl süren gerginliğe ne ad verilir?",
+    "options": [
+      "Yıldırım Savaşı",
+      "Siper Savaşı",
+      "Soğuk Savaş",
+      "Sessiz Savaş"
+    ],
+    "correctIndex": 2,
+    "explanation": "İki süper güç doğrudan savaşmadan her alanda yarıştı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-072",
+    "v": 5
+  },
+  {
+    "id": "history-h-089",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "SSCB'de \"glasnost\" ve \"perestroyka\" politikalarını başlatan lider kimdir?",
+    "options": [
+      "Nikita Kruşçev",
+      "Boris Yeltsin",
+      "Mihail Gorbaçov",
+      "Leonid Brejnev"
+    ],
+    "correctIndex": 2,
+    "explanation": "Açıklık ve yeniden yapılanma politikaları 1980'lerde uygulandı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-073",
+    "v": 5
+  },
+  {
+    "id": "history-h-090",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1979'da Sovyet ordusunun girdiği ülke hangisidir?",
+    "options": [
+      "Afganistan",
+      "Macaristan",
+      "Vietnam",
+      "İran"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sovyet askerleri 1989'da çekildi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-074",
+    "v": 5
+  },
+  {
+    "id": "history-m-122",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İngiltere'nin ilk kadın başbakanı kimdir?",
+    "options": [
+      "Theresa May",
+      "II. Elizabeth",
+      "Angela Merkel",
+      "Margaret Thatcher"
+    ],
+    "correctIndex": 3,
+    "explanation": "\"Demir Leydi\" lakaplı Thatcher 1979-1990 arasında görev yaptı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-075",
+    "v": 5
+  },
+  {
+    "id": "history-h-091",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dünyanın ilk kadın başbakanı Bandaranaike hangi ülkedendir?",
+    "options": [
+      "Hindistan",
+      "Sri Lanka",
+      "Pakistan",
+      "Endonezya"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sirimavo Bandaranaike 1960'ta başbakan oldu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-076",
+    "v": 5
+  },
+  {
+    "id": "history-h-092",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Türkiye'nin ilk kadın başbakanı kimdir?",
+    "options": [
+      "Türkan Akyol",
+      "Tansu Çiller",
+      "Behice Boran",
+      "Nimet Çubukçu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tansu Çiller 1993'te göreve başladı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-077",
+    "v": 5
+  },
+  {
+    "id": "history-m-123",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bağımsızlığını kazanan Azerbaycan'ın 1918'deki kurucu önderlerinden kimdir?",
+    "options": [
+      "Ebulfez Elçibey",
+      "Haydar Aliyev",
+      "İsmail Gaspıralı",
+      "Mehmed Emin Resulzade"
+    ],
+    "correctIndex": 3,
+    "explanation": "\"Bir kere yükselen bayrak bir daha inmez\" sözü ona aittir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-078",
+    "v": 5
+  },
+  {
+    "id": "history-h-093",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kıbrıs Türklerinin önderi ve KKTC'nin ilk cumhurbaşkanı kimdir?",
+    "options": [
+      "Rauf Denktaş",
+      "Fazıl Küçük",
+      "Mehmet Ali Talat",
+      "Derviş Eroğlu"
+    ],
+    "correctIndex": 0,
+    "explanation": "KKTC 15 Kasım 1983'te ilan edildi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-079",
+    "v": 5
+  },
+  {
+    "id": "history-m-124",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atatürk'ün denizcilik için önemli saydığı, 1 Temmuz'da kutlanan bayram hangisidir?",
+    "options": [
+      "Zafer Bayramı",
+      "Hıdırellez",
+      "Kabotaj Bayramı",
+      "Cumhuriyet Bayramı"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kabotaj hakkı 1926'da yürürlüğe girdi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-080",
+    "v": 5
+  },
+  {
+    "id": "history-m-125",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Lozan'da görüşmelerin ilk bölümünün kesilmesinde etkili olan ayrıcalıklar hangisidir?",
+    "options": [
+      "Telif hakları",
+      "Vakıflar",
+      "Kapitülasyonlar",
+      "Kabotaj"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yabancılara verilen bu ayrıcalıklar Lozan'da kaldırıldı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-081",
+    "v": 5
+  },
+  {
+    "id": "history-m-126",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1928'de Latin harflerine geçişi halka öğreten okullara ne ad verildi?",
+    "options": [
+      "Millet Mektepleri",
+      "Halkevleri",
+      "Darülfünun",
+      "Sıbyan Mektepleri"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bu okullarda yetişkinler okuma yazma öğrendi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-082",
+    "v": 5
+  },
+  {
+    "id": "history-m-127",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Büyük Selçuklu'nun en geniş sınırlara ulaştığı hükümdar kimdir?",
+    "options": [
+      "Çağrı Bey",
+      "Sancar",
+      "Berkyaruk",
+      "Melikşah"
+    ],
+    "correctIndex": 3,
+    "explanation": "Melikşah döneminde devlet Akdeniz'den Orta Asya'ya uzanıyordu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-083",
+    "v": 5
+  },
+  {
+    "id": "history-m-128",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Alamut Kalesi'nde Haşhaşi örgütünü kuran kişi kimdir?",
+    "options": [
+      "Ömer Hayyam",
+      "Hasan Sabbah",
+      "Baba İlyas",
+      "Şeyh Bedreddin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Örgüt, suikastlarıyla Selçuklu devletini uğraştırdı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-084",
+    "v": 5
+  },
+  {
+    "id": "history-h-094",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Anadolu Selçuklu'yu en parlak dönemine ulaştıran sultan kimdir?",
+    "options": [
+      "II. Gıyaseddin",
+      "I. Alaeddin Keykubad",
+      "I. Mesud",
+      "Süleyman Şah"
+    ],
+    "correctIndex": 1,
+    "explanation": "Alanya adını Alaeddin Keykubad'dan alır.",
+    "region": "dunya",
+    "source": "Özgün: tarih-085",
+    "v": 5
+  },
+  {
+    "id": "history-m-129",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osmanlı'dan önce Anadolu'da esnafı örgütleyen teşkilat hangisidir?",
+    "options": [
+      "Tımar",
+      "Devşirme",
+      "Enderun",
+      "Ahilik"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ahiliğin önderi Ahi Evran'dır; merkezi Kırşehir kabul edilir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-086",
+    "v": 5
+  },
+  {
+    "id": "history-h-095",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Hindistan'da hüküm süren ilk kadın Türk sultan kimdir?",
+    "options": [
+      "Raziye Sultan",
+      "Terken Hatun",
+      "Mümtaz Mahal",
+      "Altuncan Hatun"
+    ],
+    "correctIndex": 0,
+    "explanation": "Raziye Sultan 13. yüzyılda Delhi tahtına oturdu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-087",
+    "v": 5
+  },
+  {
+    "id": "history-e-093",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı'da şehzadeleri yetiştiren deneyimli devlet adamına ne denirdi?",
+    "options": [
+      "Kadı",
+      "Subaşı",
+      "Lala",
+      "Levent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Şehzadeler sancağa lalalarıyla birlikte gönderilirdi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-088",
+    "v": 5
+  },
+  {
+    "id": "history-e-094",
+    "category": "history",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Osmanlı donanmasında görev yapan deniz askerlerine ne ad verilirdi?",
+    "options": [
+      "Sipahi",
+      "Akıncı",
+      "Levent",
+      "Cebeci"
+    ],
+    "correctIndex": 2,
+    "explanation": "Leventler kadırgalarda savaşan deniz askerleriydi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-089",
+    "v": 5
+  },
+  {
+    "id": "history-m-130",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osmanlı'da para basılan yere ne ad verilirdi?",
+    "options": [
+      "Darphane",
+      "Tophane",
+      "Tersane",
+      "Baruthane"
+    ],
+    "correctIndex": 0,
+    "explanation": "Osmanlı'nın ilk gümüş parasına akçe denirdi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-090",
+    "v": 5
+  },
+  {
+    "id": "history-m-131",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Osmanlı'da gemi yapılan ve onarılan yere ne ad verilir?",
+    "options": [
+      "Darphane",
+      "Tophane",
+      "Mehterhane",
+      "Tersane"
+    ],
+    "correctIndex": 3,
+    "explanation": "En büyük Osmanlı tersanesi Haliç'teydi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-091",
+    "v": 5
+  },
+  {
+    "id": "history-h-096",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1911'de İtalyanlara karşı Trablusgarp'ta savaşan yerel direniş önderi kimdir?",
+    "options": [
+      "Abdülkadir",
+      "Ömer Muhtar",
+      "Şeyh Şamil",
+      "Urabi Paşa"
+    ],
+    "correctIndex": 1,
+    "explanation": "\"Çöl Aslanı\" lakaplı Ömer Muhtar 1931'e kadar direndi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-092",
+    "v": 5
+  },
+  {
+    "id": "history-m-132",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kafkasya'da Ruslara karşı uzun yıllar direnen önder kimdir?",
+    "options": [
+      "Ömer Muhtar",
+      "Şeyh Şamil",
+      "Yakup Bey",
+      "Enver Paşa"
+    ],
+    "correctIndex": 1,
+    "explanation": "Şeyh Şamil'in direnişi 1859'a kadar sürdü.",
+    "region": "dunya",
+    "source": "Özgün: tarih-093",
+    "v": 5
+  },
+  {
+    "id": "history-h-097",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İngiltere'de 1649'da idam edilen kral kimdir?",
+    "options": [
+      "VIII. Henry",
+      "II. James",
+      "III. George",
+      "I. Charles"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ardından ülke bir süre Cromwell yönetiminde cumhuriyet oldu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-094",
+    "v": 5
+  },
+  {
+    "id": "history-m-133",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Altı kez evlenmesiyle tanınan İngiltere kralı kimdir?",
+    "options": [
+      "VIII. Henry",
+      "I. Charles",
+      "III. Richard",
+      "Aslan Yürekli Richard"
+    ],
+    "correctIndex": 0,
+    "explanation": "VIII. Henry, Papa'dan ayrılıp İngiliz Kilisesi'ni kurdu.",
+    "region": "dunya",
+    "source": "Özgün: tarih-095",
+    "v": 5
+  },
+  {
+    "id": "history-m-134",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "III. Haçlı Seferi'ne katılan \"Aslan Yürekli\" lakaplı kral kimdir?",
+    "options": [
+      "VIII. Henry",
+      "IX. Louis",
+      "I. Richard",
+      "I. Edward"
+    ],
+    "correctIndex": 2,
+    "explanation": "Richard, sefer sırasında Selahaddin Eyyubi ile karşı karşıya geldi.",
+    "region": "dunya",
+    "source": "Özgün: tarih-096",
+    "v": 5
+  },
+  {
+    "id": "history-m-135",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Machu Picchu kentini hangi uygarlık kurmuştur?",
+    "options": [
+      "Aztekler",
+      "Mayalar",
+      "İnkalar",
+      "Olmekler"
+    ],
+    "correctIndex": 2,
+    "explanation": "15. yüzyılda kurulan kent bugün Peru'dadır.",
+    "region": "dunya",
+    "source": "Özgün: tarih-097",
+    "v": 5
+  },
+  {
+    "id": "history-m-136",
+    "category": "history",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Takvimiyle ünlü, Yukatan'da piramitler kuran Orta Amerika uygarlığı hangisidir?",
+    "options": [
+      "Mayalar",
+      "İnkalar",
+      "Apaçiler",
+      "Aztekler"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chichen Itza en ünlü Maya kentlerindendir.",
+    "region": "dunya",
+    "source": "Özgün: tarih-098",
+    "v": 5
+  },
+  {
+    "id": "history-h-098",
+    "category": "history",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "İnka İmparatorluğu'nu yıkan İspanyol komutan kimdir?",
+    "options": [
+      "Hernando de Soto",
+      "Balboa",
+      "Ponce de León",
+      "Francisco Pizarro"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pizarro 1532'de İnka hükümdarı Atahualpa'yı esir aldı.",
+    "region": "dunya",
+    "source": "Özgün: tarih-099",
+    "v": 5
   }
 ]

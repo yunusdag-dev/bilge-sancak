@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Swords, Languages, Map as MapIcon, Trophy, UserRound, Users } from 'lucide-react';
 import { keptGame, useGame, useGamePick } from '../store/useGame';
-import { BANNERS, getBanner } from '../data/banners';
+import { landsFor, BANNERS, getBanner } from '../data/banners';
 import { REGION_MAP } from '../data/regions';
 import { statePerks } from './Council';
 import { BannerFlag } from './Banner';
@@ -16,7 +16,7 @@ import { KindPicker } from './KindPicker';
 import { Seg } from './Seg';
 import { useFriends } from '../multiplayer/friends';
 import { useRanks } from '../store/useRanks';
-import type { Difficulty, Exam, GameLength, GameMode } from '../types';
+import type { Difficulty, GameLength, GameMode, Kind } from '../types';
 import { DIFFICULTY_NAMES, t } from '../utils/i18n';
 import { ROUNDS } from '../config/gameBalance';
 import { CHAPTER_MAP } from '../data/journey';
@@ -40,7 +40,7 @@ export function MainMenu({ hold = false }: { hold?: boolean }) {
   const [level, setLevel] = useState<Difficulty>('medium');
   const [length, setLength] = useState<GameLength>('normal');
   const lastExam = useGame((g) => g.lastExam);
-  const [examPick, setExamPick] = useState<Exam | null>(lastExam);
+  const [examPick, setExamPick] = useState<Kind | null>(lastExam);
   const exam = examPick ?? undefined;
   const state = getBanner(bannerId);
   const keptDuel = keptGame(s, 'duel');
@@ -65,26 +65,26 @@ export function MainMenu({ hold = false }: { hold?: boolean }) {
     <div className="relative h-full overflow-hidden bg-[#0b0706]" onPointerUp={onTouch}>
       <MenuScene hold={hold} paused={setup} api={table} />
 
-      <div className={`absolute left-3 top-[max(env(safe-area-inset-top),0.75rem)] z-10 flex gap-2 wide:has-[.fixed]:z-40 wide:left-[max(env(safe-area-inset-left),0.75rem)] ${setup ? 'wide:hidden' : ''}`}>
+      <div className={`menu-pills absolute left-3 top-[max(env(safe-area-inset-top),0.75rem)] z-10 flex gap-2 wide:has-[.fixed]:z-40 wide:left-[max(env(safe-area-inset-left),0.75rem)] ${setup ? 'wide:hidden' : ''}`}>
         <PrivacyButton />
         <AccountButton />
       </div>
-      <div className={`absolute right-3 top-[max(env(safe-area-inset-top),0.75rem)] z-10 flex gap-2 wide:right-[max(env(safe-area-inset-right),0.75rem)] ${setup ? 'wide:hidden' : ''}`}>
+      <div className={`menu-pills absolute right-3 top-[max(env(safe-area-inset-top),0.75rem)] z-10 flex gap-2 wide:right-[max(env(safe-area-inset-right),0.75rem)] ${setup ? 'wide:hidden' : ''}`}>
         <button onClick={() => { sfx.click(); setLang(lang === 'tr' ? 'en' : 'tr'); }} className="flex items-center gap-1 rounded-full bg-black/50 px-3 py-2 text-xs font-bold text-amber-100 active:scale-90" aria-label={t(lang, 'language')}>
           <Languages size={14} /> {lang.toUpperCase()}
         </button>
         <AudioSettingsButton />
       </div>
 
-      <div className={`relative z-[1] flex h-full flex-col items-center justify-center-safe gap-5 overflow-y-auto wide-safe px-5 pb-10 ${setup ? 'pt-[calc(max(env(safe-area-inset-top),0.75rem)+3.5rem)] wide:pb-3 wide:pt-3' : 'pt-[calc(max(env(safe-area-inset-top),0.75rem)+2.1rem)] wide:flex-row wide:items-center wide:justify-center wide:gap-[clamp(1.25rem,4vw,2.5rem)] wide:pb-4 wide:pt-12'}`}>
+      <div className={`relative z-[1] flex h-full flex-col items-center justify-center-safe gap-5 overflow-y-auto wide-safe px-5 pb-10 ${setup ? 'pt-[calc(max(env(safe-area-inset-top),0.75rem)+3.5rem)] wide:pb-3 wide:pt-3' : 'pt-[calc(max(env(safe-area-inset-top),0.75rem)+2.5rem)] wide:flex-row wide:items-center wide:justify-center wide:gap-[clamp(1.25rem,4vw,2.5rem)] wide:pb-4 wide:pt-12'}`}>
         {/* arma ve ad (hazırlık ekranında yer karta kalsın) */}
         {!setup && (
           <div className="pointer-events-none flex flex-col items-center text-center wide:min-w-0 wide:flex-1 wide:flex-row wide:justify-center wide:gap-3 wide:self-start wide:text-left">
             <motion.img src="/logo.webp" alt="" width={464} height={560} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
-              className="h-[6.5rem] w-auto shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,.7)] wide:h-14 [@media(max-height:700px)]:h-20 wide:[@media(max-height:700px)]:h-14" />
+              className="crest w-auto shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,.7)] wide:h-14" />
             <div>
             <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}
-              className="gilt-title font-display mt-1 text-[2.6rem] font-extrabold leading-tight tracking-wide wide:mt-0 wide:text-[1.7rem]">
+              className="gilt-title font-display mt-1 text-[2.15rem] font-extrabold leading-tight tracking-wide wide:mt-0 wide:text-[1.7rem]">
               {t(lang, 'title')}
             </motion.h1>
             <p className="text-[13px] font-semibold text-amber-50 [text-shadow:0_1px_5px_#000,0_0_12px_#000]">{t(lang, 'tagline')}</p>
@@ -95,30 +95,30 @@ export function MainMenu({ hold = false }: { hold?: boolean }) {
         {!setup ? (
           <div className="mt-auto flex w-full max-w-[21rem] flex-col gap-3 wide:mt-0 wide:grid wide:w-[43vw] wide:max-w-sm wide:shrink-0 wide:grid-cols-2 wide:gap-x-2.5">
             <button disabled={!canContinue} onClick={() => { sfx.conquer(); resumeGame(); }}
-              className="gilt gilt-gold gilt-rivets flex min-h-14 items-center justify-center gap-2.5 text-lg font-extrabold wide:col-span-2 wide:min-h-12">
-              <Play size={20} fill="currentColor" className="shrink-0" />
+              className="forge forge-main flex min-h-14 items-center justify-center gap-3 text-lg font-extrabold wide:col-span-2 wide:min-h-12">
+              <span className="stamp [--s:#a8650f]"><Play size={17} fill="currentColor" /></span>
               <span className="flex flex-col leading-tight">{t(lang, 'continue')}<small className="text-[11px] font-semibold opacity-85">{last ? t(lang, 'continueSub', { a: lastName!, n: last.round, m: last.maxRounds }) : t(lang, 'noSave')}</small></span>
             </button>
             <div className="grid grid-cols-2 gap-3 wide:col-span-2 wide:gap-2.5">
-              <button onClick={() => { sfx.click(); setSetup(true); }} className="gilt gilt-red flex min-h-14 items-center justify-center gap-2 text-base font-extrabold wide:min-h-12">
-                <Swords size={20} className="shrink-0" /> {t(lang, 'duelMode')}
+              <button onClick={() => { sfx.click(); setSetup(true); }} className="forge flex min-h-14 items-center justify-center gap-2 text-base font-extrabold wide:min-h-12">
+                <span className="stamp [--s:#8c1f28]"><Swords size={17} /></span> {t(lang, 'duelMode')}
               </button>
-              <button onClick={() => { sfx.click(); openJourney(); }} className="gilt gilt-green flex min-h-14 items-center justify-center gap-1.5 px-1.5 text-[15px] font-extrabold leading-tight wide:min-h-12">
-                <MapIcon size={19} className="shrink-0" /> {t(lang, 'journey')}
+              <button onClick={() => { sfx.click(); openJourney(); }} className="forge flex min-h-14 items-center justify-center gap-2 px-1.5 text-left text-[15px] font-extrabold leading-tight wide:min-h-12">
+                <span className="stamp [--s:#1f6a43]"><MapIcon size={17} /></span> {t(lang, 'journey')}
               </button>
             </div>
-            <button onClick={() => { sfx.click(); openLobby(); }} className="gilt gilt-blue gilt-rivets flex min-h-14 items-center justify-center gap-2.5 text-lg font-extrabold wide:col-span-2 wide:min-h-12">
-              <Users size={21} className="shrink-0" />
-              <span className="flex flex-col leading-tight">{t(lang, 'multiplayer')}<small className="text-[11px] font-semibold text-sky-100/90">{t(lang, 'mpSub')}</small></span>
+            <button onClick={() => { sfx.click(); openLobby(); }} className="forge flex min-h-14 items-center justify-center gap-3 text-lg font-extrabold wide:col-span-2 wide:min-h-12">
+              <span className="stamp [--s:#24528a]"><Users size={18} /></span>
+              <span className="flex flex-col leading-tight">{t(lang, 'multiplayer')}<small className="text-[11px] font-semibold opacity-85">{t(lang, 'mpSub')}</small></span>
             </button>
             <div className="grid grid-cols-2 gap-3 wide:col-span-2 wide:gap-2.5">
-              <button onClick={() => { sfx.click(); openFriends(); }} className="gilt flex min-h-12 items-center justify-center gap-2 text-sm font-bold wide:min-h-11">
-                <UserRound size={18} className="text-emerald-300" /> {t(lang, 'friends')}
+              <button onClick={() => { sfx.click(); openFriends(); }} className="forge flex min-h-12 items-center justify-center gap-2 text-sm font-bold wide:min-h-11">
+                <UserRound size={18} className="text-emerald-400" /> {t(lang, 'friends')}
                 {online > 0 && <span className="flex items-center gap-1 text-xs"><span className="size-2 rounded-full bg-emerald-400" aria-hidden />{online}</span>}
                 {requests > 0 && <span aria-label={t(lang, 'frIncoming')} className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-extrabold text-white">{requests}</span>}
               </button>
-              <button onClick={() => { sfx.click(); openRanks(); }} className="gilt flex min-h-12 items-center justify-center gap-2 text-sm font-bold wide:min-h-11">
-                <Trophy size={18} className="text-yellow-300" /> {t(lang, 'ranks')}
+              <button onClick={() => { sfx.click(); openRanks(); }} className="forge flex min-h-12 items-center justify-center gap-2 text-sm font-bold wide:min-h-11">
+                <Trophy size={18} className="text-amber-400" /> {t(lang, 'ranks')}
               </button>
             </div>
           </div>
@@ -153,7 +153,7 @@ export function MainMenu({ hold = false }: { hold?: boolean }) {
               <div className="mt-2 min-h-[5.25rem] rounded-lg bg-amber-900/10 px-3 py-2 text-xs leading-snug">
                 <div className="flex justify-between gap-2 text-sm font-extrabold"><span>{state.perk.name[lang]}</span><span className="tabular-nums opacity-70">{state.years}</span></div>
                 {statePerks(lang, state, vassalCount(state.perk, Number(mode[2]) + 1), exam).map((line) => <div key={line} className="font-semibold">{line}</div>)}
-                <div className="opacity-80">{t(lang, state.lands.length ? 'historicLands' : 'historicCapital', { r: REGION_MAP[state.home].name[lang], n: state.lands.length + 1 })}</div>
+                <div className="opacity-80">{t(lang, landsFor(state, Number(mode[2]) + 1).length ? 'historicLands' : 'historicCapital', { r: REGION_MAP[state.home].name[lang], n: landsFor(state, Number(mode[2]) + 1).length + 1 })}</div>
               </div>
             </div>
             <div className="flex gap-2 pt-1 wide-foot wide:col-span-2">

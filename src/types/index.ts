@@ -3,7 +3,9 @@ export type Difficulty = 'easy' | 'medium' | 'hard';
 export type Category = 'history' | 'geography' | 'general' | 'science' | 'sports' | 'art';
 /** Sınav modu: sorular yalnızca bu sınavın derslerinden gelir. Yoksa genel mod. */
 export type Exam = 'kpss' | 'tyt' | 'ayt';
-export type Subject = 'tarih' | 'cografya' | 'vatandaslik' | 'guncel' | 'felsefe' | 'din' | 'edebiyat' | 'fizik' | 'kimya' | 'biyoloji';
+/** Genel dışındaki soru türleri: sınavlar ve Genç Bilge (ortaokul-lise düzeyi). */
+export type Kind = Exam | 'genc';
+export type Subject = 'tarih' | 'cografya' | 'vatandaslik' | 'guncel' | 'felsefe' | 'din' | 'edebiyat' | 'fizik' | 'kimya' | 'biyoloji' | 'turkce' | 'matematik';
 /** Oyuncunun seçebildiği soru alanı: genel modda kategori, sınav modunda ders. */
 export type Field = Category | Subject;
 export type GameMode = '1v1' | '1v2' | '1v3' | '1v4' | '1v5';
@@ -26,7 +28,7 @@ export interface Question {
   options: string[]; // 4 şık
   correctIndex: number;
   explanation?: string;
-  region?: QuestionRegion; // sorunun ait olduğu bölge; yolculuk bölümleri buna göre soru seçer
+  region?: QuestionRegion; // sorunun ait olduğu bölge; yalnız bilgi, seçimi etkilemez
   source?: string; // cevabın denetlendiği ansiklopedi maddesi
   v?: number; // pakete eklendiği sürüm (yoksa 1)
   subject?: Subject; // yalnızca sınav modunda: dersi
@@ -45,8 +47,8 @@ export interface StatePerk {
   gold?: number; // her tur ek altın
   seconds?: number; // sorularda ek süre
   fortDiscount?: number; // kale indirimi
-  /** İlk bu kadar fethinde komşu bir boş bölge de katılır: [az oyunculu maç, kalabalık maç] */
-  vassals?: [few: number, crowd: number];
+  /** İlk bu kadar fethinde komşu bir boş bölge de katılır: 2, 3, 4, 5 ve 6 kişilik maçta */
+  vassals?: [two: number, three: number, four: number, five: number, six: number];
   defenceSeconds?: number; // savunurken bu kadar saniye önde sayılır
 }
 
@@ -57,9 +59,12 @@ export interface Banner {
   color: string; // ana renk
   dark: string; // kenar / gölge
   accent: string; // vurgu
+  /** Haritada toprağın ve sınırının rengi; verilmezse `color` ve `dark`. Zemine karışan devletler için ayrı seçilir. */
+  field?: string; ink?: string;
   years: string;
   home: string; // tarihî başkent (bölge id)
   lands: string[]; // tarihî başkenti seçerse elinde olan ata toprakları
+  duelLands?: string[]; // iki kişilik maçta lands yerine bunlar: 1v1'de bölge katılması olmadığı için denge buradan kurulur
   track: number; // music.ts içindeki parça
   perk: StatePerk;
 }
@@ -103,30 +108,42 @@ export type Order =
   | { type: 'build'; regionId: string }
   | { type: 'pass' };
 
-/** Açılan emirlerden doğan savaş. Zarı kendine aittir: iki savaş hangi sırayla ilerlerse ilerlesin sonuç değişmez. */
+/** Açılan emirlerden doğan savaş ve nerede kaldığı. Turun bütün savaşları birlikte, ortak sorularla ilerler (utils/round.ts). */
 export interface Battle {
   regionId: string;
   attackers: { id: string; fromId: string }[]; // birden fazlaysa üç soruluk yarış
-  capital: boolean; // başkent kuşatmaları turun sonunda çözülür
-  seed: number;
-  rng: { s: number };
-  used: string[]; // sorulanlar; savaş bitince maçın listesine katılır
-  fields?: Field[]; // bu savaşta seçilmiş alanlar; bir alan iki kez seçilemez
+  capital: boolean; // aynı soruda en son işlenir
+  guard: boolean; // sahibi bu tur sefere çıkmadı: soruyu cevaplayıp yerini korur
+  stage: number; // sıradaki soru bu savaşın kaçıncı sorusu
+  siege: boolean; // kaleyle başladı
+  tactic?: Tactic; // gedikten sonraki karar
+  score?: Contest['score']; // yalnızca yarışta
 }
+
+/** Turun ortak soruları: saldıran herkes aynı anda aynı soruyu görür. */
+export interface Volley {
+  seed: number;
+  n: number; // turun kaçıncı ortak sorusu
+  fields: Field[]; // bu tur seçilmiş alanlar; bir alan iki kez seçilemez
+}
+/** Aynı soruyu başka bir savaşta cevaplayan. knew yalnızca sonuç açıklanınca dolar. */
+/** Soruyu benimle aynı anda gören başka biri. regionId: savaştığı yer; o tur savaşmıyorsa yok. ms: botun cevap süresi. said: cevabını verdi. */
+export interface Peer { id: string; regionId?: string; knew?: boolean; ms?: number; said?: boolean }
 
 export type GamePhase = 'pickCapital' | 'play' | 'ended';
 
 export interface GameState {
   mode: GameMode;
   chapter?: string; // Fetih Yolculuğu bölümü; yoksa düello ya da arkadaş maçı
-  exam?: Exam; // sınav modu; yoksa genel sorular
+  exam?: Kind; // soru türü: sınav ya da Genç Bilge; yoksa genel sorular
   report?: Partial<Record<Subject, [asked: number, correct: number]>>; // sınav modunda oyuncunun ders karnesi
   players: Player[];
   regions: Record<string, RegionState>;
   currentPlayer: number; // yalnızca başkent seçilirken sıra vardır
   orders: Record<string, Order>; // bu tur emrini veren insanlar
-  battles?: Battle[]; // emirler açıldı, bekleyen savaşlar; yoksa emir bekleniyor
-  done?: Battle[]; // az önce biten savaşlar; soruları listeye katılınca boşalır
+  battles?: Battle[]; // emirler açıldı, süren savaşlar; yoksa emir bekleniyor
+  volley?: Volley;
+  bouts?: DuelState[]; // ekrandaki soruyu cevaplayan botların savaşları; insanlar da cevaplayınca birlikte işlenir
   taken?: { id: string; regionId: string }[]; // bu turun fetihleri
   front?: string | null; // emirler açılırken önde olan oyuncu; tur boyunca değişmez
   round: number;
@@ -136,6 +153,7 @@ export interface GameState {
   chestJokers?: number; // bu maçta hazine sandığından alınan joker sayısı
   adJokers?: number; // bu maçta reklamla alınan joker sayısı
   usedQuestionIds: string[];
+  slots?: number[]; // cevaplanan son iki sorunun doğru şık yeri (turn.ts: breakRun)
   log: string[];
   simulated?: boolean; // denge ölçümü: yalnızca botlar kalsa da maç sürer
 }
@@ -191,7 +209,12 @@ export interface DuelState {
   botId: string | null;
   result: DuelResult | null;
   sides?: Record<string, DuelSide>; // düellodaki her insanın süresi, jokerleri ve cevabı
-  battle?: Battle;
+  guard?: boolean; // savunan cevap veriyor; yoksa ya sahipsiz yer ya da sahibi seferde
+  bots?: Record<string, AnswerResult>; // savaştaki botların cevapları
+  peers?: Peer[]; // aynı soruyu benimle aynı anda cevaplayan herkes
+  bench?: string[]; // bu turda savaşı olmayan ya da bitenler: aynı soruyu yalnız altın için cevaplar
+  idle?: boolean; // ekrandaki oyuncu onlardan biri
+  shared?: boolean; // soruyu başka bir insan da görüyor (ya da yarış sorusu): değiştirilemez
   contest?: Contest;
   waiting?: boolean; // cevap verildi, rakip bekleniyor
   pick?: { by: string; options: Field[] }; // sorunun alanını bu oyuncu seçecek; o zamana dek question boştur
@@ -243,6 +266,8 @@ export interface Scene {
   battle?: Battle;
   duel?: DuelState;
   watch?: Watch;
+  wave?: string; // aynı ortak sorunun sonuçları aynı değeri taşır
+  delta?: Record<string, RegionState>; // bu sonucun haritada değiştirdiği bölgeler
 }
 
 /** march: rakibin birliği hedefe yürür ve sorusu bitene dek önünde bekler. */

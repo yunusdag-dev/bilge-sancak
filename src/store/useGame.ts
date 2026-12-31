@@ -2,10 +2,10 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { useShallow } from 'zustand/react/shallow';
 import { DEFAULT_THEME, type MapThemeId } from '../themes/mapThemes';
-import type { Difficulty, DuelJoker, DuelState, Exam, Field, FxEvent, GameLength, GameMode, GameState, JokerKind, Lang, Order, Scene, Tactic } from '../types';
+import type { Difficulty, DuelJoker, DuelState, Field, FxEvent, GameLength, GameMode, GameState, JokerKind, Kind, Lang, Order, Scene, Tactic } from '../types';
 import { canSettle, markReport, mkFx, newGameState, setCapital } from '../utils/engine';
 import { buy, canOrder, decide, duelOf, forViewer, giveAnswer, giveOrder, giveUp, nextScene, pickField, run, useJoker, type Ctx, type Table } from '../utils/round';
-import { CHEST_PER_MATCH, RETREATS, ROUNDS, WEEKLY_CHEST } from '../config/gameBalance';
+import { CHEST_PER_MATCH, RETREATS, ROUNDS, WEEKLY_CHEST, DUEL_JOKERS, HELP_JOKERS } from '../config/gameBalance';
 import { settleRest, toSettle } from '../utils/botAI';
 import { getBanner } from '../data/banners';
 import { t } from '../utils/i18n';
@@ -24,6 +24,11 @@ const EMPTY_CHEST: Chest = { fifty: 0, time: 0, swap: 0, double: 0 };
 type Kept = Pick<Store, 'game' | 'duel'>;
 export type Mode = 'duel' | 'journey';
 
+/** Maça hediye jokerlerle başlatır. */
+const withJokers = (g: GameState, gift: DuelJoker | null, more: Partial<Record<DuelJoker, number>> = {}): GameState => {
+  for (const k of DUEL_JOKERS) g.players[0].jokers[k] += (gift === k ? 1 : 0) + (more[k] ?? 0);
+  return g;
+};
 const unfinished = (g: GameState | null | undefined): g is GameState => !!g && g.phase !== 'ended';
 export const modeOf = (g: GameState): Mode => (g.chapter ? 'journey' : 'duel');
 /** Bu modun yarım kalan maçı: masada ya da kenarda. */
@@ -51,8 +56,9 @@ interface Store {
   realmNotice: { playerId: string; realmId: string } | null; // yeni tamamlanan diyar
   scenes: Scene[]; // hesaplanmış ama ekranda henüz oynamamış olaylar, sırayla
   chest: Chest; // haftalık ödül jokerleri; yalnızca bota karşı maçta kullanılır
+  gift: DuelJoker | null; // sonraki bot maçı ya da bölüm bu jokerle başlar
   openedChests: string[]; // açılmış ödüllerin haftaları
-  lastExam: Exam | null; // son kurulan maçın sınavı; genel moddaysa null
+  lastExam: Kind | null; // son kurulan maçın soru türü; genel moddaysa null
   seenQuestions: string[]; // her modda sorulanlar, eskiden yeniye; yeni maç aynı soruları baştan sormaz (utils/seen.ts)
 
   noteSeen: (questionId: string) => void; // çevrimiçi maçta önüme gelen soru
@@ -69,12 +75,13 @@ interface Store {
   openFriends: () => void;
   addChest: (week: string, rank: 1 | 2 | 3) => void;
   takeFromChest: (kind: DuelJoker) => boolean;
-  startGame: (cfg: { mode: GameMode; bannerId: string; botLevel: Difficulty; length: GameLength; exam?: Exam }) => void;
+  earnGift: () => void;
+  startGame: (cfg: { mode: GameMode; bannerId: string; botLevel: Difficulty; length: GameLength; exam?: Kind }) => void;
   resumeGame: (mode?: Mode) => void; // mod verilmezse son oynanan maç
   openJourney: () => void;
   setJourneyBanner: (bannerId: string) => void;
-  setJourneyExam: (exam: Exam | null) => void;
-  startChapter: (id: string) => boolean;
+  setJourneyExam: (exam: Kind | null) => void;
+  startChapter: (id: string, help?: boolean) => boolean; // help: ek jokerlerle (reklam izledi)
   /** Sırası gelenin başkenti: önce benim. rivalsToo: rakiplerinkini de tek tek ben seçeceğim, yoksa gerisi kendiliğinden yerleşir. */
   pickCapital: (regionId: string, rivalsToo?: boolean) => void;
   settleOthers: () => void; // kalanlar kendiliğinden yerleşsin ve maç başlasın
@@ -138,6 +145,7 @@ export const useGame = create<Store>()(
         realmNotice: null,
         scenes: [],
         chest: EMPTY_CHEST,
+        gift: null,
         openedChests: [],
         seenQuestions: [],
         lastExam: null,
@@ -201,9 +209,14 @@ export const useGame = create<Store>()(
           set({ chest: { ...chest, [kind]: chest[kind] - 1 } });
           return true;
         },
+        earnGift: () => {
+          const jokers = get().game?.players[0].jokers;
+          if (!jokers || get().gift) return;
+          set({ gift: [...DUEL_JOKERS].sort((a, b) => jokers[a] - jokers[b])[0] }); // en çok hangisi bittiyse
+        },
         startGame: ({ mode, bannerId, botLevel, length, exam }) => {
           get().setMusicTrack(getBanner(bannerId).track); // sefer, seçilen devletin ezgisiyle başlar
-          set({ parked: parkFor(get(), 'duel'), game: { ...newGameState(mode, bannerId, botLevel, length, exam), usedQuestionIds: recall(get().seenQuestions, exam) }, lastExam: exam ?? null, screen: 'game', duel: null, fx: null, realmNotice: null, scenes: [] });
+          set({ parked: parkFor(get(), 'duel'), game: { ...withJokers(newGameState(mode, bannerId, botLevel, length, exam), get().gift), usedQuestionIds: recall(get().seenQuestions, exam) }, gift: null, lastExam: exam ?? null, screen: 'game', duel: null, fx: null, realmNotice: null, scenes: [] });
         },
         resumeGame: (mode) => {
           const s = get();
@@ -216,12 +229,12 @@ export const useGame = create<Store>()(
         openJourney: () => set({ screen: 'journey', fx: null, scenes: [] }),
         setJourneyBanner: (bannerId) => set({ journey: { ...get().journey, bannerId } }),
         setJourneyExam: (exam) => set({ journey: { ...get().journey, exam } }),
-        startChapter: (id) => {
+        startChapter: (id, help = false) => {
           const { journey, seenQuestions } = get();
           if (!isUnlocked(journey, id)) return false;
           get().setMusicTrack(getBanner(journey.bannerId).track);
           set({
-            parked: parkFor(get(), 'journey'), game: newChapterGame(id, journey.bannerId, seenQuestions, journey.exam),
+            parked: parkFor(get(), 'journey'), game: withJokers(newChapterGame(id, journey.bannerId, seenQuestions, journey.exam), get().gift, help ? HELP_JOKERS : {}), gift: null,
             screen: 'game', duel: null, fx: null, realmNotice: null, scenes: [],
           });
           return true;
@@ -312,7 +325,7 @@ export const useGame = create<Store>()(
         const side = keep(s.parked);
         // Kenarda yalnızca süren ve masadakinden başka moddan bir maç durabilir
         const parked = unfinished(side.game) && !(main.game && modeOf(main.game) === modeOf(side.game)) ? side : null;
-        return { ...rest, ...main, parked, journey: readJourney(s.journey), seenQuestions };
+        return { ...rest, ...main, parked, journey: readJourney(s.journey), gift: DUEL_JOKERS.includes(s.gift!) ? s.gift : null, seenQuestions };
       },
       partialize: (s) => ({
         lang: s.lang,
@@ -327,6 +340,7 @@ export const useGame = create<Store>()(
         parked: s.parked,
         journey: s.journey,
         chest: s.chest,
+        gift: s.gift,
         openedChests: s.openedChests,
         seenQuestions: s.seenQuestions,
         lastExam: s.lastExam,

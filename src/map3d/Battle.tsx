@@ -2,12 +2,16 @@
 import { memo, Suspense, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
-  Color, DodecahedronGeometry, DoubleSide, IcosahedronGeometry, MeshBasicMaterial, MeshLambertMaterial, Object3D, OctahedronGeometry, RingGeometry, SphereGeometry, QuadraticBezierCurve3, Vector3, type Group, type InstancedMesh, type Mesh,
+  Color, DodecahedronGeometry, DoubleSide, IcosahedronGeometry, MeshBasicMaterial, MeshLambertMaterial, Object3D, OctahedronGeometry, RingGeometry, QuadraticBezierCurve3, Vector3, type Group, type InstancedMesh, type Mesh,
 } from 'three';
 import type { FxEvent } from '../types';
 import { REGION_MAP } from '../data/regions';
 import { getBanner } from '../data/banners';
+import { Arrow } from './Arrow';
 import { Blast } from './Blast';
+import { cardsReady } from './Cards';
+import { SOILS, soilAt, soilOf, wayAt } from './march';
+import { dustOf, FLAG_AT, landingAt, Pawn } from './Pawn';
 import { regionAt, toX, toZ } from './geometry';
 import { Safe } from './Models';
 import { modelMaterial } from './paint';
@@ -18,11 +22,9 @@ import { DROP, FLIGHT, lifeOf, marches, MOTION, plantAt, TRAVEL, walks } from '.
 const SHARDS = 44;
 const SPARKS = 52;
 const temp = new Object3D();
+const HERE = new Vector3();
 
 // Bütün savaşların ortak parçaları. Her savaşta yeniden üretilip silinselerdi ekran kartı programları da her seferinde baştan derlenirdi (takılma).
-const dotShape = new SphereGeometry(2.2, 18, 14);
-const dotPaint = new Map<string, MeshBasicMaterial>();
-const dotOf = (color: string) => { if (!dotPaint.has(color)) dotPaint.set(color, new MeshBasicMaterial({ color })); return dotPaint.get(color)!; };
 const stoneShape = new IcosahedronGeometry(4, 1);
 const stonePaint = new MeshLambertMaterial({ color: '#2a2320', emissive: '#ff4a08', emissiveIntensity: 0.16, flatShading: true });
 const sparkShape = new OctahedronGeometry(1.35, 0);
@@ -40,29 +42,6 @@ function arc(fromId: string, toId: string) {
   const to = new Vector3(toX(b.cx), 5, toZ(b.cy));
   const mid = from.clone().lerp(to, 0.5).setY(18 + from.distanceTo(to) * 0.4);
   return new QuadraticBezierCurve3(from, mid, to);
-}
-
-/** Hedefe noktalı yol: kendi seçimim altın, rakibinki kendi renginde. */
-export function Route({ fromId, toId, color }: { fromId: string; toId: string; color: string }) {
-  const ref = useRef<InstancedMesh>(null);
-  const dots = 14;
-  useEffect(() => {
-    const m = ref.current;
-    if (!m) return;
-    const curve = arc(fromId, toId);
-    for (let i = 0; i < dots; i++) {
-      curve.getPoint((i + 1) / (dots + 1), temp.position);
-      temp.scale.setScalar(0.7 + (i / dots) * 0.8);
-      temp.rotation.set(0, 0, 0);
-      temp.updateMatrix();
-      m.setMatrixAt(i, temp.matrix);
-    }
-    m.instanceMatrix.needsUpdate = true;
-    m.computeBoundingSphere();
-  }, [fromId, toId]);
-  return (
-    <instancedMesh ref={ref} args={[dotShape, dotOf(color), dots]} />
-  );
 }
 
 const ROWS = 3;
@@ -92,20 +71,25 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
   const target = REGION_MAP[fx.regionId];
   const banner = fx.bannerId ? getBanner(fx.bannerId) : null;
   const calm = reduced();
+  const cards = cardsReady() && !!banner; // boyalı taşlar; resimler açılamadıysa eski modeller
   const from = fx.fromId && fx.fromId !== fx.regionId ? REGION_MAP[fx.fromId] : null;
   const siege = fx.kind === 'breach'; // ordu zaten surun önünde: mancınık konuşur
   const marching = !!from && marches(fx);
   const camping = fx.kind === 'march'; // sorusu bitene dek hedefin önünde bekler
   const walking = walks(fx);
   const later = useRef(0);
+  const go = useRef(0); // okun açılan payı
+  const fading = useRef(1);
+  const landing = useRef<Group>(null);
   const hit = marching ? (walking ? TRAVEL : 0) : from && siege ? FLIGHT : 0;
   const color = fx.kind === 'defend' ? '#f87171' : banner?.accent ?? '#ffd24a';
   const land = plantAt(fx); // sancağın yere değdiği an
   const plants = !!banner && land >= 0;
   const parade = plants || (fx.kind === 'repel' && !!banner);
 
-  const { curve, wet, dirs, heading, length, spot, clash } = useMemo(() => {
-    const at = (k: number) => regionAt(from!.cx + (target.cx - from!.cx) * k, from!.cy + (target.cy - from!.cy) * k);
+  const soil = SOILS[soilOf(target.id)];
+  const { curve, wet, dirs, heading, length, spot, clash, dust } = useMemo(() => {
+    const at = (k: number) => { const p = wayAt(from!, target, k); return regionAt(p.x, p.y); };
     const spot = new Vector3(toX(target.cx), 0, toZ(target.cy) - 6);
     // Kılıçların buluştuğu yer: birliğin durduğu nokta ile hedefin arası
     const back = from ? Math.min(1, 11 / Math.max(1, Math.hypot(target.cx - from.cx, target.cy - from.cy))) : 0;
@@ -114,11 +98,12 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
       clash: from ? new Vector3(toX(target.cx + (from.cx - target.cx) * back), 0, toZ(target.cy + (from.cy - target.cy) * back)) : new Vector3(spot.x, 0, spot.z + 12),
       curve: from && siege ? arc(from.id, target.id) : null,
       wet: marching ? Array.from({ length: STEPS + 1 }, (_, i) => at(i / STEPS) === null) : [],
+      dust: from && marching && walking ? dustOf(from, target, (x, y) => SOILS[soilAt(x, y)]) : null,
       heading: from ? Math.atan2(target.cx - from.cx, target.cy - from.cy) : 0,
       length: from ? Math.hypot(target.cx - from.cx, target.cy - from.cy) : 0,
       dirs: Array.from({ length: SPARKS }, (_, i) => ({ x: Math.cos(i * 2.4), z: Math.sin(i * 2.4), v: 14 + ((i * 7) % 11) * 1.6, up: 26 + ((i * 5) % 9) * 3 })),
     };
-  }, [from, target, siege, marching]);
+  }, [from, target, siege, marching, walking]);
 
   // Renkler ilk kareden önce yazılır: renksiz çizilen ilk kare ayrı bir program derletiyordu
   useLayoutEffect(() => {
@@ -140,7 +125,7 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
     invalidate();
   }, [banner, color, invalidate, fx.kind]);
 
-  const planted = useMemo(() => new Vector3(toX(target.cx), 0, toZ(target.cy) + 5), [target]);
+  const planted = useMemo(() => new Vector3(toX(target.cx) + (cards ? FLAG_AT.x : 0), 0, toZ(target.cy) + (cards ? FLAG_AT.z : 5)), [target, cards]);
   const boom = !calm && (siege || fx.kind === 'capital');
   useEffect(() => () => clearTimeout(later.current), []);
   const rings = camping || fx.kind === 'capture' || fx.kind === 'capital' || fx.kind === 'build' || fx.kind === 'repel';
@@ -151,6 +136,9 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
     const t = (performance.now() - start.current) / 1000;
     if (t > lifeOf(fx.kind)) return;
     const after = t - hit; // çarpışmadan beri geçen süre
+    go.current = calm ? 1 : 1 - (1 - Math.min(1, t / 0.5)) ** 3; // ok önden uzanır, kol üstünden yürür
+    if (landing.current && from && t < hit) { const p = landingAt(from, target, camera.position.y); landing.current.position.set(p.x, 0, p.z); }
+    fading.current = camping ? 1 : Math.min(1, Math.max(0, (lifeOf(fx.kind) - t) * 3));
 
     if (from && army.current && flagRef.current && boat.current) {
       const go = walking ? Math.min(1, t / TRAVEL) : 1;
@@ -213,21 +201,23 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
       }
       shards.current.instanceMatrix.needsUpdate = true;
     }
-    if (standard.current && sparks.current) {
+    if (sparks.current) {
       const force = MOTION.conquerSlamForce;
       const s = t - land; // yere değdiğinden beri
       const fall = Math.min(1, Math.max(0, after / DROP));
       const end = Math.max(0, Math.min(1, (lifeOf(fx.kind) - t) * 5));
       // Hızlanarak iner; çarpınca ezilip esneyerek doğrulur
       const squash = s < 0 || calm ? 0 : Math.exp(-s * 7) * Math.cos(s * 26) * 0.3 * force;
+      if (standard.current) {
       standard.current.visible = after > 0;
       standard.current.position.set(toX(target.cx), calm ? 0 : 230 * force * (1 - fall * fall) * big, toZ(target.cy) + 5);
       standard.current.rotation.set(0, 0.25, calm ? 0 : (1 - fall) * 0.35 + (s > 0 ? Math.sin(s * 5) * 0.02 : 0));
       standard.current.scale.set((1 + squash) * big * 0.95 * end, (1 - squash) * big * 0.95 * end, (1 + squash) * big * 0.95 * end);
+      }
       const a = Math.max(0, s);
       for (let i = 0; i < SPARKS; i++) {
         const d = dirs[i];
-        temp.position.set(toX(target.cx) + d.x * d.v * a * 2 * big, Math.max(0.5, 3 + d.up * 1.5 * force * a - 62 * a * a) * big, toZ(target.cy) + 5 + d.z * d.v * a * 2 * big);
+        temp.position.set(planted.x + d.x * d.v * a * 2 * big, Math.max(0.5, 3 + d.up * 1.5 * force * a - 62 * a * a) * big, planted.z + d.z * d.v * a * 2 * big);
         temp.rotation.set(a * 9 + i, a * 7, 0);
         temp.scale.setScalar(s > 0 && !calm ? Math.max(0, 1 - a / 1.15) * big : 0);
         temp.updateMatrix();
@@ -246,7 +236,15 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
   const crowd = <instancedMesh ref={men} args={[soldierShape(), modelMaterial, SOLDIERS]} frustumCulled={false} />;
   return (
     <>
-      {marching && (
+      {cards && (marching || parade) && <Pawn fx={fx} bannerId={banner.id} start={start} calm={calm} from={from} target={target} marching={marching} walking={walking} camping={camping} hit={hit} land={plants ? land : -1} wet={wet} few={perf} />}
+      {walking && from && <Arrow fromId={from.id} toId={target.id} color={banner?.color ?? color} go={go} fade={fading} />}
+      {dust && !calm && (
+        <>
+          <Blast kind="march" start={start} at={hit} end={lifeOf(fx.kind)} position={HERE} color={color} few={perf} extra={dust.trail} />
+          <group ref={landing}><Blast kind="march" start={start} at={hit} end={lifeOf(fx.kind)} position={HERE} color={color} few={perf} extra={dust.burst} /></group>
+        </>
+      )}
+      {marching && !cards && (
         <group ref={army} rotation-y={heading} scale={0.001}>
           <group ref={troop}>
             {banner ? <Safe fallback={crowd}><Suspense fallback={crowd}><Squad bannerId={banner.id} pose={march} few={perf} /></Suspense></Safe> : crowd}
@@ -260,12 +258,12 @@ export function Battle({ fx, perf, paused }: { fx: FxEvent; perf: boolean; pause
       )}
       {plants && (
         <>
-          {!calm && <Blast kind="plant" start={start} at={land} end={lifeOf(fx.kind)} position={planted} color={color} few={perf} />}
-          <instancedMesh ref={standard} args={[standardShape(), modelMaterial, 1]} frustumCulled={false} visible={false} />
+          {!calm && <Blast kind="plant" start={start} at={land} end={lifeOf(fx.kind)} position={planted} color={color} few={perf} dust={soil.dust} />}
+          {!cards && <instancedMesh ref={standard} args={[standardShape(), modelMaterial, 1]} frustumCulled={false} visible={false} />}
           <instancedMesh ref={sparks} args={[sparkShape, sparkPaint, SPARKS]} frustumCulled={false} />
         </>
       )}
-      {parade && (
+      {parade && !cards && (
         <group ref={winners} position={[toX(target.cx), 0, toZ(target.cy) + 5]} scale={0.001}>
           <Safe fallback={null}><Suspense fallback={null}><Squad bannerId={banner!.id} pose={cheer} ring few={perf} /></Suspense></Safe>
         </group>
@@ -296,7 +294,6 @@ function Behind({ children }: { children: ReactNode }) {
   return <group ref={ref} position={[0, -60, 0]} scale={0.0001}>{children}</group>;
 }
 const plain = (m: InstancedMesh | null) => { m?.setColorAt(0, tint.set('#fff')); };
-const HERE = new Vector3();
 
 /**
  * Savaş görüntülerinin provası: harita açılırken bulutların ardında her malzeme bir kez çizilir. Ekran kartı programları
@@ -309,13 +306,13 @@ export const Rehearsal = memo(function Rehearsal() {
       <Behind>
         <instancedMesh ref={plain} args={[flagShape(), modelMaterial, 1]} frustumCulled={false} />
         <instancedMesh ref={plain} args={[sparkShape, sparkPaint, 1]} frustumCulled={false} />
-        <instancedMesh args={[dotShape, dotOf('#ffd24a'), 1]} frustumCulled={false} />
+        <Arrow fromId="istanbul" toId="bursa" color="#ffd24a" />
         <instancedMesh args={[stoneShape, stonePaint, 1]} frustumCulled={false} />
         <instancedMesh args={[shardShape, shardPaint, 1]} frustumCulled={false} />
         <mesh geometry={ringShape} material={ringPaint} frustumCulled={false} />
         <Blast kind="plant" start={start} at={0} end={1} position={HERE} color="#ffd24a" few />
       </Behind>
-      <Safe fallback={null}><Suspense fallback={null}><Behind><Recruit /></Behind></Suspense></Safe>
+      {!cardsReady() && <Safe fallback={null}><Suspense fallback={null}><Behind><Recruit /></Behind></Suspense></Safe>}
     </>
   );
 });

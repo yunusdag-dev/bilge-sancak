@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { CHAPTERS, CHAPTER_MAP } from '../data/journey';
 import { BANNERS } from '../data/banners';
 import { REGIONS, REGION_MAP } from '../data/regions';
-import { questionsAt } from '../data/questions';
-import { TAGS, levelOf, localQuestions, pickChapterQuestion } from '../data/questions/journey';
+import { CATEGORIES, questionsAt } from '../data/questions';
+import { EXTRA, levelOf, pickChapterQuestion } from '../data/questions/journey';
 import { JOURNEY_LEVELS } from '../config/gameBalance';
 import { attackableRegions, canAttack, inPlay, regionCount } from './engine';
 import { openStage, startAttack } from './turn';
@@ -33,16 +33,14 @@ describe('bölümler', () => {
       }
     }
   });
-  it('her bölümde bot daha bilgili, soru daha zor, maç daha uzun; soru türü hiç azalmaz', () => {
+  it('her bölümde bot daha bilgili, soru daha zor, maç daha uzun', () => {
     for (let i = 1; i < levels.length; i++) {
       const [a, b] = [levels[i - 1], levels[i]];
       for (const d of ['easy', 'medium', 'hard'] as const) expect(b.knows[d]).toBeGreaterThan(a.knows[d]);
       expect(b.harder).toBeGreaterThan(a.harder);
       expect(b.rounds).toBeGreaterThan(a.rounds);
       expect(['easy', 'medium', 'hard'].indexOf(b.botLevel)).toBeGreaterThanOrEqual(['easy', 'medium', 'hard'].indexOf(a.botLevel));
-      for (const c of a.categories) expect(b.categories).toContain(c);
     }
-    expect(levels[levels.length - 1].categories.length).toBeGreaterThan(levels[0].categories.length);
   });
   it('bölüm alanının dışına ne oyuncu ne bot saldırabilir', () => {
     const g = start('ortadogu');
@@ -59,39 +57,32 @@ describe('bölümler', () => {
 });
 
 describe('bölüm soruları', () => {
-  it('etiketlenen her soru pakette vardır ve ek soruların kimliği çakışmaz', () => {
-    const bank = new Map(questionsAt().map((q) => [q.id, q]));
-    for (const ids of Object.values(TAGS)) {
-      expect(new Set(ids).size).toBe(ids.length);
-      for (const id of ids) expect(bank.has(id), id).toBe(true);
-    }
+  it('ek soruların kimliği ve metni ana paketle çakışmaz', () => {
+    const bank = new Set(questionsAt().map((q) => q.id));
     const texts = new Set(questionsAt().map((q) => q.question));
-    const extra = CHAPTERS.flatMap((c) => (c.tag ? localQuestions(c.tag, JOURNEY_LEVELS.cihan.categories).filter((q) => !bank.has(q.id)) : []));
-    expect(extra).toHaveLength(49);
-    for (const q of extra) {
+    expect(EXTRA).toHaveLength(49);
+    for (const q of EXTRA) {
+      expect(bank.has(q.id), q.id).toBe(false);
       expect(texts.has(q.question), q.question).toBe(false);
       expect(new Set(q.options).size, q.id).toBe(4);
       expect(levelOf(q.id)).toBe(q.difficulty);
     }
   });
-  it.each(CHAPTERS.filter((c) => c.tag).map((c) => [c.id, c] as const))('%s: soruların çoğu bölgeden gelir, kapalı kategori hiç sorulmaz, tekrar olmaz', (id, c) => {
-    const { categories, localShare } = JOURNEY_LEVELS[id];
-    const local = new Set(localQuestions(c.tag!, categories).map((q) => q.id));
-    let hits = 0;
-    let n = 0;
+  it('bölüm hangi bölgede geçerse geçsin sorular her konudan karışık gelir, tekrar olmaz', () => {
+    const seen: Record<string, number> = {};
     for (let run = 0; run < 60; run++) withRng({ s: run * 7919 }, () => {
       const used: string[] = [];
       for (let i = 0; i < 12; i++) {
-        const { question: q, resetPool } = pickChapterQuestion(c, (['easy', 'medium', 'hard'] as const)[i % 3], used);
-        expect(resetPool).toBe(false);
-        expect(categories).toContain(q.category);
+        const { question: q, back } = pickChapterQuestion((['easy', 'medium', 'hard'] as const)[i % 3], used);
+        expect(back).toBeNull();
         expect(used).not.toContain(q.id);
         used.push(q.id);
-        hits += +local.has(q.id);
-        n++;
+        seen[q.category] = (seen[q.category] ?? 0) + 1;
       }
     });
-    expect(hits / n).toBeGreaterThan(localShare - 0.1);
+    expect(Object.keys(seen)).toHaveLength(CATEGORIES.length);
+    for (const c of CATEGORIES) expect(seen[c] / 720, c).toBeGreaterThan(0.06);
+    expect(seen.history / 720).toBeLessThan(0.2);
   });
 });
 

@@ -1,4 +1,5 @@
 import type { Category, Difficulty, Question } from '../../types';
+import { CATEGORY_WEIGHTS } from '../../config/gameBalance';
 import { random } from '../../utils/rng';
 import history from './tarih.json';
 import geography from './cografya.json';
@@ -50,17 +51,19 @@ export const EMBEDDED_V = versionOf(embedded);
 let all: Question[] = [];
 let version = 1;
 let difficultyById = new Map<string, Difficulty>();
-let categoryById = new Map<string, Category>();
+let edition = 0;
 export function useBank(questions: Question[], v = versionOf(questions)) {
   // id sırası: aynı sürümü taşıyan her telefonda dizi birebir aynı olsun
   all = [...questions].sort((a, b) => (a.id < b.id ? -1 : 1));
   version = v;
   difficultyById = new Map(all.map((q) => [q.id, q.difficulty]));
-  categoryById = new Map(all.map((q) => [q.id, q.category]));
+  edition++;
 }
 useBank(embedded);
 
 export const bankVersion = () => version;
+/** Paket her değiştiğinde artar: pakete dayanan listeler yeniden kurulur. */
+export const bankEdition = () => edition;
 /** v sürümünde geçerli sorular. Arkadaş maçında iki telefonun ortak sürümü kullanılır. */
 export const questionsAt = (v = version) => all.filter((q) => (q.v ?? 1) <= v && !(q.x && q.x <= v));
 export const difficultyOf = (id: string) => difficultyById.get(id);
@@ -73,44 +76,70 @@ export function questionStats() {
   return stats;
 }
 
-/** Bir zorluğun soruları bitince yeniden karışıma giren, en eskiden sorulmuş yarısı. Az önce sorulan soru hemen geri gelmez. */
-export function oldest(used: string[], difficulty: Difficulty, levelOf: (id: string) => Difficulty | undefined): Set<string> {
-  const same = used.filter((id) => levelOf(id) === difficulty);
-  return new Set(same.slice(0, Math.ceil(same.length / 2)));
-}
+/** Bir alanda bu zorluğun sorulmamış sorusu kalmadıysa tekrar yerine bakılacak zorluklar. */
+const NEAR: Record<Difficulty, Difficulty[]> = { easy: ['medium', 'hard'], medium: ['easy', 'hard'], hard: ['medium', 'easy'] };
+/** Doğru cevabı son bu kadar sorudan birininkiyle aynı olan soru geriye atılır: farklı cümleyle aynı şey art arda sorulmasın. */
+const APART = 40;
+const answerOf = (q: Question) => q.options[q.correctIndex].trim().toLocaleLowerCase('tr');
 
-/** Yalnızca bu kategorinin soruları sayılsın (kategori verilmezse hepsi). */
-export const levelIn = (category: Category | undefined, levelOf: (id: string) => Difficulty | undefined) =>
-  (id: string) => (!category || categoryById.get(id) === category ? levelOf(id) : undefined);
-
-/** Art arda aynı kategori gelmesin: başka kategoriden soru varsa son sorununki elenir. */
-export function varied(pool: Question[], used: string[]): Question[] {
-  const last = categoryById.get(used[used.length - 1]);
-  const other = pool.filter((q) => q.category !== last);
-  return other.length ? other : pool;
+export interface Picking<T extends Question> {
+  /** Sorunun alanı: genel modlarda kategorisi, sınavda dersi. */
+  topicOf: (q: T) => string;
+  /** Alanın gelme ağırlığı; size: alanda bu an sorulabilecek soru sayısı. */
+  weightOf: (topic: string, size: number) => number;
+  /** Yalnızca bu alandan. */
+  only?: string;
+  /** Son bu kadar sorunun alanı geriye atılır (en az 1). */
+  gap?: number;
 }
+/** back: havuz bittiği için yeniden karışıma giren, sorulmuşlar listesinden düşecek kimlikler. */
+export interface Picked<T extends Question = Question> { question: T; back: Set<string> | null }
 
 /**
- * Bütün havuzdan rastgele, sorulmamış bir soru seçer. Zorluğu çağıran belirler (engine.ts: pickDifficulty).
- * `used` önceki maçları da içerir: o zorluktaki her soru bir kez sorulmadan hiçbiri tekrarlanmaz.
+ * Bütün modların ortak soru seçimi. `used` önceki maçları da içerir, eskiden yeniye:
+ *   - Sorulmamış soru varken hiçbir soru tekrarlanmaz. Seçilen alanda o zorluk bittiyse aynı alanın başka zorluğu gelir.
+ *   - Hepsi bittiyse yalnızca en eskiden sorulmuş yarısı yeniden karışır; az önce sorulan soru geri gelmez.
+ *   - Aynı alan art arda gelmez, aynı cevap yakın aralıkla sorulmaz.
  */
-export function pickQuestion(
-  difficulty: Difficulty,
-  used: string[],
-  v?: number,
-  category?: Category,
-): { question: Question; resetPool: boolean } {
-  const usedSet = new Set(used);
-  const bank = questionsAt(v).filter((q) => !category || q.category === category);
-  let pool = bank.filter((q) => q.difficulty === difficulty && !usedSet.has(q.id));
-  let resetPool = false;
-  if (pool.length === 0) {
-    const back = oldest(used, difficulty, levelIn(category, difficultyOf));
-    pool = bank.filter((q) => back.has(q.id));
-    if (pool.length === 0) pool = bank.filter((q) => q.difficulty === difficulty);
-    resetPool = true;
+export function pickFrom<T extends Question>(bank: T[], difficulty: Difficulty, used: string[], { topicOf, weightOf, only, gap = 1 }: Picking<T>): Picked<T> {
+  const mine = only ? bank.filter((q) => topicOf(q) === only) : bank;
+  const seen = new Set(used);
+  const fresh = (d: Difficulty) => mine.filter((q) => q.difficulty === d && !seen.has(q.id));
+  let pool = fresh(difficulty);
+  if (!pool.length && only) pool = NEAR[difficulty].map(fresh).find((x) => x.length) ?? [];
+  let back: Set<string> | null = null;
+  if (!pool.length) {
+    const level = new Map(mine.filter((q) => q.difficulty === difficulty).map((q) => [q.id, q]));
+    const asked = used.filter((id) => level.has(id));
+    back = new Set(asked.slice(0, Math.ceil(asked.length / 2)));
+    pool = [...level.values()].filter((q) => back!.has(q.id));
   }
-  if (pool.length === 0) pool = bank;
-  pool = varied(pool, used);
-  return { question: pool[Math.floor(random() * pool.length)], resetPool };
+  if (!pool.length) pool = mine.length ? mine : bank;
+
+  const recent = new Set(used.slice(-APART));
+  const lately = used.slice(-gap);
+  const topicsLately = new Map<string, string>();
+  const answers = new Set<string>();
+  for (const q of bank) if (recent.has(q.id)) { answers.add(answerOf(q)); if (lately.includes(q.id)) topicsLately.set(q.id, topicOf(q)); }
+  const prefer = (ok: (q: T) => boolean) => { const some = pool.filter(ok); if (some.length) pool = some; };
+  // Önce son sorununki, sonra ondan öncekiler: alan azsa hiç değilse art arda gelmesin
+  for (const id of [...lately].reverse()) prefer((q) => topicOf(q) !== topicsLately.get(id));
+  prefer((q) => !answers.has(answerOf(q)));
+
+  const topics = new Map<string, T[]>();
+  for (const q of pool) { const at = topics.get(topicOf(q)); if (at) at.push(q); else topics.set(topicOf(q), [q]); }
+  const weights = [...topics].map(([topic, qs]) => ({ qs, w: weightOf(topic, qs.length) }));
+  let roll = random() * weights.reduce((sum, x) => sum + x.w, 0);
+  const { qs } = weights.find((x) => (roll -= x.w) < 0) ?? weights[weights.length - 1];
+  return { question: qs[Math.floor(random() * qs.length)], back };
 }
+
+/** Kategorilerin ağırlığı: çok sorusu olan daha sık gelir ama maçı kaplamaz. */
+export const byCategory = { topicOf: (q: Question) => q.category, weightOf: (_: string, size: number) => Math.sqrt(size) };
+
+/** Genel sorular: tarih seyrekleşir, bilim, coğrafya ve genel kültür öne çıkar; aynı alan üç soruda bir kereden sık gelmez. */
+export const mixed = { ...byCategory, weightOf: (c: string, size: number) => Math.sqrt(size) * CATEGORY_WEIGHTS[c as Category], gap: 2 };
+
+/** Genel mod: bütün havuzdan. Zorluğu çağıran belirler (engine.ts: sharedDifficulty). */
+export const pickQuestion = (difficulty: Difficulty, used: string[], v?: number, only?: Category): Picked =>
+  pickFrom(questionsAt(v), difficulty, used, { ...mixed, only });

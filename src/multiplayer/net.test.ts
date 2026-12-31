@@ -1,6 +1,7 @@
 /** Oda akışı uçtan uca: her oyuncu kendi modül kopyasıyla, ortak bir sahte depoda oynar. */
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Channel } from '../services/local';
+import { TAKEOVER } from '../config/gameBalance';
 
 const h = vi.hoisted(() => {
   const mem = new Map<string, string>();
@@ -133,6 +134,7 @@ it('seçim anında bağlantı yoksa ev sahibinin başkent hamlesiyle birlikte yi
   await wait(100);
   expect(b.getState().match!.game.exam).toBe('tyt');
   expect(b.getState().match!.log).toEqual(a.getState().match!.log);
+  expect(b.getState().match!.log.map((e) => e[1])).toEqual(['e', 'w', 'c']); // tür, gördüğüm sorular, başkent
   a.getState().leave(); b.getState().leave();
 });
 
@@ -223,7 +225,7 @@ it('kaybolan hamle ve kopan bağlantı: listeler birleşir, kimsenin emri silinm
   a.getState().leave(); b.getState().leave();
 });
 
-it('ben kendi sorumdayken biten başka savaşlar araya girmez, sorum bitince oynar', async () => {
+it('üç telefon da aynı soruyu görür; sonuçlar son cevapla birlikte, herkeste önce kendi sonucuyla açılır', async () => {
   const { attackableRegions } = await import('../utils/engine');
   const [a, b, c] = await begin(['Ali', 'Can', 'Ece']);
   const free = (x: typeof a, id: string) => attackableRegions(x.getState().match!.game, id);
@@ -236,13 +238,18 @@ it('ben kendi sorumdayken biten başka savaşlar araya girmez, sorum bitince oyn
   await wait(30);
   for (const x of [a, b, c]) while (x.getState().scenes.length) x.getState().nextScene();
   expect(a.getState().match!.duels).toHaveLength(3);
+  expect(new Set([a, b, c].flatMap((x) => x.getState().match!.duels.map((d) => d.question.id))).size).toBe(1);
   b.getState().answer(null, 100);
+  c.getState().answer(null, 100);
   await wait(30);
   expect(a.getState().scenes).toEqual([]);
-  expect(a.getState().aside.map((s) => s.kind)).toEqual(['watch']);
+  expect(a.getState().match!.game.round).toBe(1);
   a.getState().answer(null, 100);
-  expect(a.getState().scenes.map((s) => s.kind)).toEqual(['result', 'watch']);
-  expect(a.getState().aside).toEqual([]);
+  await wait(30);
+  for (const [i, x] of [a, b, c].entries()) {
+    expect(x.getState().scenes[0]).toMatchObject({ kind: 'result', duel: { attackerId: `p${i}` } });
+    expect(x.getState().match!.game.round).toBe(2);
+  }
   for (const x of [a, b, c]) x.getState().leave();
 });
 
@@ -291,11 +298,47 @@ it('rakip üçüncü oyuncunun ağzından hamle uyduramaz; o da bildirince kabul
   for (const x of [a, b, c]) x.getState().leave();
 });
 
+type Phone = Awaited<ReturnType<typeof begin>>[number];
+/** Bu telefon turun bütün sorularını cevaplar. */
+const answerOut = (x: Phone) => { for (let i = 0; i < 20 && x.getState().match!.duels.length; i++) if (!x.getState().act(['q', 0, 3000]) && !x.getState().act(['f', '']) && !x.getState().act(['x', 'assault'])) break; };
+
+it('soru iki telefonda birden açılır: önce hazır olan ötekini bekler, ses vermeyeni en çok 15 saniye', async () => {
+  const { attackableRegions } = await import('../utils/engine');
+  const { askedKey } = await import('./match');
+  const [a, b] = await begin();
+  a.getState().act(['a', attackableRegions(a.getState().match!.game, 'p0')[0], 0]);
+  b.getState().act(['p']);
+  await wait(50);
+  const key = askedKey(a.getState().match);
+  expect(key).toBeTruthy();
+  expect(askedKey(b.getState().match)).toBe(key); // savaşı olmayana da aynı soru
+  a.getState().arrive();
+  await wait(3000);
+  expect([a, b].map((x) => x.getState().opened)).toEqual([null, null]);
+  b.getState().arrive();
+  await wait(50);
+  expect([a, b].map((x) => x.getState().opened)).toEqual([key, key]);
+  a.getState().act(['q', 0, 3000]); b.getState().act(['q', 1, 3000]);
+  await wait(50);
+  a.getState().leave(); b.getState().leave();
+
+  const [c, d] = await begin();
+  c.getState().act(['a', attackableRegions(c.getState().match!.game, 'p0')[0], 0]);
+  d.getState().act(['p']);
+  await wait(50);
+  c.getState().arrive();
+  await wait(14_000);
+  expect(c.getState().opened).toBeNull();
+  await wait(1500);
+  expect(c.getState().opened).toBe(askedKey(c.getState().match));
+  c.getState().leave(); d.getState().leave();
+});
+
 it('bozuk paketler maçı etkilemez, uygulamayı düşürmez', async () => {
   const [a, b] = await begin();
   const before = sum(a.getState().match!);
   for (const p of [null, 5, [], ['m'], ['m', 1, 'a', '__proto__', 0], ['m', 1, 's', '__proto__'], ['m', 1, 'q', 1, null], ['m', NaN, 'p'], ['m', 1, 'constructor'], ['l', [null]], ['l', [[1]]], ['l', {}],
-    ['l', [[7, 'p']]], ['k', 'yok'], ['i', '9', {}], ['yok']]) expect(() => inject(1, p)).not.toThrow();
+    ['l', [[7, 'p']]], ['h', 5], ['h', 'x'.repeat(99)], ['k', 'yok'], ['i', '9', {}], ['yok']]) expect(() => inject(1, p)).not.toThrow();
   expect(sum(a.getState().match!)).toBe(before);
   expect(a.getState().act(['p'])).toBe(true);
   expect(b.getState().act(['p'])).toBe(true);
@@ -307,9 +350,21 @@ it('bozuk paketler maçı etkilemez, uygulamayı düşürmez', async () => {
 it('bağlı kalıp emir vermeyen rakibin yerine iki dakikada bot geçer; maç iptal olmaz, dönünce yerini alır', async () => {
   const [a, b] = await begin();
   expect(a.getState().act(['p'])).toBe(true);
-  await wait(110_000);
-  expect(a.getState().match!.game.round).toBe(1);
+  await wait(80_000);
+  expect(a.getState().match!.game.round).toBe(1); // süresi ve payı dolmadan yerine geçilmez
+  expect(log(a).some((e) => e[1] === 't')).toBe(false);
+  await wait(30_000);
+  // Yerine geçen bot saldırmayıp kale diktiyse savaş ve soru çıkmaz: tur kimse cevap vermeden biter
+  if (a.getState().match!.game.round !== 1) expect(log(a).some((e) => e[1] === 'a')).toBe(false);
   await wait(20_000);
+  // Turun sorusu bana da düştü. Bot onun yerine gedik açtıysa ikinci soru, dönmüş olan oyuncunun kendisine sorulur
+  for (let i = 0; i < 4 && a.getState().match!.game.round === 1; i++) {
+    answerOut(a);
+    await wait(50);
+    expect(b.getState().match!.duels.every((d) => !d.result)).toBe(true); // görmediği savaşın kararı ondan beklenmez
+    answerOut(b);
+    await wait(50);
+  }
   expect(a.getState().match!.game.round).toBeGreaterThan(1);
   expect(log(a).some((e) => e[0] === 1 && e[1] === 't')).toBe(true);
   await wait(1000);
@@ -344,7 +399,7 @@ it('süresi üst üste dolan oyuncu koltuğunu bota bırakır, dokununca geri al
   expect(a.getState().match!.game.players[0].isBot).toBe(false);
   await wait(20);
   expect(agree([a, b])).toBe(true);
-  for (let i = 0; i < 5; i++) { expect(a.getState().act(['t'])).toBe(true); a.getState().wake(); }
+  for (let i = 1; i < TAKEOVER.max; i++) { expect(a.getState().act(['t'])).toBe(true); a.getState().wake(); }
   expect(a.getState().match!.game.players[0].isBot).toBe(true);
   await wait(20);
   expect(agree([a, b])).toBe(true);
@@ -374,6 +429,8 @@ it.each([2, 3])('%i telefon kötü bağlantıda: paketler kaybolur, oyuncular ko
     await wait(150_000);
     const live = all.filter((x) => x.getState().match);
     expect(live, 'maç kimsede düşmedi').toHaveLength(n);
+    // Bakılan an bir hamlenin yolda olduğu ana denk gelebilir: en geç bir yaşam sinyali sonra herkes aynı yerde olmalı
+    for (let i = 0; i < 40 && !agree(live); i++) await wait(1000);
     expect(agree(live), `${game}. maç: ${live.map((x) => log(x).length)}`).toBe(true);
     for (const x of all) x.getState().leave();
     h.hub.clear();
@@ -388,7 +445,7 @@ it('alan seçecek oyuncu maçtan koparsa yerine bot seçer, öteki telefonda ma�
     const g = a.getState().match!.game;
     return Object.keys(g.regions).find((r) => canAttack(g, 'p0', r) && canAttack(g, 'p1', r)) ?? null;
   })();
-  const to = spot ?? 'aegean';
+  const to = spot ?? 'bursa';
   if (!spot) for (const x of [a, b]) {
     const m = structuredClone(x.getState().match!);
     const near = (await import('../data/regions')).REGION_MAP[to].neighbors.filter((r) => !m.game.regions[r].isCapital);
@@ -412,3 +469,90 @@ it('alan seçecek oyuncu maçtan koparsa yerine bot seçer, öteki telefonda ma�
   expect(left.log.some((e) => e[1] === 't' && e[0] === Number(by[1]))).toBe(true);
   stays.getState().leave();
 }, 20_000);
+
+it('yaşam sinyali seyrek gider; tek sinyalin kaybolması kimseyi maçtan düşürmez', async () => {
+  const [a, b] = await begin();
+  const wire = [...h.hub.values()].find((s) => s.size === 2)!;
+  const ears = [...wire].map((c) => c.onmessage);
+  let sent = 0;
+  let deaf = false;
+  [...wire].forEach((c, i) => { c.onmessage = (e) => { sent++; if (!deaf) ears[i]?.(e); }; });
+  const from = Date.now();
+  await wait(60_000);
+  expect(sent).toBeLessThanOrEqual(4); // iki telefon, bir dakika: en çok ikişer
+  deaf = true; // birer sinyal kaybolur
+  await wait(35_000);
+  deaf = false;
+  await wait(100_000 - (Date.now() - from));
+  for (const x of [a, b]) expect(x.getState().match!.game.players.map((p) => p.isBot).slice(0, 2)).toEqual([false, false]);
+  a.getState().leave(); b.getState().leave();
+});
+
+it('kopan oyuncunun yerine bot geçer; kayıttan dönen oyuncu yerini alır ve maç iki telefonda aynı sürer', async () => {
+  const [a, b] = await begin();
+  const kept = JSON.stringify({ ...JSON.parse(h.mem.get('bilge-sancak-oda')!), seat: 1 }); // sahte depo ortak: b'nin kaydı
+  b.setState({ link: 'lost' }); // haber veremeden kapandı
+  b.getState().suspend();
+  await wait(60_000);
+  expect(a.getState().match!.game.players[1].isBot).toBe(false); // kısa kopuş affedilir
+  await wait(35_000);
+  expect(a.getState().match!.game.players[1].isBot).toBe(true);
+  expect(a.getState().act(['p'])).toBe(true);
+  answerOut(a);
+  expect(a.getState().match!.game.round).toBeGreaterThan(1); // maç durmadı
+  h.mem.set('bilge-sancak-oda', kept);
+  await b.getState().resume();
+  await wait(5000);
+  for (const x of [a, b]) expect(x.getState().match!.game.players[1].isBot).toBe(false);
+  expect(agree([a, b])).toBe(true);
+  expect(b.getState().act(['p'])).toBe(true);
+  expect(a.getState().act(['p'])).toBe(true);
+  await wait(200);
+  expect(agree([a, b])).toBe(true);
+  a.getState().leave(); b.getState().leave();
+});
+
+it('uygulamayı arkaya alan oyuncu dönünce yerini hemen alır, rakibini haksız yere düşürmez', async () => {
+  // Arkadaki telefonun zamanlayıcısı işlemeye devam eder ama ekranı kapalıdır: ikinci açılan zamanlayıcı b'nin
+  const real = globalThis.setInterval;
+  let made = 0;
+  let away = false;
+  vi.stubGlobal('setInterval', (fn: () => void, ms: number) => {
+    const mine = made++;
+    return real(() => { (document as { hidden: boolean }).hidden = away && mine === 1; fn(); (document as { hidden: boolean }).hidden = false; }, ms);
+  });
+  const [a, b] = await begin();
+  away = true;
+  await wait(100_000);
+  expect(a.getState().match!.game.players[1].isBot).toBe(true);
+  away = false;
+  await wait(6000);
+  for (const x of [a, b]) expect(x.getState().match!.game.players.slice(0, 2).map((p) => p.isBot)).toEqual([false, false]);
+  expect(agree([a, b])).toBe(true);
+  a.getState().leave(); b.getState().leave();
+  vi.stubGlobal('setInterval', real);
+});
+
+it('hazır söz karşıya ulaşır; sık yollanan ve listede olmayan söz gösterilmez, maç etkilenmez', async () => {
+  const [a, b] = [await client(), await client()];
+  await a.getState().create(me('Ali'), false);
+  await b.getState().join(me('Can'), a.getState().room!.code);
+  await wait(100);
+  expect(a.getState().say(2)).toBe(false); // lobide söz yok
+  await a.getState().start();
+  await wait(3000);
+  const before = b.getState().match!.log.length;
+  expect(a.getState().say(2)).toBe(true);
+  await wait(50);
+  expect(b.getState().said[0]).toMatchObject({ word: 2 });
+  expect(a.getState().said[0]).toMatchObject({ word: 2 });
+  expect(a.getState().say(3)).toBe(false); // birkaç saniyede bir
+  expect(a.getState().say(99)).toBe(false);
+  await wait(5100);
+  expect(a.getState().say(12)).toBe(true);
+  await wait(50);
+  expect(b.getState().said[0]).toMatchObject({ word: 12 });
+  expect(b.getState().match!.log).toHaveLength(before);
+  a.getState().leave(); b.getState().leave();
+  expect(b.getState().said).toEqual({});
+});

@@ -1086,7 +1086,7 @@
   {
     "id": "science-h-016",
     "category": "science",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "lang": "tr",
     "question": "Uzaya gönderilen ilk yapay uydu hangisidir?",
     "options": [
@@ -2810,5 +2810,3502 @@
     "region": "dunya",
     "source": "Vikipedi: James Gosling",
     "v": 4
+  },
+  {
+    "id": "science-m-063",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Grand Theft Auto V (GTA 5) oyununun geçtiği, Los Angeles'tan esinlenen kurgusal şehrin adı nedir?",
+    "options": [
+      "Liberty City",
+      "Los Santos",
+      "Vice City",
+      "San Fierro"
+    ],
+    "correctIndex": 1,
+    "explanation": "GTA 5'te Michael, Franklin ve Trevor'ın hikayesi Los Santos ve Blaine County'de geçer.",
+    "region": "dunya",
+    "source": "Paket: BS-P06-045",
+    "v": 5
+  },
+  {
+    "id": "science-m-064",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "The Witcher 3: Wild Hunt oyununun beyaz saçlı canavar avcısı ana karakterinin adı nedir?",
+    "options": [
+      "Ezio Auditore",
+      "Rivialı Geralt",
+      "Kratos",
+      "Arthur Morgan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Andrzej Sapkowski'nin kitaplarından uyarlanan seride canavar avcısı Geralt başroldedir.",
+    "region": "dunya",
+    "source": "Paket: BS-P07-042",
+    "v": 5
+  },
+  {
+    "id": "science-m-065",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "God of War serisinde Yunan ve İskandinav mitolojisi tanrılarıyla savaşan Spartalı savaşçının adı nedir?",
+    "options": [
+      "Leonidas",
+      "Ares",
+      "Kratos",
+      "Atreus"
+    ],
+    "correctIndex": 2,
+    "explanation": "Santa Monica Studio'nun geliştirdiği seride Kratos, 2018 oyununda oğlu Atreus ile İskandinav diyarına geçer.",
+    "region": "dunya",
+    "source": "Paket: BS-P07-043",
+    "v": 5
+  },
+  {
+    "id": "science-m-066",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Rockstar Games'in Vahşi Batı'da geçen başyapıtı Red Dead Redemption 2'nin ana karakteri kimdir?",
+    "options": [
+      "Dutch van der Linde",
+      "John Marston",
+      "Niko Bellic",
+      "Arthur Morgan"
+    ],
+    "correctIndex": 3,
+    "explanation": "1899 yılında Van der Linde çetesinin hikayesini anlatan oyunda Arthur Morgan'ı yönetiriz.",
+    "region": "dunya",
+    "source": "Paket: BS-P07-044",
+    "v": 5
+  },
+  {
+    "id": "science-m-067",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Elden Ring ve Dark Souls gibi yüksek zorluklarıyla ünlü oyunları geliştiren Japon oyun stüdyosu hangisidir?",
+    "options": [
+      "Square Enix",
+      "Capcom",
+      "FromSoftware",
+      "Konami"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hidetaka Miyazaki liderliğindeki FromSoftware, 'Soulslike' oyun türünü doğurmuştur.",
+    "region": "dunya",
+    "source": "Paket: BS-P07-048",
+    "v": 5
+  },
+  {
+    "id": "science-m-068",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Five Nights at Freddy's oyununda güvenlik görevlisi nerede çalışır?",
+    "options": [
+      "Pizzacı",
+      "Oyuncak fabrikası",
+      "Terk edilmiş hastane",
+      "Lunapark"
+    ],
+    "correctIndex": 0,
+    "explanation": "Animatronik maskotların gece canlandığı pizzacıda kameraları ve kapıları kontrol ederek 5 gece hayatta kalınır.",
+    "region": "dunya",
+    "source": "Paket: BS-P07-052",
+    "v": 5
+  },
+  {
+    "id": "science-m-069",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Joel ile Ellie'nin hikâyesini anlatan kıyamet sonrası oyun hangisidir?",
+    "options": [
+      "The Last of Us",
+      "Resident Evil 4",
+      "Days Gone",
+      "Dying Light"
+    ],
+    "correctIndex": 0,
+    "explanation": "Naughty Dog tarafından geliştirilen The Last of Us, hikaye anlatımıyla oyun tarihinde çığır açtı.",
+    "region": "dunya",
+    "source": "Paket: BS-P07-076",
+    "v": 5
+  },
+  {
+    "id": "science-m-070",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mortal Kombat dövüş oyununda zincirli mızrağını fırlatarak 'Get over here!' repliğini söyleyen sarı ninjası kimdir?",
+    "options": [
+      "Raiden",
+      "Sub-Zero",
+      "Scorpion",
+      "Liu Kang"
+    ],
+    "correctIndex": 2,
+    "explanation": "Scorpion ve buz güçlerine sahip Sub-Zero, Mortal Kombat serisinin en ünlü iki rakibidir.",
+    "region": "dunya",
+    "source": "Paket: BS-P07-077",
+    "v": 5
+  },
+  {
+    "id": "science-m-071",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "GTA: San Andreas oyununun ana karakteri kimdir?",
+    "options": [
+      "Claude",
+      "Franklin Clinton",
+      "CJ",
+      "Tommy Vercetti"
+    ],
+    "correctIndex": 2,
+    "explanation": "Grove Street'e dönen Carl 'CJ' Johnson, oyun tarihinin en çok hatırlanan kahramanlarındandır.",
+    "region": "dunya",
+    "source": "Paket: BS-P07-079",
+    "v": 5
+  },
+  {
+    "id": "science-h-049",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Metal Gear Solid ve Death Stranding oyunlarının sinematik anlatımıyla tanınan efsanevi Japon oyun yönetmeni kimdir?",
+    "options": [
+      "Ken Levine",
+      "Todd Howard",
+      "Shigeru Miyamoto",
+      "Hideo Kojima"
+    ],
+    "correctIndex": 3,
+    "explanation": "Gizlilik (stealth) oyun türünün öncüsü sayılan Hideo Kojima, Kojima Productions'ın kurucusudur.",
+    "region": "dunya",
+    "source": "Paket: BS-P07-083",
+    "v": 5
+  },
+  {
+    "id": "science-h-050",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Half-Life'ta elinde levyesiyle uzaylılara karşı savaşan fizikçi kimdir?",
+    "options": [
+      "Commander Shepard",
+      "Master Chief",
+      "Gordon Freeman",
+      "Marcus Fenix"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hiç konuşmayan sessiz kahraman Gordon Freeman, FPS tarihinin en saygın karakterlerindendir.",
+    "region": "dunya",
+    "source": "Paket: BS-P07-089",
+    "v": 5
+  },
+  {
+    "id": "science-h-051",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Yeni anıların uzun süreli belleğe aktarılmasında kilit rol oynayan beyin yapısı hangisidir?",
+    "options": [
+      "Hipokampus",
+      "Korpus kallozum",
+      "Beyin sapı",
+      "Amigdala"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hipokampus hafıza oluşumunda, amigdala ise korku ve duygusal tepkilerin işlenmesinde temel görev üstlenir.",
+    "region": "dunya",
+    "source": "Paket: BS-P08-095",
+    "v": 5
+  },
+  {
+    "id": "science-h-052",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Mutlak sıfıra çok yakın sıcaklıkta oluşan 'maddenin beşinci hâli' hangisidir?",
+    "options": [
+      "Süperkritik akışkan",
+      "Dejenere madde",
+      "Kuark-gluon plazması",
+      "Bose-Einstein Yoğuşması"
+    ],
+    "correctIndex": 3,
+    "explanation": "Satyendra Nath Bose ve Albert Einstein tarafından öngörülen bu hal ilk kez 1995'te laboratuvarda elde edildi.",
+    "region": "dunya",
+    "source": "Paket: BS-P08-097",
+    "v": 5
+  },
+  {
+    "id": "science-h-053",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "'Ölümsüz denizanası' olarak anılan türün bilimsel adı nedir?",
+    "options": [
+      "Chironex fleckeri",
+      "Aurelia aurita",
+      "Turritopsis dohrnii",
+      "Physalia physalis"
+    ],
+    "correctIndex": 2,
+    "explanation": "Akdeniz'de keşfedilen Turritopsis dohrnii, hücrelerini yeniden programlayarak yaşam döngüsünü sıfırlayabilir.",
+    "region": "dunya",
+    "source": "Paket: BS-P08-100",
+    "v": 5
+  },
+  {
+    "id": "science-e-059",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Suyun katı hâline ne denir?",
+    "options": [
+      "Buhar",
+      "Buz",
+      "Sis",
+      "Çiy"
+    ],
+    "correctIndex": 1,
+    "explanation": "Su 0 derecenin altında donar.",
+    "region": "dunya",
+    "source": "Özgün: bilim-001",
+    "v": 5
+  },
+  {
+    "id": "science-e-060",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tırtıl büyüyünce neye dönüşür?",
+    "options": [
+      "Arı",
+      "Kurbağa",
+      "Salyangoz",
+      "Kelebek"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tırtıl önce koza ya da krizalit evresinden geçer.",
+    "region": "dunya",
+    "source": "Özgün: bilim-002",
+    "v": 5
+  },
+  {
+    "id": "science-e-061",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "İribaş büyüyünce hangi hayvan olur?",
+    "options": [
+      "Kurbağa",
+      "Balık",
+      "Kertenkele",
+      "Timsah"
+    ],
+    "correctIndex": 0,
+    "explanation": "İribaşlar suda solungaçla solunum yapar.",
+    "region": "dunya",
+    "source": "Özgün: bilim-003",
+    "v": 5
+  },
+  {
+    "id": "science-e-062",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Balıklar suda neyle solunum yapar?",
+    "options": [
+      "Akciğer",
+      "Deri",
+      "Solungaç",
+      "Yüzgeç"
+    ],
+    "correctIndex": 2,
+    "explanation": "Solungaçlar sudaki oksijeni kana geçirir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-004",
+    "v": 5
+  },
+  {
+    "id": "science-e-063",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bitkinin sudaki ve topraktaki mineralleri alan bölümü hangisidir?",
+    "options": [
+      "Yaprak",
+      "Çiçek",
+      "Kök",
+      "Meyve"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kök aynı zamanda bitkiyi toprağa bağlar.",
+    "region": "dunya",
+    "source": "Özgün: bilim-005",
+    "v": 5
+  },
+  {
+    "id": "science-e-064",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Arıların yaptığı tatlı besin hangisidir?",
+    "options": [
+      "Bal",
+      "Pekmez",
+      "Reçel",
+      "Şurup"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bal, çiçek özünden yapılır ve çok uzun süre bozulmaz.",
+    "region": "dunya",
+    "source": "Özgün: bilim-006",
+    "v": 5
+  },
+  {
+    "id": "science-e-065",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Mıknatıs aşağıdakilerden hangisini çeker?",
+    "options": [
+      "Tahta kaşık",
+      "Cam bardak",
+      "Plastik top",
+      "Demir çivi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Demir, nikel ve kobalt mıknatısla çekilir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-007",
+    "v": 5
+  },
+  {
+    "id": "science-e-066",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Kemikleri güçlendiren, sütte bol bulunan mineral hangisidir?",
+    "options": [
+      "İyot",
+      "Kalsiyum",
+      "Çinko",
+      "Bakır"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vücuttaki kalsiyumun çoğu kemik ve dişlerdedir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-008",
+    "v": 5
+  },
+  {
+    "id": "science-e-067",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yıldızları ve gezegenleri izlemeye yarayan alet hangisidir?",
+    "options": [
+      "Mikroskop",
+      "Teleskop",
+      "Stetoskop",
+      "Periskop"
+    ],
+    "correctIndex": 1,
+    "explanation": "İlk teleskoplar 17. yüzyıl başında yapıldı.",
+    "region": "dunya",
+    "source": "Özgün: bilim-009",
+    "v": 5
+  },
+  {
+    "id": "science-e-068",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çok küçük canlıları görmeye yarayan alet hangisidir?",
+    "options": [
+      "Teleskop",
+      "Pusula",
+      "Barometre",
+      "Mikroskop"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mikroskop, hücre ve bakteri gibi yapıları büyütür.",
+    "region": "dunya",
+    "source": "Özgün: bilim-010",
+    "v": 5
+  },
+  {
+    "id": "science-e-069",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Doktorun kalp sesini dinlediği alet hangisidir?",
+    "options": [
+      "Stetoskop",
+      "Mikroskop",
+      "Termometre",
+      "Endoskop"
+    ],
+    "correctIndex": 0,
+    "explanation": "İlk stetoskopu 1816'da Laennec yaptı.",
+    "region": "dunya",
+    "source": "Özgün: bilim-011",
+    "v": 5
+  },
+  {
+    "id": "science-m-072",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Rüzgâr hızını ölçen alet hangisidir?",
+    "options": [
+      "Barometre",
+      "Higrometre",
+      "Anemometre",
+      "Altimetre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dönen küçük kepçeler rüzgârın hızını gösterir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-012",
+    "v": 5
+  },
+  {
+    "id": "science-m-073",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Havadaki nemi ölçen alet hangisidir?",
+    "options": [
+      "Barometre",
+      "Anemometre",
+      "Higrometre",
+      "Voltmetre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nem, hissedilen sıcaklığı da etkiler.",
+    "region": "dunya",
+    "source": "Özgün: bilim-013",
+    "v": 5
+  },
+  {
+    "id": "science-m-074",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir ağacın gövdesinde suyu yukarı taşıyan boruların adı nedir?",
+    "options": [
+      "Odun boruları",
+      "Soymuk boruları",
+      "Stomalar",
+      "Kök tüyleri"
+    ],
+    "correctIndex": 0,
+    "explanation": "Besinleri ise soymuk boruları taşır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-014",
+    "v": 5
+  },
+  {
+    "id": "science-m-075",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bitkilerin su buharını dışarı vermesine ne ad verilir?",
+    "options": [
+      "Tozlaşma",
+      "Çimlenme",
+      "Mayalanma",
+      "Terleme"
+    ],
+    "correctIndex": 3,
+    "explanation": "Terleme çoğunlukla yapraktaki gözeneklerden olur.",
+    "region": "dunya",
+    "source": "Özgün: bilim-015",
+    "v": 5
+  },
+  {
+    "id": "science-m-076",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Çiçek tozunun dişi organa taşınmasına ne ad verilir?",
+    "options": [
+      "Terleme",
+      "Tozlaşma",
+      "Çimlenme",
+      "Budama"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arılar, kelebekler ve rüzgâr tozlaşmayı sağlar.",
+    "region": "dunya",
+    "source": "Özgün: bilim-016",
+    "v": 5
+  },
+  {
+    "id": "science-m-077",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Tohumdan yeni bitkinin çıkmasına ne denir?",
+    "options": [
+      "Tozlaşma",
+      "Çimlenme",
+      "Aşılama",
+      "Terleme"
+    ],
+    "correctIndex": 1,
+    "explanation": "Çimlenme için su, oksijen ve uygun sıcaklık gerekir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-017",
+    "v": 5
+  },
+  {
+    "id": "science-m-078",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kış uykusuna yatan hayvan hangisidir?",
+    "options": [
+      "Tavşan",
+      "Kurt",
+      "Geyik",
+      "Kirpi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kirpinin vücut ısısı ve nabzı kışın çok düşer.",
+    "region": "dunya",
+    "source": "Özgün: bilim-018",
+    "v": 5
+  },
+  {
+    "id": "science-m-079",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Boynu 270 derece dönebilen gece kuşu hangisidir?",
+    "options": [
+      "Baykuş",
+      "Şahin",
+      "Papağan",
+      "Karga"
+    ],
+    "correctIndex": 0,
+    "explanation": "Baykuşun gözleri yuvasında dönmediği için başını çevirir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-019",
+    "v": 5
+  },
+  {
+    "id": "science-m-080",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Erkeği yavrusunu karnındaki kesede taşıyan deniz canlısı hangisidir?",
+    "options": [
+      "Yunus",
+      "Denizyıldızı",
+      "Denizatı",
+      "Ahtapot"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dişi, yumurtalarını erkeğin kesesine bırakır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-020",
+    "v": 5
+  },
+  {
+    "id": "science-m-081",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kopan kolunu yeniden oluşturabilen deniz canlısı hangisidir?",
+    "options": [
+      "Midye",
+      "Denizanası",
+      "Denizyıldızı",
+      "Karides"
+    ],
+    "correctIndex": 2,
+    "explanation": "Buna rejenerasyon, yani yenilenme denir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-021",
+    "v": 5
+  },
+  {
+    "id": "science-m-082",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyanın en büyük balığı hangisidir?",
+    "options": [
+      "Balina köpekbalığı",
+      "Büyük beyaz köpekbalığı",
+      "Orkinos",
+      "Vatoz"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dev boyuna rağmen planktonla beslenir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-022",
+    "v": 5
+  },
+  {
+    "id": "science-m-083",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sırtında evini taşıyan sürüngen hangisidir?",
+    "options": [
+      "Yılan",
+      "Timsah",
+      "Kertenkele",
+      "Kaplumbağa"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kabuk, omurga ve kaburgalarla birleşiktir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-023",
+    "v": 5
+  },
+  {
+    "id": "science-m-084",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Rengini ortama ve ruh hâline göre değiştirmesiyle ünlü kertenkele hangisidir?",
+    "options": [
+      "İguana",
+      "Bukalemun",
+      "Geko",
+      "Komodo ejderi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gözlerini birbirinden bağımsız döndürebilir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-024",
+    "v": 5
+  },
+  {
+    "id": "science-m-085",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünyanın en büyük kertenkelesi hangisidir?",
+    "options": [
+      "İguana",
+      "Komodo ejderi",
+      "Bukalemun",
+      "Geko"
+    ],
+    "correctIndex": 1,
+    "explanation": "Endonezya'da yaşar ve üç metreye ulaşabilir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-025",
+    "v": 5
+  },
+  {
+    "id": "science-m-086",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Panda en çok neyle beslenir?",
+    "options": [
+      "Balık",
+      "Bal",
+      "Fındık",
+      "Bambu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dev panda günde 10 kilodan fazla bambu yiyebilir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-026",
+    "v": 5
+  },
+  {
+    "id": "science-m-087",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fosilleri inceleyen bilim dalı hangisidir?",
+    "options": [
+      "Paleontoloji",
+      "Meteoroloji",
+      "Arkeoloji",
+      "Botanik"
+    ],
+    "correctIndex": 0,
+    "explanation": "Paleontologlar dinozorları da inceler.",
+    "region": "dunya",
+    "source": "Özgün: bilim-027",
+    "v": 5
+  },
+  {
+    "id": "science-m-088",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bitkileri inceleyen bilim dalı hangisidir?",
+    "options": [
+      "Zooloji",
+      "Jeoloji",
+      "Botanik",
+      "Ekoloji"
+    ],
+    "correctIndex": 2,
+    "explanation": "Botanik, biyolojinin bir dalıdır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-028",
+    "v": 5
+  },
+  {
+    "id": "science-m-089",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hayvanları inceleyen bilim dalı hangisidir?",
+    "options": [
+      "Botanik",
+      "Jeoloji",
+      "Zooloji",
+      "Astronomi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Zooloji de biyolojinin bir dalıdır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-029",
+    "v": 5
+  },
+  {
+    "id": "science-m-090",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yer kabuğunu ve kayaçları inceleyen bilim dalı hangisidir?",
+    "options": [
+      "Jeoloji",
+      "Biyoloji",
+      "Zooloji",
+      "Astronomi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Jeologlar depremleri ve madenleri de araştırır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-030",
+    "v": 5
+  },
+  {
+    "id": "science-m-091",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Böcekleri inceleyen bilim dalı hangisidir?",
+    "options": [
+      "Ornitoloji",
+      "Botanik",
+      "Patoloji",
+      "Entomoloji"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bilinen hayvan türlerinin çoğu böcektir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-031",
+    "v": 5
+  },
+  {
+    "id": "science-h-054",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kuşları inceleyen bilim dalı hangisidir?",
+    "options": [
+      "Entomoloji",
+      "Ornitoloji",
+      "Herpetoloji",
+      "Mikoloji"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kuş gözlemciliği bu bilime çok veri sağlar.",
+    "region": "dunya",
+    "source": "Özgün: bilim-032",
+    "v": 5
+  },
+  {
+    "id": "science-h-055",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Mantarları inceleyen bilim dalı hangisidir?",
+    "options": [
+      "Ornitoloji",
+      "Mikoloji",
+      "Botanik",
+      "Viroloji"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mantarlar bitki değil, ayrı bir âlemdir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-033",
+    "v": 5
+  },
+  {
+    "id": "science-m-092",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Lav soğuyunca oluşan kayaçlara ne ad verilir?",
+    "options": [
+      "Tortul",
+      "Başkalaşım",
+      "Organik",
+      "Magmatik"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bazalt ve granit bu gruptandır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-034",
+    "v": 5
+  },
+  {
+    "id": "science-h-056",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kalkerin ısı ve basınçla dönüştüğü kayaç hangisidir?",
+    "options": [
+      "Mermer",
+      "Granit",
+      "Bazalt",
+      "Kumtaşı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Marmara Adası mermeriyle ünlüdür.",
+    "region": "dunya",
+    "source": "Özgün: bilim-035",
+    "v": 5
+  },
+  {
+    "id": "science-h-057",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "En sert doğal mineral 10 olan sertlik ölçeği hangisidir?",
+    "options": [
+      "Richter",
+      "Beaufort",
+      "Mohs",
+      "Kelvin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ölçeğin 10 numarası elmas, 1 numarası talktır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-036",
+    "v": 5
+  },
+  {
+    "id": "science-m-093",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünya'nın en iç katmanı hangisidir?",
+    "options": [
+      "Manto",
+      "Yer kabuğu",
+      "Çekirdek",
+      "Litosfer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dış kısmı sıvı, iç kısmı katıdır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-037",
+    "v": 5
+  },
+  {
+    "id": "science-m-094",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yer kabuğu ile çekirdek arasındaki katman hangisidir?",
+    "options": [
+      "Manto",
+      "Atmosfer",
+      "Hidrosfer",
+      "Troposfer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Manto Dünya hacminin en büyük bölümünü oluşturur.",
+    "region": "dunya",
+    "source": "Özgün: bilim-038",
+    "v": 5
+  },
+  {
+    "id": "science-h-058",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Ozon tabakası en çok hangi atmosfer katmanındadır?",
+    "options": [
+      "Troposfer",
+      "Mezosfer",
+      "Ekzosfer",
+      "Stratosfer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ozon, zararlı morötesi ışınları süzer.",
+    "region": "dunya",
+    "source": "Özgün: bilim-039",
+    "v": 5
+  },
+  {
+    "id": "science-e-070",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yağmurdan sonra gökyüzünde görülen renkli kuşak hangisidir?",
+    "options": [
+      "Aurora",
+      "Gökkuşağı",
+      "Hale",
+      "Serap"
+    ],
+    "correctIndex": 1,
+    "explanation": "Işık su damlalarında kırılıp renklerine ayrılır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-040",
+    "v": 5
+  },
+  {
+    "id": "science-m-095",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sıcak yolda uzakta su varmış gibi görünmesine ne denir?",
+    "options": [
+      "Tayf",
+      "Serap",
+      "Yankı",
+      "Tutulma"
+    ],
+    "correctIndex": 1,
+    "explanation": "Işık farklı sıcaklıktaki hava katmanlarında kırılır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-041",
+    "v": 5
+  },
+  {
+    "id": "science-e-071",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Sesin bir engele çarpıp geri dönmesine ne ad verilir?",
+    "options": [
+      "Serap",
+      "Titreme",
+      "Kırılma",
+      "Yankı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dağlarda bağırınca sesimizin geri gelmesi bundandır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-042",
+    "v": 5
+  },
+  {
+    "id": "science-m-096",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ay, Güneş ile Dünya arasına girince ne olur?",
+    "options": [
+      "Güneş tutulması",
+      "Ay tutulması",
+      "Dolunay",
+      "Ekinoks"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ay'ın gölgesi Dünya'nın bir bölümüne düşer.",
+    "region": "dunya",
+    "source": "Özgün: bilim-043",
+    "v": 5
+  },
+  {
+    "id": "science-m-097",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dünya'nın gölgesi Ay'ın üstüne düşünce ne olur?",
+    "options": [
+      "Güneş tutulması",
+      "Yeni ay",
+      "Ay tutulması",
+      "Gelgit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tutulma sırasında Ay kızıl görünebilir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-044",
+    "v": 5
+  },
+  {
+    "id": "science-m-098",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ay'ın Dünya'dan tam aydınlık göründüğü evresi hangisidir?",
+    "options": [
+      "Yeni ay",
+      "Hilal",
+      "Dolunay",
+      "İlk dördün"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dolunayda Dünya, Güneş ile Ay arasındadır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-045",
+    "v": 5
+  },
+  {
+    "id": "science-m-099",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mars ile Jüpiter arasında çok sayıda kaya parçasının bulunduğu bölge hangisidir?",
+    "options": [
+      "Asteroit kuşağı",
+      "Kuiper kuşağı",
+      "Oort bulutu",
+      "Van Allen kuşağı"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kuşaktaki en büyük cisim cüce gezegen Ceres'tir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-046",
+    "v": 5
+  },
+  {
+    "id": "science-h-059",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Neptün'ün ötesinde, Plüton'un da bulunduğu bölge hangisidir?",
+    "options": [
+      "Asteroit kuşağı",
+      "Satürn halkaları",
+      "Ay yörüngesi",
+      "Kuiper kuşağı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bölgede çok sayıda buzlu cisim dolanır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-047",
+    "v": 5
+  },
+  {
+    "id": "science-h-060",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Güneş Sistemi'nin en büyük uydusu hangisidir?",
+    "options": [
+      "Titan",
+      "Ganymede",
+      "Callisto",
+      "Io"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ganymede, Jüpiter'in uydusudur ve Merkür'den büyüktür.",
+    "region": "dunya",
+    "source": "Özgün: bilim-048",
+    "v": 5
+  },
+  {
+    "id": "science-h-061",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Güneş Sistemi'nde yanardağ etkinliği en yüksek uydu hangisidir?",
+    "options": [
+      "Triton",
+      "Io",
+      "Phobos",
+      "Rhea"
+    ],
+    "correctIndex": 1,
+    "explanation": "Jüpiter'in güçlü çekimi Io'nun içini ısıtır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-049",
+    "v": 5
+  },
+  {
+    "id": "science-m-100",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Neil Armstrong'dan sonra Ay'da yürüyen ikinci insan kimdir?",
+    "options": [
+      "Michael Collins",
+      "Yuri Gagarin",
+      "John Glenn",
+      "Buzz Aldrin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Michael Collins bu sırada yörüngede kaldı.",
+    "region": "dunya",
+    "source": "Özgün: bilim-050",
+    "v": 5
+  },
+  {
+    "id": "science-m-101",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Mars'ta 2021'den beri araştırma yapan NASA aracı hangisidir?",
+    "options": [
+      "Perseverance",
+      "Voyager",
+      "Cassini",
+      "Hubble"
+    ],
+    "correctIndex": 0,
+    "explanation": "Araç Jezero Krateri'ne indi.",
+    "region": "dunya",
+    "source": "Özgün: bilim-051",
+    "v": 5
+  },
+  {
+    "id": "science-h-062",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Satürn'ü 2004-2017 arasında inceleyen uzay aracı hangisidir?",
+    "options": [
+      "Voyager 2",
+      "Juno",
+      "Cassini",
+      "New Horizons"
+    ],
+    "correctIndex": 2,
+    "explanation": "Görevi Satürn'ün atmosferine dalarak bitirdi.",
+    "region": "dunya",
+    "source": "Özgün: bilim-052",
+    "v": 5
+  },
+  {
+    "id": "science-h-063",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "2015'te Plüton'un yakınından geçen uzay aracı hangisidir?",
+    "options": [
+      "Cassini",
+      "Juno",
+      "New Horizons",
+      "Galileo"
+    ],
+    "correctIndex": 2,
+    "explanation": "Plüton'un yüzeyindeki kalp biçimli bölgeyi gösterdi.",
+    "region": "dunya",
+    "source": "Özgün: bilim-053",
+    "v": 5
+  },
+  {
+    "id": "science-m-102",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uzay istasyonundaki astronotlar neden havada süzülür?",
+    "options": [
+      "Sürekli düştükleri için",
+      "Hava olmadığı için",
+      "Çok hafif oldukları için",
+      "Ay çektiği için"
+    ],
+    "correctIndex": 0,
+    "explanation": "İstasyon yörüngede serbest düşüş hâlindedir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-054",
+    "v": 5
+  },
+  {
+    "id": "science-e-072",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yutulan yiyeceği mideye taşıyan organ hangisidir?",
+    "options": [
+      "Nefes borusu",
+      "Damar",
+      "Bağırsak",
+      "Yemek borusu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yemek borusu yiyeceği mideye taşır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-055",
+    "v": 5
+  },
+  {
+    "id": "science-m-103",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Böbreklerde oluşan idrar nerede toplanır?",
+    "options": [
+      "Mide",
+      "Mesane",
+      "Safra kesesi",
+      "Dalak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mesaneye idrar torbası da denir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-056",
+    "v": 5
+  },
+  {
+    "id": "science-m-104",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Karaciğerin ürettiği safra nerede depolanır?",
+    "options": [
+      "Mesane",
+      "Safra kesesi",
+      "Mide",
+      "Dalak"
+    ],
+    "correctIndex": 1,
+    "explanation": "Safra, yağların sindirimine yardım eder.",
+    "region": "dunya",
+    "source": "Özgün: bilim-057",
+    "v": 5
+  },
+  {
+    "id": "science-m-105",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kasları kemiklere bağlayan yapı hangisidir?",
+    "options": [
+      "Bağ",
+      "Kıkırdak",
+      "Sinir",
+      "Tendon"
+    ],
+    "correctIndex": 3,
+    "explanation": "Aşil tendonu vücudun en güçlü tendonudur.",
+    "region": "dunya",
+    "source": "Özgün: bilim-058",
+    "v": 5
+  },
+  {
+    "id": "science-m-106",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Göğüs ile karın boşluğunu ayıran solunum kası hangisidir?",
+    "options": [
+      "Diyafram",
+      "Pazı",
+      "Baldır",
+      "Kalp kası"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hıçkırık diyaframın istemsiz kasılmasıdır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-059",
+    "v": 5
+  },
+  {
+    "id": "science-m-107",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dişlerin dışını kaplayan sert tabaka hangisidir?",
+    "options": [
+      "Dentin",
+      "Pulpa",
+      "Mine",
+      "Kıkırdak"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mine, vücuttaki en sert dokudur.",
+    "region": "dunya",
+    "source": "Özgün: bilim-060",
+    "v": 5
+  },
+  {
+    "id": "science-m-108",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Burun ve kulak kepçesine şeklini veren esnek doku hangisidir?",
+    "options": [
+      "Kemik",
+      "Kas",
+      "Kıkırdak",
+      "Yağ"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kıkırdakta kan damarı bulunmaz.",
+    "region": "dunya",
+    "source": "Özgün: bilim-061",
+    "v": 5
+  },
+  {
+    "id": "science-m-109",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "C vitamini en çok hangisinde bulunur?",
+    "options": [
+      "Kuşburnu",
+      "Ekmek",
+      "Zeytinyağı",
+      "Yumurta"
+    ],
+    "correctIndex": 0,
+    "explanation": "Taze kuşburnunda portakaldan kat kat fazla C vitamini vardır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-062",
+    "v": 5
+  },
+  {
+    "id": "science-m-110",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İyot eksikliği hangi organın büyümesine yol açabilir?",
+    "options": [
+      "Karaciğer",
+      "Kalp",
+      "Böbrek",
+      "Tiroit bezi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bu büyümeye guatr denir; iyotlu tuz bunu önler.",
+    "region": "dunya",
+    "source": "Özgün: bilim-063",
+    "v": 5
+  },
+  {
+    "id": "science-h-064",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kanın pıhtılaşmasında görev alan vitamin hangisidir?",
+    "options": [
+      "A vitamini",
+      "K vitamini",
+      "C vitamini",
+      "E vitamini"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yeşil yapraklı sebzelerde bol bulunur.",
+    "region": "dunya",
+    "source": "Özgün: bilim-064",
+    "v": 5
+  },
+  {
+    "id": "science-m-111",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Antibiyotikler hangisine karşı etkilidir?",
+    "options": [
+      "Virüslere",
+      "Bakterilere",
+      "Alerjiye",
+      "Zehire"
+    ],
+    "correctIndex": 1,
+    "explanation": "Grip gibi virüs hastalıklarında antibiyotik işe yaramaz.",
+    "region": "dunya",
+    "source": "Özgün: bilim-065",
+    "v": 5
+  },
+  {
+    "id": "science-h-065",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Çocuk felci aşısını geliştiren bilim insanı kimdir?",
+    "options": [
+      "Robert Koch",
+      "Louis Pasteur",
+      "Joseph Lister",
+      "Jonas Salk"
+    ],
+    "correctIndex": 3,
+    "explanation": "Salk aşısı 1955'te kullanıma girdi.",
+    "region": "dunya",
+    "source": "Özgün: bilim-066",
+    "v": 5
+  },
+  {
+    "id": "science-h-066",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Verem mikrobunu keşfeden hekim kimdir?",
+    "options": [
+      "Robert Koch",
+      "Edward Jenner",
+      "Alexander Fleming",
+      "Joseph Lister"
+    ],
+    "correctIndex": 0,
+    "explanation": "Koch buluşunu 1882'de açıkladı.",
+    "region": "dunya",
+    "source": "Özgün: bilim-067",
+    "v": 5
+  },
+  {
+    "id": "science-m-112",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Behçet hastalığını tanımlayan Türk hekim kimdir?",
+    "options": [
+      "Gazi Yaşargil",
+      "Cemil Topuzlu",
+      "Hulusi Behçet",
+      "Mazhar Osman"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hastalık tıp dünyasında onun adıyla anılır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-068",
+    "v": 5
+  },
+  {
+    "id": "science-h-067",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "\"Yüzyılın beyin cerrahı\" seçilen Türk hekim kimdir?",
+    "options": [
+      "Hulusi Behçet",
+      "Mehmet Öz",
+      "Gazi Yaşargil",
+      "Münci Kalayoğlu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mikrocerrahiyi beyin ameliyatlarına uyarladı.",
+    "region": "dunya",
+    "source": "Özgün: bilim-069",
+    "v": 5
+  },
+  {
+    "id": "science-m-113",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Elektrik akımını iyi ileten metal hangisidir?",
+    "options": [
+      "Bakır",
+      "Kauçuk",
+      "Tahta",
+      "Cam"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ev kablolarının içi genellikle bakırdır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-070",
+    "v": 5
+  },
+  {
+    "id": "science-m-114",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Paslanan metal hangisidir?",
+    "options": [
+      "Altın",
+      "Gümüş",
+      "Alüminyum",
+      "Demir"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pas, demirin oksijen ve suyla birleşmesiyle oluşur.",
+    "region": "dunya",
+    "source": "Özgün: bilim-071",
+    "v": 5
+  },
+  {
+    "id": "science-m-115",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bir maddenin sıvıdan gaza geçmesine ne denir?",
+    "options": [
+      "Donma",
+      "Buharlaşma",
+      "Yoğuşma",
+      "Erime"
+    ],
+    "correctIndex": 1,
+    "explanation": "Islak çamaşırın kuruması bir buharlaşmadır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-072",
+    "v": 5
+  },
+  {
+    "id": "science-m-116",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Gazın sıvıya dönüşmesine ne ad verilir?",
+    "options": [
+      "Buharlaşma",
+      "Yoğuşma",
+      "Erime",
+      "Donma"
+    ],
+    "correctIndex": 1,
+    "explanation": "Soğuk bardağın dışındaki damlalar bundandır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-073",
+    "v": 5
+  },
+  {
+    "id": "science-m-117",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Limonu ekşi yapan asit hangisidir?",
+    "options": [
+      "Asetik asit",
+      "Laktik asit",
+      "Sülfürik asit",
+      "Sitrik asit"
+    ],
+    "correctIndex": 3,
+    "explanation": "Turunçgillerin hepsinde bulunur.",
+    "region": "dunya",
+    "source": "Özgün: bilim-074",
+    "v": 5
+  },
+  {
+    "id": "science-m-118",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sirkede bulunan asit hangisidir?",
+    "options": [
+      "Asetik asit",
+      "Sitrik asit",
+      "Nitrik asit",
+      "Formik asit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sirke, şekerli sıvıların mayalanmasıyla oluşur.",
+    "region": "dunya",
+    "source": "Özgün: bilim-075",
+    "v": 5
+  },
+  {
+    "id": "science-h-068",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Karıncanın salgıladığı asit hangisidir?",
+    "options": [
+      "Asetik asit",
+      "Sitrik asit",
+      "Formik asit",
+      "Laktik asit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adı Latince karınca anlamına gelen \"formica\"dan gelir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-076",
+    "v": 5
+  },
+  {
+    "id": "science-m-119",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Araba akülerinde kullanılan asit hangisidir?",
+    "options": [
+      "Sitrik asit",
+      "Asetik asit",
+      "Sülfürik asit",
+      "Karbonik asit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Çok yakıcı olduğu için dikkatle kullanılmalıdır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-077",
+    "v": 5
+  },
+  {
+    "id": "science-m-120",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Gazozdaki kabarcıkların nedeni hangi gazdır?",
+    "options": [
+      "Karbondioksit",
+      "Oksijen",
+      "Helyum",
+      "Azot"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kapak açılınca basınç düşer, gaz dışarı çıkar.",
+    "region": "dunya",
+    "source": "Özgün: bilim-078",
+    "v": 5
+  },
+  {
+    "id": "science-h-069",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bronz hangi iki metalin alaşımıdır?",
+    "options": [
+      "Bakır ve çinko",
+      "Demir ve karbon",
+      "Altın ve gümüş",
+      "Bakır ve kalay"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bakır ile çinkonun alaşımına ise pirinç denir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-079",
+    "v": 5
+  },
+  {
+    "id": "science-m-121",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Çelik, demire en çok hangi elementin katılmasıyla elde edilir?",
+    "options": [
+      "Altın",
+      "Karbon",
+      "Helyum",
+      "Kalsiyum"
+    ],
+    "correctIndex": 1,
+    "explanation": "Az miktarda karbon demiri çok sertleştirir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-080",
+    "v": 5
+  },
+  {
+    "id": "science-m-122",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Gümüşün element sembolü nedir?",
+    "options": [
+      "Gu",
+      "Ag",
+      "Au",
+      "Si"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sembol Latince \"argentum\" sözcüğünden gelir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-081",
+    "v": 5
+  },
+  {
+    "id": "science-h-070",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kurşunun element sembolü nedir?",
+    "options": [
+      "Ku",
+      "Kr",
+      "Po",
+      "Pb"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sembol Latince \"plumbum\" sözcüğünden gelir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-082",
+    "v": 5
+  },
+  {
+    "id": "science-h-071",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Potasyumun element sembolü nedir?",
+    "options": [
+      "K",
+      "P",
+      "Po",
+      "Pt"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sembol \"kalium\" sözcüğünden gelir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-083",
+    "v": 5
+  },
+  {
+    "id": "science-m-123",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Küçük kuvvetle ağır yük kaldırmaya yarayan basit makine hangisidir?",
+    "options": [
+      "Termos",
+      "Pil",
+      "Levye",
+      "Ampul"
+    ],
+    "correctIndex": 2,
+    "explanation": "Destek noktasına uzaklık arttıkça gereken kuvvet azalır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-084",
+    "v": 5
+  },
+  {
+    "id": "science-m-124",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hareketi yavaşlatan, yüzeyler arasındaki kuvvete ne ad verilir?",
+    "options": [
+      "Çekim",
+      "Kaldırma",
+      "Sürtünme",
+      "Basınç"
+    ],
+    "correctIndex": 2,
+    "explanation": "Buzda kaymamızın nedeni sürtünmenin az olmasıdır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-085",
+    "v": 5
+  },
+  {
+    "id": "science-m-125",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Uçağın kanadında oluşan ve uçağı havada tutan kuvvet hangisidir?",
+    "options": [
+      "Kaldırma kuvveti",
+      "Sürtünme",
+      "Ağırlık",
+      "Manyetik kuvvet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kanadın biçimi ve açısı havayı aşağı yönlendirir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-086",
+    "v": 5
+  },
+  {
+    "id": "science-h-072",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Ses hızının aşılmasına ne ad verilir?",
+    "options": [
+      "Ultrason",
+      "Yankı",
+      "Rezonans",
+      "Süpersonik hız"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ses hızı aşılınca patlamaya benzer bir ses duyulur.",
+    "region": "dunya",
+    "source": "Özgün: bilim-087",
+    "v": 5
+  },
+  {
+    "id": "science-h-073",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Ses hızını aşan ilk pilot kimdir?",
+    "options": [
+      "Charles Lindbergh",
+      "Chuck Yeager",
+      "Howard Hughes",
+      "Wilbur Wright"
+    ],
+    "correctIndex": 1,
+    "explanation": "Yeager bunu 1947'de Bell X-1 ile başardı.",
+    "region": "dunya",
+    "source": "Özgün: bilim-088",
+    "v": 5
+  },
+  {
+    "id": "science-m-126",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Atlas Okyanusu'nu tek başına ve hiç durmadan uçarak geçen ilk pilot kimdir?",
+    "options": [
+      "Chuck Yeager",
+      "Charles Lindbergh",
+      "Orville Wright",
+      "Louis Blériot"
+    ],
+    "correctIndex": 1,
+    "explanation": "1927'de New York'tan Paris'e uçtu.",
+    "region": "dunya",
+    "source": "Özgün: bilim-089",
+    "v": 5
+  },
+  {
+    "id": "science-m-127",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Paratoneri icat eden bilim insanı ve devlet adamı kimdir?",
+    "options": [
+      "Thomas Edison",
+      "Nikola Tesla",
+      "James Watt",
+      "Benjamin Franklin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fırtınada uçurtma deneyiyle tanınır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-090",
+    "v": 5
+  },
+  {
+    "id": "science-h-074",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Defterine uçan makineler çizen Rönesans dâhisi kimdir?",
+    "options": [
+      "Leonardo da Vinci",
+      "Galileo",
+      "Kopernik",
+      "Dürer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mona Lisa tablosunu da o yapmıştır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-091",
+    "v": 5
+  },
+  {
+    "id": "science-m-128",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Altı yüzü kare olan cisme ne ad verilir?",
+    "options": [
+      "Silindir",
+      "Koni",
+      "Küp",
+      "Piramit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Küpün 12 ayrıtı ve 8 köşesi vardır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-092",
+    "v": 5
+  },
+  {
+    "id": "science-e-073",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Dondurma külahına benzeyen geometrik cisim hangisidir?",
+    "options": [
+      "Küp",
+      "Küre",
+      "Koni",
+      "Prizma"
+    ],
+    "correctIndex": 2,
+    "explanation": "Koninin tabanı dairedir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-093",
+    "v": 5
+  },
+  {
+    "id": "science-h-075",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bir sayının sıfırıncı kuvveti kaçtır (sıfır hariç)?",
+    "options": [
+      "1",
+      "0",
+      "Sayının kendisi",
+      "10"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sıfırdan farklı her sayının sıfırıncı kuvveti 1'dir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-094",
+    "v": 5
+  },
+  {
+    "id": "science-e-074",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Etrafı görmemizi sağlayan ışığı kendisi üreten cisme ne denir?",
+    "options": [
+      "Ayna",
+      "Mercek",
+      "Gölge",
+      "Işık kaynağı"
+    ],
+    "correctIndex": 3,
+    "explanation": "Güneş doğal, ampul yapay bir ışık kaynağıdır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-095",
+    "v": 5
+  },
+  {
+    "id": "science-e-075",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Işığın önü kesilince arkada oluşan karanlık bölgeye ne denir?",
+    "options": [
+      "Yankı",
+      "Gölge",
+      "Serap",
+      "Hale"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gölgenin boyu gün içinde değişir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-096",
+    "v": 5
+  },
+  {
+    "id": "science-e-076",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Uğur böceği bitkilere zarar veren hangi böcekleri yer?",
+    "options": [
+      "Arıları",
+      "Yaprak bitlerini",
+      "Kelebekleri",
+      "Karıncaları"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bu yüzden çiftçilerin dostu sayılır.",
+    "region": "dunya",
+    "source": "Özgün: bilim-097",
+    "v": 5
+  },
+  {
+    "id": "science-m-129",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yunusların ve balinaların akciğer için havayı aldığı delik nerededir?",
+    "options": [
+      "Karnında",
+      "Kuyruğunda",
+      "Ağzında",
+      "Başının üstünde"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bu yüzden sık sık yüzeye çıkmaları gerekir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-098",
+    "v": 5
+  },
+  {
+    "id": "science-m-130",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Filin dişlerinden elde edilen, ticareti yasaklanan madde hangisidir?",
+    "options": [
+      "Fildişi",
+      "Kehribar",
+      "Sedef",
+      "Mercan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kaçak avcılık fillerin soyunu tehdit eder.",
+    "region": "dunya",
+    "source": "Özgün: bilim-099",
+    "v": 5
+  },
+  {
+    "id": "science-m-131",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ağaç reçinesinin fosilleşmesiyle oluşan, içinde böcek bulunabilen taş hangisidir?",
+    "options": [
+      "Akik",
+      "Yakut",
+      "Kehribar",
+      "Zümrüt"
+    ],
+    "correctIndex": 2,
+    "explanation": "Milyonlarca yıllık böcekler içinde korunabilir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-100",
+    "v": 5
+  },
+  {
+    "id": "science-m-132",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İstiridyenin içinde oluşan değerli süs taşı hangisidir?",
+    "options": [
+      "Yakut",
+      "Elmas",
+      "İnci",
+      "Akik"
+    ],
+    "correctIndex": 2,
+    "explanation": "İstiridye, içine giren yabancı maddeyi sedefle kaplar.",
+    "region": "dunya",
+    "source": "Özgün: bilim-101",
+    "v": 5
+  },
+  {
+    "id": "science-h-076",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bir üçgende en uzun kenar hangi açının karşısındadır?",
+    "options": [
+      "En büyük açının",
+      "En küçük açının",
+      "Orta açının",
+      "Hep dik açının"
+    ],
+    "correctIndex": 0,
+    "explanation": "Büyük açının karşısında büyük kenar bulunur.",
+    "region": "dunya",
+    "source": "Özgün: bilim-102",
+    "v": 5
+  },
+  {
+    "id": "science-h-077",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kanın oksijen taşımasını engelleyen zehirli soba gazı hangisidir?",
+    "options": [
+      "Karbondioksit",
+      "Metan",
+      "Helyum",
+      "Karbonmonoksit"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kokusuz ve renksiz olduğu için çok tehlikelidir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-103",
+    "v": 5
+  },
+  {
+    "id": "science-h-078",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Çok düşük sıcaklıkları inceleyen fizik dalı hangisidir?",
+    "options": [
+      "Optik",
+      "Kriyojeni",
+      "Akustik",
+      "Balistik"
+    ],
+    "correctIndex": 1,
+    "explanation": "Süper iletkenler bu sıcaklıklarda incelenir.",
+    "region": "dunya",
+    "source": "Özgün: bilim-104",
+    "v": 5
+  },
+  {
+    "id": "science-e-077",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Excel programı en çok ne için kullanılır?",
+    "options": [
+      "Hesap tablosu hazırlamak",
+      "Video kurgulamak",
+      "Müzik bestelemek",
+      "Fotoğraf çekmek"
+    ],
+    "correctIndex": 0,
+    "explanation": "Satır ve sütunlardaki sayılarla otomatik hesap yapar.",
+    "region": "dunya",
+    "source": "Özgün: karma-001",
+    "v": 6
+  },
+  {
+    "id": "science-e-078",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Küçük karelerden oluşan ve telefon kamerasıyla okutulan kod hangisidir?",
+    "options": [
+      "Mors kodu",
+      "QR kod",
+      "Posta kodu",
+      "Alan kodu"
+    ],
+    "correctIndex": 1,
+    "explanation": "1994'te Japonya'da geliştirildi.",
+    "region": "dunya",
+    "source": "Özgün: karma-002",
+    "v": 6
+  },
+  {
+    "id": "science-e-079",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Mesajlarda duyguları anlatan küçük resimlere ne denir?",
+    "options": [
+      "Piksel",
+      "Barkod",
+      "Emoji",
+      "Yazı tipi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sözcük Japoncadan gelir.",
+    "region": "dunya",
+    "source": "Özgün: karma-003",
+    "v": 6
+  },
+  {
+    "id": "science-e-080",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Bilgisayara bulaşıp kendini kopyalayan zararlı programa ne denir?",
+    "options": [
+      "Tarayıcı",
+      "Sürücü",
+      "Klasör",
+      "Virüs"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-004",
+    "v": 6
+  },
+  {
+    "id": "science-e-081",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Chrome, Safari ve Firefox ne tür programlardır?",
+    "options": [
+      "İnternet tarayıcısı",
+      "Virüs koruyucu",
+      "Oyun motoru",
+      "Hesap tablosu"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-005",
+    "v": 6
+  },
+  {
+    "id": "science-e-082",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Türkiye'nin 2023'te yollara çıkan elektrikli otomobil markası hangisidir?",
+    "options": [
+      "Anadol",
+      "Togg",
+      "Devrim",
+      "Tofaş"
+    ],
+    "correctIndex": 1,
+    "explanation": "İlk modeli T10X'tir.",
+    "region": "anadolu",
+    "source": "Özgün: karma-006",
+    "v": 6
+  },
+  {
+    "id": "science-e-083",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Şimşeği gök gürültüsünden önce fark etmemizin nedeni nedir?",
+    "options": [
+      "Sesin daha geç oluşması",
+      "Bulutun sesi tutması",
+      "Işığın sesten hızlı olması",
+      "Kulağın gözden yavaş olması"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-007",
+    "v": 6
+  },
+  {
+    "id": "science-m-133",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Microsoft'u Paul Allen ile birlikte kuran girişimci kimdir?",
+    "options": [
+      "Steve Jobs",
+      "Larry Page",
+      "Elon Musk",
+      "Bill Gates"
+    ],
+    "correctIndex": 3,
+    "explanation": "Şirket 1975'te kuruldu.",
+    "region": "dunya",
+    "source": "Özgün: karma-008",
+    "v": 6
+  },
+  {
+    "id": "science-m-134",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Google'ı kuran iki isim kimdir?",
+    "options": [
+      "Larry Page ve Sergey Brin",
+      "Bill Gates ve Paul Allen",
+      "Steve Jobs ve Tim Cook",
+      "Jack Dorsey ve Biz Stone"
+    ],
+    "correctIndex": 0,
+    "explanation": "Şirket 1998'de kuruldu.",
+    "region": "dunya",
+    "source": "Özgün: karma-009",
+    "v": 6
+  },
+  {
+    "id": "science-m-135",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Amazon şirketinin kurucusu kimdir?",
+    "options": [
+      "Mark Zuckerberg",
+      "Jeff Bezos",
+      "Jack Ma",
+      "Reed Hastings"
+    ],
+    "correctIndex": 1,
+    "explanation": "Amazon 1994'te internetten kitap satarak başladı.",
+    "region": "dunya",
+    "source": "Özgün: karma-010",
+    "v": 6
+  },
+  {
+    "id": "science-m-136",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Facebook 2004'te hangi üniversitenin yurdunda doğdu?",
+    "options": [
+      "Oxford",
+      "Stanford",
+      "Harvard",
+      "Yale"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-011",
+    "v": 6
+  },
+  {
+    "id": "science-m-137",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "YouTube'u 2006'da satın alan şirket hangisidir?",
+    "options": [
+      "Apple",
+      "Microsoft",
+      "Yahoo",
+      "Google"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-012",
+    "v": 6
+  },
+  {
+    "id": "science-m-138",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bilgisayarda komutları işleyen ve \"beyin\" diye anılan parça hangisidir?",
+    "options": [
+      "İşlemci",
+      "Güç kaynağı",
+      "Hoparlör",
+      "Fan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kısaltması CPU'dur.",
+    "region": "dunya",
+    "source": "Özgün: karma-013",
+    "v": 6
+  },
+  {
+    "id": "science-m-139",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "SSD diskler, klasik sabit disklere göre neden daha hızlıdır?",
+    "options": [
+      "Daha ağır oldukları için",
+      "Hareketli parçaları olmadığı için",
+      "Daha çok ısındıkları için",
+      "İnternete bağlı oldukları için"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-014",
+    "v": 6
+  },
+  {
+    "id": "science-m-140",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "1 terabayt yaklaşık kaç gigabayttır?",
+    "options": [
+      "10",
+      "100",
+      "1000",
+      "100.000"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-015",
+    "v": 6
+  },
+  {
+    "id": "science-m-141",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2022'de çıkan ChatGPT'yi geliştiren şirket hangisidir?",
+    "options": [
+      "Tesla",
+      "Intel",
+      "Netflix",
+      "OpenAI"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-016",
+    "v": 6
+  },
+  {
+    "id": "science-m-142",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bilgisayarın örneklerden kural çıkararak öğrenmesine ne ad verilir?",
+    "options": [
+      "Makine öğrenmesi",
+      "Veri yedekleme",
+      "Sanal bellek",
+      "Dosya sıkıştırma"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-017",
+    "v": 6
+  },
+  {
+    "id": "science-m-143",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Taranmış sayfadaki yazıyı düzenlenebilir metne çeviren teknoloji hangisidir?",
+    "options": [
+      "VPN",
+      "OCR",
+      "NFC",
+      "LED"
+    ],
+    "correctIndex": 1,
+    "explanation": "Açılımı optik karakter tanımadır.",
+    "region": "dunya",
+    "source": "Özgün: karma-018",
+    "v": 6
+  },
+  {
+    "id": "science-m-144",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Kodu herkesin inceleyip geliştirmesine açık yazılımlara ne denir?",
+    "options": [
+      "Deneme sürümü",
+      "Kapalı devre",
+      "Açık kaynak",
+      "Donanım"
+    ],
+    "correctIndex": 2,
+    "explanation": "Linux bunun en ünlü örneklerindendir.",
+    "region": "dunya",
+    "source": "Özgün: karma-019",
+    "v": 6
+  },
+  {
+    "id": "science-m-145",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İlk iPhone hangi yıl tanıtıldı?",
+    "options": [
+      "1999",
+      "2003",
+      "2012",
+      "2007"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-020",
+    "v": 6
+  },
+  {
+    "id": "science-m-146",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bugünkü elektrikli otomobillerde en yaygın pil türü hangisidir?",
+    "options": [
+      "Lityum iyon",
+      "Çinko karbon",
+      "Nikel kadmiyum",
+      "Cıva oksit"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-021",
+    "v": 6
+  },
+  {
+    "id": "science-m-147",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yeniden kullanılabilen Falcon 9 roketini geliştiren şirket hangisidir?",
+    "options": [
+      "Boeing",
+      "SpaceX",
+      "Airbus",
+      "Rolls-Royce"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roketin ilk kademesi geri dönüp dikey iner.",
+    "region": "dunya",
+    "source": "Özgün: karma-022",
+    "v": 6
+  },
+  {
+    "id": "science-m-148",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "2024'te Uluslararası Uzay İstasyonu'na giden ilk Türk astronot kimdir?",
+    "options": [
+      "Vecihi Hürkuş",
+      "Selçuk Bayraktar",
+      "Alper Gezeravcı",
+      "Tuva Cihangir Atasever"
+    ],
+    "correctIndex": 2,
+    "region": "anadolu",
+    "source": "Özgün: karma-023",
+    "v": 6
+  },
+  {
+    "id": "science-m-149",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türksat uydularının başlıca görevi hangisidir?",
+    "options": [
+      "Deprem ölçümü",
+      "Maden arama",
+      "Uzaya insan taşıma",
+      "Haberleşme ve yayın"
+    ],
+    "correctIndex": 3,
+    "region": "anadolu",
+    "source": "Özgün: karma-024",
+    "v": 6
+  },
+  {
+    "id": "science-m-150",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Fiber optik kablolarda veri neyle taşınır?",
+    "options": [
+      "Işıkla",
+      "Sesle",
+      "Isıyla",
+      "Basınçla"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-025",
+    "v": 6
+  },
+  {
+    "id": "science-m-151",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Wi-Fi verileri havada ne tür dalgalarla taşır?",
+    "options": [
+      "Ses dalgalarıyla",
+      "Radyo dalgalarıyla",
+      "X ışınlarıyla",
+      "Morötesi ışınlarla"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-026",
+    "v": 6
+  },
+  {
+    "id": "science-m-152",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "MR cihazı vücudun içini görüntülemek için neyden yararlanır?",
+    "options": [
+      "X ışınlarından",
+      "Morötesi ışıktan",
+      "Güçlü manyetik alandan",
+      "Lazer ışınından"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-027",
+    "v": 6
+  },
+  {
+    "id": "science-m-153",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ultrason cihazı görüntüyü neyle oluşturur?",
+    "options": [
+      "X ışınlarıyla",
+      "Lazerle",
+      "Isıyla",
+      "Ses dalgalarıyla"
+    ],
+    "correctIndex": 3,
+    "explanation": "İnsan kulağının duyamayacağı kadar tiz seslerdir.",
+    "region": "dunya",
+    "source": "Özgün: karma-028",
+    "v": 6
+  },
+  {
+    "id": "science-m-154",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "QWERTY klavye düzeni ilk olarak hangi alet için tasarlandı?",
+    "options": [
+      "Daktilo",
+      "Telgraf",
+      "Hesap makinesi",
+      "Piyano"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-029",
+    "v": 6
+  },
+  {
+    "id": "science-m-155",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Türkçedeki harflerin kullanım sıklığına göre düzenlenen klavye hangisidir?",
+    "options": [
+      "Q klavye",
+      "F klavye",
+      "AZERTY",
+      "Dvorak"
+    ],
+    "correctIndex": 1,
+    "explanation": "İhsan Sıtkı Yener'in öncülüğünde 1955'te geliştirildi.",
+    "region": "anadolu",
+    "source": "Özgün: karma-030",
+    "v": 6
+  },
+  {
+    "id": "science-m-156",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Sitelerdeki \"ben robot değilim\" testinin amacı nedir?",
+    "options": [
+      "İnterneti hızlandırmak",
+      "Şifreyi yenilemek",
+      "İnsanı yazılımdan ayırmak",
+      "Reklam göstermek"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bu testlere CAPTCHA denir.",
+    "region": "dunya",
+    "source": "Özgün: karma-031",
+    "v": 6
+  },
+  {
+    "id": "science-m-157",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Bitcoin kayıtlarının tutulduğu, zincir gibi bağlı veri yapısı hangisidir?",
+    "options": [
+      "Bulut depolama",
+      "Fiber ağ",
+      "Veri ambarı",
+      "Blokzincir"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-032",
+    "v": 6
+  },
+  {
+    "id": "science-h-079",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "E-postada @ işaretini 1971'de ilk kullanan mühendis kimdir?",
+    "options": [
+      "Ray Tomlinson",
+      "Vint Cerf",
+      "Tim Berners-Lee",
+      "Steve Wozniak"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-033",
+    "v": 6
+  },
+  {
+    "id": "science-h-080",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Transistör 1947'de hangi kurumda icat edildi?",
+    "options": [
+      "CERN",
+      "Bell Laboratuvarları",
+      "NASA",
+      "Max Planck Enstitüsü"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-034",
+    "v": 6
+  },
+  {
+    "id": "science-h-081",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Python programlama dilini geliştiren yazılımcı kimdir?",
+    "options": [
+      "Linus Torvalds",
+      "Dennis Ritchie",
+      "Guido van Rossum",
+      "James Gosling"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adını Monty Python topluluğundan alır.",
+    "region": "dunya",
+    "source": "Özgün: karma-035",
+    "v": 6
+  },
+  {
+    "id": "science-h-082",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1947'de Harvard'daki bilgisayarın içinden çıkan ünlü \"bug\" hangi böcekti?",
+    "options": [
+      "Karınca",
+      "Arı",
+      "Çekirge",
+      "Güve"
+    ],
+    "correctIndex": 3,
+    "explanation": "Böcek, çalışma defterine bantla yapıştırıldı.",
+    "region": "dunya",
+    "source": "Özgün: karma-036",
+    "v": 6
+  },
+  {
+    "id": "science-h-083",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "COBOL dilinin yolunu açan, ilk derleyicilerden birini yazan ABD'li amiral kimdir?",
+    "options": [
+      "Grace Hopper",
+      "Ada Lovelace",
+      "Katherine Johnson",
+      "Hedy Lamarr"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-037",
+    "v": 6
+  },
+  {
+    "id": "science-h-084",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Apollo'nun uçuş yazılımı ekibini yöneten bilgisayar bilimci kimdir?",
+    "options": [
+      "Grace Hopper",
+      "Margaret Hamilton",
+      "Sally Ride",
+      "Rosalind Franklin"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-038",
+    "v": 6
+  },
+  {
+    "id": "science-h-085",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Bitcoin'i 2008'de tanıtan makalenin takma adlı yazarı kimdir?",
+    "options": [
+      "Vitalik Buterin",
+      "Hideo Kojima",
+      "Satoshi Nakamoto",
+      "Nick Szabo"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gerçek kimliği hâlâ bilinmiyor.",
+    "region": "dunya",
+    "source": "Özgün: karma-039",
+    "v": 6
+  },
+  {
+    "id": "science-e-084",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Karanlıkta ışık saçan böcek hangisidir?",
+    "options": [
+      "Çekirge",
+      "Uğur böceği",
+      "Ağustos böceği",
+      "Ateş böceği"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-040",
+    "v": 6
+  },
+  {
+    "id": "science-e-085",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Gagasıyla ağaç gövdesini delen kuş hangisidir?",
+    "options": [
+      "Ağaçkakan",
+      "Leylek",
+      "Serçe",
+      "Martı"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-041",
+    "v": 6
+  },
+  {
+    "id": "science-e-086",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Uçamayan ama çok iyi yüzen Güney Yarım Küre kuşu hangisidir?",
+    "options": [
+      "Pelikan",
+      "Penguen",
+      "Kuğu",
+      "Albatros"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-042",
+    "v": 6
+  },
+  {
+    "id": "science-e-087",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Yaşayan kuşların en büyüğü hangisidir?",
+    "options": [
+      "Kartal",
+      "Akbaba",
+      "Deve kuşu",
+      "Flamingo"
+    ],
+    "correctIndex": 2,
+    "explanation": "Uçamaz ama saatte yaklaşık 70 km hızla koşar.",
+    "region": "dunya",
+    "source": "Özgün: karma-043",
+    "v": 6
+  },
+  {
+    "id": "science-e-088",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Çizgileri parmak izi gibi her bireyde farklı olan Afrika hayvanı hangisidir?",
+    "options": [
+      "Fil",
+      "Aslan",
+      "Gergedan",
+      "Zebra"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-044",
+    "v": 6
+  },
+  {
+    "id": "science-m-158",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Dallardan ve çamurdan baraj yapan kemirgen hangisidir?",
+    "options": [
+      "Kunduz",
+      "Sincap",
+      "Hamster",
+      "Köstebek"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-045",
+    "v": 6
+  },
+  {
+    "id": "science-m-159",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Flamingoların pembe renginin kaynağı nedir?",
+    "options": [
+      "Güneş ışığı",
+      "Yedikleri besinler",
+      "Soğuk su",
+      "Yaşlanmaları"
+    ],
+    "correctIndex": 1,
+    "explanation": "Karides ve alglerdeki boyar maddeler tüylerine geçer.",
+    "region": "dunya",
+    "source": "Özgün: karma-046",
+    "v": 6
+  },
+  {
+    "id": "science-m-160",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ahtapotun kanı ne renktir?",
+    "options": [
+      "Kırmızı",
+      "Yeşil",
+      "Mavi",
+      "Sarı"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kanında demir yerine bakır içeren bir protein bulunur.",
+    "region": "dunya",
+    "source": "Özgün: karma-047",
+    "v": 6
+  },
+  {
+    "id": "science-m-161",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Beyninin yarısı uyurken öteki yarısı uyanık kalan deniz memelisi hangisidir?",
+    "options": [
+      "Kaplumbağa",
+      "Köpek balığı",
+      "Ahtapot",
+      "Yunus"
+    ],
+    "correctIndex": 3,
+    "explanation": "Böylece nefes almak için yüzeye çıkabilir.",
+    "region": "dunya",
+    "source": "Özgün: karma-048",
+    "v": 6
+  },
+  {
+    "id": "science-m-162",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Ekseni çok eğik olduğu için yan yatmış gibi dönen gezegen hangisidir?",
+    "options": [
+      "Uranüs",
+      "Mars",
+      "Jüpiter",
+      "Merkür"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-049",
+    "v": 6
+  },
+  {
+    "id": "science-m-163",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Yetişkin bir insan vücudunun yaklaşık yüzde kaçı sudur?",
+    "options": [
+      "15",
+      "60",
+      "30",
+      "95"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-050",
+    "v": 6
+  },
+  {
+    "id": "science-m-164",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Miyop bir kişi gözlüksüzken neyi bulanık görür?",
+    "options": [
+      "Yakını",
+      "Yalnız renkleri",
+      "Uzağı",
+      "Yalnız geceyi"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-051",
+    "v": 6
+  },
+  {
+    "id": "science-m-165",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Acil durumda herkese verilebilen kan grubu hangisidir?",
+    "options": [
+      "AB Rh pozitif",
+      "A Rh pozitif",
+      "B Rh pozitif",
+      "0 Rh negatif"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-052",
+    "v": 6
+  },
+  {
+    "id": "science-m-166",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Demir eksikliği en çok hangi soruna yol açar?",
+    "options": [
+      "Kansızlığa",
+      "Renk körlüğüne",
+      "Yüksek ateşe",
+      "Saman nezlesine"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-053",
+    "v": 6
+  },
+  {
+    "id": "science-m-167",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Gluten içeren besinleri tüketemeyenlerde görülen hastalık hangisidir?",
+    "options": [
+      "Astım",
+      "Çölyak",
+      "Gut",
+      "Sedef"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gluten; buğday, arpa ve çavdarda bulunur.",
+    "region": "dunya",
+    "source": "Özgün: karma-054",
+    "v": 6
+  },
+  {
+    "id": "science-h-086",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Her yıl iki kutup bölgesi arasında göç eden kuş hangisidir?",
+    "options": [
+      "İmparator penguen",
+      "Kar baykuşu",
+      "Kutup sumrusu",
+      "Turna"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-055",
+    "v": 6
+  },
+  {
+    "id": "science-h-087",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Kendi çevresindeki dönüşü, Güneş çevresindeki turundan uzun süren gezegen hangisidir?",
+    "options": [
+      "Mars",
+      "Satürn",
+      "Neptün",
+      "Venüs"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-056",
+    "v": 6
+  },
+  {
+    "id": "science-h-088",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Mars'ın iki uydusunun adı nedir?",
+    "options": [
+      "Phobos ve Deimos",
+      "Io ve Europa",
+      "Titan ve Rhea",
+      "Triton ve Charon"
+    ],
+    "correctIndex": 0,
+    "explanation": "Adları \"korku\" ve \"dehşet\" anlamına gelir.",
+    "region": "dunya",
+    "source": "Özgün: karma-057",
+    "v": 6
+  },
+  {
+    "id": "science-h-089",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Uluslararası Uzay İstasyonu Dünya'nın çevresini yaklaşık ne kadar sürede dolanır?",
+    "options": [
+      "12 saatte",
+      "90 dakikada",
+      "24 saatte",
+      "1 haftada"
+    ],
+    "correctIndex": 1,
+    "explanation": "Astronotlar bir günde yaklaşık 16 gün doğumu görür.",
+    "region": "dunya",
+    "source": "Özgün: karma-058",
+    "v": 6
+  },
+  {
+    "id": "science-h-090",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dünyanın en uzun ağaçlarını veren tür hangisidir?",
+    "options": [
+      "Baobab",
+      "Zeytin",
+      "Sahil sekoyası",
+      "Ladin"
+    ],
+    "correctIndex": 2,
+    "explanation": "En uzunu 115 metreyi aşar.",
+    "region": "dunya",
+    "source": "Özgün: karma-059",
+    "v": 6
+  },
+  {
+    "id": "science-e-089",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Rüzgârın gücünü elektriğe çeviren dev kanatlı yapı hangisidir?",
+    "options": [
+      "Baraj",
+      "Rüzgâr türbini",
+      "Güneş paneli",
+      "Baz istasyonu"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-194",
+    "v": 6
+  },
+  {
+    "id": "science-e-090",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tarafların birbirini görerek konuştuğu internet görüşmesine ne denir?",
+    "options": [
+      "Sesli mesaj",
+      "Telsiz konuşması",
+      "Görüntülü arama",
+      "Canlı altyazı"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-195",
+    "v": 6
+  },
+  {
+    "id": "science-e-091",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Fotoğraf makinesinde karanlıkta bir an parlayan ışığa ne ad verilir?",
+    "options": [
+      "Mercek",
+      "Diyafram",
+      "Vizör",
+      "Flaş"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-196",
+    "v": 6
+  },
+  {
+    "id": "science-e-092",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Tehlike anında dikenli bir top gibi yuvarlanan hayvan hangisidir?",
+    "options": [
+      "Kirpi",
+      "Sincap",
+      "Tavşan",
+      "Gelincik"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-197",
+    "v": 6
+  },
+  {
+    "id": "science-e-093",
+    "category": "science",
+    "difficulty": "easy",
+    "lang": "tr",
+    "question": "Ayakta uyuyabilen hayvan hangisidir?",
+    "options": [
+      "Kedi",
+      "At",
+      "Tavşan",
+      "Ayı"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bacaklarını kilitleyen özel bir eklem düzeni vardır.",
+    "region": "dunya",
+    "source": "Özgün: karma-198",
+    "v": 6
+  },
+  {
+    "id": "science-m-168",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Klasik televizyon kumandası sinyalini neyle gönderir?",
+    "options": [
+      "Ses dalgasıyla",
+      "X ışınıyla",
+      "Kızılötesi ışıkla",
+      "Lazerle"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-199",
+    "v": 6
+  },
+  {
+    "id": "science-m-169",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "JPG, PNG ve GIF ne tür dosyalardır?",
+    "options": [
+      "Ses",
+      "Hesap tablosu",
+      "Program",
+      "Görüntü"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-200",
+    "v": 6
+  },
+  {
+    "id": "science-m-170",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Telefonların dokunmatik ekranı parmağın hangi özelliğini algılar?",
+    "options": [
+      "Elektriği iletmesini",
+      "Rengini",
+      "Kokusunu",
+      "Ağırlığını"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bu yüzden kalın eldivenle çoğu ekran çalışmaz.",
+    "region": "dunya",
+    "source": "Özgün: karma-201",
+    "v": 6
+  },
+  {
+    "id": "science-m-171",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Hibrit otomobillerde benzinli motora hangi motor eşlik eder?",
+    "options": [
+      "Buharlı",
+      "Elektrikli",
+      "Roket",
+      "Rüzgârlı"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-202",
+    "v": 6
+  },
+  {
+    "id": "science-m-172",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Üç noktalı emniyet kemerini 1959'da otomobile koyan marka hangisidir?",
+    "options": [
+      "Fiat",
+      "Ford",
+      "Volvo",
+      "Renault"
+    ],
+    "correctIndex": 2,
+    "explanation": "Patenti bütün üreticilerin kullanımına açtı.",
+    "region": "avrupa",
+    "source": "Özgün: karma-203",
+    "v": 6
+  },
+  {
+    "id": "science-m-173",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Makinenin sohbette insandan ayırt edilip edilmediğini sınayan test hangisidir?",
+    "options": [
+      "Rorschach testi",
+      "Turnusol testi",
+      "Asit testi",
+      "Turing testi"
+    ],
+    "correctIndex": 3,
+    "region": "dunya",
+    "source": "Özgün: karma-204",
+    "v": 6
+  },
+  {
+    "id": "science-m-174",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Zürafanın upuzun boynunda kaç omur vardır?",
+    "options": [
+      "7",
+      "14",
+      "21",
+      "50"
+    ],
+    "correctIndex": 0,
+    "explanation": "İnsanın boynundaki omur sayısıyla aynıdır.",
+    "region": "dunya",
+    "source": "Özgün: karma-205",
+    "v": 6
+  },
+  {
+    "id": "science-m-175",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "İmparator penguenlerde yumurtayı kışın ayaklarının üstünde kim ısıtır?",
+    "options": [
+      "Anne",
+      "Baba",
+      "Büyük kardeş",
+      "Bütün sürü sırayla"
+    ],
+    "correctIndex": 1,
+    "region": "dunya",
+    "source": "Özgün: karma-206",
+    "v": 6
+  },
+  {
+    "id": "science-m-176",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Soğan doğrarken gözümüzü yaşartan nedir?",
+    "options": [
+      "Soğanın rengi",
+      "Bıçağın ısısı",
+      "Çıkan kükürtlü gaz",
+      "Soğanın şekeri"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-207",
+    "v": 6
+  },
+  {
+    "id": "science-m-177",
+    "category": "science",
+    "difficulty": "medium",
+    "lang": "tr",
+    "question": "Volkanik kökenli olan ve suda yüzebilen taş hangisidir?",
+    "options": [
+      "Granit",
+      "Mermer",
+      "Bazalt",
+      "Sünger taşı"
+    ],
+    "correctIndex": 3,
+    "explanation": "İçi gaz boşluklarıyla doludur; ponza da denir.",
+    "region": "dunya",
+    "source": "Özgün: karma-208",
+    "v": 6
+  },
+  {
+    "id": "science-h-091",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Cep telefonuyla ilk görüşmeyi 1973'te yapan mühendis kimdir?",
+    "options": [
+      "Martin Cooper",
+      "Steve Jobs",
+      "Guglielmo Marconi",
+      "Alexander Graham Bell"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-209",
+    "v": 6
+  },
+  {
+    "id": "science-h-092",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "1992'de gönderilen ilk SMS'te ne yazıyordu?",
+    "options": [
+      "Merhaba dünya",
+      "Mutlu Noeller",
+      "Beni ara",
+      "İyi geceler"
+    ],
+    "correctIndex": 1,
+    "region": "avrupa",
+    "source": "Özgün: karma-210",
+    "v": 6
+  },
+  {
+    "id": "science-h-093",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Wi-Fi'ın dayandığı fikirlerden frekans atlamayı geliştiren Hollywood yıldızı kimdir?",
+    "options": [
+      "Marilyn Monroe",
+      "Grace Kelly",
+      "Hedy Lamarr",
+      "Ingrid Bergman"
+    ],
+    "correctIndex": 2,
+    "region": "dunya",
+    "source": "Özgün: karma-211",
+    "v": 6
+  },
+  {
+    "id": "science-h-094",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Dünyanın ilk web sitesi 1991'de hangi kurumda yayına girdi?",
+    "options": [
+      "NASA",
+      "IBM",
+      "BBC",
+      "CERN"
+    ],
+    "correctIndex": 3,
+    "region": "avrupa",
+    "source": "Özgün: karma-212",
+    "v": 6
+  },
+  {
+    "id": "science-h-095",
+    "category": "science",
+    "difficulty": "hard",
+    "lang": "tr",
+    "question": "Asansörün halatı kopunca düşmesini önleyen freni geliştiren mucit kimdir?",
+    "options": [
+      "Elisha Otis",
+      "Henry Ford",
+      "George Eastman",
+      "Samuel Morse"
+    ],
+    "correctIndex": 0,
+    "region": "dunya",
+    "source": "Özgün: karma-213",
+    "v": 6
   }
 ]

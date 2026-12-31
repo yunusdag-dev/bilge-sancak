@@ -6,7 +6,7 @@ import type { DuelJoker, DuelState, Field, FxEvent, GameState, JokerKind, Lang, 
 import { useShallow } from 'zustand/react/shallow';
 import { useGamePick } from '../store/useGame';
 import { canOrder, duelOf, liveWatch, viewDuel } from '../utils/round';
-import { takeovers } from './match';
+import { askedKey, takeovers } from './match';
 import { useNet } from './net';
 import { TAKEOVER } from '../config/gameBalance';
 
@@ -22,6 +22,8 @@ export interface Board {
   ready: Set<string>; // bu tur emrini veren insanlar
   late: boolean; // arkadaş maçında beni bekliyorlar: süre işler
   stand: 'back' | 'over' | null; // yerime bot oynuyor; back: dokununca dönerim, over: dönüş hakkım bitti
+  gated: boolean; // sorum hazır ama öteki telefon henüz değil: ikisinde birden açılacak
+  arrive: () => void;
   timeUp: () => void;
   wake: () => void;
   fx: FxEvent | null;
@@ -53,7 +55,7 @@ function stage(live: GameState | null, duels: DuelState[], scene: Scene | null, 
   const planning = !!live && !scene && canOrder(live, me);
   return {
     game, scene, planning,
-    duel: scene ? (scene.kind === 'result' ? viewDuel(scene.duel!, me, myChoice) : null) : viewDuel(mine, me, myChoice),
+    duel: scene ? (scene.kind === 'result' ? viewDuel(scene.duel!, me, myChoice) : null) : viewDuel(mine, me, myChoice, duels),
     watch: scene ? (scene.kind === 'watch' ? { ...scene.watch!, id: scene.id } : null) : !mine && other ? liveWatch(other) : null,
     ready: live?.phase === 'play' && !scene ? new Set(Object.keys(live.orders)) : NONE,
     late: planning && Object.keys(live!.orders).length > 0,
@@ -67,18 +69,22 @@ export function useBoard(): Board {
   );
   const net = useNet(useShallow((s) => ({
     match: s.match, seat: s.seat, scenes: s.scenes, myChoice: s.myChoice, link: s.link, fx: s.fx, realmNotice: s.realmNotice, timeUp: s.timeUp, wake: s.wake, leave: s.leave,
-    suspend: s.suspend, nextScene: s.nextScene, clearFx: s.clearFx, clearRealmNotice: s.clearRealmNotice, act: s.act, answer: s.answer, closeDuel: s.closeDuel,
+    suspend: s.suspend, nextScene: s.nextScene, clearFx: s.clearFx, clearRealmNotice: s.clearRealmNotice, act: s.act, answer: s.answer, closeDuel: s.closeDuel, opened: s.opened, arrive: s.arrive, queued: s.queued,
   })));
   const { match, seat } = net;
-  if (!match) return { ...local, ...stage(local.game, local.duel ? [local.duel] : [], local.scenes[0] ?? null, 'p0', null), online: false, link: 'open', myId: 'p0', stand: null, timeUp: () => {}, wake: () => {} };
+  if (!match) return { ...local, ...stage(local.game, local.duel ? [local.duel] : [], local.scenes[0] ?? null, 'p0', null), online: false, link: 'open', myId: 'p0', stand: null, gated: false, arrive: () => {}, timeUp: () => {}, wake: () => {} };
   const myId = `p${seat}`;
   const live = match.game.exam && match.game.phase === 'ended' ? { ...match.game, report: match.reports[seat] } : match.game;
   const now = stage(live, match.duels, net.scenes[0] ?? null, myId, net.myChoice);
+  // Bağlantı yokken verilen cevap da verilmiş sayılır: gönderilmeyi bekler
+  if (net.queued && now.duel && !now.scene && !now.duel.result && net.queued.key === askedKey(match)) now.duel = { ...now.duel, waiting: true, choice: net.queued.choice };
   const picking = !now.scene && live.phase === 'pickCapital' && live.currentPlayer === seat;
   return {
     ...now,
     late: now.late || picking,
     stand: live.phase === 'ended' || !live.players[seat].isBot ? null : takeovers(match, seat) < TAKEOVER.max ? 'back' : 'over',
+    gated: !now.scene && !!now.duel && !now.duel.result && !now.duel.pick && !now.duel.waiting && net.opened !== askedKey(match),
+    arrive: net.arrive,
     timeUp: net.timeUp,
     wake: net.wake,
     lang: local.lang,

@@ -16,6 +16,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ScreenDirectionPlugin.restored = savedInstanceState != null; // arkadaki oyunu telefon kapatmış, oyuncu geri dönüyor
         registerPlugin(ScreenDirectionPlugin.class);
         ScreenDirectionPlugin.apply(this, ScreenDirectionPlugin.saved(this));
         super.onCreate(savedInstanceState);

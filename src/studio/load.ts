@@ -7,6 +7,7 @@ import { useMapSettings, webglWorks } from '../map3d/settings';
 import { loadPack } from '../questions/pack';
 import { getAudioContext } from '../utils/sound';
 import { samplesReady } from '../utils/samples';
+import { finishSynth } from '../utils/synth';
 
 export interface Job {
   /** Çubuktaki payı: işin ne kadar sürdüğüyle orantılı */
@@ -22,9 +23,9 @@ const in3d = () => { const { mode, perf } = useMapSettings.getState(); return mo
 const JOBS: Job[] = [
   { weight: 1, run: () => document.fonts?.ready },
   { weight: 1, run: loadPack },
-  { weight: 2, run: () => { if (in3d()) return Promise.all(['models/harita.glb', 'models/piyonlar.glb', 'menu/salon.webp', 'menu/salon-harita.webp'].map(fetched)); } },
+  { weight: 2, run: () => { if (in3d()) return Promise.all([...['menu/salon.webp', 'menu/salon-harita.webp'].map(fetched), import('../map3d/Cards').then((m) => m.loadSheet())]); } },
   { weight: 5, run: (tick) => { if (in3d()) return import('../map3d/warm').then((m) => m.warm(tick)); } },
-  { weight: 2, run: () => { const s = useGame.getState(); if ((s.soundOn || s.musicOn) && getAudioContext()) return samplesReady(); } },
+  { weight: 2, run: () => { const s = useGame.getState(); const c = s.soundOn || s.musicOn ? getAudioContext() : null; if (c) return Promise.all([samplesReady(), finishSynth(c)]); } },
 ];
 
 /** İşleri sırayla yapar; `onPart` 0-1 arası ilerlemeyi bildirir ve hiç geriye gitmez. */

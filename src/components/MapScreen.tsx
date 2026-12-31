@@ -21,6 +21,8 @@ import { perkText } from './Council';
 import { t } from '../utils/i18n';
 import { ORDER_SECONDS } from '../config/gameBalance';
 import { RevealCard } from './RevealCard';
+import { askLeave } from './LeaveDialog';
+import { SayButton } from './Words';
 
 /** Bu görüntü haritada kaç saniye tek başına oynasın? Kendi fethim sonuna dek, rakibinki sancak dikilene dek. */
 const holdOf = (fx: FxEvent, mine: boolean) =>
@@ -28,16 +30,16 @@ const holdOf = (fx: FxEvent, mine: boolean) =>
 
 /** Harita ekranı: gerçekçi harita + taktik sefer önizlemesi + Orta Çağ sesleri + düello. */
 export function MapScreen() {
-  const { game, lang, duel, watch: seen, scene, planning, late, stand, timeUp, wake, fx, nextScene, clearFx, realmNotice, clearRealmNotice, goMenu, settleOthers, myId, online, link } = useBoard();
+  const { game, lang, duel, watch: seen, scene, planning, late, stand, gated, arrive, timeUp, wake, fx, nextScene, clearFx, realmNotice, clearRealmNotice, goMenu, settleOthers, myId, online, link } = useBoard();
   const [focus, setFocus] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [hurry, setHurry] = useState(false); // "Hızlı geç": sıra bana gelene dek rakiplerin soruları oynatılmaz
 
   // Geri tuşu: düelloda kaçış yok; önce seçim kalkar, sonra menüye dönülür (maç kayıtlı)
   useBack(true, () => {
-    if (duel) return;
+    if (duel) { if (online) askLeave('online', goMenu); return; } // arkadaş maçında rakip bekleniyor olabilir: oyuncu ekranda hapsolmasın
     if (selected) setSelected(null);
-    else goMenu();
+    else askLeave(online ? 'online' : 'match', goMenu);
   });
 
   const select = useCallback((id: string | null) => { if (id) sfx.click(); setSelected(id); }, []);
@@ -64,15 +66,15 @@ export function MapScreen() {
   const watch = busy ? null : seen;
   useEffect(() => { if (!busy && (scene?.kind === 'open' || scene?.kind === 'fx')) nextScene(); }, [busy, scene?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Arkadaşlarımı sonsuza dek bekletmem: süre dolunca o tur pas geçilir, başkent kendiliğinden seçilir. Uygulama arkadayken saymaz.
+  // Arkadaşlarımı sonsuza dek bekletmem: süre dolunca o tur pas geçilir, başkent kendiliğinden seçilir. Uygulama arkadayken de sayar.
   const [clock, setClock] = useState<number | null>(null);
   useEffect(() => {
     if (!late) return setClock(null);
-    let left = ORDER_SECONDS;
-    setClock(left);
+    const from = Date.now();
+    setClock(ORDER_SECONDS);
     const id = setInterval(() => {
-      if (document.hidden) return;
-      left = Math.max(0, left - 1);
+      if (document.hidden) return; // süre dolduysa oyuncu dönünce işlenir
+      const left = Math.max(0, ORDER_SECONDS - Math.floor(Math.max(0, Date.now() - from) / 1000));
       setClock(left);
       if (!left) timeUp();
     }, 1000);
@@ -121,7 +123,7 @@ export function MapScreen() {
     if (!game) return [];
     const line = (id: string, fromId: string | undefined, toId: string) => {
       const bannerId = game.players.find((p) => p.id === id)?.bannerId;
-      return bannerId && fromId && fromId !== toId ? [{ fromId, toId, color: id === myId ? '#ffd24a' : getBanner(bannerId).accent }] : [];
+      return bannerId && fromId && fromId !== toId ? [{ fromId, toId, color: id === myId ? '#ffd24a' : getBanner(bannerId).color }] : [];
     };
     if (scene?.kind === 'reveal') return opened === scene.id ? scene.orders!.flatMap((o) => (o.order.type === 'attack' ? line(o.id, o.fromId, o.order.regionId) : [])) : [];
     if (watch) return line(watch.attackerId, watch.fromId, watch.regionId);
@@ -139,6 +141,10 @@ export function MapScreen() {
     const id = setTimeout(() => setSeenFx(fx!.id), INTRO[fx!.kind]! * 1000);
     return () => clearTimeout(id);
   }, [intro, fx?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Arkadaş maçında soru iki telefonda birden açılır: hazır olduğumu bildirir, ötekini beklerim
+  const coming = gated && !intro;
+  useEffect(() => { if (coming) arrive(); }, [coming, duel?.question.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Orta Çağ ses efektleri ve konfeti (Saldırı vs Savunma ayrı sesler)
   useEffect(() => {
@@ -198,7 +204,7 @@ export function MapScreen() {
   const settler = picking ? (online ? myId : game!.players[game!.currentPlayer].id) : null;
   // Bota karşı maç başlamadan sorulur: başkentleri oyun mu belirlesin, oyuncu mu?
   const [choosing, setChoosing] = useState(false);
-  useEffect(() => { if (game) preloadDuel(game.players.map((p) => p.bannerId)); }, [!!game]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (game) preloadDuel([...game.players].sort((a, b) => Number(b === me) - Number(a === me)).map((p) => p.bannerId)); }, [!!game]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!picking) setChoosing(false); }, [picking]);
   const asking = picking && !online && !choosing && settler === myId;
   useEffect(() => {
@@ -225,7 +231,7 @@ export function MapScreen() {
   return (
     <div className="flex h-full flex-col wide:grid wide:grid-cols-[minmax(0,1fr)_calc(var(--side)_+_env(safe-area-inset-right))] wide:grid-rows-[auto_minmax(0,1fr)]">
       <TopBar />
-      {online && link !== 'open' && <div role="status" className="bg-red-800 py-1 text-center text-xs font-bold text-white wide:z-20 wide:col-start-1 wide:row-start-1 wide:self-start">{t(lang, 'mpReconnecting')}</div>}
+      {online && link !== 'open' && <div role="status" className={`bg-red-800 py-1 text-center text-xs font-bold text-white ${duel ? 'fixed inset-x-0 top-0 z-[60] pt-[max(env(safe-area-inset-top),0.25rem)]' : 'wide:z-20 wide:col-start-1 wide:row-start-1 wide:self-start'}`}>{t(lang, 'mpReconnecting')}</div>}
       <div className="relative min-h-0 flex-1 wide:col-start-1 wide:row-span-2 wide:row-start-1">
         <GameMap
           game={game}
@@ -266,6 +272,7 @@ export function MapScreen() {
             {t(lang, stand === 'back' ? 'botPlaysBack' : 'botPlaysOver')}
           </button>
         )}
+        {online && game.phase !== 'ended' && <SayButton lang={lang} />}
         {scene?.kind === 'reveal' && (
           <RevealCard key={scene.id} game={game} orders={scene.orders!} lang={lang} myId={myId} onOpen={() => setOpened(scene.id)} onDone={nextScene}
             thinkMs={online ? 0 : thinkDelay(game.players.find((p) => p.isBot)?.botLevel ?? 'medium')} />
@@ -274,7 +281,8 @@ export function MapScreen() {
       </div>
       {asking && <CapitalChoice game={game} lang={lang} onAuto={settleOthers} onPick={() => setChoosing(true)} onBack={goMenu} />}
       <RegionActionPanel selectedId={selected} attackable={attackable} clock={clock} onDone={() => setSelected(null)} />
-      {duel && !intro && <DuelModal />}
+      {coming && <div role="status" className="pointer-events-none fixed inset-x-6 bottom-24 z-40 mx-auto max-w-sm animate-pulse plate px-4 py-2 text-center text-sm font-bold text-[#ffe3ad] [--c:#3a2214] [--d:#1d1009]">{t(lang, 'gateWait')}</div>}
+      {duel && !intro && !gated && <DuelModal />}
     </div>
   );
 }
